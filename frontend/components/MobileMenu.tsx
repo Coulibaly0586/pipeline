@@ -8,14 +8,15 @@ import { Icon } from "./Icon";
 type Props = { user: { login: string } | null };
 
 export function MobileMenu({ user }: Props) {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // Le menu est ouvert pour la page où on l'a ouvert : naviguer le referme tout seul
+  const [openedOn, setOpenedOn] = useState<string | null>(null);
+  const open = openedOn === pathname;
 
-  // Fermer après une navigation, et avec la touche Échap
-  useEffect(() => setOpen(false), [pathname]);
+  // Fermer avec la touche Échap
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpenedOn(null);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -28,7 +29,7 @@ export function MobileMenu({ user }: Props) {
         aria-expanded={open}
         aria-controls="menu-mobile"
         aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => setOpenedOn(open ? null : pathname)}
       >
         <Icon name={open ? "close" : "menu"} size={20} />
       </button>

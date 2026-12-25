@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { sendFeedbackAction } from "@/app/actions";
+import { useBrowserValue } from "@/lib/useBrowserValue";
 import { Icon } from "./Icon";
 
 type State = "idle" | "comment" | "sent";
@@ -9,18 +10,21 @@ type State = "idle" | "comment" | "sent";
 /** « Ce chapitre t'a aidé ? » : un clic, et un commentaire facultatif si ce n'est pas le cas. */
 export function FeedbackWidget({ courseId, chapterId }: { courseId: string; chapterId: string }) {
   const storageKey = `pipeline:avis:${courseId}/${chapterId}`;
-  const [state, setState] = useState<State>("idle");
+  const [current, setState] = useState<State>("idle");
   const [helpful, setHelpful] = useState<boolean | null>(null);
   const [comment, setComment] = useState("");
   const [error, setError] = useState(false);
   const [pending, startTransition] = useTransition();
 
   // Déjà répondu depuis ce navigateur : on ne redemande pas
-  useEffect(() => {
+  const answered = useBrowserValue(() => {
     try {
-      if (localStorage.getItem(storageKey)) setState("sent");
-    } catch {}
-  }, [storageKey]);
+      return localStorage.getItem(storageKey) !== null;
+    } catch {
+      return false;
+    }
+  }, false);
+  const state: State = answered ? "sent" : current;
 
   function send(value: boolean, text = "") {
     setError(false);

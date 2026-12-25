@@ -46,13 +46,49 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - name: Lint (ESLint, règles Next.js et React)
+        run: npm run lint
       - name: Build (inclut la vérification TypeScript)
         run: npm run build
+
+  e2e:
+    name: Tests de bout en bout (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Démarrer la stack complète (Next.js, FastAPI, PostgreSQL)
+        run: |
+          cp .env.example .env
+          docker compose up -d --build
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://localhost:3000 && exit 0
+            sleep 3
+          done
+          docker compose ps; docker compose logs --tail 50; exit 1
+      - name: Installer Playwright
+        working-directory: frontend
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Lancer les tests
+        working-directory: frontend
+        run: npm run test:e2e
+      - name: Rapport en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapport-playwright
+          path: frontend/playwright-report/
+          retention-days: 7
 
   images:
     name: Images Docker, scan Trivy, publication GHCR
     runs-on: ubuntu-latest
-    needs: [backend, frontend]
+    needs: [backend, frontend, e2e]
     permissions:
       contents: read
       packages: write # publier sur ghcr.io
