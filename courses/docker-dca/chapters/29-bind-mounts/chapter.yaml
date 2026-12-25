@@ -1,0 +1,8 @@
+title: "Les bind mounts : configurer Traefik"
+number: 29
+duration_minutes: 50
+objectives:
+  - Choisir entre bind mount et volume nommé selon le cas
+  - Monter des fichiers de configuration en lecture seule
+  - Lancer Traefik devant Strapi, configuré par fichiers et par labels
+  - Savoir pourquoi les données d'une base ne vont jamais dans un bind mount

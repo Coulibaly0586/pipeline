@@ -254,3 +254,27 @@ entries:
       Adresse du serveur DNS embarqué dans chaque conteneur d'un réseau créé par
       l'utilisateur : il résout les autres conteneurs par leur nom.
     see: docker-dca/25-dns-docker
+
+  - id: volume
+    term: volume
+    aliases: [volumes]
+    definition: >-
+      Espace de stockage géré par Docker, indépendant du cycle de vie des conteneurs :
+      ses données survivent à leur suppression. Il contourne le storage driver.
+    see: docker-dca/28-volumes-nommes
+
+  - id: bind-mount
+    term: bind mount
+    aliases: [bind mounts]
+    definition: >-
+      Montage d'un dossier ou d'un fichier de l'hôte dans un conteneur. Idéal pour la
+      configuration (en :ro), à éviter pour les données d'une base.
+    see: docker-dca/29-bind-mounts
+
+  - id: object-storage
+    term: stockage objet
+    aliases: [object storage]
+    definition: >-
+      Stockage de fichiers adressés par une URL via une API HTTP (S3…), partageable
+      entre machines. Idéal pour les médias et les sauvegardes, pas pour une base.
+    see: docker-dca/27-stockage-block-object

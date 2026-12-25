@@ -1,0 +1,68 @@
+questions:
+  - id: emplacement
+    type: single
+    points: 3
+    question: "Où sont stockés physiquement les volumes nommés ?"
+    choices:
+      - "/var/lib/docker/volumes/"
+      - "/var/lib/docker/overlay2/"
+      - "Dans l'image"
+    answer: [0]
+    explanation: "Dans /var/lib/docker/volumes/<nom>/_data."
+
+  - id: apres-suppression
+    type: single
+    points: 3
+    question: "Que devient un volume nommé quand on supprime le conteneur ?"
+    choices:
+      - "Il est supprimé avec lui"
+      - "Il reste, avec ses données"
+      - "Il est vidé"
+    answer: [1]
+    explanation: "C'est tout son intérêt : il est indépendant du cycle de vie du conteneur."
+
+  - id: anonyme
+    type: single
+    points: 3
+    question: "Qu'est-ce qu'un volume anonyme et pourquoi pose-t-il problème ?"
+    choices:
+      - "Un volume chiffré, impossible à lire"
+      - "Un volume sans nom, difficile à identifier, qui s'accumule une fois orphelin"
+      - "Un volume partagé entre tous les conteneurs"
+    answer: [1]
+    explanation: "Il naît d'un -v sans nom ou d'une instruction VOLUME, et personne ne le réutilise."
+
+  - id: pre-rempli
+    type: single
+    points: 3
+    question: "Un volume vide est monté sur un dossier non vide de l'image. Que se passe-t-il ?"
+    choices:
+      - "Le dossier apparaît vide"
+      - "Le volume est pré-rempli avec le contenu de l'image"
+      - "Le conteneur refuse de démarrer"
+    answer: [1]
+    explanation: "Seulement pour un volume vide ; un bind mount, lui, masque le contenu de l'image."
+
+  - id: rm-v
+    type: single
+    points: 3
+    question: "Que supprime docker rm -v <conteneur> ?"
+    choices:
+      - "Le conteneur et tous ses volumes, nommés compris"
+      - "Le conteneur et ses volumes anonymes seulement"
+      - "Seulement les volumes"
+    answer: [1]
+    explanation: "Les volumes nommés ne sont jamais supprimés par docker rm."
+
+  - id: montages
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sur les montages sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Un volume nommé est géré par Docker"
+      - "Un tmpfs vit en mémoire et n'est pas conservé"
+      - "Un volume contourne le storage driver"
+      - "Les données écrites dans la couche du conteneur survivent à sa suppression"
+      - "Un volume ne peut servir qu'à un seul conteneur"
+    answer: [0, 1, 2]
+    explanation: "La couche du conteneur disparaît avec lui, et un volume peut être partagé."

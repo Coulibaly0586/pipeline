@@ -1,0 +1,68 @@
+questions:
+  - id: prune-a
+    type: single
+    points: 3
+    question: "Quelle différence entre docker image prune et docker image prune -a ?"
+    choices:
+      - "Aucune"
+      - "Sans -a : les images dangling seulement ; avec -a : toutes les images inutilisées"
+      - "-a supprime aussi les volumes"
+    answer: [1]
+    explanation: "Avec -a, même tes images taguées disparaissent si aucun conteneur ne les utilise."
+
+  - id: volume-prune
+    type: single
+    points: 3
+    question: "docker volume prune supprime-t-il les volumes nommés ?"
+    choices:
+      - "Oui, toujours"
+      - "Non par défaut (seulement les anonymes) ; oui avec -a"
+      - "Seulement s'ils sont vides"
+    answer: [1]
+    explanation: "Depuis Docker 23. Sur une version plus ancienne, prune supprimait aussi les volumes nommés inutilisés."
+
+  - id: espace
+    type: single
+    points: 3
+    question: "Quelle commande montre l'espace récupérable ?"
+    choices:
+      - "docker system df"
+      - "docker info"
+      - "df -h"
+    answer: [0]
+    explanation: "Colonne RECLAIMABLE."
+
+  - id: automatiser
+    type: single
+    points: 3
+    question: "Que peut-on automatiser sans risque ?"
+    choices:
+      - "docker system prune -a --volumes chaque nuit"
+      - "La suppression des vieilles images inutilisées, jamais celle des volumes"
+      - "La suppression des volumes de plus de 7 jours"
+    answer: [1]
+    explanation: "Une image se reconstruit ou se retélécharge ; une base supprimée, non."
+
+  - id: builder-prune
+    type: single
+    points: 3
+    question: "Quelle est la conséquence de docker builder prune ?"
+    choices:
+      - "Les images sont supprimées"
+      - "Le prochain build sera plus long : le cache est vidé"
+      - "Les conteneurs s'arrêtent"
+    answer: [1]
+    explanation: "Le cache de build (chapitre 12) est reconstruit au fil des builds suivants."
+
+  - id: dangereux
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces commandes peuvent supprimer des données de production ? (plusieurs réponses)"
+    choices:
+      - "docker volume prune -a"
+      - "docker system prune -a --volumes"
+      - "docker volume rm postgres_data"
+      - "docker image prune"
+      - "docker container prune quand tous les conteneurs tournent"
+    answer: [0, 1, 2]
+    explanation: "Seules les commandes qui touchent aux volumes nommés menacent les données."

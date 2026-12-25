@@ -1,0 +1,68 @@
+questions:
+  - id: postgres-stockage
+    type: single
+    points: 3
+    question: "Quel type de stockage pour PostgreSQL ?"
+    choices:
+      - "Object storage, pour la capacité"
+      - "Block storage, pour la performance et la faible latence"
+      - "Peu importe"
+    answer: [1]
+    explanation: "Une base fait beaucoup d'écritures aléatoires : il lui faut un disque rapide."
+
+  - id: acces-objet
+    type: single
+    points: 3
+    question: "Comment accède-t-on à un stockage objet ?"
+    choices:
+      - "En le montant comme un disque"
+      - "Par une API HTTP (S3…)"
+      - "Par SSH"
+    answer: [1]
+    explanation: "Chaque objet a une URL ; on le lit et l'écrit par des requêtes HTTP."
+
+  - id: uploads-scaler
+    type: single
+    points: 3
+    question: "Pourquoi externaliser les envois de Strapi dans un stockage objet aiderait-il à monter en charge ?"
+    choices:
+      - "Parce que c'est plus rapide qu'un disque"
+      - "Plusieurs instances Strapi, sur plusieurs serveurs, partageraient les mêmes fichiers"
+      - "Pour économiser de la RAM"
+    answer: [1]
+    explanation: "Un volume local n'existe que sur une machine ; un bucket est accessible de partout."
+
+  - id: s3-api
+    type: single
+    points: 3
+    question: "Que désigne « S3 » dans « compatible S3 » ?"
+    choices:
+      - "Uniquement le service d'Amazon"
+      - "L'API de stockage objet, devenue un standard implémenté par de nombreux logiciels"
+      - "Un format de disque"
+    answer: [1]
+    explanation: "C'est pour ça que le même outil aws parle à SeaweedFS, à AWS ou à un autre fournisseur."
+
+  - id: endpoint
+    type: single
+    points: 3
+    question: "À quoi sert l'option --endpoint-url de l'outil aws ?"
+    choices:
+      - "À choisir la région AWS"
+      - "À parler à un autre serveur compatible S3 que celui d'Amazon"
+      - "À chiffrer les échanges"
+    answer: [1]
+    explanation: "Sans elle, l'outil s'adresse aux serveurs d'Amazon."
+
+  - id: block-object-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Un disque bloc se formate puis se monte"
+      - "Un objet s'adresse par une URL"
+      - "Le stockage objet se partage facilement entre machines"
+      - "Le stockage objet est le meilleur choix pour une base de données"
+      - "Un volume local est accessible depuis toutes les machines du réseau"
+    answer: [0, 1, 2]
+    explanation: "La base va sur du bloc ; un volume local n'existe que sur sa machine."

@@ -1,0 +1,68 @@
+questions:
+  - id: quel-montage
+    type: single
+    points: 3
+    question: "Bind mount ou volume : pour la config de Traefik ? pour PostgreSQL ?"
+    choices:
+      - "Bind mount pour les deux"
+      - "Bind mount pour la config de Traefik, volume nommé pour PostgreSQL"
+      - "Volume nommé pour la config, bind mount pour PostgreSQL"
+    answer: [1]
+    explanation: "La config se modifie depuis l'hôte ; les données de la base sont gérées par Docker."
+
+  - id: ro
+    type: single
+    points: 3
+    question: "À quoi sert :ro à la fin d'un montage ?"
+    choices:
+      - "À accélérer la lecture"
+      - "À monter en lecture seule pour le conteneur"
+      - "À réserver le montage à root"
+    answer: [1]
+    explanation: "Un conteneur compromis ne peut alors pas modifier sa propre configuration."
+
+  - id: masque
+    type: single
+    points: 3
+    question: "Un bind mount est monté sur un dossier non vide de l'image. Que voit le conteneur ?"
+    choices:
+      - "Le contenu de l'image"
+      - "Le contenu de l'hôte : celui de l'image est masqué"
+      - "La fusion des deux"
+    answer: [1]
+    explanation: "Contrairement à un volume vide, le bind mount ne copie rien depuis l'image."
+
+  - id: socket
+    type: single
+    points: 3
+    question: "Pourquoi Traefik a-t-il besoin du socket Docker ?"
+    choices:
+      - "Pour construire des images"
+      - "Pour découvrir les conteneurs et lire leurs labels"
+      - "Pour se mettre à jour"
+    answer: [1]
+    explanation: "C'est ainsi qu'il crée les routes automatiquement ; en lecture seule pour limiter le risque."
+
+  - id: chemin-absent
+    type: single
+    points: 3
+    question: "Avec -v, si le chemin de l'hôte n'existe pas, que se passe-t-il ?"
+    choices:
+      - "Une erreur"
+      - "Docker crée un dossier vide à cet endroit"
+      - "Docker crée un fichier vide"
+    answer: [1]
+    explanation: "Piège classique quand on voulait monter un fichier. --mount, lui, renvoie une erreur."
+
+  - id: exposed-by-default
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sur Traefik sont vraies ? (plusieurs réponses)"
+    choices:
+      - "exposedByDefault: false n'expose que les conteneurs marqués traefik.enable=true"
+      - "Les routes peuvent venir des labels des conteneurs"
+      - "La configuration dynamique par fichier se recharge à chaud"
+      - "Un conteneur derrière Traefik doit publier son port avec -p"
+      - "Le tableau de bord insecure: true est adapté à la production"
+    answer: [0, 1, 2]
+    explanation: "Derrière Traefik, plus besoin de -p ; et le tableau de bord non protégé est réservé à la formation."

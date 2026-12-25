@@ -1,0 +1,68 @@
+questions:
+  - id: local-cluster
+    type: single
+    points: 3
+    question: "Pourquoi un volume local pose-t-il problème dans un cluster ?"
+    choices:
+      - "Il est trop lent"
+      - "Il n'existe que sur un nœud : si le conteneur change de nœud, il perd ses données"
+      - "Il est limité à 1 Go"
+    answer: [1]
+    explanation: "Le conteneur redémarre ailleurs, son volume reste sur l'ancienne machine."
+
+  - id: technos
+    type: single
+    points: 3
+    question: "Lesquels sont des stockages distribués ?"
+    choices:
+      - "NFS, Ceph, GlusterFS"
+      - "overlay2, devicemapper, btrfs"
+      - "json-file, journald, syslog"
+    answer: [0]
+    explanation: "Les autres sont des storage drivers (chapitre 05) et des logging drivers (chapitre 06)."
+
+  - id: k8s
+    type: single
+    points: 3
+    question: "Quel est l'équivalent Kubernetes d'un volume ?"
+    choices:
+      - "Un ConfigMap"
+      - "PersistentVolume / PersistentVolumeClaim (avec une StorageClass)"
+      - "Un Service"
+    answer: [1]
+    explanation: "Le PVC exprime le besoin, le PV le fournit, la StorageClass dit comment le créer."
+
+  - id: nfs-local
+    type: single
+    points: 3
+    question: "Comment monter un partage NFS comme volume sans plugin ?"
+    choices:
+      - "C'est impossible"
+      - "Avec le driver local et les options type=nfs, o=addr=…, device=…"
+      - "Avec un bind mount uniquement"
+    answer: [1]
+    explanation: "Le driver local passe ces options à la commande mount de Linux."
+
+  - id: postgres-cluster
+    type: single
+    points: 3
+    question: "Avec 3 serveurs, quelle stratégie pour postgres_data ?"
+    choices:
+      - "Trois instances Postgres qui partagent le même dossier NFS"
+      - "Une instance unique sur un stockage bloc attachable, ou une base managée"
+      - "Un stockage objet S3"
+    answer: [1]
+    explanation: "Plusieurs Postgres sur les mêmes fichiers corrompraient la base."
+
+  - id: cluster-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Les données doivent suivre le conteneur quel que soit le nœud"
+      - "Un stockage objet convient aux fichiers envoyés partagés entre serveurs"
+      - "Le driver local accepte des options de montage"
+      - "Un volume local est automatiquement copié sur tous les nœuds"
+      - "Deux instances Postgres peuvent écrire dans le même dossier sans risque"
+    answer: [0, 1, 2]
+    explanation: "Rien n'est copié automatiquement, et deux Postgres sur les mêmes fichiers, c'est la corruption assurée."

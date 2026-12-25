@@ -1,0 +1,8 @@
+title: "Block storage et object storage"
+number: 27
+duration_minutes: 30
+objectives:
+  - Distinguer le stockage bloc et le stockage objet, et leurs usages
+  - Choisir le bon stockage pour la base et pour les fichiers envoyés de Nourri
+  - Utiliser un stockage objet compatible S3 avec l'outil standard aws
+  - Comprendre qu'un objet s'adresse par une URL, pas par un chemin sur disque

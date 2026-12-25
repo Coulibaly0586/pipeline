@@ -40,12 +40,12 @@ def test_all_terms_required_and_empty_query(client: TestClient) -> None:
 def test_stats_are_computed_from_content(client: TestClient) -> None:
     stats = client.get("/api/stats").json()
     assert stats["courses_available"] == 1
-    assert stats["chapters_available"] == 27
+    assert stats["chapters_available"] == 32
     assert stats["chapters_total"] == 60
-    assert stats["steps"] == 89
-    assert stats["quiz_questions"] == 163
+    assert stats["steps"] == 105
+    assert stats["quiz_questions"] == 193
     assert stats["checks"] > 100
-    assert stats["hours"] == 17.4
+    assert stats["hours"] == 20.4
 
 
 def test_glossary_is_sorted_and_links_to_chapters(client: TestClient) -> None:

@@ -1,0 +1,8 @@
+title: "Le stockage à l'échelle du cluster"
+number: 31
+duration_minutes: 25
+objectives:
+  - Comprendre pourquoi un volume local pose problème dans un cluster
+  - Connaître les solutions de stockage distribué (NFS, Ceph, GlusterFS, plugins)
+  - Créer un volume avec des options du driver local
+  - Choisir une stratégie de stockage pour chaque donnée de Nourri à plusieurs serveurs
