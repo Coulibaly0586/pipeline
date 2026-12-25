@@ -1,14 +1,15 @@
 :root {
   --bg: #f7f7f4;
   --surface: #ffffff;
-  --surface-2: #efefea;
+  --surface-2: #f0f0eb;
   --text: #1c1d1f;
-  --muted: #62656b;
-  --border: #e3e3de;
+  --muted: #5e6167;
+  --border: #e2e2dc;
   --accent: #0f7b6c;
   --accent-soft: #e2f3ef;
   --on-accent: #ffffff;
-  --code-bg: #15171a;
+  --code-bg: #14161a;
+  --code-border: #14161a;
   --code-text: #e6e6e3;
   --ok: #1f7a3d;
   --ok-soft: #e5f4ea;
@@ -16,6 +17,8 @@
   --ko-soft: #fbe9e7;
   --warn: #8a5a00;
   --warn-soft: #fdf1d8;
+  --info: #2457c5;
+  --info-soft: #e8effc;
   /* Teinte de chaque cours (bandeau de carte) */
   --tone-container: #0f7b6c;
   --tone-container-soft: #dff1ec;
@@ -25,29 +28,36 @@
   --tone-cluster-soft: #e3e7fa;
   --tone-infra: #7a3fa8;
   --tone-infra-soft: #efe4f8;
+  --shadow: 0 1px 2px rgb(16 24 20 / 0.05), 0 8px 24px -12px rgb(16 24 20 / 0.18);
+  --grid-line: rgb(15 123 108 / 0.07);
   --radius: 12px;
-  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  --sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: var(--font-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
   color-scheme: light;
 }
 
+/* Sombre : préférence du système, sauf si l'élève a choisi « clair » */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111214;
-    --surface: #1a1c1f;
-    --surface-2: #222429;
+  :root:not([data-theme="light"]) {
+    --bg: #0f1012;
+    --surface: #17191c;
+    --surface-2: #202227;
     --text: #ececea;
     --muted: #9a9da3;
-    --border: #2b2e33;
+    --border: #2a2d32;
     --accent: #3fc1a8;
-    --accent-soft: #163a33;
+    --accent-soft: #143530;
     --on-accent: #0b1f1b;
-    --code-bg: #0b0c0e;
+    --code-bg: #0a0b0d;
+    --code-border: #24272c;
     --ok: #5fcf85;
     --ok-soft: #143221;
     --ko: #f2867d;
     --ko-soft: #3a1714;
     --warn: #f0c060;
-    --warn-soft: #3a2c0e;
+    --warn-soft: #33270d;
+    --info: #8fb4ff;
+    --info-soft: #172338;
     --tone-container: #4fd1b6;
     --tone-container-soft: #15352f;
     --tone-terminal: #f0b257;
@@ -56,8 +66,44 @@
     --tone-cluster-soft: #1f2547;
     --tone-infra: #c79bef;
     --tone-infra-soft: #2f1f3f;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+    --grid-line: rgb(255 255 255 / 0.04);
     color-scheme: dark;
   }
+}
+
+/* Sombre : choisi à la main avec le bouton de thème */
+:root[data-theme="dark"] {
+  --bg: #0f1012;
+  --surface: #17191c;
+  --surface-2: #202227;
+  --text: #ececea;
+  --muted: #9a9da3;
+  --border: #2a2d32;
+  --accent: #3fc1a8;
+  --accent-soft: #143530;
+  --on-accent: #0b1f1b;
+  --code-bg: #0a0b0d;
+  --code-border: #24272c;
+  --ok: #5fcf85;
+  --ok-soft: #143221;
+  --ko: #f2867d;
+  --ko-soft: #3a1714;
+  --warn: #f0c060;
+  --warn-soft: #33270d;
+  --info: #8fb4ff;
+  --info-soft: #172338;
+  --tone-container: #4fd1b6;
+  --tone-container-soft: #15352f;
+  --tone-terminal: #f0b257;
+  --tone-terminal-soft: #3a2a12;
+  --tone-cluster: #93a3f5;
+  --tone-cluster-soft: #1f2547;
+  --tone-infra: #c79bef;
+  --tone-infra-soft: #2f1f3f;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --grid-line: rgb(255 255 255 / 0.04);
+  color-scheme: dark;
 }
 
 * {
@@ -72,7 +118,9 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 16px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 a {
@@ -828,45 +876,6 @@ code {
   text-align: left;
 }
 
-.code-block {
-  position: relative;
-  margin: 16px 0;
-}
-
-.code-block pre {
-  margin: 0;
-  overflow-x: auto;
-  background: var(--code-bg);
-  color: var(--code-text);
-  padding: 16px;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  line-height: 1.55;
-}
-
-.code-block pre code {
-  background: none;
-  padding: 0;
-  color: inherit;
-  font-size: inherit;
-}
-
-.copy-button {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  font: 600 0.75rem system-ui, sans-serif;
-  color: var(--code-text);
-  background: #ffffff1a;
-  border: 1px solid #ffffff2e;
-  border-radius: 6px;
-  padding: 4px 10px;
-  cursor: pointer;
-}
-
-.copy-button:hover {
-  background: #ffffff33;
-}
 
 /* ---------- Étapes pratiques ---------- */
 .steps {
@@ -1601,4 +1610,507 @@ code {
 #cli h2 {
   margin-top: 0;
   font-size: 1.2rem;
+}
+
+/* =================================================================
+   Refonte de l'interface
+   ================================================================= */
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* ---------- Accessibilité ---------- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 200;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+main:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- En-tête : thème, menu mobile ---------- */
+.header-inner {
+  gap: 16px;
+}
+
+.main-nav {
+  margin-left: 12px;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.icon-button:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.mobile-menu {
+  display: none;
+  position: relative;
+}
+
+.mobile-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  display: grid;
+  gap: 2px;
+  min-width: 230px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.mobile-panel a {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.mobile-panel a:hover {
+  background: var(--surface-2);
+}
+
+.mobile-panel .pill {
+  margin-top: 6px;
+  text-align: center;
+  color: var(--on-accent);
+}
+
+.mobile-panel .pill:hover {
+  background: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .desktop-only,
+  .main-nav {
+    display: none !important;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .header-inner .logo {
+    margin-right: auto;
+  }
+}
+
+/* ---------- Hero : fond quadrillé discret ---------- */
+.hero-band {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 80% at 85% 10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+    var(--surface);
+}
+
+.hero-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+.hero-text .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.hero-text .tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.terminal {
+  border: 1px solid var(--code-border);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Cartes et boutons ---------- */
+.card,
+.course-card,
+.chapter-row,
+.chapter-nav-link {
+  box-shadow: var(--shadow);
+}
+
+.pill,
+.button {
+  transition: filter 0.15s, transform 0.15s;
+}
+
+.pill:hover,
+.button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.pill:active,
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* ---------- Titres de section avec icône ---------- */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.chapter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.chapter-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.checks-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Blocs de code ---------- */
+.code-block {
+  margin: 18px 0;
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  background: var(--code-bg);
+  overflow: hidden;
+}
+
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  padding: 0 8px 0 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+  background: rgb(255 255 255 / 0.03);
+}
+
+.code-block.is-plain .code-head {
+  justify-content: flex-end;
+}
+
+.code-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 0.75rem var(--sans);
+  letter-spacing: 0.02em;
+  color: #9da2a9;
+}
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 0.75rem var(--sans);
+  color: #c3c6cb;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: #ffffff;
+}
+
+.code-block pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 14px 16px 16px;
+  color: var(--code-text);
+  font: 0.85rem/1.65 var(--mono);
+  tab-size: 2;
+}
+
+.code-block pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+/* Coloration syntaxique (highlight.js), lisible sur fond sombre */
+.hljs-comment,
+.hljs-quote {
+  color: #7d838c;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-meta .hljs-keyword {
+  color: #ff8f8f;
+}
+
+.hljs-string,
+.hljs-regexp {
+  color: #9be3a5;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-symbol {
+  color: #f6c177;
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-section {
+  color: #8fc7ff;
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-params {
+  color: #c9a7ff;
+}
+
+.hljs-meta,
+.hljs-doctag {
+  color: #8ab4b0;
+}
+
+.hljs-subst {
+  color: var(--code-text);
+}
+
+/* ---------- Encadrés (citations Markdown) ---------- */
+.prose .md-callout {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: 10px;
+  color: var(--text);
+}
+
+.md-callout > div > :first-child {
+  margin-top: 0;
+}
+
+.md-callout > div > :last-child {
+  margin-bottom: 0;
+}
+
+.md-callout-icon {
+  flex: none;
+  margin-top: 3px;
+}
+
+.md-callout.is-warning {
+  background: var(--warn-soft);
+  border-color: color-mix(in srgb, var(--warn) 35%, transparent);
+}
+
+.md-callout.is-warning .md-callout-icon {
+  color: var(--warn);
+}
+
+.md-callout.is-note {
+  background: var(--info-soft);
+  border-color: color-mix(in srgb, var(--info) 30%, transparent);
+}
+
+.md-callout.is-note .md-callout-icon {
+  color: var(--info);
+}
+
+/* ---------- Page cours : modules repliables ---------- */
+.module > summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  padding-right: 52px;
+}
+
+.module > summary::-webkit-details-marker {
+  display: none;
+}
+
+.module-chevron {
+  position: absolute;
+  right: 20px;
+  top: 24px;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+
+.module[open] .module-chevron {
+  transform: rotate(90deg);
+}
+
+.module:not([open]) > summary {
+  border-bottom: none;
+}
+
+.module.is-soon {
+  box-shadow: none;
+  background: transparent;
+}
+
+.module.is-soon h2 {
+  color: var(--muted);
+}
+
+.module > summary:hover h2 {
+  color: var(--accent);
+}
+
+.lesson-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lesson-go {
+  color: var(--accent);
+  transition: transform 0.15s;
+}
+
+.lesson.is-ready:hover .lesson-go {
+  transform: translateX(3px);
+}
+
+.is-soon .lesson-num {
+  display: inline-flex;
+  color: var(--muted);
+}
+
+/* ---------- Mobile : page chapitre ---------- */
+@media (max-width: 600px) {
+  .chapter-header {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .chapter-number.big {
+    font-size: 1.4rem;
+  }
+
+  .chapter-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .step-head {
+    flex-wrap: wrap;
+  }
+
+  .step-head h3 {
+    flex-basis: calc(100% - 44px);
+  }
+}
+
+/* Schémas ASCII (blocs sans langage) : police système, qui contient tous les
+   caractères de dessin (┌ ─ ► →). Geist Mono n'a pas les flèches, ce qui décalait les cadres. */
+.code-block.is-plain pre {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", Menlo, monospace;
+  line-height: 1.45;
 }

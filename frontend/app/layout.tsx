@@ -1,6 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { MobileMenu } from "@/components/MobileMenu";
 import { ProgressSync } from "@/components/progress/ProgressSync";
+import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
 import { getMe, getProgress } from "@/lib/api";
 import type { ProgressStore } from "@/lib/progress";
 import "./globals.css";
@@ -8,6 +11,17 @@ import "./globals.css";
 // Les pages lisent l'API à chaque requête (pas de pré-rendu au build,
 // l'API n'existe pas pendant `docker build`).
 export const dynamic = "force-dynamic";
+
+// Polices auto-hébergées par Next.js : pas de requête vers Google côté élève
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#111214" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: { default: "Pipeline", template: "%s · Pipeline" },
@@ -30,8 +44,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   }
 
   return (
-    <html lang="fr">
+    // suppressHydrationWarning : data-theme est posé par le script avant React
+    <html lang="fr" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
+        <a href="#contenu" className="skip-link">
+          Aller au contenu
+        </a>
         <ProgressSync server={server} />
         <header className="site-header">
           <div className="header-inner">
@@ -45,8 +66,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/#cours">Cours</Link>
               <Link href="/#methode">La méthode</Link>
             </nav>
+            <ThemeToggle />
             {me ? (
-              <Link href="/profil" className="user-chip">
+              <Link href="/profil" className="user-chip desktop-only">
                 {me.user.avatar_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={me.user.avatar_url} alt="" width={28} height={28} />
@@ -58,17 +80,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <span className="user-login">{me.user.login}</span>
               </Link>
             ) : (
-              <Link href="/connexion" className="header-login">
+              <Link href="/connexion" className="header-login desktop-only">
                 Se connecter
               </Link>
             )}
-            <Link href="/commencer" className="pill header-cta">
+            <Link href="/commencer" className="pill header-cta desktop-only">
               Commencer
             </Link>
+            <MobileMenu user={me ? { login: me.user.login } : null} />
           </div>
         </header>
 
-        <main>{children}</main>
+        <main id="contenu" tabIndex={-1}>
+          {children}
+        </main>
 
         <footer className="site-footer">
           <div className="footer-inner">

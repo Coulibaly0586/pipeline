@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Icon } from "@/components/Icon";
 import { Markdown } from "@/components/Markdown";
 import { ChapterToc } from "@/components/progress/ChapterToc";
 import { StepDone } from "@/components/progress/StepDone";
@@ -36,9 +37,12 @@ export default async function ChapterPage({ params }: Props) {
           <span className="chapter-number big">{pad(chapter.number)}</span>
           <div>
             <h1>{chapter.title}</h1>
-            <p className="muted">
-              {chapter.duration_minutes} min · pratique {chapter.practice_points} pts · quiz{" "}
-              {chapter.quiz_points} pts
+            <p className="chapter-meta">
+              <span>
+                <Icon name="clock" size={15} /> {chapter.duration_minutes} min
+              </span>
+              <span>pratique {chapter.practice_points} pts</span>
+              <span>quiz {chapter.quiz_points} pts</span>
             </p>
           </div>
         </header>
@@ -56,7 +60,10 @@ export default async function ChapterPage({ params }: Props) {
 
         <section id="essentiel" className="anchor">
           <h2 className="section-title">
-            🧠 L&apos;essentiel <span className="ratio">10 %</span>
+            <span className="section-icon">
+              <Icon name="book" />
+            </span>
+            L&apos;essentiel <span className="ratio">10 %</span>
           </h2>
           <div className="card prose">
             <Markdown>{chapter.theory}</Markdown>
@@ -65,7 +72,10 @@ export default async function ChapterPage({ params }: Props) {
 
         <section>
           <h2 className="section-title">
-            🔧 Pratique <span className="ratio">90 %</span>
+            <span className="section-icon">
+              <Icon name="terminal" />
+            </span>
+            Pratique <span className="ratio">90 %</span>
           </h2>
           <ol className="steps">
             {chapter.steps.map((step, index) => (
@@ -91,7 +101,9 @@ export default async function ChapterPage({ params }: Props) {
                 )}
 
                 <div className="checks">
-                  <strong>Ce qui sera vérifié</strong>
+                  <strong className="checks-title">
+                  <Icon name="checkCircle" size={16} /> Ce qui sera vérifié
+                </strong>
                   <ul>
                     {step.checks.map((check) => (
                       <li key={check}>{check}</li>
@@ -113,7 +125,12 @@ export default async function ChapterPage({ params }: Props) {
 
         {chapter.quiz && (
           <section id="quiz" className="anchor">
-            <h2 className="section-title">✅ Quiz</h2>
+            <h2 className="section-title">
+              <span className="section-icon">
+                <Icon name="checkCircle" />
+              </span>
+              Quiz
+            </h2>
             <Quiz
               courseId={courseId}
               chapterId={chapter.id}
