@@ -38,6 +38,7 @@ export function MobileMenu({ user }: Props) {
           <Link href="/#cours">Cours</Link>
           <Link href="/#methode">La méthode</Link>
           <Link href="/a-propos">À propos</Link>
+          {user && <Link href="/revision">Révision</Link>}
           {user ? <Link href="/profil">Mon profil ({user.login})</Link> : <Link href="/connexion">Se connecter</Link>}
           <Link href="/commencer" className="pill">
             Commencer

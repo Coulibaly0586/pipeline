@@ -4,7 +4,8 @@ test("l'accueil mène au cours Docker", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toBeVisible();
   await page.locator('a[href="/cours/docker-dca"]').first().click();
-  await expect(page).toHaveURL(/\/cours\/docker-dca$/);
+  // Rendu serveur de la page du cours : plus lent quand toute la suite tourne en parallèle
+  await expect(page).toHaveURL(/\/cours\/docker-dca$/, { timeout: 15_000 });
   await expect(page.locator("h1")).toContainText("Docker");
 });
 

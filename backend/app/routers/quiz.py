@@ -21,6 +21,7 @@ from app.config import get_settings
 from app.content.models import Chapter
 from app.grading import UnknownQuestionError, grade_quiz
 from app.routers.courses import get_chapter_or_404
+from app.routers.exams import record_outcomes
 from app.schemas import (
     ForfeitRequest,
     QuizQuestionPublic,
@@ -108,6 +109,8 @@ def submit_quiz(
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
 
     attempt.finish("submitted", score=sum(r.points_earned for r in results))
+    # Pour la page de révision : chaque réponse, juste ou fausse
+    record_outcomes(session, user, attempt.course_id, [(chapter.id, r) for r in results], "quiz")
     session.commit()
     return QuizResult(
         status="submitted", score=attempt.score or 0, max_score=attempt.max_score, results=results

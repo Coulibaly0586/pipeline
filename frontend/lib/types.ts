@@ -140,3 +140,63 @@ export type GlossaryTerm = {
   definition: string;
   see: string | null;
 };
+
+// ------------------------------------------------------------- Examen blanc
+
+export type ExamFormatId = "complet" | "entrainement";
+export type ExamForfeitReason = ForfeitReason | "timeout";
+
+export type ExamInfo = {
+  course_id: string;
+  formats: { id: ExamFormatId; title: string; questions: number; minutes: number }[];
+  pass_percent: number;
+  question_pool: number;
+  attempts_per_day: number | null; // null : élève non connecté
+  attempts_left: number | null;
+  history: {
+    attempt_id: string;
+    format: ExamFormatId;
+    status: "in_progress" | "submitted" | "forfeited";
+    score: number | null;
+    max_score: number;
+    started_at: string;
+  }[];
+};
+
+export type ExamQuestion = QuizQuestion & { chapter_number: number }; // id = « chapitre/question »
+
+export type ExamStart = {
+  attempt_id: string;
+  questions: ExamQuestion[];
+  max_score: number;
+  deadline: string;
+  seconds_left: number;
+};
+
+export type ExamResult = {
+  status: "submitted" | "forfeited";
+  forfeit_reason: ExamForfeitReason | null;
+  score: number;
+  max_score: number;
+  percent: number;
+  passed: boolean;
+  modules: { number: number; title: string; correct: number; total: number }[];
+  results: QuizResult["results"];
+};
+
+// ------------------------------------------------------------- Révision
+
+export type RevisionItem = {
+  course_id: string;
+  chapter_id: string;
+  chapter_number: number;
+  chapter_title: string;
+  question: QuizQuestion;
+  answered_at: string;
+};
+
+export type RevisionFeedback = { correct: boolean; expected: number[]; explanation: string };
+
+/** « plusieurs réponses » à afficher, sauf si l'énoncé le dit déjà. */
+export const needsMultipleHint = (q: Pick<QuizQuestion, "type" | "question">) =>
+  q.type === "multiple" && !/plusieurs réponses/i.test(q.question);

@@ -2,6 +2,7 @@
 vérification ne sortent jamais : l'élève voit CE qui est vérifié, pas COMMENT."""
 
 import uuid
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel
@@ -133,6 +134,100 @@ class QuizResult(BaseModel):
     max_score: int
     # Vide en cas d'abandon : on ne révèle pas les réponses.
     results: list[QuestionResult] = []
+
+
+# ---------------------------------------------------------------- Examen blanc
+
+ExamFormatId = Literal["complet", "entrainement"]
+
+
+class ExamFormat(BaseModel):
+    id: ExamFormatId
+    title: str
+    questions: int
+    minutes: int
+
+
+class ExamHistoryItem(BaseModel):
+    attempt_id: uuid.UUID
+    format: str
+    status: str
+    score: int | None
+    max_score: int
+    started_at: datetime
+
+
+class ExamInfo(BaseModel):
+    course_id: str
+    formats: list[ExamFormat]
+    pass_percent: int
+    question_pool: int  # questions disponibles dans le cours
+    attempts_per_day: int | None  # None : élève non connecté
+    attempts_left: int | None
+    history: list[ExamHistoryItem]
+
+
+class ExamStartRequest(BaseModel):
+    format: ExamFormatId
+
+
+class ExamQuestionPublic(QuizQuestionPublic):
+    chapter_number: int  # l'identifiant (id) est la référence « chapitre/question »
+
+
+class ExamStart(BaseModel):
+    attempt_id: uuid.UUID
+    questions: list[ExamQuestionPublic]
+    max_score: int
+    deadline: datetime  # UTC, décidée par le serveur
+    seconds_left: int
+
+
+class ExamModuleScore(BaseModel):
+    number: int
+    title: str
+    correct: int
+    total: int
+
+
+class ExamResult(BaseModel):
+    status: Literal["submitted", "forfeited"]
+    forfeit_reason: str | None = None
+    score: int
+    max_score: int
+    percent: int
+    passed: bool
+    modules: list[ExamModuleScore] = []  # vide en cas d'abandon
+    results: list[QuestionResult] = []
+
+
+class ExamForfeitRequest(BaseModel):
+    reason: Literal["visibility", "blur", "fullscreen", "navigation", "timeout"]
+
+
+# ---------------------------------------------------------------- Révision
+
+
+class RevisionItem(BaseModel):
+    course_id: str
+    chapter_id: str
+    chapter_number: int
+    chapter_title: str
+    question: QuizQuestionPublic
+    answered_at: datetime  # date de la dernière réponse (fausse)
+
+
+class RevisionAnswer(BaseModel):
+    course_id: str
+    chapter_id: str
+    question_id: str
+    answer: list[int]
+
+
+class RevisionFeedback(BaseModel):
+    correct: bool
+    expected: list[int]
+    explanation: str
 
 
 # ---------------------------------------------------------------- Comptes

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CliToken } from "@/components/CliToken";
 import { SkillBadge } from "@/components/SkillBadge";
-import { getCourse, getCourses, getMe, getProgress } from "@/lib/api";
+import { getCourse, getCourses, getMe, getProgress, getRevision } from "@/lib/api";
 import { publicUrl } from "@/lib/session";
 import { isChapter } from "@/lib/types";
 
@@ -15,7 +15,7 @@ export default async function ProfilePage() {
   const me = await getMe();
   if (!me) redirect("/connexion?next=/profil");
 
-  const progress = await getProgress();
+  const [progress, revision] = await Promise.all([getProgress(), getRevision()]);
   const byChapter = new Map(progress.map((p) => [`${p.course_id}/${p.chapter_id}`, p]));
   const available = (await getCourses()).filter((c) => c.status === "available");
   const courses = (await Promise.all(available.map((c) => getCourse(c.id)))).filter((c) => c !== null);
@@ -41,6 +41,23 @@ export default async function ProfilePage() {
           </button>
         </form>
       </header>
+
+      <section className="profile-shortcuts">
+        <Link href="/revision" className="card shortcut">
+          <strong>Révision</strong>
+          <span className="muted">
+            {revision.length === 0
+              ? "Aucune question ratée à revoir"
+              : `${revision.length} question${revision.length > 1 ? "s" : ""} ratée${revision.length > 1 ? "s" : ""} à revoir`}
+          </span>
+        </Link>
+        {courses.map((course) => (
+          <Link key={course.id} href={`/cours/${course.id}/examen`} className="card shortcut">
+            <strong>Examen blanc</strong>
+            <span className="muted">{course.title}</span>
+          </Link>
+        ))}
+      </section>
 
       <section className="card badges-section">
         <h2>Badges de compétences</h2>

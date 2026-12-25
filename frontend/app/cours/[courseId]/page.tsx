@@ -50,6 +50,11 @@ export default async function CoursePage({ params }: Props) {
               <span className="muted">
                 Chapitre {pad(firstChapter.number)} · {firstChapter.title}
               </span>
+              {available && (
+                <Link href={`/cours/${course.id}/examen`} className="pill pill-ghost">
+                  Examen blanc
+                </Link>
+              )}
             </div>
           )}
           {available && (

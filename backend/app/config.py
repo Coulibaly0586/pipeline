@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     auth_dev_login: bool = False
     session_days: int = 30
     quiz_attempts_per_day: int = 3
+    exam_attempts_per_day: int = 2
 
 
 @lru_cache
