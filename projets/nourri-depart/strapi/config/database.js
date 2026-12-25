@@ -1,4 +1,4 @@
-// Connexion PostgreSQL — le host "postgres" est résolu par le DNS
+// Connexion PostgreSQL - le host "postgres" est résolu par le DNS
 // interne de Docker (127.0.0.11) sur le réseau "internal".
 module.exports = ({ env }) => ({
   connection: {

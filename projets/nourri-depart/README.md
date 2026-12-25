@@ -1,4 +1,4 @@
-# Nourri — état de départ
+# Nourri - état de départ
 
 Code source de l'application, **sans aucun fichier Docker**.
 C'est l'équivalent de « Next.js + Strapi installés directement sur un VPS ».
