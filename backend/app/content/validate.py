@@ -3,7 +3,7 @@
 import sys
 
 from app.config import get_settings
-from app.content.loader import ContentError, load_catalog
+from app.content.loader import ContentError, load_catalog, load_glossary
 
 
 def main() -> int:
@@ -29,6 +29,12 @@ def main() -> int:
                 f"{checks} vérifications, {len(chapter.quiz)} questions, "
                 f"{chapter.practice_points} + {chapter.quiz_points} points"
             )
+    try:
+        glossary = load_glossary(courses_dir, catalog)
+    except ContentError as exc:
+        print(f"❌ Glossaire invalide\n{exc}", file=sys.stderr)
+        return 1
+    print(f"✅ glossaire : {len(glossary.entries)} termes")
     print(f"{len(catalog)} cours valides dans {courses_dir}")
     return 0
 

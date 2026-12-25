@@ -1,0 +1,122 @@
+# Glossaire de la plateforme. Dans les chapitres, la première apparition de
+# chaque terme (ou d'un alias) est soulignée, avec la définition au survol.
+# Règles : une définition tient dans une infobulle (280 caractères max),
+# « see » renvoie au chapitre qui explique la notion (cours/chapitre).
+entries:
+  - id: image
+    term: image
+    aliases: [images]
+    definition: >-
+      Modèle en lecture seule qui contient tout ce qu'il faut pour lancer une
+      application : système de fichiers, dépendances et configuration de démarrage.
+      On en lance des conteneurs.
+    see: docker-dca/10-dockerfile-instructions
+
+  - id: conteneur
+    term: conteneur
+    aliases: [conteneurs]
+    definition: >-
+      Processus isolé lancé à partir d'une image. Il partage le noyau de la machine
+      mais a ses propres fichiers, réseau et processus. Le supprimer efface sa couche
+      en écriture.
+
+  - id: dockerfile
+    term: Dockerfile
+    aliases: [Dockerfiles]
+    definition: >-
+      Fichier texte qui décrit, instruction par instruction, comment construire une
+      image. docker build l'exécute de haut en bas.
+    see: docker-dca/10-dockerfile-instructions
+
+  - id: layer
+    term: layer
+    aliases: [layers]
+    definition: >-
+      Couche de fichiers d'une image, créée par RUN, COPY ou ADD. Les layers sont
+      empilés, en lecture seule, et partagés entre les images qui les utilisent.
+    see: docker-dca/11-layers-copy-on-write
+
+  - id: copy-on-write
+    term: copy-on-write
+    definition: >-
+      Quand un conteneur modifie un fichier de l'image, le fichier est d'abord copié
+      dans la couche en écriture du conteneur. L'image d'origine n'est jamais touchée.
+    see: docker-dca/11-layers-copy-on-write
+
+  - id: cache-de-build
+    term: cache de build
+    definition: >-
+      Docker réutilise un layer si la même instruction a déjà été exécutée sur le même
+      parent. Dès qu'un layer change, toutes les instructions suivantes sont refaites.
+    see: docker-dca/12-cache-de-build
+
+  - id: multi-stage
+    term: multi-stage
+    definition: >-
+      Dockerfile en plusieurs étapes (plusieurs FROM). Seule la dernière devient
+      l'image finale : les outils de build restent dans les étapes jetées.
+    see: docker-dca/13-multi-stage-build
+
+  - id: contexte-de-build
+    term: contexte de build
+    aliases: [contexte]
+    definition: >-
+      Dossier envoyé au daemon par docker build (le « . » de la commande). COPY ne
+      peut copier que ce qu'il contient ; .dockerignore en exclut des fichiers.
+    see: docker-dca/10-dockerfile-instructions
+
+  - id: entrypoint
+    term: ENTRYPOINT
+    definition: >-
+      Commande fixe lancée au démarrage du conteneur. Les arguments de docker run
+      s'y ajoutent au lieu de la remplacer. Souvent combinée à CMD pour les arguments
+      par défaut.
+    see: docker-dca/10-dockerfile-instructions
+
+  - id: pid-1
+    term: PID 1
+    definition: >-
+      Premier processus du conteneur. C'est lui qui reçoit les signaux comme SIGTERM
+      envoyé par docker stop : s'il ne les transmet pas, l'arrêt n'est pas propre.
+    see: docker-dca/14-dockerfile-strapi
+
+  - id: tini
+    term: tini
+    definition: >-
+      Init minimal placé en PID 1 : il transmet les signaux à l'application et
+      récupère les processus zombies. docker run --init fait la même chose.
+    see: docker-dca/14-dockerfile-strapi
+
+  - id: alpine
+    term: Alpine
+    definition: >-
+      Distribution Linux minimale (environ 5 Mo), très utilisée comme base d'image.
+      Elle utilise musl au lieu de glibc et apk comme gestionnaire de paquets.
+    see: docker-dca/13-multi-stage-build
+
+  - id: non-root
+    term: non-root
+    definition: >-
+      Faire tourner l'application avec un utilisateur sans privilèges (instruction
+      USER). Si elle est compromise, l'attaquant n'est pas root dans le conteneur.
+    see: docker-dca/13-multi-stage-build
+
+  - id: cve
+    term: CVE
+    definition: >-
+      Identifiant public d'une faille de sécurité connue (Common Vulnerabilities and
+      Exposures). Des scanners comme Trivy les cherchent dans les paquets d'une image.
+
+  - id: standalone
+    term: standalone
+    definition: >-
+      Mode de build de Next.js qui produit un server.js autonome avec uniquement les
+      node_modules réellement utilisés : idéal pour une image légère.
+    see: docker-dca/13-multi-stage-build
+
+  - id: devdependencies
+    term: devDependencies
+    definition: >-
+      Dépendances npm utiles seulement pour développer ou compiler (outils de build,
+      tests). Elles n'ont rien à faire dans l'image de production.
+    see: docker-dca/14-dockerfile-strapi

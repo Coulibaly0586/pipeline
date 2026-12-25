@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CliToken } from "@/components/CliToken";
+import { SkillBadge } from "@/components/SkillBadge";
 import { getCourse, getCourses, getMe, getProgress } from "@/lib/api";
 import { publicUrl } from "@/lib/session";
 import { isChapter } from "@/lib/types";
@@ -40,6 +41,42 @@ export default async function ProfilePage() {
           </button>
         </form>
       </header>
+
+      <section className="card badges-section">
+        <h2>Badges de compétences</h2>
+        <p className="muted">
+          Un badge par module : toutes ses étapes <strong>validées par pipeline check</strong> (pas
+          seulement cochées) et au moins <strong>70 % à chaque quiz</strong>.
+        </p>
+        <div className="badges-grid">
+          {courses.flatMap((course) =>
+            course.modules
+              .map((module) => ({ module, chapters: module.entries.filter(isChapter) }))
+              .filter(({ chapters }) => chapters.length > 0)
+              .map(({ module, chapters }) => {
+                const validated = chapters.filter((chapter) => {
+                  const p = byChapter.get(`${course.id}/${chapter.id}`);
+                  const stepsOk = (p?.verified.length ?? 0) >= chapter.step_count;
+                  const quizOk = chapter.quiz_points === 0 || (p?.best_quiz ?? 0) >= chapter.quiz_points * 0.7;
+                  return stepsOk && quizOk;
+                }).length;
+                return (
+                  <SkillBadge
+                    key={`${course.id}-${module.number}`}
+                    id={`${course.id}-module-${module.number}`}
+                    courseTitle={course.title}
+                    moduleTitle={module.title}
+                    icon={course.icon}
+                    earned={validated === chapters.length}
+                    owner={me.user.login}
+                    progress={`${validated}/${chapters.length} chapitres validés`}
+                    shareUrl={publicUrl(`/cours/${course.id}`)}
+                  />
+                );
+              }),
+          )}
+        </div>
+      </section>
 
       {courses.map((course) => {
         const chapters = course.modules.flatMap((m) => m.entries).filter(isChapter);

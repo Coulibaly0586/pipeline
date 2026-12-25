@@ -78,6 +78,23 @@ const PATHS = {
       <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6" />
     </>
   ),
+  thumbUp: <path d="M7 11v9H4v-9h3Zm0 0 4-7a2 2 0 0 1 3 1.7V10h4.6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.4 20H7" />,
+  thumbDown: <path d="M17 13V4h3v9h-3Zm0 0-4 7a2 2 0 0 1-3-1.7V14H5.4a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 6.6 4H17" />,
+  award: (
+    <>
+      <circle cx="12" cy="9" r="6" />
+      <path d="m8.5 13.8-1.5 7.2 5-3 5 3-1.5-7.2" />
+    </>
+  ),
+  download: <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" />,
+  share: (
+    <>
+      <circle cx="18" cy="5" r="2.5" />
+      <circle cx="6" cy="12" r="2.5" />
+      <circle cx="18" cy="19" r="2.5" />
+      <path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof PATHS;

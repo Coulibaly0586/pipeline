@@ -199,3 +199,26 @@ class Course(BaseModel):
 
     def module_of(self, chapter_id: str) -> Module | None:
         return next((m for m in self.modules if any(c.id == chapter_id for c in m.chapters)), None)
+
+
+class GlossaryEntry(_Strict):
+    id: str = Field(pattern=r"^[a-z0-9-]+$")
+    term: str
+    aliases: list[str] = []  # autres formes reconnues dans le texte (pluriel, synonyme)
+    definition: str = Field(max_length=280)  # tient dans une infobulle
+    see: str | None = None  # "<cours>/<chapitre>" où la notion est expliquée
+
+
+class Glossary(_Strict):
+    entries: list[GlossaryEntry]
+
+    @model_validator(mode="after")
+    def _unique(self) -> Glossary:
+        ids = [e.id for e in self.entries]
+        if len(set(ids)) != len(ids):
+            raise ValueError("identifiants en double dans le glossaire")
+        words = [w.lower() for e in self.entries for w in (e.term, *e.aliases)]
+        duplicates = sorted({w for w in words if words.count(w) > 1})
+        if duplicates:
+            raise ValueError(f"termes en double dans le glossaire : {', '.join(duplicates)}")
+        return self

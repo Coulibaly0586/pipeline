@@ -2589,3 +2589,304 @@ kbd {
     grid-template-columns: 1fr;
   }
 }
+
+/* =================================================================
+   Glossaire, onglets, avis, badges
+   ================================================================= */
+
+/* ---------- Terme du glossaire + infobulle ---------- */
+.gloss {
+  position: relative;
+  text-decoration: underline dotted var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.gloss-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  z-index: 20;
+  width: max-content;
+  max-width: min(320px, 80vw);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  box-shadow: var(--shadow);
+  transform: translateX(-50%) translateY(4px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+}
+
+.gloss-tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: var(--text);
+}
+
+.gloss:hover .gloss-tip,
+.gloss:focus .gloss-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- Blocs de code à onglets ---------- */
+.code-tabs {
+  margin: 18px 0;
+}
+
+.code-tabs .code-block {
+  margin: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.code-tabs-list {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+}
+
+.code-tabs-list button {
+  padding: 8px 14px;
+  border: 1px solid var(--code-border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  background: color-mix(in srgb, var(--code-bg) 70%, var(--surface));
+  color: #9da2a9;
+  font: 600 0.8rem var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.code-tabs-list button[aria-selected="true"] {
+  background: var(--code-bg);
+  color: #ffffff;
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+/* ---------- Avis sur le chapitre ---------- */
+.feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 40px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.feedback.is-sent {
+  justify-content: flex-start;
+  gap: 10px;
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.feedback-question {
+  font-weight: 600;
+}
+
+.feedback-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.feedback-buttons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 0.88rem var(--sans);
+  cursor: pointer;
+}
+
+.feedback-buttons button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.feedback-buttons button.is-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.feedback-form {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.feedback-form label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.feedback-form textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  resize: vertical;
+}
+
+/* ---------- Badges ---------- */
+.badges-section {
+  margin-bottom: 20px;
+}
+
+.badges-section h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.skill-badge {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 0;
+  text-align: center;
+}
+
+.skill-badge svg {
+  filter: drop-shadow(0 8px 16px rgb(0 0 0 / 0.18));
+}
+
+.skill-badge.is-locked svg {
+  opacity: 0.45;
+  filter: none;
+}
+
+.skill-badge figcaption {
+  display: grid;
+  gap: 2px;
+  font-size: 0.9rem;
+}
+
+.badge-actions {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.badge-actions button,
+.badge-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 0.78rem var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ---------- Page Glossaire ---------- */
+.glossary-letters {
+  position: sticky;
+  top: 64px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 24px 0;
+  padding: 10px 0;
+  background: var(--bg);
+}
+
+.glossary-letters a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.glossary-letters a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.glossary-group {
+  scroll-margin-top: 130px;
+}
+
+.glossary-group h2 {
+  margin: 28px 0 8px;
+  color: var(--accent);
+  font-family: var(--mono);
+}
+
+.glossary-group dl {
+  margin: 0;
+}
+
+.glossary-entry {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 130px;
+}
+
+.glossary-entry dt {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.glossary-entry dd {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.glossary-entry:target {
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding-inline: 12px;
+}
+
+.glossary-see {
+  display: inline-block;
+  margin-left: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+}

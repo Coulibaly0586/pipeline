@@ -14,6 +14,7 @@ import type {
   Me,
   QuizResult,
   QuizStart,
+  GlossaryTerm,
   SearchHit,
   Stats,
 } from "./types";
@@ -160,3 +161,13 @@ export async function getPlatformStatus(): Promise<"ok" | "degraded"> {
     return "degraded";
   }
 }
+
+export const getGlossary = async () => (await get<GlossaryTerm[]>("/api/glossary").catch(() => null)) ?? [];
+
+export const sendFeedback = (courseId: string, chapterId: string, helpful: boolean, comment: string | null) =>
+  apiRequest<{ status: string }>("POST", "/api/feedback", {
+    course_id: courseId,
+    chapter_id: chapterId,
+    helpful,
+    comment,
+  });

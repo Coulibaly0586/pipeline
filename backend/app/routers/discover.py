@@ -1,12 +1,19 @@
 """Recherche et chiffres de la plateforme (publics, sans compte)."""
 
-from fastapi import APIRouter, Query
-from pydantic import BaseModel
+from typing import Annotated
 
-from app.content.loader import get_catalog
-from app.search import search
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from pydantic import BaseModel, Field
+
+from app.auth import SessionDep, optional_user
+from app.feedback import ChapterFeedback
+from app.users import User
+
+from app.content.loader import get_catalog, get_glossary
+from app.search import normalize, search
 
 router = APIRouter(tags=["découverte"])
+OptionalUser = Annotated[User | None, Depends(optional_user)]
 
 
 class SearchHit(BaseModel):
@@ -67,3 +74,45 @@ def stats() -> Stats:
         quiz_questions=sum(len(c.quiz) for c in chapters),
         hours=round(sum(c.duration_minutes for c in chapters) / 60, 1),
     )
+
+
+class GlossaryItem(BaseModel):
+    id: str
+    term: str
+    aliases: list[str]
+    definition: str
+    see: str | None
+
+
+@router.get("/api/glossary")
+def glossary() -> list[GlossaryItem]:
+    """Termes triés par ordre alphabétique (sans tenir compte des accents)."""
+    entries = sorted(get_glossary().entries, key=lambda e: normalize(e.term))
+    return [GlossaryItem(**e.model_dump()) for e in entries]
+
+
+class FeedbackIn(BaseModel):
+    course_id: str
+    chapter_id: str
+    helpful: bool
+    comment: str | None = Field(default=None, max_length=500)
+
+
+@router.post("/api/feedback", status_code=201)
+def send_feedback(payload: FeedbackIn, session: SessionDep, user: OptionalUser) -> dict[str, str]:
+    """Avis sur un chapitre, avec ou sans compte."""
+    course = get_catalog().get(payload.course_id)
+    if course is None or course.chapter(payload.chapter_id) is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Chapitre introuvable")
+    comment = (payload.comment or "").strip() or None
+    session.add(
+        ChapterFeedback(
+            course_id=payload.course_id,
+            chapter_id=payload.chapter_id,
+            helpful=payload.helpful,
+            comment=comment,
+            user_id=user.id if user else None,
+        )
+    )
+    session.commit()
+    return {"status": "merci"}

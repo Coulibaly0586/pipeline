@@ -46,3 +46,27 @@ def test_stats_are_computed_from_content(client: TestClient) -> None:
     assert stats["quiz_questions"] == 36
     assert stats["checks"] > 50
     assert stats["hours"] == 4.3
+
+
+def test_glossary_is_sorted_and_links_to_chapters(client: TestClient) -> None:
+    terms = client.get("/api/glossary").json()
+    assert len(terms) >= 10
+    names = [t["term"].lower() for t in terms]
+    assert names == sorted(names, key=lambda n: n.replace("é", "e"))
+    layer = next(t for t in terms if t["id"] == "layer")
+    assert layer["see"] == "docker-dca/11-layers-copy-on-write"
+    assert all(len(t["definition"]) <= 280 for t in terms)
+
+
+def test_feedback_anonymous_and_logged_in(client: TestClient, auth: dict) -> None:
+    body = {"course_id": "docker-dca", "chapter_id": "13-multi-stage-build", "helpful": True}
+    assert client.post("/api/feedback", json=body).status_code == 201
+    response = client.post("/api/feedback", json={**body, "helpful": False, "comment": "  trop court "}, headers=auth)
+    assert response.status_code == 201
+
+
+def test_feedback_validation(client: TestClient) -> None:
+    body = {"course_id": "docker-dca", "chapter_id": "inconnu", "helpful": True}
+    assert client.post("/api/feedback", json=body).status_code == 404
+    body = {"course_id": "docker-dca", "chapter_id": "13-multi-stage-build", "helpful": True, "comment": "x" * 501}
+    assert client.post("/api/feedback", json=body).status_code == 422

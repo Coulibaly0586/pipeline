@@ -132,3 +132,11 @@ export type Stats = {
   quiz_questions: number;
   hours: number;
 };
+
+export type GlossaryTerm = {
+  id: string;
+  term: string;
+  aliases: string[];
+  definition: string;
+  see: string | null;
+};

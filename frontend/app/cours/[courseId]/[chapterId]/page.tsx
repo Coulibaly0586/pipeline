@@ -6,7 +6,8 @@ import { Markdown } from "@/components/Markdown";
 import { ChapterToc } from "@/components/progress/ChapterToc";
 import { StepDone } from "@/components/progress/StepDone";
 import { Quiz } from "@/components/Quiz";
-import { getChapter, getMe } from "@/lib/api";
+import { FeedbackWidget } from "@/components/FeedbackWidget";
+import { getChapter, getGlossary, getMe } from "@/lib/api";
 import { chapterSourceUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ courseId: string; chapterId: string }> };
@@ -21,8 +22,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export default async function ChapterPage({ params }: Props) {
   const { courseId, chapterId } = await params;
-  const [chapter, me] = await Promise.all([getChapter(courseId, chapterId), getMe()]);
+  const [chapter, me, glossary] = await Promise.all([getChapter(courseId, chapterId), getMe(), getGlossary()]);
   if (!chapter) notFound();
+  // Partagé par tous les blocs Markdown : chaque terme n'est souligné qu'une fois par chapitre
+  const seen = new Set<string>();
 
   return (
     <div className="container chapter-layout">
@@ -67,7 +70,9 @@ export default async function ChapterPage({ params }: Props) {
             L&apos;essentiel <span className="ratio">10 %</span>
           </h2>
           <div className="card prose">
-            <Markdown>{chapter.theory}</Markdown>
+            <Markdown glossary={glossary} seen={seen}>
+              {chapter.theory}
+            </Markdown>
           </div>
         </section>
 
@@ -87,7 +92,9 @@ export default async function ChapterPage({ params }: Props) {
                   <span className="badge">{step.points} pts</span>
                 </div>
                 <div className="prose">
-                  <Markdown>{step.body}</Markdown>
+                  <Markdown glossary={glossary} seen={seen}>
+                    {step.body}
+                  </Markdown>
                 </div>
 
                 {step.hints.length > 0 && (
@@ -142,6 +149,8 @@ export default async function ChapterPage({ params }: Props) {
             />
           </section>
         )}
+
+        <FeedbackWidget courseId={courseId} chapterId={chapter.id} />
 
         <aside className="chapter-contribute">
           <Icon name="pencil" size={16} />

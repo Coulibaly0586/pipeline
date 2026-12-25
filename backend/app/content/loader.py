@@ -25,6 +25,7 @@ from app.content.models import (
     ChapterMeta,
     Course,
     CourseMeta,
+    Glossary,
     Module,
     Quiz,
     SoonChapter,
@@ -130,3 +131,24 @@ def load_catalog(courses_dir: Path) -> dict[str, Course]:
 def get_catalog() -> dict[str, Course]:
     """Catalogue chargé une seule fois au démarrage de l'API."""
     return load_catalog(get_settings().courses_dir)
+
+
+def load_glossary(courses_dir: Path, catalog: dict[str, Course]) -> Glossary:
+    """courses/glossaire.yaml : optionnel. Chaque renvoi « see » doit viser un chapitre existant."""
+    path = courses_dir / "glossaire.yaml"
+    if not path.exists():
+        return Glossary(entries=[])
+    glossary = _validate(Glossary, _read_yaml(path), path)
+    for entry in glossary.entries:
+        if entry.see is None:
+            continue
+        course_id, _, chapter_id = entry.see.partition("/")
+        course = catalog.get(course_id)
+        if course is None or course.chapter(chapter_id) is None:
+            raise ContentError(path, f"{entry.id} : renvoi vers un chapitre inconnu ({entry.see})")
+    return glossary
+
+
+@lru_cache
+def get_glossary() -> Glossary:
+    return load_glossary(get_settings().courses_dir, get_catalog())

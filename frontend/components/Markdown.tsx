@@ -4,7 +4,10 @@ import { Children, cloneElement, isValidElement } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
 import remarkGfm from "remark-gfm";
+import { rehypeCodeTabs, rehypeGlossary } from "@/lib/rehype";
+import type { GlossaryTerm } from "@/lib/types";
 import { CodeBlock } from "./CodeBlock";
+import { CodeTabs } from "./CodeTabs";
 import { Icon } from "./Icon";
 
 // Coloration syntaxique au rendu serveur : aucun JavaScript envoyé au navigateur pour ça.
@@ -54,14 +57,34 @@ function Callout({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function Markdown({ children }: { children: string }) {
+type Props = {
+  children: string;
+  // Glossaire : la 1re apparition de chaque terme est soulignée (une fois par page grâce à `seen`)
+  glossary?: GlossaryTerm[];
+  seen?: Set<string>;
+};
+
+export function Markdown({ children, glossary, seen }: Props) {
+  const rehypePlugins: NonNullable<Parameters<typeof ReactMarkdown>[0]["rehypePlugins"]> = [
+    highlight,
+    rehypeCodeTabs,
+  ];
+  if (glossary?.length) rehypePlugins.push([rehypeGlossary, { terms: glossary, seen: seen ?? new Set() }]);
+
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
-      rehypePlugins={[highlight]}
+      rehypePlugins={rehypePlugins}
       components={{
         pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
         blockquote: ({ children }) => <Callout>{children}</Callout>,
+        div: ({ node, children, ...props }) => {
+          const labels = node?.properties?.dataLabels;
+          if (typeof labels === "string") {
+            return <CodeTabs labels={JSON.parse(labels) as string[]}>{children}</CodeTabs>;
+          }
+          return <div {...props}>{children}</div>;
+        },
         table: ({ children }) => (
           <div className="table-wrap">
             <table>{children}</table>

@@ -37,6 +37,7 @@ export async function SiteFooter({ loggedIn }: { loggedIn: boolean }) {
               {course.status === "soon" && <span className="footer-soon">bientôt</span>}
             </Link>
           ))}
+          <Link href="/glossaire">Glossaire</Link>
         </nav>
 
         <nav aria-label="Plateforme">
