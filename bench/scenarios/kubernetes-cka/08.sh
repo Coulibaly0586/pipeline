@@ -14,6 +14,7 @@ for _ in $(seq 1 30); do
 done
 sleep 5   # le temps que l'événement soit visible dans describe
 $NS describe pod -l app=memo-casse >> rapports/diagnostic.txt
+$NS get events --field-selector reason=Unhealthy >> rapports/diagnostic.txt
 if ! grep -q "Readiness probe failed" rapports/diagnostic.txt; then
   echo "sonde : aucun échec relevé ; événements :" >&2
   $NS get pods -l app=memo-casse -o wide >&2
