@@ -94,6 +94,23 @@ services:
       resources:
         limits: { memory: 512m }
 
+  # Actualités DevOps / DevSecOps : collecte chaque matin à 6 h (Paris), flux RSS officiels
+  news:
+    image: *backend-image
+    command: ["python", "-m", "app.news", "schedule", "--at", "06:00"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      LOG_FORMAT: json
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [data, egress] # egress : sortie vers Internet, sans rien exposer
+    restart: unless-stopped
+    logging: *logging
+    deploy:
+      resources:
+        limits: { memory: 256m }
+
   frontend:
     image: ghcr.io/${GHCR_OWNER}/pipeline-frontend:${TAG:-latest}
     environment:
@@ -183,6 +200,7 @@ networks:
     internal: true
   data:
     internal: true # la base n'a aucun accès à Internet
+  egress: {} # sortie vers Internet du collecteur d'actualités (aucun port publié)
 
 volumes:
   pgdata:

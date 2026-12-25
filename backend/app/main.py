@@ -8,7 +8,7 @@ from app.config import get_settings
 from app.content.loader import get_catalog
 from app.observability import ObservabilityMiddleware, metrics_response, setup_logging
 from app.search import get_index
-from app.routers import admin, auth, cli, courses, discover, exams, health, progress, quiz
+from app.routers import admin, auth, cli, courses, discover, exams, health, news, progress, quiz
 
 
 setup_logging(get_settings().log_format)
@@ -57,3 +57,4 @@ app.include_router(auth.router)
 app.include_router(progress.router)
 app.include_router(cli.router)
 app.include_router(discover.router)
+app.include_router(news.router)

@@ -388,3 +388,39 @@ class ChapterFeedbackSummary(BaseModel):
     helpful: int
     not_helpful: int
     comments: list[FeedbackComment]  # les plus récents d'abord
+
+
+# ---------------------------------------------------------------- Actualités
+
+
+class NewsItemOut(BaseModel):
+    id: int
+    title: str
+    url: str
+    summary: str
+    source: str
+    source_name: str
+    lang: str
+    tags: list[str]
+    published_at: datetime
+
+
+class NewsTagCount(BaseModel):
+    tag: str
+    count: int
+
+
+class NewsSourceOut(BaseModel):
+    id: str
+    name: str
+    lang: str
+
+
+class NewsPage(BaseModel):
+    items: list[NewsItemOut]
+    total: int
+    page: int
+    pages: int
+    tags: list[NewsTagCount]
+    sources: list[NewsSourceOut]
+    last_update: datetime | None  # dernier passage du collecteur

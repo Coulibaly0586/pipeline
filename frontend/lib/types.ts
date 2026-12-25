@@ -212,3 +212,27 @@ export type ChapterFeedbackSummary = {
   not_helpful: number;
   comments: { helpful: boolean; comment: string; created_at: string }[];
 };
+
+// ------------------------------------------------------------- Actualités
+
+export type NewsItem = {
+  id: number;
+  title: string;
+  url: string;
+  summary: string;
+  source: string;
+  source_name: string;
+  lang: string;
+  tags: string[];
+  published_at: string;
+};
+
+export type NewsPage = {
+  items: NewsItem[];
+  total: number;
+  page: number;
+  pages: number;
+  tags: { tag: string; count: number }[];
+  sources: { id: string; name: string; lang: string }[];
+  last_update: string | null;
+};

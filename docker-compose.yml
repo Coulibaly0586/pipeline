@@ -74,6 +74,19 @@ services:
     networks: [internal, web]
     restart: unless-stopped
 
+  # Actualités DevOps / DevSecOps : collecte au démarrage, puis chaque matin à 6 h (Paris)
+  news:
+    image: pipeline-backend:dev
+    command: ["python", "-m", "app.news", "schedule", "--at", "06:00"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      LOG_FORMAT: text
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [internal, web] # web : accès Internet pour lire les flux RSS
+    restart: unless-stopped
+
   frontend:
     build: ./frontend
     image: pipeline-frontend:dev
