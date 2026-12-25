@@ -1,0 +1,68 @@
+questions:
+  - id: matrice
+    type: single
+    points: 3
+    question: "Une matrice avec python-version: [\"3.12\", \"3.13\"] produit combien de jobs ?"
+    choices:
+      - "Deux, en parallèle"
+      - "Un seul, qui teste les deux versions l'une après l'autre"
+      - "Quatre"
+    answer: [0]
+    explanation: "Un job par combinaison de valeurs."
+
+  - id: guillemets
+    type: single
+    points: 3
+    question: "Pourquoi écrire \"3.10\" entre guillemets dans une matrice ?"
+    choices:
+      - "Sans guillemets, YAML le lit comme le nombre 3.1"
+      - "Par convention seulement"
+      - "Parce que GitHub l'exige pour toutes les valeurs"
+    answer: [0]
+    explanation: "Une erreur classique qui installe Python 3.1 au lieu de 3.10."
+
+  - id: fail-fast
+    type: single
+    points: 3
+    question: "Que fait fail-fast: false ?"
+    choices:
+      - "Les autres combinaisons continuent même si l'une échoue"
+      - "Le pipeline s'arrête au premier échec"
+      - "Les tests ne peuvent pas échouer"
+    answer: [0]
+    explanation: "On obtient ainsi le résultat de chaque version."
+
+  - id: cache
+    type: single
+    points: 3
+    question: "Quand le cache pip est-il invalidé ?"
+    choices:
+      - "Quand le fichier de dépendances (cache-dependency-path) change"
+      - "À chaque push"
+      - "Jamais"
+    answer: [0]
+    explanation: "La clé du cache est calculée sur ce fichier."
+
+  - id: concurrency
+    type: single
+    points: 3
+    question: "À quoi sert concurrency avec cancel-in-progress: true ?"
+    choices:
+      - "À annuler les pipelines en cours devenus inutiles sur la même branche"
+      - "À lancer plus de jobs en parallèle"
+      - "À empêcher deux développeurs de pousser en même temps"
+    answer: [0]
+    explanation: "Seul le pipeline du dernier commit compte."
+
+  - id: matrice-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Deux jobs sans needs tournent en parallèle"
+      - "${{ matrix.python-version }} reprend la valeur de la matrice"
+      - "gh run view --log-failed montre seulement les étapes en erreur"
+      - "Le cache rend les tests plus fiables"
+      - "Un job lint doit toujours attendre la fin des tests"
+    answer: [0, 1, 2]
+    explanation: "Le cache accélère sans changer les résultats ; lint et tests sont indépendants."

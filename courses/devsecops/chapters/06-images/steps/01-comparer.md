@@ -20,16 +20,16 @@ checks:
     expect:
       gt: 2
 hints:
-  - "git show <commit>:Dockerfile affiche le Dockerfile tel qu'il était à ce commit ; docker build -f - le lit sur l'entrée standard."
+  - "git archive <commit> produit une archive du projet à ce commit ; docker build - la prend comme contexte de build."
   - "Le scan de l'image d'origine est long : elle contient des milliers de paquets."
 ---
 
-Reconstruis l'image **d'origine** à partir de l'historique Git, sans toucher à ton Dockerfile :
+Reconstruis l'image **d'origine** à partir de l'historique Git, sans toucher à tes fichiers. `git archive` envoie à Docker le projet **tel qu'il était au premier commit** (Dockerfile, code et dépendances d'origine) :
 
 ```bash
 cd ~/vigie
 premier=$(git rev-list --max-parents=0 HEAD)
-git show "$premier:Dockerfile" | docker build -t vigie:avant -f - .
+git archive "$premier" | docker build -t vigie:avant -
 docker compose build                     # l'image durcie : vigie:1.0.0
 docker images vigie
 ```

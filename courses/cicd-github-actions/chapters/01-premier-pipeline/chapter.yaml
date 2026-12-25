@@ -1,0 +1,8 @@
+title: "Un premier pipeline"
+number: 1
+duration_minutes: 40
+objectives:
+  - Comprendre l'intégration continue et le vocabulaire de GitHub Actions
+  - Publier Mémo sur ton propre dépôt GitHub avec la CLI gh
+  - Écrire un premier workflow qui lance les tests à chaque push et pull request
+  - Valider un workflow avant de le pousser, avec actionlint

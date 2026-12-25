@@ -1,0 +1,68 @@
+questions:
+  - id: needs
+    type: single
+    points: 3
+    question: "Que fait needs: [lint, tests] sur le job image ?"
+    choices:
+      - "Le job image ne démarre que si lint et tests ont réussi"
+      - "Il lance lint et tests à l'intérieur du job image"
+      - "Il partage les fichiers des deux jobs"
+    answer: [0]
+    explanation: "On ne publie jamais une image dont les tests échouent."
+
+  - id: token
+    type: single
+    points: 3
+    question: "Comment le pipeline s'authentifie-t-il auprès de GHCR ?"
+    choices:
+      - "Avec GITHUB_TOKEN, le jeton automatique du workflow"
+      - "Avec ton mot de passe GitHub en secret"
+      - "Sans authentification"
+    answer: [0]
+    explanation: "Il expire à la fin de l'exécution ; ses droits se règlent avec permissions:."
+
+  - id: pr
+    type: single
+    points: 3
+    question: "Pourquoi ne pas publier l'image depuis une pull request ?"
+    choices:
+      - "Une pull request peut venir de n'importe qui : son code n'est pas encore validé"
+      - "Parce que Docker ne fonctionne pas sur les pull requests"
+      - "Pour économiser de l'espace disque"
+    answer: [0]
+    explanation: "On construit pour vérifier, on ne publie qu'après fusion sur main."
+
+  - id: sha
+    type: single
+    points: 3
+    question: "Pourquoi l'étiquette sha-xxxxxxx est-elle précieuse ?"
+    choices:
+      - "Elle désigne une image construite depuis un commit précis : idéal pour revenir en arrière"
+      - "Elle chiffre l'image"
+      - "Elle accélère le téléchargement"
+    answer: [0]
+    explanation: "main bouge à chaque push ; sha-… ne bouge jamais."
+
+  - id: minuscules
+    type: single
+    points: 3
+    question: "Le dépôt s'appelle Coulibaly0586/memo-ci. Quel nom d'image accepte GHCR ?"
+    choices:
+      - "ghcr.io/coulibaly0586/memo-ci"
+      - "ghcr.io/Coulibaly0586/memo-ci"
+      - "Les deux"
+    answer: [0]
+    explanation: "Les noms d'images OCI sont en minuscules."
+
+  - id: ghcr-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "metadata-action ajoute les labels OCI (dépôt, commit, date)"
+      - "Le cache type=gha réutilise les couches d'un pipeline à l'autre"
+      - "packages: write ne doit être donné qu'au job qui publie"
+      - "Une image publiée sur GHCR est publique par défaut"
+      - "GITHUB_TOKEN reste valide plusieurs jours"
+    answer: [0, 1, 2]
+    explanation: "L'image est privée par défaut ; le jeton expire à la fin de l'exécution."

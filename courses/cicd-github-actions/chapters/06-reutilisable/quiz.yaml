@@ -1,0 +1,68 @@
+questions:
+  - id: composite
+    type: single
+    points: 3
+    question: "Comment utilise-t-on une action composite ?"
+    choices:
+      - "Comme un step : uses: ./.github/actions/preparer-python"
+      - "Comme un job complet"
+      - "Avec workflow_call"
+    answer: [0]
+    explanation: "Un workflow réutilisable, lui, s'utilise comme un job."
+
+  - id: workflow-call
+    type: single
+    points: 3
+    question: "Quel déclencheur rend un workflow réutilisable ?"
+    choices:
+      - "on: workflow_call"
+      - "on: push"
+      - "on: reusable"
+    answer: [0]
+    explanation: "Il déclare ensuite ses entrées dans inputs:."
+
+  - id: shell
+    type: single
+    points: 3
+    question: "Que faut-il préciser pour chaque run: d'une action composite ?"
+    choices:
+      - "shell: bash"
+      - "runs-on: ubuntu-latest"
+      - "permissions: write-all"
+    answer: [0]
+    explanation: "Une action composite ne choisit pas de shell par défaut."
+
+  - id: appel
+    type: single
+    points: 3
+    question: "Que contient un job qui appelle un workflow réutilisable ?"
+    choices:
+      - "uses et with (et éventuellement strategy), mais ni runs-on ni steps"
+      - "runs-on et des steps"
+      - "Rien d'autre que needs"
+    answer: [0]
+    explanation: "Le workflow appelé définit lui-même ses runners et ses steps."
+
+  - id: partage
+    type: single
+    points: 3
+    question: "Comment appeler un workflow réutilisable d'un autre dépôt de manière sûre ?"
+    choices:
+      - "Avec son chemin complet épinglé par SHA, comme une action"
+      - "En le copiant dans chaque dépôt"
+      - "Avec @main pour avoir toujours la dernière version"
+    answer: [0]
+    explanation: "Les mêmes règles de sécurité que pour les actions s'appliquent."
+
+  - id: reutilisable-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Un workflow réutilisable peut être appelé depuis une matrice"
+      - "Une action composite et un workflow réutilisable déclarent leurs entrées avec inputs:"
+      - "Factoriser évite de corriger la même erreur dans chaque dépôt"
+      - "Une action composite peut définir son propre runner"
+      - "Un workflow réutilisable ne peut pas avoir de permissions"
+    answer: [0, 1, 2]
+    explanation: "Le runner vient du job appelant ; un workflow réutilisable déclare bien ses permissions."

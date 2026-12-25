@@ -1,0 +1,8 @@
+# Configuration du linter Ruff pour Mémo (lancé dans la CI : ruff check .)
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F : erreurs et code mort ; B : bugs probables (flake8-bugbear)
+select = ["E4", "E7", "E9", "F", "B"]

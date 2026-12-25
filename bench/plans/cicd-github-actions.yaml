@@ -1,0 +1,19 @@
+# Le cours CI/CD : les étapes locales (fichiers, actionlint) sont rejouées ici ; les étapes
+# « sur GitHub » vérifient un vrai pipeline sur le dépôt de l'élève et ne peuvent pas l'être.
+- scenario: "01"
+  checks: [01-premier-pipeline:01-projet, 01-premier-pipeline:02-workflow]
+- scenario: "02"
+  checks: [02-matrice-cache:01-workflow]
+- scenario: "03"
+  checks: [03-image-ghcr:01-workflow]
+- scenario: "04"
+  checks: [04-securite-pipeline:01-workflow, 04-securite-pipeline:02-dependabot]
+- scenario: 04-non-epingle
+  checks: [04-securite-pipeline:01-workflow]
+  expect: fail
+- scenario: 04-retour
+  checks: [04-securite-pipeline:01-workflow]
+- scenario: "05"
+  checks: [05-versions-release:01-workflow]
+- scenario: "06"
+  checks: [06-reutilisable:01-refactoriser]

@@ -1,0 +1,8 @@
+title: "Publier l'image sur GHCR"
+number: 3
+duration_minutes: 45
+objectives:
+  - Enchaîner des jobs avec needs (l'image seulement si lint et tests passent)
+  - Se connecter à GitHub Container Registry avec le jeton du pipeline
+  - Étiqueter l'image automatiquement (branche, commit, version)
+  - Ne publier que depuis main, jamais depuis une pull request

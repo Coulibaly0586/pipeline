@@ -1,0 +1,8 @@
+title: "Sécuriser le pipeline"
+number: 4
+duration_minutes: 45
+objectives:
+  - Donner au jeton du pipeline le minimum de droits
+  - Épingler les actions par empreinte de commit (SHA)
+  - Bloquer la publication d'une image vulnérable avec Trivy
+  - Garder les actions à jour avec Dependabot

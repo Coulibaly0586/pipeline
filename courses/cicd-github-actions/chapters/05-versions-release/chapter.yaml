@@ -1,0 +1,8 @@
+title: "Versions, environnements et releases"
+number: 5
+duration_minutes: 45
+objectives:
+  - Versionner avec la gestion sémantique (SemVer) et des tags Git
+  - Déclencher une release sur un tag v*
+  - Protéger la production avec un environnement et une approbation manuelle
+  - Publier une release GitHub avec ses notes générées automatiquement

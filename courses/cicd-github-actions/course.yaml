@@ -1,0 +1,30 @@
+title: "CI/CD avec GitHub Actions"
+description: >-
+  Construis le pipeline complet d'une vraie application, sur ton propre dépôt
+  GitHub : tests et lint, matrice et cache, image publiée sur GHCR, sécurité de
+  la chaîne, versions et releases, workflows réutilisables.
+level: intermédiaire
+status: available
+icon: flow
+fil_rouge: "Mémo - le pipeline complet, du premier test à la release"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-ci"
+
+modules:
+  - title: Intégration continue
+    description: Un premier pipeline, puis des tests sur plusieurs versions, plus vite.
+    chapters:
+      - 01-premier-pipeline
+      - 02-matrice-cache
+
+  - title: Livraison continue
+    description: Une image publiée automatiquement, et une chaîne sécurisée.
+    chapters:
+      - 03-image-ghcr
+      - 04-securite-pipeline
+
+  - title: Industrialiser
+    description: Versions, environnements protégés, et pipelines réutilisables.
+    chapters:
+      - 05-versions-release
+      - 06-reutilisable

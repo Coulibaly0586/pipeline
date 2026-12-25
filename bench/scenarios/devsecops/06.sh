@@ -2,7 +2,7 @@
 # Chapitre 6 : image d'origine reconstruite depuis l'historique, image durcie, conteneur en bonne santé
 source "$(dirname "$0")/lib.sh"
 premier=$(git rev-list --max-parents=0 HEAD)
-git show "$premier:Dockerfile" | docker build -q -t vigie:avant -f - . > /dev/null
+git archive "$premier" | docker build -q -t vigie:avant - > /dev/null
 docker compose build -q
 trivy image --quiet --scanners vuln --format json --output rapports/image-avant.json vigie:avant
 docker compose up -d
