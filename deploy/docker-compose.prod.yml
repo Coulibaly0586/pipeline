@@ -82,6 +82,8 @@ services:
       GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:?définis GITHUB_CLIENT_SECRET}
       AUTH_DEV_LOGIN: "false" # jamais de connexion sans GitHub en production
       CORS_ORIGINS: '["https://${DOMAIN}"]'
+      LOG_FORMAT: json # une ligne JSON par requête, avec son X-Request-ID
+      ADMIN_LOGINS: ${ADMIN_LOGINS:-} # logins GitHub qui lisent les avis (/admin/avis)
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -121,6 +123,59 @@ services:
       resources:
         limits: { memory: 512m }
 
+  # ---------------------------------------------------------------
+  #  Observabilité (optionnelle) : COMPOSE_PROFILES=observabilite dans .env
+  #  Prometheus lit l'API sur le réseau interne ; seul Grafana est publié,
+  #  sur grafana.<domaine>, derrière un mot de passe.
+  # ---------------------------------------------------------------
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    profiles: [observabilite]
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=30d
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    networks: [app]
+    restart: unless-stopped
+    logging: *logging
+    deploy:
+      resources:
+        limits: { memory: 512m }
+
+  grafana:
+    image: grafana/grafana:13.3.2
+    profiles: [observabilite]
+    # Sans mot de passe, Grafana prendrait « admin » : on refuse de démarrer.
+    # (Un ${VAR:?} casserait tout le déploiement, même sans ce profil.)
+    entrypoint: ["sh", "-c", "[ -n \"$$GF_SECURITY_ADMIN_PASSWORD\" ] || { echo 'définis GRAFANA_ADMIN_PASSWORD dans .env' >&2; exit 1; }; exec /run.sh"]
+    environment:
+      GF_SERVER_ROOT_URL: https://grafana.${DOMAIN}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/pipeline.json
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on: [prometheus]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.grafana.rule=Host(`grafana.${DOMAIN}`)
+      - traefik.http.routers.grafana.entrypoints=websecure
+      - traefik.http.routers.grafana.tls.certresolver=le
+      - traefik.http.routers.grafana.middlewares=security-headers
+      - traefik.http.services.grafana.loadbalancer.server.port=3000
+    networks: [proxy, app]
+    restart: unless-stopped
+    logging: *logging
+    deploy:
+      resources:
+        limits: { memory: 512m }
+
 networks:
   proxy:
     name: pipeline_proxy
@@ -132,3 +187,5 @@ networks:
 volumes:
   pgdata:
   letsencrypt:
+  prometheus_data:
+  grafana_data:

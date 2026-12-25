@@ -97,7 +97,7 @@ export type QuizResult = {
 
 export type User = { id: number; login: string; name: string | null; avatar_url: string | null };
 
-export type Me = { user: User; quiz_attempts_per_day: number };
+export type Me = { user: User; quiz_attempts_per_day: number; is_admin?: boolean };
 
 export type AuthResult = { token: string; user: User };
 
@@ -200,3 +200,15 @@ export type RevisionFeedback = { correct: boolean; expected: number[]; explanati
 /** « plusieurs réponses » à afficher, sauf si l'énoncé le dit déjà. */
 export const needsMultipleHint = (q: Pick<QuizQuestion, "type" | "question">) =>
   q.type === "multiple" && !/plusieurs réponses/i.test(q.question);
+
+// ------------------------------------------------------------- Administration
+
+export type ChapterFeedbackSummary = {
+  course_id: string;
+  chapter_id: string;
+  chapter_number: number | null;
+  chapter_title: string;
+  helpful: number;
+  not_helpful: number;
+  comments: { helpful: boolean; comment: string; created_at: string }[];
+};

@@ -23,6 +23,7 @@ from app.schemas import (
     VerifyResult,
 )
 from app.users import StepProgress
+from app.observability import STEP_CHECKS
 
 router = APIRouter(prefix="/api/cli", tags=["cli"])
 
@@ -161,6 +162,7 @@ def verify_step(request: VerifyRequest, user: CurrentUser, session: SessionDep) 
         passed = run is not None and evaluate(check.expect, run.exit_code, run.stdout)
         verdicts.append(CheckVerdict(name=check.name, passed=passed))
     passed = all(v.passed for v in verdicts)
+    STEP_CHECKS.labels(request.course_id, chapter.id, "validee" if passed else "refusee").inc()
 
     if passed:
         row = session.scalar(

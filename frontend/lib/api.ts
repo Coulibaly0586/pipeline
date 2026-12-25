@@ -7,6 +7,7 @@ import { cache } from "react";
 import type {
   AuthResult,
   Chapter,
+  ChapterFeedbackSummary,
   ChapterProgressOut,
   CourseDetail,
   CourseSummary,
@@ -127,6 +128,11 @@ export const answerRevision = (courseId: string, chapterId: string, questionId: 
     question_id: questionId,
     answer,
   });
+
+// ------------------------------------------------------------- Administration
+
+/** null pour un compte qui n'est pas administrateur (l'API répond 404). */
+export const getAdminFeedback = () => get<ChapterFeedbackSummary[]>("/api/admin/feedback", { auth: true });
 
 // ------------------------------------------------------------- Comptes
 

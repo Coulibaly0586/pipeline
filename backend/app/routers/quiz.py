@@ -31,6 +31,7 @@ from app.schemas import (
 )
 from app.timeutil import utcnow
 from app.users import User
+from app.observability import QUIZ_ATTEMPTS, QUIZ_SCORE
 
 router = APIRouter(tags=["quiz"])
 
@@ -112,6 +113,8 @@ def submit_quiz(
     # Pour la page de révision : chaque réponse, juste ou fausse
     record_outcomes(session, user, attempt.course_id, [(chapter.id, r) for r in results], "quiz")
     session.commit()
+    QUIZ_ATTEMPTS.labels(attempt.course_id, attempt.chapter_id, "soumis").inc()
+    QUIZ_SCORE.labels(attempt.course_id).observe((attempt.score or 0) / max(1, attempt.max_score))
     return QuizResult(
         status="submitted", score=attempt.score or 0, max_score=attempt.max_score, results=results
     )
@@ -127,6 +130,7 @@ def forfeit_quiz(
     if attempt.status == "in_progress":  # idempotent si déjà abandonnée
         attempt.finish("forfeited", score=0, reason=request.reason)
         session.commit()
+        QUIZ_ATTEMPTS.labels(attempt.course_id, attempt.chapter_id, "abandonne").inc()
     return QuizResult(
         status="forfeited",
         forfeit_reason=attempt.forfeit_reason,
