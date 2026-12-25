@@ -43,7 +43,8 @@ gateway:
       namespacePolicy:
         from: All              # les HTTPRoute de tous les namespaces peuvent s'y rattacher
 service:
-  type: NodePort
+  spec:
+    type: NodePort           # pas de répartiteur de charge cloud dans kind
 ports:
   web:
     nodePort: 30080            # relié au port 8088 de la VM (chapitre 1)

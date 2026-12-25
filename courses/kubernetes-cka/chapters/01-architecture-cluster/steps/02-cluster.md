@@ -42,6 +42,7 @@ nodes:
 cd ~/memo-k8s
 nano kind.yaml
 kind create cluster --config kind.yaml
+kubectl wait --for=condition=Ready nodes --all --timeout=180s   # les nœuds de travail arrivent un peu après
 kubectl get nodes -o wide
 kubectl -n kube-system get pods -o wide        # les composants du plan de contrôle sont des pods
 docker ps --format '{{.Names}}'                 # chaque nœud est un conteneur

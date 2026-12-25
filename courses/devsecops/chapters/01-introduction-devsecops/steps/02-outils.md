@@ -36,9 +36,9 @@ trivy() {
   docker run --rm "${_moi[@]}" "${_socket[@]}" -v "$HOME/.cache/trivy:/tmp/.cache/trivy" \
     -v "$PWD:/src" -w /src aquasec/trivy:0.77.0 --cache-dir /tmp/.cache/trivy "$@"
 }
-# Images minimales sans /tmp accessible en écriture : --tmpfs leur en donne un, en mémoire
-syft()   { docker run --rm "${_moi[@]}" --tmpfs /tmp "${_socket[@]}" -v "$PWD:/src" -w /src anchore/syft:v1.57.2 "$@"; }
-cosign() { docker run --rm -i "${_moi[@]}" --tmpfs /tmp -e COSIGN_PASSWORD -v "$PWD:/src" -w /src ghcr.io/sigstore/cosign/cosign:v3.1.7 "$@"; }
+# Images minimales dont /tmp est réservé à root : --tmpfs leur en donne un, en mémoire et ouvert à tous (1777)
+syft()   { docker run --rm "${_moi[@]}" --tmpfs /tmp:mode=1777 "${_socket[@]}" -v "$PWD:/src" -w /src anchore/syft:v1.57.2 "$@"; }
+cosign() { docker run --rm -i "${_moi[@]}" --tmpfs /tmp:mode=1777 -e COSIGN_PASSWORD -v "$PWD:/src" -w /src ghcr.io/sigstore/cosign/cosign:v3.1.7 "$@"; }
 ```
 
 ```bash
