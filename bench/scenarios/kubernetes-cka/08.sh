@@ -9,7 +9,7 @@ sed -i 's/image: memo:1.1$/image: memo:1.1.0/' manifests/memo-casse.yaml
 kubectl apply -f manifests/memo-casse.yaml
 # On attend l'événement Unhealthy (la sonde échoue environ 25 s après la correction)
 for _ in $(seq 1 30); do
-  $NS get events --field-selector reason=Unhealthy -o name | grep -q . && break
+  $NS get events --field-selector reason=Unhealthy -o jsonpath='{.items[*].involvedObject.name}' | grep -q memo-casse && break
   sleep 3
 done
 $NS describe pod -l app=memo-casse >> rapports/diagnostic.txt
