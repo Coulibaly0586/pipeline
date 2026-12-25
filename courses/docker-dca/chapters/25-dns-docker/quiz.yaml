@@ -1,0 +1,65 @@
+questions:
+  - id: adresse
+    type: single
+    points: 3
+    question: "Quelle est l'adresse du DNS embarqué de Docker ?"
+    choices: ["127.0.0.1", "127.0.0.11", "8.8.8.8", "172.17.0.1"]
+    answer: [1]
+    explanation: "Elle apparaît dans /etc/resolv.conf de tout conteneur sur un réseau créé par l'utilisateur."
+
+  - id: type-reseau
+    type: single
+    points: 3
+    question: "Sur quel type de réseau la résolution par nom fonctionne-t-elle ?"
+    choices:
+      - "Sur tous les réseaux"
+      - "Sur les réseaux créés par l'utilisateur (bridge personnalisé, overlay)"
+      - "Seulement sur le bridge par défaut"
+    answer: [1]
+    explanation: "Le bridge par défaut n'a pas de DNS embarqué."
+
+  - id: trois-niveaux
+    type: single
+    points: 3
+    question: "Quelles sont les trois façons de définir un DNS externe ?"
+    choices:
+      - "daemon.json, docker run --dns, dns: dans Compose"
+      - "Le Dockerfile, l'image, le registre"
+      - "/etc/hosts uniquement"
+    answer: [0]
+    explanation: "Global, par conteneur, par service."
+
+  - id: pourquoi-pas-postgres
+    type: single
+    points: 3
+    question: "Pourquoi un conteneur sur nourri_web seul ne résout-il pas postgres ?"
+    choices:
+      - "Parce que postgres est arrêté"
+      - "Ils ne partagent aucun réseau"
+      - "Parce que le nom est mal écrit"
+    answer: [1]
+    explanation: "Le DNS ne répond que pour les conteneurs d'un réseau commun."
+
+  - id: add-host
+    type: single
+    points: 3
+    question: "Que fait --add-host api.local:10.0.0.5 ?"
+    choices:
+      - "Il crée un serveur DNS"
+      - "Il ajoute une entrée dans le /etc/hosts du conteneur"
+      - "Il publie un port"
+    answer: [1]
+    explanation: "Pratique pour un nom qui n'existe dans aucun DNS."
+
+  - id: dns-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "127.0.0.11 transmet les noms inconnus aux DNS de l'hôte"
+      - "Un alias réseau donne un nom supplémentaire à un conteneur"
+      - "La résolution respecte l'isolation des réseaux"
+      - "Les conteneurs se trouvent par leur IP fixe attribuée au build"
+      - "Le DNS embarqué fonctionne sur le bridge par défaut"
+    answer: [0, 1, 2]
+    explanation: "Les IP ne sont pas fixes, et le bridge par défaut n'a pas de DNS embarqué."

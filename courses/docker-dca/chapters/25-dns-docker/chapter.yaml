@@ -1,0 +1,8 @@
+title: "Le DNS dans Docker : interne et externe"
+number: 25
+duration_minutes: 40
+objectives:
+  - Comprendre le résolveur DNS embarqué (127.0.0.11)
+  - Joindre les services de Nourri par leur nom
+  - Prouver que la résolution respecte l'isolation des réseaux
+  - Configurer le DNS externe à trois niveaux

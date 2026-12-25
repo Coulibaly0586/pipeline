@@ -1,0 +1,62 @@
+questions:
+  - id: multi-hotes
+    type: single
+    points: 3
+    question: "Quel driver fait communiquer des conteneurs sur plusieurs hôtes ?"
+    choices: ["bridge", "host", "overlay", "none"]
+    answer: [2]
+    explanation: "overlay crée un réseau virtuel au-dessus de plusieurs machines (tunnel VXLAN), utilisé par Swarm."
+
+  - id: host-p
+    type: single
+    points: 3
+    question: "Avec --network host, à quoi sert -p ?"
+    choices:
+      - "À choisir le port publié"
+      - "À rien : il est ignoré, le conteneur écoute directement sur les ports de l'hôte"
+      - "À ouvrir le pare-feu"
+    answer: [1]
+    explanation: "Sans namespace réseau, il n'y a rien à rediriger."
+
+  - id: dns-defaut
+    type: single
+    points: 3
+    question: "Pourquoi Next.js ne joint-il pas Strapi par son nom sur le bridge par défaut ?"
+    choices:
+      - "Parce que Strapi est trop lent"
+      - "Le bridge par défaut n'a pas de DNS embarqué"
+      - "Parce qu'il faut un réseau overlay"
+    answer: [1]
+    explanation: "Seuls les réseaux créés par l'utilisateur ont la résolution par nom."
+
+  - id: none
+    type: single
+    points: 3
+    question: "Quelle interface a un conteneur lancé avec --network none ?"
+    choices:
+      - "Aucune"
+      - "Seulement lo (la boucle locale)"
+      - "lo et eth0"
+    answer: [1]
+    explanation: "Aucune connectivité vers l'extérieur, seulement la boucle locale."
+
+  - id: macvlan
+    type: single
+    points: 3
+    question: "Quel driver donne au conteneur une adresse IP sur le réseau physique ?"
+    choices: ["macvlan", "bridge", "none"]
+    answer: [0]
+    explanation: "Utile pour de vieilles applications qui doivent apparaître comme une machine du réseau."
+
+  - id: bridge-perso
+    type: multiple
+    points: 5
+    question: "Quels avantages a un bridge personnalisé sur le bridge par défaut ? (plusieurs réponses)"
+    choices:
+      - "La résolution DNS par nom"
+      - "L'isolation des autres stacks"
+      - "La connexion et la déconnexion à chaud"
+      - "La communication entre plusieurs hôtes"
+      - "L'absence totale de NAT"
+    answer: [0, 1, 2]
+    explanation: "Plusieurs hôtes, c'est overlay. Le bridge fait toujours du NAT vers l'extérieur."

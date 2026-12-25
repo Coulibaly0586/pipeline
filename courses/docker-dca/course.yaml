@@ -53,11 +53,11 @@ modules:
   - title: Réseau
     description: Faire communiquer les conteneurs et diagnostiquer les pannes.
     chapters:
-      - soon: Le modèle CNM
-      - soon: Les drivers réseau
-      - soon: IP, ports, Ingress vs Host
-      - soon: Le DNS de Docker
-      - soon: Diagnostic réseau
+      - 22-reseau-cnm
+      - 23-drivers-reseau
+      - 24-adressage-ports-ingress-host
+      - 25-dns-docker
+      - 26-diagnostic-reseau-logs
 
   - title: Stockage
     description: Persister les données avec les volumes et les bind mounts.

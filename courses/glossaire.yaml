@@ -219,3 +219,38 @@ entries:
       Outil de signature d'images du projet Sigstore. La clé privée signe le digest,
       la clé publique vérifie ; la signature est stockée dans le registre.
     see: docker-dca/20-signature-images
+
+  - id: cnm
+    term: CNM
+    definition: >-
+      Container Network Model : le modèle réseau de Docker. Une sandbox (le namespace
+      réseau du conteneur) se branche à un network par un endpoint (une paire veth).
+    see: docker-dca/22-reseau-cnm
+
+  - id: ipam
+    term: IPAM
+    definition: >-
+      IP Address Management : le composant qui attribue les sous-réseaux et les adresses
+      IP des conteneurs sur chaque réseau Docker.
+    see: docker-dca/22-reseau-cnm
+
+  - id: bridge
+    term: bridge
+    definition: >-
+      Driver réseau par défaut : un réseau virtuel privé sur un seul hôte. Un bridge créé
+      par toi apporte la résolution DNS par nom, absente du bridge par défaut (docker0).
+    see: docker-dca/23-drivers-reseau
+
+  - id: overlay
+    term: overlay
+    definition: >-
+      Driver réseau multi-hôtes (tunnel VXLAN) : des conteneurs sur des machines
+      différentes communiquent comme sur un même réseau. Utilisé par Docker Swarm.
+    see: docker-dca/23-drivers-reseau
+
+  - id: dns-embarque
+    term: 127.0.0.11
+    definition: >-
+      Adresse du serveur DNS embarqué dans chaque conteneur d'un réseau créé par
+      l'utilisateur : il résout les autres conteneurs par leur nom.
+    see: docker-dca/25-dns-docker

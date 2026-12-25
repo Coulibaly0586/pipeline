@@ -1,0 +1,68 @@
+questions:
+  - id: deux-logs
+    type: single
+    points: 3
+    question: "Logs de l'application et logs du moteur : quelles commandes ?"
+    choices:
+      - "docker logs et journalctl -u docker"
+      - "journalctl -u docker et docker logs"
+      - "docker info et docker events"
+    answer: [0]
+    explanation: "docker logs pour ce qu'écrit l'application, journalctl pour ce qu'écrit dockerd."
+
+  - id: enotfound
+    type: single
+    points: 3
+    question: "Que signifie « ENOTFOUND strapi » ?"
+    choices:
+      - "Strapi a planté"
+      - "Le nom ne se résout pas : pas de réseau commun ou mauvais nom"
+      - "Le port de Strapi est fermé"
+    answer: [1]
+    explanation: "C'est un problème de DNS ou de réseau, pas d'application."
+
+  - id: econnrefused
+    type: single
+    points: 3
+    question: "Que signifie « ECONNREFUSED » ?"
+    choices:
+      - "Le nom ne se résout pas"
+      - "Le nom se résout, mais rien n'écoute sur le port"
+      - "Le mot de passe est faux"
+    answer: [1]
+    explanation: "L'application n'est pas prête, ou elle écoute sur 127.0.0.1 au lieu de 0.0.0.0."
+
+  - id: port-alloue
+    type: single
+    points: 3
+    question: "« port is already allocated » : où chercher ?"
+    choices:
+      - "Dans le Dockerfile"
+      - "docker ps --filter publish=<port> et ss -tlnp"
+      - "Dans les logs de l'application"
+    answer: [1]
+    explanation: "Il faut trouver qui occupe déjà le port sur l'hôte."
+
+  - id: methode
+    type: single
+    points: 3
+    question: "Par quoi commence la méthode de diagnostic ?"
+    choices:
+      - "Redémarrer Docker"
+      - "Vérifier que le conteneur tourne (docker ps -a, docker logs)"
+      - "Recréer les réseaux"
+    answer: [1]
+    explanation: "Du haut vers le bas : conteneur, réseau, nom, port, puis moteur."
+
+  - id: diagnostic-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "nslookup se lance depuis le conteneur client, pas depuis l'hôte"
+      - "Un conteneur dont le port est déjà pris est créé mais pas démarré"
+      - "Une application qui écoute sur 127.0.0.1 n'est pas joignable depuis les autres conteneurs"
+      - "ECONNREFUSED prouve que les conteneurs ne sont pas sur le même réseau"
+      - "Il faut redémarrer Docker à chaque erreur réseau"
+    answer: [0, 1, 2]
+    explanation: "ECONNREFUSED prouve au contraire que le nom a été trouvé ; et redémarrer Docker n'est presque jamais la solution."

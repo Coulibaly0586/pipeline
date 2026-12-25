@@ -1,0 +1,8 @@
+title: "Les drivers réseau : bridge, host, none, overlay"
+number: 23
+duration_minutes: 35
+objectives:
+  - Connaître le principe et l'usage de chaque driver réseau
+  - Prouver la différence entre le bridge par défaut et un bridge personnalisé
+  - Observer les modes host et none
+  - Vérifier qu'un réseau interne n'a pas d'accès à Internet

@@ -31,10 +31,11 @@ const ROADMAP: { done: boolean; title: string; text: string }[] = [
   { done: true, title: "Docker : module Installation et daemon", text: "Chapitres 02 à 09 : systemd, daemon.json, TLS, cgroups." },
   { done: true, title: "Docker : module Images et Dockerfile", text: "Chapitres 10 à 15, vérifications et quiz." },
   { done: true, title: "Docker : module Registre privé", text: "Chapitres 16 à 21 : authentification, versions, Cosign, TLS." },
+  { done: true, title: "Docker : module Réseau", text: "Chapitres 22 à 26 : CNM, drivers, ports, DNS, diagnostic." },
   { done: true, title: "Comptes, progression et CLI", text: "Connexion GitHub, scores, pipeline check." },
   { done: true, title: "CI/CD et fichiers de production", text: "Tests, scan Trivy, images sur ghcr.io, Traefik." },
   { done: false, title: "Mise en ligne", text: "Un serveur, un domaine, HTTPS." },
-  { done: false, title: "Le reste du cours Docker", text: "Réseau, stockage, Docker Compose." },
+  { done: false, title: "Le reste du cours Docker", text: "Stockage et Docker Compose." },
   { done: false, title: "Infrastructure as code", text: "Terraform, Ansible, K3s, ArgoCD, supervision." },
   { done: false, title: "Nouveaux cours", text: "Linux, Kubernetes, Terraform : déjà au programme." },
 ];
