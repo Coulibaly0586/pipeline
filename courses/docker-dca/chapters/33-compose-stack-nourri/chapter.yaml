@@ -1,0 +1,8 @@
+title: "Toute la stack Nourri dans Docker Compose"
+number: 33
+duration_minutes: 50
+objectives:
+  - Décrire les 4 services de Nourri, leurs réseaux et leurs volumes dans un seul fichier
+  - Combiner build et image pour construire et nommer les images
+  - Exposer Next.js et Strapi en HTTPS grâce aux labels Traefik
+  - Faire de Traefik le seul point d'entrée de la stack

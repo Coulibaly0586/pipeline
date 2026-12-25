@@ -1,0 +1,68 @@
+questions:
+  - id: depends-simple
+    type: single
+    points: 3
+    question: "Que garantit depends_on sans condition ?"
+    choices:
+      - "Que le service dont on dépend accepte les connexions"
+      - "Seulement l'ordre de démarrage des conteneurs"
+      - "Que le service redémarre en cas de panne"
+    answer: [1]
+    explanation: "Démarré ne veut pas dire prêt."
+
+  - id: pg-isready
+    type: single
+    points: 3
+    question: "Quelle commande teste la disponibilité de PostgreSQL ?"
+    choices:
+      - "pg_isready"
+      - "psql --ping"
+      - "pg_ctl status"
+    answer: [0]
+    explanation: "Elle répond 0 quand le serveur accepte des connexions."
+
+  - id: dollar
+    type: single
+    points: 3
+    question: "Pourquoi écrire $${POSTGRES_USER} dans le healthcheck ?"
+    choices:
+      - "C'est une faute de frappe tolérée"
+      - "Pour que Compose n'interprète pas la variable : elle est évaluée dans le conteneur"
+      - "Pour chiffrer la valeur"
+    answer: [1]
+    explanation: "Avec un seul $, Compose chercherait la variable dans ton shell ou ton .env."
+
+  - id: unhealthy
+    type: single
+    points: 3
+    question: "Hors Swarm, Docker redémarre-t-il un conteneur unhealthy ?"
+    choices:
+      - "Oui, toujours"
+      - "Non, l'état de santé est une information"
+      - "Oui, si restart: always"
+    answer: [1]
+    explanation: "restart réagit à l'arrêt du processus, pas à l'état de santé."
+
+  - id: completed
+    type: single
+    points: 3
+    question: "Quelle condition pour attendre qu'une migration se termine avec succès ?"
+    choices:
+      - "service_started"
+      - "service_healthy"
+      - "service_completed_successfully"
+    answer: [2]
+    explanation: "Le service dépendant ne démarre que si la migration sort avec le code 0."
+
+  - id: health-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Un healthcheck s'exécute à l'intérieur du conteneur"
+      - "Un code de sortie 0 signifie healthy"
+      - "Un healthcheck peut aussi être déclaré dans le Dockerfile"
+      - "start_period fait échouer le conteneur s'il démarre trop vite"
+      - "Un conteneur sans healthcheck est toujours unhealthy"
+    answer: [0, 1, 2]
+    explanation: "start_period est un délai de grâce ; sans healthcheck, il n'y a simplement pas d'état de santé."

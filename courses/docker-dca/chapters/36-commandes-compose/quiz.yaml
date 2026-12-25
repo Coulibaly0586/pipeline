@@ -1,0 +1,68 @@
+questions:
+  - id: down-v
+    type: single
+    points: 3
+    question: "Quelle différence entre docker compose down et down -v ?"
+    choices:
+      - "Aucune"
+      - "-v supprime aussi les volumes, donc les données"
+      - "-v affiche plus de détails"
+    answer: [1]
+    explanation: "C'est la commande la plus dangereuse de Compose en production."
+
+  - id: exec-run
+    type: single
+    points: 3
+    question: "Quelle différence entre exec et run ?"
+    choices:
+      - "exec agit dans un conteneur existant ; run crée un nouveau conteneur ponctuel"
+      - "run agit dans un conteneur existant ; exec en crée un nouveau"
+      - "Aucune"
+    answer: [0]
+    explanation: "run --rm est idéal pour une tâche ponctuelle comme une migration."
+
+  - id: scale-port
+    type: single
+    points: 3
+    question: "Pourquoi peut-on dupliquer nextjs mais pas un service avec ports: \"3000:3000\" ?"
+    choices:
+      - "Parce que Next.js est plus léger"
+      - "Parce que deux conteneurs ne peuvent pas publier le même port de l'hôte"
+      - "Parce que Compose limite à un conteneur par image"
+    answer: [1]
+    explanation: "nextjs ne publie aucun port : c'est Traefik qui le joint sur le réseau."
+
+  - id: rebuild-un
+    type: single
+    points: 3
+    question: "Comment reconstruire et redéployer seulement Next.js ?"
+    choices:
+      - "docker compose up -d --build nextjs"
+      - "docker compose restart"
+      - "docker compose down && docker compose up -d"
+    answer: [0]
+    explanation: "Les autres services ne sont pas touchés."
+
+  - id: stop-down
+    type: single
+    points: 3
+    question: "Quelle différence entre docker compose stop et docker compose down ?"
+    choices:
+      - "stop arrête les conteneurs sans les supprimer ; down les supprime avec les réseaux"
+      - "stop supprime les volumes"
+      - "Aucune"
+    answer: [0]
+    explanation: "Après un stop, start relance les mêmes conteneurs."
+
+  - id: compose-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "up -d ne recrée que les conteneurs dont la définition a changé"
+      - "Traefik découvre les nouvelles instances de nextjs grâce à leurs labels"
+      - "Après un down sans -v, les données des volumes sont toujours là"
+      - "PostgreSQL se met à l'échelle avec --scale postgres=3 sans risque"
+      - "Un service avec container_name se duplique sans problème"
+    answer: [0, 1, 2]
+    explanation: "Une base ne se duplique pas ainsi, et un nom de conteneur fixe empêche toute deuxième instance."
