@@ -25,6 +25,14 @@ class Settings(BaseSettings):
     quiz_attempts_per_day: int = 3
     exam_attempts_per_day: int = 2
 
+    # Observabilité : logs JSON (production) ou texte (lisible en dev)
+    log_format: str = "json"
+    # Logins GitHub autorisés à lire les avis des élèves, séparés par des virgules
+    admin_logins: str = ""
+
+    def is_admin(self, login: str) -> bool:
+        return login.lower() in {name.strip().lower() for name in self.admin_logins.split(",") if name.strip()}
+
 
 @lru_cache
 def get_settings() -> Settings:

@@ -39,6 +39,7 @@ const ROADMAP: { done: boolean; title: string; text: string }[] = [
   { done: true, title: "Qualité continue", text: "Banc d'essai des cours, tests Playwright, Dependabot." },
   { done: true, title: "Expérience élève", text: "Lab Multipass, pipeline status / next / hint, résultats en direct." },
   { done: true, title: "Examen blanc et révision", text: "Examen chronométré façon DCA, score par module, questions ratées." },
+  { done: true, title: "Observabilité", text: "Métriques Prometheus, tableau de bord Grafana, logs JSON, avis des élèves." },
   { done: false, title: "Mise en ligne", text: "Pipeline CI/CD prêt ; reste un serveur et un domaine." },
   { done: false, title: "Infrastructure as code", text: "Terraform, Ansible, K3s, ArgoCD, supervision." },
   { done: false, title: "Nouveaux cours", text: "Linux, Kubernetes, Terraform : déjà au programme." },

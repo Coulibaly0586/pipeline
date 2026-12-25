@@ -51,6 +51,12 @@ export default async function ProfilePage() {
               : `${revision.length} question${revision.length > 1 ? "s" : ""} ratée${revision.length > 1 ? "s" : ""} à revoir`}
           </span>
         </Link>
+        {me.is_admin && (
+          <Link href="/admin/avis" className="card shortcut">
+            <strong>Avis des élèves</strong>
+            <span className="muted">Administration</span>
+          </Link>
+        )}
         {courses.map((course) => (
           <Link key={course.id} href={`/cours/${course.id}/examen`} className="card shortcut">
             <strong>Examen blanc</strong>

@@ -54,6 +54,10 @@ services:
       AUTH_DEV_LOGIN: ${AUTH_DEV_LOGIN:-true}
       # Rechargement à chaud : le polling fonctionne avec les dossiers montés depuis Windows
       WATCHFILES_FORCE_POLLING: "true"
+      # Logs lisibles en dev ; JSON en production (une ligne par requête)
+      LOG_FORMAT: text
+      # Logins GitHub qui peuvent lire les avis des élèves (page /admin/avis)
+      ADMIN_LOGINS: ${ADMIN_LOGINS:-}
     # En dev : on monte le code et les cours, et uvicorn recharge à chaque modification
     command: >-
       uvicorn app.main:app --host 0.0.0.0 --port 8000
@@ -85,6 +89,44 @@ services:
     networks: [web]
     restart: unless-stopped
 
+  # ---------------------------------------------------------------
+  #  Observabilité (optionnelle) : docker compose --profile observabilite up -d
+  #  Prometheus : http://localhost:9090   Grafana : http://localhost:3001
+  # ---------------------------------------------------------------
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    profiles: [observabilite]
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=15d
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    networks: [web]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.3.2
+    profiles: [observabilite]
+    environment:
+      # Lecture seule sans compte, en local uniquement
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/pipeline.json
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3001:3000"
+    depends_on: [prometheus]
+    networks: [web]
+    restart: unless-stopped
+
 networks:
   web:
   internal:
@@ -92,3 +134,5 @@ networks:
 
 volumes:
   pgdata:
+  prometheus_data:
+  grafana_data:

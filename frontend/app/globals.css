@@ -3114,3 +3114,27 @@ kbd {
 .shortcut:hover {
   border-color: var(--accent);
 }
+
+/* ---------- Administration : avis des élèves ---------- */
+.admin-feedback {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-feedback-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.admin-comments {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding-left: 4px;
+  list-style: none;
+}

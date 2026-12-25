@@ -1,8 +1,8 @@
 import { expect, type Page } from "@playwright/test";
 
 /** Connexion de développement (AUTH_DEV_LOGIN) avec un compte neuf à chaque test. */
-export async function loginDev(page: Page, next = "/profil"): Promise<string> {
-  const login = `e2e-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+export async function loginDev(page: Page, next = "/profil", fixed?: string): Promise<string> {
+  const login = fixed ?? `e2e-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
   await page.goto(`/connexion?next=${encodeURIComponent(next)}`);
   await page.locator('input[name="login"]').fill(login);
   await page.locator("form.dev-login button[type=submit]").click();

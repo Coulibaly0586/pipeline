@@ -44,6 +44,14 @@ uvicorn app.main:app --reload
 - **Connexion** : GitHub OAuth (voir [docs/connexion-github.md](docs/connexion-github.md)). En local, `AUTH_DEV_LOGIN=true` ajoute une connexion sans GitHub.
 - **Progression** : étapes faites, meilleur score de quiz, 3 tentatives de quiz par chapitre sur 24 h. Sans compte, la progression reste dans le navigateur, puis elle est importée à la connexion.
 - **CLI `pipeline`** ([cli/pipeline.py](cli/pipeline.py)) : l'élève l'installe sur sa VM depuis sa page profil, puis `pipeline check docker-dca 13` exécute les vérifications. Le serveur juge les résultats (les valeurs attendues ne quittent jamais la plateforme) et enregistre les étapes validées.
+- **Examen blanc et révision** : examen chronométré sur tout le cours (55 questions en 90 min), score par module ; la page Révision reprend les questions ratées.
+- **Lab** ([lab/](lab/)) : une VM Multipass prête pour le chapitre 01, en une commande.
+
+## Qualité et observabilité
+
+- **Banc d'essai des cours** ([bench/](bench/)) : rejoue le parcours d'un élève sur une machine neuve, à chaque modification d'un cours et chaque lundi.
+- **Tests** : pytest (API), Playwright (parcours complets sur la stack Docker), ESLint ; Dependabot pour les dépendances.
+- **Observabilité** ([docs/observabilite.md](docs/observabilite.md)) : métriques Prometheus, tableau de bord Grafana « as code », logs JSON avec identifiant de requête. En local : `docker compose --profile observabilite up -d`.
 
 ## Production
 
@@ -58,6 +66,9 @@ pipeline/
 ├── backend/      API FastAPI : chargement des cours, quiz, scores
 ├── frontend/     site Next.js
 ├── deploy/       production : Compose + Traefik, préparation du serveur
+├── bench/        banc d'essai des cours (rejoue le parcours d'un élève)
+├── lab/          VM Multipass prête pour le cours (cloud-init)
+├── observability/ Prometheus et Grafana (tableau de bord généré par script)
 ├── docs/         documentation du projet
 ├── .github/      CI GitHub Actions
 └── docker-compose.yml

@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 
 from app.auth import SessionDep, optional_user
 from app.feedback import ChapterFeedback
+from app.observability import FEEDBACK
 from app.users import User
 
 from app.content.loader import get_catalog, get_glossary
@@ -115,4 +116,5 @@ def send_feedback(payload: FeedbackIn, session: SessionDep, user: OptionalUser) 
         )
     )
     session.commit()
+    FEEDBACK.labels(payload.course_id, "oui" if payload.helpful else "non").inc()
     return {"status": "merci"}

@@ -243,6 +243,7 @@ class UserPublic(BaseModel):
 class Me(BaseModel):
     user: UserPublic
     quiz_attempts_per_day: int
+    is_admin: bool = False  # peut lire les avis des élèves (ADMIN_LOGINS)
 
 
 class AuthResult(BaseModel):
@@ -368,3 +369,22 @@ class VerifyResult(BaseModel):
     points: int  # points gagnés (tout ou rien par étape)
     checks: list[CheckVerdict]
     hints: list[str]  # indices de l'étape, envoyés seulement en cas d'échec
+
+
+# ---------------------------------------------------------------- Administration
+
+
+class FeedbackComment(BaseModel):
+    helpful: bool
+    comment: str
+    created_at: datetime
+
+
+class ChapterFeedbackSummary(BaseModel):
+    course_id: str
+    chapter_id: str
+    chapter_number: int | None  # None : chapitre retiré du cours depuis
+    chapter_title: str
+    helpful: int
+    not_helpful: int
+    comments: list[FeedbackComment]  # les plus récents d'abord

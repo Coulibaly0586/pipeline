@@ -44,6 +44,7 @@ from app.schemas import (
 )
 from app.timeutil import utcnow
 from app.users import User
+from app.observability import EXAM_ATTEMPTS
 
 router = APIRouter(tags=["examen et révision"])
 
@@ -215,6 +216,7 @@ def submit_exam(
     if utcnow() > attempt.deadline + GRACE:
         attempt.finish("forfeited", score=0, reason="timeout")
         session.commit()
+        EXAM_ATTEMPTS.labels(attempt.course_id, attempt.format, "temps-ecoule").inc()
         return _forfeited(attempt)
 
     course = _course_or_404(attempt.course_id)
@@ -244,6 +246,7 @@ def submit_exam(
         entry.total += 1
         entry.correct += int(result.correct)
     percent = round(100 * score / attempt.max_score) if attempt.max_score else 0
+    EXAM_ATTEMPTS.labels(course.id, attempt.format, "reussi" if percent >= PASS_PERCENT else "echoue").inc()
     return ExamResult(
         status="submitted",
         score=score,
@@ -265,6 +268,7 @@ def forfeit_exam(
     if attempt.status == "in_progress":  # idempotent si déjà abandonné
         attempt.finish("forfeited", score=0, reason=request.reason)
         session.commit()
+        EXAM_ATTEMPTS.labels(attempt.course_id, attempt.format, "abandonne").inc()
     return _forfeited(attempt)
 
 
