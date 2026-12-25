@@ -1,0 +1,8 @@
+title: "Adresses IP, ports publiés, modes Ingress et Host"
+number: 24
+duration_minutes: 45
+objectives:
+  - Lire les adresses IP et les ports d'un conteneur
+  - Publier un port, et savoir ce que EXPOSE ne fait pas
+  - Distinguer les modes Ingress et Host (à connaître pour le DCA)
+  - Lancer la stack Nourri à la main sur ses deux réseaux

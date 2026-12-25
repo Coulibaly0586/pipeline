@@ -38,6 +38,10 @@ RUN apk upgrade --no-cache \
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
+# Version affichée dans le pied de page (tag sha-xxxxxxx passé par la CI)
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
+
 USER nextjs
 EXPOSE 3000
 

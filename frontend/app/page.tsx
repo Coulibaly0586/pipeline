@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CourseCard } from "@/components/CourseCard";
-import { getCourses, type CourseSummary } from "@/lib/api";
+import { getCourses, getStats, type CourseSummary } from "@/lib/api";
 
 const LEVELS: { id: CourseSummary["level"]; title: string; text: string }[] = [
   { id: "débutant", title: "Débutant", text: "Le terminal, Linux et Git : les fondations avant tout le reste." },
@@ -12,7 +12,7 @@ type Props = { searchParams: Promise<{ niveau?: string }> };
 
 export default async function HomePage({ searchParams }: Props) {
   const { niveau } = await searchParams;
-  const courses = await getCourses();
+  const [courses, stats] = await Promise.all([getCourses(), getStats()]);
   const level = LEVELS.find((l) => l.id === niveau);
   const shown = level ? courses.filter((c) => c.level === level.id) : courses;
 
@@ -35,6 +35,27 @@ export default async function HomePage({ searchParams }: Props) {
                 Voir les cours
               </Link>
             </div>
+            {stats && (
+              // Chiffres calculés par l'API depuis le contenu : ils suivent les nouveaux chapitres
+              <dl className="hero-stats">
+                <div>
+                  <dt>chapitres disponibles</dt>
+                  <dd>{stats.chapters_available}</dd>
+                </div>
+                <div>
+                  <dt>vérifications automatiques</dt>
+                  <dd>{stats.checks}</dd>
+                </div>
+                <div>
+                  <dt>questions de quiz</dt>
+                  <dd>{stats.quiz_questions}</dd>
+                </div>
+                <div>
+                  <dt>de pratique</dt>
+                  <dd>{String(stats.hours).replace(".", ",")} h</dd>
+                </div>
+              </dl>
+            )}
           </div>
           <div className="terminal" aria-hidden>
             <div className="terminal-bar">

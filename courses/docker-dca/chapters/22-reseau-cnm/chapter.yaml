@@ -1,0 +1,8 @@
+title: "Le modèle réseau des conteneurs (CNM)"
+number: 22
+duration_minutes: 35
+objectives:
+  - Connaître les 3 composants du CNM (sandbox, endpoint, network)
+  - Savoir qui attribue les adresses IP (IPAM) et qui implémente les réseaux (drivers)
+  - Créer les réseaux de Nourri, dont un réseau interne sans accès à Internet
+  - Connecter un conteneur à plusieurs réseaux

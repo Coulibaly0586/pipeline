@@ -1,0 +1,163 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Icon, type IconName } from "@/components/Icon";
+import { getStats } from "@/lib/api";
+import { REPO_URL } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "À propos",
+  description: "Pourquoi Pipeline existe, comment la plateforme fonctionne et comment y contribuer.",
+};
+
+const PRINCIPLES: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: "book",
+    title: "Écrit, pas filmé",
+    text: "Un texte se parcourt, se relit et se copie. On lit en 5 minutes ce qu'une vidéo explique en 40.",
+  },
+  {
+    icon: "terminal",
+    title: "Un vrai projet, du début à la fin",
+    text: "Chaque chapitre fait avancer le même projet fil rouge, au lieu d'exercices isolés qu'on ne relie jamais.",
+  },
+  {
+    icon: "checkCircle",
+    title: "Vérifié, pas déclaré",
+    text: "La CLI pipeline check contrôle ton travail sur ta machine, et le quiz se passe en mode examen.",
+  },
+];
+
+const ROADMAP: { done: boolean; title: string; text: string }[] = [
+  { done: true, title: "Docker : module Installation et daemon", text: "Chapitres 02 à 09 : systemd, daemon.json, TLS, cgroups." },
+  { done: true, title: "Docker : module Images et Dockerfile", text: "Chapitres 10 à 15, vérifications et quiz." },
+  { done: true, title: "Docker : module Registre privé", text: "Chapitres 16 à 21 : authentification, versions, Cosign, TLS." },
+  { done: true, title: "Docker : module Réseau", text: "Chapitres 22 à 26 : CNM, drivers, ports, DNS, diagnostic." },
+  { done: true, title: "Comptes, progression et CLI", text: "Connexion GitHub, scores, pipeline check." },
+  { done: true, title: "CI/CD et fichiers de production", text: "Tests, scan Trivy, images sur ghcr.io, Traefik." },
+  { done: false, title: "Mise en ligne", text: "Un serveur, un domaine, HTTPS." },
+  { done: false, title: "Le reste du cours Docker", text: "Stockage et Docker Compose." },
+  { done: false, title: "Infrastructure as code", text: "Terraform, Ansible, K3s, ArgoCD, supervision." },
+  { done: false, title: "Nouveaux cours", text: "Linux, Kubernetes, Terraform : déjà au programme." },
+];
+
+const STACK = [
+  { name: "Next.js", role: "le site" },
+  { name: "FastAPI", role: "l'API" },
+  { name: "PostgreSQL", role: "les comptes et scores" },
+  { name: "Alembic", role: "les migrations" },
+  { name: "Docker", role: "toutes les images" },
+  { name: "GitHub Actions", role: "tests et déploiement" },
+  { name: "Trivy", role: "scan des failles" },
+  { name: "Traefik", role: "HTTPS en production" },
+];
+
+export default async function AboutPage() {
+  const stats = await getStats();
+
+  return (
+    <div className="container about">
+      <header className="about-hero">
+        <span className="tag">À propos</span>
+        <h1>Apprendre le DevOps comme on le pratique.</h1>
+        <p className="lead">
+          Pipeline est né d&apos;un constat d&apos;étudiant : on se perd dans les tutos. Des vidéos
+          longues, des notions isolées, et jamais la certitude d&apos;avoir vraiment compris. Ici, on lit
+          l&apos;essentiel, on construit un vrai projet, et une machine vérifie le résultat.
+        </p>
+      </header>
+
+      <section className="grid grid-3 about-principles">
+        {PRINCIPLES.map((p) => (
+          <div key={p.title} className="card">
+            <span className="section-icon">
+              <Icon name={p.icon} />
+            </span>
+            <h3>{p.title}</h3>
+            <p className="muted">{p.text}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="about-split">
+        <div>
+          <h2 className="section-title">
+            <span className="section-icon">
+              <Icon name="users" />
+            </span>
+            Qui est derrière
+          </h2>
+          <p>
+            Pipeline est conçu par <strong>Seydou Coulibaly</strong>, étudiant en DevOps. Les cours
+            viennent de ses propres fiches de révision, transformées en parcours pratiques.
+          </p>
+          <p>
+            Le projet est <strong>open source</strong> : chaque cours est un fichier Markdown sur GitHub.
+            Une erreur, une meilleure explication, un chapitre à proposer ? Ouvre une issue ou une pull
+            request.
+          </p>
+          <div className="hero-actions">
+            <a href={REPO_URL} className="pill" target="_blank" rel="noreferrer">
+              Voir le code sur GitHub
+            </a>
+            <a href={`${REPO_URL}/blob/main/docs/format-cours.md`} className="pill pill-ghost" target="_blank" rel="noreferrer">
+              Format des cours
+            </a>
+          </div>
+        </div>
+
+        <div className="card about-stack">
+          <h3>Construite avec ce qu&apos;elle enseigne</h3>
+          <ul>
+            {STACK.map((s) => (
+              <li key={s.name}>
+                <strong>{s.name}</strong>
+                <span className="muted">{s.role}</span>
+              </li>
+            ))}
+          </ul>
+          {stats && (
+            <p className="muted about-stats">
+              Aujourd&apos;hui : {stats.chapters_available} chapitres sur {stats.chapters_total} au
+              programme, {stats.checks} vérifications automatiques.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section id="feuille-de-route" className="anchor">
+        <h2 className="section-title">
+          <span className="section-icon">
+            <Icon name="map" />
+          </span>
+          Feuille de route
+        </h2>
+        <ol className="roadmap">
+          {ROADMAP.map((item) => (
+            <li key={item.title} className={item.done ? "is-done" : ""}>
+              <span className="roadmap-dot" aria-hidden>
+                {item.done && <Icon name="check" size={12} />}
+              </span>
+              <div>
+                <strong>{item.title}</strong>
+                <span className="muted">
+                  {item.done ? "Fait · " : "À venir · "}
+                  {item.text}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="about-cta card">
+        <div>
+          <h2>Prêt à pratiquer ?</h2>
+          <p className="muted">Le premier chapitre prend 45 minutes. Il te faut juste une VM Linux.</p>
+        </div>
+        <Link href="/commencer" className="pill pill-lg">
+          Commencer le cours Docker →
+        </Link>
+      </section>
+    </div>
+  );
+}

@@ -109,3 +109,34 @@ export type ChapterProgressOut = {
   best_quiz: number | null;
   attempts_24h: number;
 };
+
+export type SearchHit = {
+  course_id: string;
+  course_title: string;
+  chapter_id: string;
+  chapter_number: number;
+  chapter_title: string;
+  kind: "chapitre" | "essentiel" | "etape";
+  anchor: string;
+  title: string;
+  snippet: string;
+};
+
+export type Stats = {
+  courses_available: number;
+  courses_total: number;
+  chapters_available: number;
+  chapters_total: number;
+  steps: number;
+  checks: number;
+  quiz_questions: number;
+  hours: number;
+};
+
+export type GlossaryTerm = {
+  id: string;
+  term: string;
+  aliases: string[];
+  definition: string;
+  see: string | null;
+};

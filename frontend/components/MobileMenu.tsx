@@ -1,0 +1,48 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Icon } from "./Icon";
+
+type Props = { user: { login: string } | null };
+
+export function MobileMenu({ user }: Props) {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Fermer après une navigation, et avec la touche Échap
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <div className="mobile-menu">
+      <button
+        type="button"
+        className="icon-button"
+        aria-expanded={open}
+        aria-controls="menu-mobile"
+        aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <Icon name={open ? "close" : "menu"} size={20} />
+      </button>
+      {open && (
+        <nav id="menu-mobile" className="mobile-panel" aria-label="Menu principal">
+          <Link href="/#cours">Cours</Link>
+          <Link href="/#methode">La méthode</Link>
+          <Link href="/a-propos">À propos</Link>
+          {user ? <Link href="/profil">Mon profil ({user.login})</Link> : <Link href="/connexion">Se connecter</Link>}
+          <Link href="/commencer" className="pill">
+            Commencer
+          </Link>
+        </nav>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,8 @@
+title: "Sécuriser le daemon avec TLS (mTLS)"
+number: 7
+duration_minutes: 60
+objectives:
+  - Comprendre pourquoi le port 2375 est une porte ouverte sur root
+  - Créer une autorité de certification et des certificats serveur et client
+  - Ouvrir le daemon en TCP avec vérification mutuelle (tlsverify)
+  - Contourner le conflit hosts / -H fd:// de systemd

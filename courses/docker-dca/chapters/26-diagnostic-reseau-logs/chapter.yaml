@@ -1,0 +1,8 @@
+title: "Diagnostiquer les erreurs réseau"
+number: 26
+duration_minutes: 40
+objectives:
+  - Distinguer les logs de l'application et ceux du moteur Docker
+  - Reconnaître les erreurs réseau typiques (ENOTFOUND, ECONNREFUSED, port alloué)
+  - Appliquer une méthode de diagnostic du haut vers le bas
+  - Provoquer et réparer trois pannes sur la stack Nourri

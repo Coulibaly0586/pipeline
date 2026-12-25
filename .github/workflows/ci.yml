@@ -74,7 +74,7 @@ jobs:
           docker build -f backend/Dockerfile \
             -t ${{ steps.meta.outputs.backend }}:${{ steps.meta.outputs.tag }} \
             -t ${{ steps.meta.outputs.backend }}:latest .
-          docker build \
+          docker build --build-arg APP_VERSION=${{ steps.meta.outputs.tag }} \
             -t ${{ steps.meta.outputs.frontend }}:${{ steps.meta.outputs.tag }} \
             -t ${{ steps.meta.outputs.frontend }}:latest frontend
 

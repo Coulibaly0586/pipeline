@@ -1,0 +1,69 @@
+questions:
+  - id: ou-ca
+    type: single
+    points: 3
+    question: "Où placer le ca.crt du registre sur un client Docker ?"
+    choices:
+      - "/etc/docker/ca.crt"
+      - "/etc/docker/certs.d/<nom-du-registre>:<port>/ca.crt"
+      - "~/.docker/ca.crt"
+      - "/usr/local/share/ca-certificates/ seulement"
+    answer: [1]
+    explanation: "Un dossier par registre, nommé exactement comme dans le nom des images, port compris."
+
+  - id: redemarrer
+    type: single
+    points: 3
+    question: "Faut-il redémarrer Docker après avoir ajouté le ca.crt ?"
+    choices:
+      - "Oui, toujours"
+      - "Non, les certificats sont relus à chaque opération"
+      - "Seulement sur Red Hat"
+    answer: [1]
+    explanation: "Contrairement à daemon.json, certs.d est lu à la volée."
+
+  - id: x509
+    type: single
+    points: 3
+    question: "Que signifie l'erreur « x509: certificate signed by unknown authority » ?"
+    choices:
+      - "Le certificat a expiré"
+      - "Le client ne fait pas confiance à l'autorité qui a signé le certificat du registre"
+      - "Le mot de passe est faux"
+    answer: [1]
+    explanation: "Il manque le ca.crt dans certs.d (ou il est dans un dossier mal nommé)."
+
+  - id: san
+    type: single
+    points: 3
+    question: "Le certificat a CN=registry.nourri.local mais pas de subjectAltName. Que se passe-t-il ?"
+    choices:
+      - "Tout fonctionne"
+      - "Il est refusé : les clients modernes ne regardent que le subjectAltName"
+      - "Il est accepté mais avec un avertissement"
+    answer: [1]
+    explanation: "Le CN n'est plus utilisé pour vérifier le nom depuis des années."
+
+  - id: auth-sans-tls
+    type: single
+    points: 3
+    question: "Pourquoi l'authentification seule ne suffit-elle pas ?"
+    choices:
+      - "Parce que htpasswd est facile à casser"
+      - "En HTTP, le mot de passe circule en clair à chaque requête"
+      - "Parce que Docker l'interdit"
+    answer: [1]
+    explanation: "TLS chiffre le canal ; l'authentification dit qui a le droit d'entrer."
+
+  - id: fichiers-tls
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "domain.crt et domain.key vont sur le serveur du registre"
+      - "ca.crt va sur chaque client qui utilise le registre"
+      - "ca.key doit rester sur la machine qui a créé l'autorité"
+      - "On copie domain.key sur les clients"
+      - "Un certificat pour localhost suffit pour tous les clients du réseau"
+    answer: [0, 1, 2]
+    explanation: "Les clés privées ne voyagent jamais ; les clients n'ont besoin que de la CA."

@@ -1,0 +1,8 @@
+title: "Le storage driver"
+number: 5
+duration_minutes: 30
+objectives:
+  - Savoir quel storage driver utiliser selon le système
+  - Comprendre l'empilement overlay2 (lowerdir, upperdir, merged)
+  - Retrouver les layers d'une image et le montage d'un conteneur
+  - Savoir pourquoi on ne change pas de driver en cours de route

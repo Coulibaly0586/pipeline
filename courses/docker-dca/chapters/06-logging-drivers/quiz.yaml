@@ -1,0 +1,69 @@
+questions:
+  - id: driver-defaut
+    type: single
+    points: 3
+    question: "Quel est le logging driver par défaut ?"
+    choices:
+      - "journald"
+      - "json-file"
+      - "syslog"
+      - "local"
+    answer: [1]
+    explanation: "json-file, d'où l'importance de sa rotation."
+
+  - id: sans-max-size
+    type: single
+    points: 3
+    question: "Que risque-t-on avec json-file sans max-size ?"
+    choices:
+      - "Des logs incomplets"
+      - "La saturation du disque"
+      - "Rien, Docker fait le ménage seul"
+    answer: [1]
+    explanation: "Le fichier grossit sans fin, jusqu'à remplir le disque."
+
+  - id: ou-ecrire
+    type: single
+    points: 3
+    question: "Où une application conteneurisée doit-elle écrire ses logs ?"
+    choices:
+      - "Dans /var/log/app.log à l'intérieur du conteneur"
+      - "Sur stdout / stderr"
+      - "Dans un volume dédié uniquement"
+    answer: [1]
+    explanation: "Docker les capture alors et le logging driver décide de leur destination."
+
+  - id: global-ou-conteneur
+    type: single
+    points: 3
+    question: "Configuration globale (daemon.json) ou par conteneur (--log-driver) : laquelle gagne ?"
+    choices:
+      - "La globale"
+      - "Celle du conteneur"
+      - "La plus récente"
+    answer: [1]
+    explanation: "Le réglage le plus précis l'emporte."
+
+  - id: driver-none
+    type: single
+    points: 3
+    question: "Avec le driver none, que donne docker logs ?"
+    choices:
+      - "Les logs normalement"
+      - "Rien : les logs ne sont conservés nulle part"
+      - "Seulement les erreurs"
+    answer: [1]
+    explanation: "none jette tout. Utile pour un conteneur très bavard dont les logs ne servent à rien."
+
+  - id: logs-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "json-file est le driver par défaut"
+      - "docker logs fonctionne avec journald grâce au dual logging"
+      - "Modifier log-opts change aussi les conteneurs existants"
+      - "Une application conteneurisée écrit ses logs sur stdout / stderr"
+      - "Le driver none garde les logs en mémoire"
+    answer: [0, 1, 3]
+    explanation: "log-opts ne touche que les nouveaux conteneurs, et none ne garde rien du tout."

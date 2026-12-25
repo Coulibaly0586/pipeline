@@ -1,0 +1,66 @@
+questions:
+  - id: port
+    type: single
+    points: 3
+    question: "Quel est le port par défaut d'un registre Distribution ?"
+    choices: ["80", "443", "5000", "2376"]
+    answer: [2]
+    explanation: "5000. Le 2376 est celui du daemon en TLS (chapitre 07)."
+
+  - id: catalog
+    type: single
+    points: 3
+    question: "Quelle URL renvoie la liste des dépôts d'un registre ?"
+    choices:
+      - "/v2/_catalog"
+      - "/v2/repositories"
+      - "/api/images"
+      - "/v1/search"
+    answer: [0]
+    explanation: "Et /v2/<dépôt>/tags/list pour les tags d'un dépôt."
+
+  - id: tag-avant-push
+    type: single
+    points: 3
+    question: "Pourquoi faut-il un docker tag avant le docker push ?"
+    choices:
+      - "Pour compresser l'image"
+      - "Le nom de l'image doit contenir l'adresse du registre cible"
+      - "Pour créer une copie de sauvegarde"
+    answer: [1]
+    explanation: "Sans registre dans le nom, docker push vise Docker Hub."
+
+  - id: http
+    type: single
+    points: 3
+    question: "Docker accepte-t-il de parler à un registre en HTTP ?"
+    choices:
+      - "Oui, toujours"
+      - "Seulement sur localhost, ou s'il est déclaré dans insecure-registries"
+      - "Jamais"
+    answer: [1]
+    explanation: "Partout ailleurs, il exige HTTPS. D'où le chapitre 21."
+
+  - id: sans-registre
+    type: single
+    points: 3
+    question: "Une image nommée simplement nginx:1.27 vient de quel registre ?"
+    choices:
+      - "Du registre local"
+      - "De Docker Hub (docker.io/library/nginx)"
+      - "Du premier registre configuré"
+    answer: [1]
+    explanation: "Sans adresse dans le nom, Docker complète avec docker.io/library/."
+
+  - id: registre-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sur le registre sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Ses données doivent être dans un volume"
+      - "Il implémente l'API V2"
+      - "docker tag ajoute une étiquette sans copier l'image"
+      - "Docker Hub est un bon endroit pour les images privées de l'entreprise"
+      - "docker search interroge le registre privé"
+    answer: [0, 1, 2]
+    explanation: "docker search interroge Docker Hub uniquement ; Distribution n'a pas d'API de recherche."

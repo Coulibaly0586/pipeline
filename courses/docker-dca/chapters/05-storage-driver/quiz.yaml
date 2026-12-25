@@ -1,0 +1,68 @@
+questions:
+  - id: driver-recommande
+    type: single
+    points: 3
+    question: "Quel storage driver est recommandé sur Debian et sur RHEL modernes ?"
+    choices:
+      - "devicemapper"
+      - "overlay2"
+      - "aufs"
+      - "vfs"
+    answer: [1]
+    explanation: "overlay2 partout. devicemapper est déprécié, aufs abandonné, vfs réservé aux tests."
+
+  - id: changer-driver
+    type: single
+    points: 3
+    question: "Que deviennent les images existantes si on change de storage driver ?"
+    choices:
+      - "Elles sont converties automatiquement"
+      - "Elles deviennent inaccessibles : il faut les retélécharger ou les reconstruire"
+      - "Elles sont supprimées du disque"
+    answer: [1]
+    explanation: "Elles restent sur le disque dans l'ancien format, mais Docker ne les voit plus."
+
+  - id: volumes-driver
+    type: single
+    points: 3
+    question: "Les volumes passent-ils par le storage driver ?"
+    choices:
+      - "Oui, comme tout le reste"
+      - "Non, ils le contournent"
+    answer: [1]
+    explanation: "C'est pour ça que les volumes sont plus performants pour les données d'une base."
+
+  - id: upperdir
+    type: single
+    points: 3
+    question: "Dans overlay2, à quoi sert upperdir ?"
+    choices:
+      - "À stocker les layers de l'image"
+      - "C'est la couche en écriture propre au conteneur"
+      - "C'est le dossier des volumes"
+    answer: [1]
+    explanation: "lowerdir = image en lecture seule, upperdir = écritures du conteneur, merged = vue fusionnée."
+
+  - id: devicemapper
+    type: single
+    points: 3
+    question: "Quel est le statut de devicemapper ?"
+    choices:
+      - "C'est le driver par défaut sur RHEL"
+      - "Ancien, déprécié et retiré des versions récentes"
+      - "Le plus performant pour les bases de données"
+    answer: [1]
+    explanation: "RHEL utilise aujourd'hui overlay2 comme les autres distributions."
+
+  - id: overlay2-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sur overlay2 sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Les layers de l'image sont en lecture seule"
+      - "Le conteneur écrit dans upperdir"
+      - "merged est la vue fusionnée que voit le processus"
+      - "Les volumes sont stockés dans overlay2"
+      - "Changer de driver migre automatiquement les images"
+    answer: [0, 1, 2]
+    explanation: "Les volumes vivent à part, et un changement de driver ne migre rien."

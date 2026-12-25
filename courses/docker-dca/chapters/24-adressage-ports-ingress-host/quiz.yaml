@@ -1,0 +1,65 @@
+questions:
+  - id: ip-en-dur
+    type: single
+    points: 3
+    question: "Pourquoi ne pas écrire l'IP d'un conteneur en dur dans une configuration ?"
+    choices:
+      - "Parce qu'elle est secrète"
+      - "Elle change à chaque recréation du conteneur"
+      - "Parce que Docker l'interdit"
+    answer: [1]
+    explanation: "On utilise le nom du conteneur ou du service, résolu par le DNS de Docker."
+
+  - id: expose-p
+    type: single
+    points: 3
+    question: "Quelle est la différence entre EXPOSE et -p ?"
+    choices:
+      - "Aucune"
+      - "EXPOSE documente ; -p publie réellement le port sur l'hôte"
+      - "EXPOSE publie ; -p documente"
+    answer: [1]
+    explanation: "Déjà vu au chapitre 10 : EXPOSE n'ouvre rien."
+
+  - id: ip-client
+    type: single
+    points: 3
+    question: "Quel mode montre la vraie IP du client au conteneur ?"
+    choices: ["Ingress", "Host"]
+    answer: [1]
+    explanation: "Le routing mesh d'Ingress remplace l'IP source par une IP interne."
+
+  - id: postgres-sans-port
+    type: single
+    points: 3
+    question: "Pourquoi PostgreSQL n'a-t-il aucun port publié ?"
+    choices:
+      - "Parce qu'il n'en a pas besoin pour démarrer"
+      - "Il ne doit être joignable que par Strapi, via le réseau interne"
+      - "Parce que le port 5432 est réservé"
+    answer: [1]
+    explanation: "Publier le port de la base l'exposerait à tout le réseau de l'hôte, voire à Internet."
+
+  - id: localhost-only
+    type: single
+    points: 3
+    question: "Que fait -p 127.0.0.1:8080:3000 ?"
+    choices:
+      - "Publie le port 8080 seulement pour la machine elle-même"
+      - "Publie le port sur toutes les interfaces"
+      - "Ne publie rien"
+    answer: [0]
+    explanation: "Pratique pour une interface d'administration qu'on consulte via un tunnel SSH."
+
+  - id: modes-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "En mode Ingress, n'importe quel nœud du cluster peut répondre"
+      - "En mode Host, un seul conteneur peut utiliser un port donné sur un hôte"
+      - "Les ports publiés par Docker peuvent contourner UFW"
+      - "En mode Host, la charge est répartie automatiquement entre les réplicas"
+      - "EXPOSE suffit à rendre un service joignable depuis l'extérieur"
+    answer: [0, 1, 2]
+    explanation: "La répartition automatique, c'est Ingress ; et EXPOSE ne publie rien."

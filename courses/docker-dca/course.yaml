@@ -15,20 +15,20 @@ modules:
   - title: Les bases
     description: Comprendre ce qu'est Docker et préparer la VM du projet Nourri.
     chapters:
-      - soon: Anatomie de Docker
-      - soon: Présentation du projet Nourri
+      - 00-anatomie-de-docker
+      - 01-projet-nourri
 
   - title: Installation et configuration du daemon
     description: Installer Docker Engine, le configurer, le sécuriser et le surveiller.
     chapters:
-      - soon: Installer Docker Engine
-      - soon: Le service systemd
-      - soon: Configurer daemon.json
-      - soon: Le storage driver
-      - soon: Les logging drivers
-      - soon: Sécuriser le daemon avec TLS
-      - soon: Namespaces et cgroups
-      - soon: Inspecter et monitorer le daemon
+      - 02-installation-docker
+      - 03-service-docker-systemd
+      - 04-daemon-json
+      - 05-storage-driver
+      - 06-logging-drivers
+      - 07-securiser-daemon-tls
+      - 08-namespaces-cgroups
+      - 09-inspecter-monitorer-daemon
 
   - title: Images et Dockerfile
     description: Écrire des Dockerfiles optimisés, légers et sûrs pour Next.js et Strapi.
@@ -43,21 +43,21 @@ modules:
   - title: Registre privé
     description: Héberger, sécuriser, versionner et signer ses propres images.
     chapters:
-      - soon: Déployer un registre privé
-      - soon: Authentification
-      - soon: Push, pull et cycle de vie
-      - soon: Versionner ses images
-      - soon: Signer ses images (DCT / Cosign)
-      - soon: Le registre en TLS
+      - 16-registre-prive
+      - 17-registre-authentification
+      - 18-registre-push-pull-cycle-de-vie
+      - 19-versionnage-images
+      - 20-signature-images
+      - 21-registre-tls
 
   - title: Réseau
     description: Faire communiquer les conteneurs et diagnostiquer les pannes.
     chapters:
-      - soon: Le modèle CNM
-      - soon: Les drivers réseau
-      - soon: IP, ports, Ingress vs Host
-      - soon: Le DNS de Docker
-      - soon: Diagnostic réseau
+      - 22-reseau-cnm
+      - 23-drivers-reseau
+      - 24-adressage-ports-ingress-host
+      - 25-dns-docker
+      - 26-diagnostic-reseau-logs
 
   - title: Stockage
     description: Persister les données avec les volumes et les bind mounts.

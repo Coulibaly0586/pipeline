@@ -1,0 +1,72 @@
+questions:
+  - id: data-root-defaut
+    type: single
+    points: 3
+    question: "Où Docker stocke-t-il images, volumes et conteneurs par défaut ?"
+    choices:
+      - "/opt/docker"
+      - "/var/lib/docker"
+      - "/etc/docker"
+      - "~/.docker"
+    answer: [1]
+    explanation: "/var/lib/docker. /etc/docker contient la configuration (daemon.json), ~/.docker la config du client."
+
+  - id: retirer-docker-io
+    type: single
+    points: 3
+    question: "Pourquoi retirer le paquet docker.io avant d'installer docker-ce ?"
+    choices:
+      - "Parce qu'il est payant"
+      - "C'est l'ancien paquet de la distribution : il entre en conflit avec celui du dépôt officiel"
+      - "Parce qu'il ne fonctionne pas sur Debian"
+    answer: [1]
+    explanation: "Les paquets de la distribution sont souvent anciens et se marchent dessus avec docker-ce."
+
+  - id: groupe-docker
+    type: single
+    points: 3
+    question: "Quel risque représente l'ajout d'un utilisateur au groupe docker ?"
+    choices:
+      - "Aucun, c'est la bonne pratique recommandée partout"
+      - "Il obtient en pratique les droits root sur la machine"
+      - "Il peut seulement voir les conteneurs des autres"
+    answer: [1]
+    explanation: "Accès au socket = root sur l'hôte, par exemple avec docker run -v /:/host."
+
+  - id: compose-v1-v2
+    type: single
+    points: 3
+    question: "Quelle différence entre docker-compose et docker compose ?"
+    choices:
+      - "Aucune, ce sont deux noms pour le même programme"
+      - "docker-compose est l'ancien outil Python (v1), docker compose le plugin v2 intégré à la CLI"
+      - "docker compose est réservé à Docker Desktop"
+    answer: [1]
+    explanation: "On installe docker-compose-plugin et on tape docker compose, avec un espace."
+
+  - id: rhel-service
+    type: single
+    points: 3
+    question: "Après l'installation sur Red Hat, docker ps répond « Cannot connect to the Docker daemon ». Pourquoi ?"
+    choices:
+      - "Le paquet est corrompu"
+      - "Sur RHEL, le service n'est pas démarré automatiquement : il faut systemctl enable --now docker"
+      - "Il faut redémarrer la machine deux fois"
+    answer: [1]
+    explanation: "Debian démarre le service à l'installation, Red Hat non."
+
+  - id: paquets-officiels
+    type: multiple
+    points: 5
+    question: "Quels paquets installe-t-on depuis le dépôt officiel de Docker ? (plusieurs réponses)"
+    choices:
+      - "docker-ce"
+      - "containerd.io"
+      - "docker-compose-plugin"
+      - "docker.io"
+      - "podman-docker"
+    answer: [0, 1, 2]
+    explanation: >-
+      docker-ce (le daemon), containerd.io et docker-compose-plugin viennent du
+      dépôt Docker. docker.io et podman-docker sont des paquets de la
+      distribution, à retirer.

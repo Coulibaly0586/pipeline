@@ -1,0 +1,256 @@
+# Glossaire de la plateforme. Dans les chapitres, la première apparition de
+# chaque terme (ou d'un alias) est soulignée, avec la définition au survol.
+# Règles : une définition tient dans une infobulle (280 caractères max),
+# « see » renvoie au chapitre qui explique la notion (cours/chapitre).
+entries:
+  - id: image
+    term: image
+    aliases: [images]
+    definition: >-
+      Modèle en lecture seule qui contient tout ce qu'il faut pour lancer une
+      application : système de fichiers, dépendances et configuration de démarrage.
+      On en lance des conteneurs.
+    see: docker-dca/10-dockerfile-instructions
+
+  - id: conteneur
+    term: conteneur
+    aliases: [conteneurs]
+    definition: >-
+      Processus isolé lancé à partir d'une image. Il partage le noyau de la machine
+      mais a ses propres fichiers, réseau et processus. Le supprimer efface sa couche
+      en écriture.
+
+  - id: dockerfile
+    term: Dockerfile
+    aliases: [Dockerfiles]
+    definition: >-
+      Fichier texte qui décrit, instruction par instruction, comment construire une
+      image. docker build l'exécute de haut en bas.
+    see: docker-dca/10-dockerfile-instructions
+
+  - id: layer
+    term: layer
+    aliases: [layers]
+    definition: >-
+      Couche de fichiers d'une image, créée par RUN, COPY ou ADD. Les layers sont
+      empilés, en lecture seule, et partagés entre les images qui les utilisent.
+    see: docker-dca/11-layers-copy-on-write
+
+  - id: copy-on-write
+    term: copy-on-write
+    definition: >-
+      Quand un conteneur modifie un fichier de l'image, le fichier est d'abord copié
+      dans la couche en écriture du conteneur. L'image d'origine n'est jamais touchée.
+    see: docker-dca/11-layers-copy-on-write
+
+  - id: cache-de-build
+    term: cache de build
+    definition: >-
+      Docker réutilise un layer si la même instruction a déjà été exécutée sur le même
+      parent. Dès qu'un layer change, toutes les instructions suivantes sont refaites.
+    see: docker-dca/12-cache-de-build
+
+  - id: multi-stage
+    term: multi-stage
+    definition: >-
+      Dockerfile en plusieurs étapes (plusieurs FROM). Seule la dernière devient
+      l'image finale : les outils de build restent dans les étapes jetées.
+    see: docker-dca/13-multi-stage-build
+
+  - id: contexte-de-build
+    term: contexte de build
+    aliases: [contexte]
+    definition: >-
+      Dossier envoyé au daemon par docker build (le « . » de la commande). COPY ne
+      peut copier que ce qu'il contient ; .dockerignore en exclut des fichiers.
+    see: docker-dca/10-dockerfile-instructions
+
+  - id: entrypoint
+    term: ENTRYPOINT
+    definition: >-
+      Commande fixe lancée au démarrage du conteneur. Les arguments de docker run
+      s'y ajoutent au lieu de la remplacer. Souvent combinée à CMD pour les arguments
+      par défaut.
+    see: docker-dca/10-dockerfile-instructions
+
+  - id: pid-1
+    term: PID 1
+    definition: >-
+      Premier processus du conteneur. C'est lui qui reçoit les signaux comme SIGTERM
+      envoyé par docker stop : s'il ne les transmet pas, l'arrêt n'est pas propre.
+    see: docker-dca/14-dockerfile-strapi
+
+  - id: tini
+    term: tini
+    definition: >-
+      Init minimal placé en PID 1 : il transmet les signaux à l'application et
+      récupère les processus zombies. docker run --init fait la même chose.
+    see: docker-dca/14-dockerfile-strapi
+
+  - id: alpine
+    term: Alpine
+    definition: >-
+      Distribution Linux minimale (environ 5 Mo), très utilisée comme base d'image.
+      Elle utilise musl au lieu de glibc et apk comme gestionnaire de paquets.
+    see: docker-dca/13-multi-stage-build
+
+  - id: non-root
+    term: non-root
+    definition: >-
+      Faire tourner l'application avec un utilisateur sans privilèges (instruction
+      USER). Si elle est compromise, l'attaquant n'est pas root dans le conteneur.
+    see: docker-dca/13-multi-stage-build
+
+  - id: cve
+    term: CVE
+    definition: >-
+      Identifiant public d'une faille de sécurité connue (Common Vulnerabilities and
+      Exposures). Des scanners comme Trivy les cherchent dans les paquets d'une image.
+
+  - id: standalone
+    term: standalone
+    definition: >-
+      Mode de build de Next.js qui produit un server.js autonome avec uniquement les
+      node_modules réellement utilisés : idéal pour une image légère.
+    see: docker-dca/13-multi-stage-build
+
+  - id: devdependencies
+    term: devDependencies
+    definition: >-
+      Dépendances npm utiles seulement pour développer ou compiler (outils de build,
+      tests). Elles n'ont rien à faire dans l'image de production.
+    see: docker-dca/14-dockerfile-strapi
+
+  - id: daemon
+    term: daemon
+    aliases: [dockerd]
+    definition: >-
+      Le service dockerd qui tourne en arrière-plan : il construit les images, lance
+      les conteneurs et gère réseaux et volumes. La commande docker n'est qu'un client
+      qui lui parle.
+    see: docker-dca/02-installation-docker
+
+  - id: live-restore
+    term: live-restore
+    definition: >-
+      Option de daemon.json qui garde les conteneurs en marche pendant un redémarrage
+      ou une mise à jour du daemon.
+    see: docker-dca/04-daemon-json
+
+  - id: storage-driver
+    term: storage driver
+    definition: >-
+      Composant qui empile les layers d'une image et gère la couche en écriture des
+      conteneurs. overlay2 est le choix recommandé ; les volumes ne passent pas par lui.
+    see: docker-dca/05-storage-driver
+
+  - id: logging-driver
+    term: logging driver
+    definition: >-
+      Décide où partent les logs écrits sur stdout / stderr par un conteneur :
+      json-file (défaut), journald, syslog, fluentd… Toujours limiter leur taille.
+    see: docker-dca/06-logging-drivers
+
+  - id: mtls
+    term: mTLS
+    definition: >-
+      TLS mutuel : le serveur ET le client présentent un certificat signé par la même
+      autorité. Docker l'active avec tlsverify pour un accès distant sûr.
+    see: docker-dca/07-securiser-daemon-tls
+
+  - id: namespace
+    term: namespace
+    aliases: [namespaces]
+    definition: >-
+      Mécanisme du noyau Linux qui isole ce qu'un processus voit : processus (pid),
+      réseau (net), fichiers (mnt), nom de machine (uts), mémoire partagée (ipc),
+      utilisateurs (user).
+    see: docker-dca/08-namespaces-cgroups
+
+  - id: cgroup
+    term: cgroup
+    aliases: [cgroups]
+    definition: >-
+      Control group : mécanisme du noyau qui limite ce qu'un processus consomme
+      (CPU, mémoire, I/O, nombre de processus). Utilisé par --memory et --cpus.
+    see: docker-dca/08-namespaces-cgroups
+
+  - id: oom-killer
+    term: OOM killer
+    aliases: [OOMKilled]
+    definition: >-
+      Mécanisme du noyau qui tue un processus quand la mémoire manque. Un conteneur qui
+      dépasse sa limite --memory est tué et marqué OOMKilled.
+    see: docker-dca/08-namespaces-cgroups
+
+  - id: registre
+    term: registre
+    aliases: [registres]
+    definition: >-
+      Serveur qui stocke et distribue les images (Docker Hub, ou un registre privé
+      comme Distribution). On y pousse avec docker push, on en tire avec docker pull.
+    see: docker-dca/16-registre-prive
+
+  - id: tag
+    term: tag
+    aliases: [tags]
+    definition: >-
+      Étiquette lisible d'une image (1.0.0, latest). Elle est mobile : on peut la
+      déplacer sur une autre image. latest n'est que le tag par défaut.
+    see: docker-dca/19-versionnage-images
+
+  - id: digest
+    term: digest
+    definition: >-
+      Empreinte sha256 du contenu d'une image. Contrairement au tag, elle ne change
+      jamais : image@sha256:… désigne toujours exactement la même image.
+    see: docker-dca/18-registre-push-pull-cycle-de-vie
+
+  - id: dangling
+    term: dangling
+    definition: >-
+      Image orpheline, affichée <none>:<none> : son tag a été déplacé sur une version
+      plus récente. Elle prend de la place pour rien ; docker image prune la supprime.
+    see: docker-dca/18-registre-push-pull-cycle-de-vie
+
+  - id: cosign
+    term: Cosign
+    definition: >-
+      Outil de signature d'images du projet Sigstore. La clé privée signe le digest,
+      la clé publique vérifie ; la signature est stockée dans le registre.
+    see: docker-dca/20-signature-images
+
+  - id: cnm
+    term: CNM
+    definition: >-
+      Container Network Model : le modèle réseau de Docker. Une sandbox (le namespace
+      réseau du conteneur) se branche à un network par un endpoint (une paire veth).
+    see: docker-dca/22-reseau-cnm
+
+  - id: ipam
+    term: IPAM
+    definition: >-
+      IP Address Management : le composant qui attribue les sous-réseaux et les adresses
+      IP des conteneurs sur chaque réseau Docker.
+    see: docker-dca/22-reseau-cnm
+
+  - id: bridge
+    term: bridge
+    definition: >-
+      Driver réseau par défaut : un réseau virtuel privé sur un seul hôte. Un bridge créé
+      par toi apporte la résolution DNS par nom, absente du bridge par défaut (docker0).
+    see: docker-dca/23-drivers-reseau
+
+  - id: overlay
+    term: overlay
+    definition: >-
+      Driver réseau multi-hôtes (tunnel VXLAN) : des conteneurs sur des machines
+      différentes communiquent comme sur un même réseau. Utilisé par Docker Swarm.
+    see: docker-dca/23-drivers-reseau
+
+  - id: dns-embarque
+    term: 127.0.0.11
+    definition: >-
+      Adresse du serveur DNS embarqué dans chaque conteneur d'un réseau créé par
+      l'utilisateur : il résout les autres conteneurs par leur nom.
+    see: docker-dca/25-dns-docker

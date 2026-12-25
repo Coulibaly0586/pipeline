@@ -1,0 +1,8 @@
+title: "Signer ses images : Docker Content Trust et Cosign"
+number: 20
+duration_minutes: 45
+objectives:
+  - Comprendre ce que garantit une signature (intégrité et authenticité)
+  - Connaître Docker Content Trust pour l'examen, et pourquoi l'écosystème est passé à Cosign
+  - Signer une image par son digest avec Cosign et vérifier la signature
+  - Prouver qu'une image non signée ou remplacée est détectée

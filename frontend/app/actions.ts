@@ -7,6 +7,8 @@ import {
   createCliToken,
   forfeitQuizAttempt,
   importProgress,
+  searchCourses,
+  sendFeedback,
   setStepDone,
   startQuizAttempt,
   submitQuizAttempt,
@@ -37,4 +39,12 @@ export async function importProgressAction(
 
 export async function createCliTokenAction() {
   return createCliToken();
+}
+
+export async function searchAction(query: string) {
+  return query.trim().length >= 2 ? searchCourses(query.trim().slice(0, 100)) : [];
+}
+
+export async function sendFeedbackAction(courseId: string, chapterId: string, helpful: boolean, comment: string) {
+  return sendFeedback(courseId, chapterId, helpful, comment.trim().slice(0, 500) || null);
 }

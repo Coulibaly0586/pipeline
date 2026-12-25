@@ -1,6 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { MobileMenu } from "@/components/MobileMenu";
 import { ProgressSync } from "@/components/progress/ProgressSync";
+import { SearchDialog } from "@/components/SearchDialog";
+import { SiteFooter } from "@/components/SiteFooter";
+import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
 import { getMe, getProgress } from "@/lib/api";
 import type { ProgressStore } from "@/lib/progress";
 import "./globals.css";
@@ -8,6 +13,17 @@ import "./globals.css";
 // Les pages lisent l'API à chaque requête (pas de pré-rendu au build,
 // l'API n'existe pas pendant `docker build`).
 export const dynamic = "force-dynamic";
+
+// Polices auto-hébergées par Next.js : pas de requête vers Google côté élève
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#111214" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: { default: "Pipeline", template: "%s · Pipeline" },
@@ -30,8 +46,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   }
 
   return (
-    <html lang="fr">
+    // suppressHydrationWarning : data-theme est posé par le script avant React
+    <html lang="fr" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
+        <a href="#contenu" className="skip-link">
+          Aller au contenu
+        </a>
         <ProgressSync server={server} />
         <header className="site-header">
           <div className="header-inner">
@@ -44,9 +67,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <nav className="main-nav">
               <Link href="/#cours">Cours</Link>
               <Link href="/#methode">La méthode</Link>
+              <Link href="/a-propos">À propos</Link>
             </nav>
+            <SearchDialog />
+            <ThemeToggle />
             {me ? (
-              <Link href="/profil" className="user-chip">
+              <Link href="/profil" className="user-chip desktop-only">
                 {me.user.avatar_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={me.user.avatar_url} alt="" width={28} height={28} />
@@ -58,47 +84,22 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <span className="user-login">{me.user.login}</span>
               </Link>
             ) : (
-              <Link href="/connexion" className="header-login">
+              <Link href="/connexion" className="header-login desktop-only">
                 Se connecter
               </Link>
             )}
-            <Link href="/commencer" className="pill header-cta">
+            <Link href="/commencer" className="pill header-cta desktop-only">
               Commencer
             </Link>
+            <MobileMenu user={me ? { login: me.user.login } : null} />
           </div>
         </header>
 
-        <main>{children}</main>
+        <main id="contenu" tabIndex={-1}>
+          {children}
+        </main>
 
-        <footer className="site-footer">
-          <div className="footer-inner">
-            <div className="footer-brand">
-              <span className="logo">
-                <span className="logo-mark" aria-hidden>
-                  ▸
-                </span>
-                pipeline
-              </span>
-              <p className="muted">
-                Des cours DevOps en français, 10 % théorie, 90 % pratique, sur des projets réels.
-              </p>
-            </div>
-            <div>
-              <h4>Cours</h4>
-              <Link href="/cours/docker-dca">Docker - DCA</Link>
-              <Link href="/cours/linux-essentiels">Linux</Link>
-              <Link href="/cours/kubernetes-cka">Kubernetes - CKA</Link>
-              <Link href="/cours/terraform-iac">Terraform</Link>
-            </div>
-            <div>
-              <h4>Plateforme</h4>
-              <Link href="/#methode">La méthode</Link>
-              <Link href="/#niveaux">Les niveaux</Link>
-              <Link href={me ? "/profil" : "/connexion"}>{me ? "Mon profil" : "Se connecter"}</Link>
-            </div>
-          </div>
-          <p className="footer-bottom muted">© {new Date().getFullYear()} Pipeline</p>
-        </footer>
+        <SiteFooter loggedIn={me !== null} />
       </body>
     </html>
   );

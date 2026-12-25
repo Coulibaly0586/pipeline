@@ -1,0 +1,68 @@
+questions:
+  - id: ou-identifiants
+    type: single
+    points: 3
+    question: "Où sont stockés les identifiants après un docker login ?"
+    choices:
+      - "/etc/docker/daemon.json"
+      - "~/.docker/config.json"
+      - "Dans le registre"
+    answer: [1]
+    explanation: "Dans la configuration du CLIENT, pour l'utilisateur courant."
+
+  - id: chiffres
+    type: single
+    points: 3
+    question: "Ces identifiants sont-ils chiffrés par défaut ?"
+    choices:
+      - "Oui, en AES"
+      - "Non : encodés en base64, donc lisibles"
+      - "Oui, hachés en bcrypt"
+    answer: [1]
+    explanation: "base64 est un encodage, pas un chiffrement. Seul un credential helper les protège."
+
+  - id: password-stdin
+    type: single
+    points: 3
+    question: "Comment éviter que le mot de passe reste dans l'historique du shell ?"
+    choices:
+      - "docker login -p motdepasse"
+      - "echo … | docker login --password-stdin"
+      - "En tapant la commande deux fois"
+    answer: [1]
+    explanation: "-p laisse le mot de passe dans l'historique et dans la liste des processus."
+
+  - id: tls-obligatoire
+    type: single
+    points: 3
+    question: "Pourquoi l'authentification htpasswd exige-t-elle TLS en dehors de localhost ?"
+    choices:
+      - "Parce que htpasswd ne marche qu'en HTTPS"
+      - "Le mot de passe passe à chaque requête : en HTTP, il serait lisible sur le réseau"
+      - "Pour aller plus vite"
+    answer: [1]
+    explanation: "L'authentification basique ne fait qu'encoder le mot de passe dans un en-tête."
+
+  - id: bcrypt
+    type: single
+    points: 3
+    question: "Que fait l'option -B de htpasswd ?"
+    choices:
+      - "Elle sauvegarde le fichier"
+      - "Elle hache le mot de passe en bcrypt"
+      - "Elle bloque l'utilisateur"
+    answer: [1]
+    explanation: "bcrypt est le seul format accepté par Distribution."
+
+  - id: bonnes-pratiques
+    type: multiple
+    points: 5
+    question: "Lesquelles sont de bonnes pratiques pour les identifiants du registre ? (plusieurs réponses)"
+    choices:
+      - "Utiliser --password-stdin"
+      - "Utiliser un credential helper"
+      - "Changer régulièrement les mots de passe"
+      - "Passer le mot de passe en ARG dans le Dockerfile"
+      - "Copier ~/.docker/config.json dans l'image"
+    answer: [0, 1, 2]
+    explanation: "Tout ce qui entre dans une image (ARG, ENV, COPY) est lisible par quiconque la récupère."

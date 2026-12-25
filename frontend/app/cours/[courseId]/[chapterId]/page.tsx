@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Icon } from "@/components/Icon";
 import { Markdown } from "@/components/Markdown";
 import { ChapterToc } from "@/components/progress/ChapterToc";
 import { StepDone } from "@/components/progress/StepDone";
 import { Quiz } from "@/components/Quiz";
-import { getChapter, getMe } from "@/lib/api";
+import { FeedbackWidget } from "@/components/FeedbackWidget";
+import { getChapter, getGlossary, getMe } from "@/lib/api";
+import { chapterSourceUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ courseId: string; chapterId: string }> };
 
@@ -19,8 +22,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export default async function ChapterPage({ params }: Props) {
   const { courseId, chapterId } = await params;
-  const [chapter, me] = await Promise.all([getChapter(courseId, chapterId), getMe()]);
+  const [chapter, me, glossary] = await Promise.all([getChapter(courseId, chapterId), getMe(), getGlossary()]);
   if (!chapter) notFound();
+  // Partagé par tous les blocs Markdown : chaque terme n'est souligné qu'une fois par chapitre
+  const seen = new Set<string>();
 
   return (
     <div className="container chapter-layout">
@@ -36,9 +41,12 @@ export default async function ChapterPage({ params }: Props) {
           <span className="chapter-number big">{pad(chapter.number)}</span>
           <div>
             <h1>{chapter.title}</h1>
-            <p className="muted">
-              {chapter.duration_minutes} min · pratique {chapter.practice_points} pts · quiz{" "}
-              {chapter.quiz_points} pts
+            <p className="chapter-meta">
+              <span>
+                <Icon name="clock" size={15} /> {chapter.duration_minutes} min
+              </span>
+              {chapter.steps.length > 0 && <span>pratique {chapter.practice_points} pts</span>}
+              <span>quiz {chapter.quiz_points} pts</span>
             </p>
           </div>
         </header>
@@ -56,16 +64,25 @@ export default async function ChapterPage({ params }: Props) {
 
         <section id="essentiel" className="anchor">
           <h2 className="section-title">
-            🧠 L&apos;essentiel <span className="ratio">10 %</span>
+            <span className="section-icon">
+              <Icon name="book" />
+            </span>
+            L&apos;essentiel <span className="ratio">10 %</span>
           </h2>
           <div className="card prose">
-            <Markdown>{chapter.theory}</Markdown>
+            <Markdown glossary={glossary} seen={seen}>
+              {chapter.theory}
+            </Markdown>
           </div>
         </section>
 
+        {chapter.steps.length > 0 && (
         <section>
           <h2 className="section-title">
-            🔧 Pratique <span className="ratio">90 %</span>
+            <span className="section-icon">
+              <Icon name="terminal" />
+            </span>
+            Pratique <span className="ratio">90 %</span>
           </h2>
           <ol className="steps">
             {chapter.steps.map((step, index) => (
@@ -76,7 +93,9 @@ export default async function ChapterPage({ params }: Props) {
                   <span className="badge">{step.points} pts</span>
                 </div>
                 <div className="prose">
-                  <Markdown>{step.body}</Markdown>
+                  <Markdown glossary={glossary} seen={seen}>
+                    {step.body}
+                  </Markdown>
                 </div>
 
                 {step.hints.length > 0 && (
@@ -91,7 +110,9 @@ export default async function ChapterPage({ params }: Props) {
                 )}
 
                 <div className="checks">
-                  <strong>Ce qui sera vérifié</strong>
+                  <strong className="checks-title">
+                  <Icon name="checkCircle" size={16} /> Ce qui sera vérifié
+                </strong>
                   <ul>
                     {step.checks.map((check) => (
                       <li key={check}>{check}</li>
@@ -110,10 +131,16 @@ export default async function ChapterPage({ params }: Props) {
             ))}
           </ol>
         </section>
+        )}
 
         {chapter.quiz && (
           <section id="quiz" className="anchor">
-            <h2 className="section-title">✅ Quiz</h2>
+            <h2 className="section-title">
+              <span className="section-icon">
+                <Icon name="checkCircle" />
+              </span>
+              Quiz
+            </h2>
             <Quiz
               courseId={courseId}
               chapterId={chapter.id}
@@ -124,6 +151,18 @@ export default async function ChapterPage({ params }: Props) {
             />
           </section>
         )}
+
+        <FeedbackWidget courseId={courseId} chapterId={chapter.id} />
+
+        <aside className="chapter-contribute">
+          <Icon name="pencil" size={16} />
+          <span>
+            Une erreur, une explication à améliorer ?{" "}
+            <a href={chapterSourceUrl(courseId, chapter.id)} target="_blank" rel="noreferrer">
+              Proposer une correction sur GitHub
+            </a>
+          </span>
+        </aside>
 
         <nav className="chapter-nav" aria-label="Navigation entre chapitres">
           {chapter.previous ? (

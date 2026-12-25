@@ -34,10 +34,9 @@ def _find(course_id: str, chapter: str) -> tuple[Course, Chapter]:
     if course is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"Cours inconnu : {course_id}")
     # L'élève tape le numéro affiché sur le site (13) ou l'identifiant complet
-    found = next(
-        (c for c in course.chapters if c.id == chapter or str(c.number) == chapter.lstrip("0")),
-        None,
-    )
+    # (comparaison numérique : « 0 », « 00 » et « 13 » doivent tous fonctionner)
+    number = int(chapter) if chapter.isdigit() else None
+    found = next((c for c in course.chapters if c.id == chapter or c.number == number), None)
     if found is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"Chapitre inconnu ou pas encore disponible : {chapter}")
     return course, found

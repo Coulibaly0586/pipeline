@@ -1,0 +1,68 @@
+questions:
+  - id: composants
+    type: single
+    points: 3
+    question: "Quels sont les 3 composants du CNM ?"
+    choices:
+      - "Sandbox, Endpoint, Network"
+      - "Bridge, Host, None"
+      - "Client, Daemon, Registre"
+    answer: [0]
+    explanation: "Bridge, host et none sont des drivers, pas des composants du modèle."
+
+  - id: ipam
+    type: single
+    points: 3
+    question: "Quel composant attribue les adresses IP ?"
+    choices:
+      - "Le driver réseau"
+      - "Le driver IPAM"
+      - "Le conteneur lui-même"
+    answer: [1]
+    explanation: "IPAM = IP Address Management : sous-réseaux et adresses."
+
+  - id: deux-reseaux
+    type: single
+    points: 3
+    question: "Un conteneur peut-il être sur deux réseaux ?"
+    choices:
+      - "Non, jamais"
+      - "Oui : il a alors un endpoint par réseau"
+      - "Seulement en Swarm"
+    answer: [1]
+    explanation: "C'est le cas de Strapi : web pour Traefik, internal pour Postgres."
+
+  - id: bridge-defaut
+    type: single
+    points: 3
+    question: "Pourquoi éviter le réseau bridge par défaut ?"
+    choices:
+      - "Il est plus lent"
+      - "Il n'a pas de résolution DNS par nom entre conteneurs"
+      - "Il ne fonctionne pas sur Debian"
+    answer: [1]
+    explanation: "Sur un bridge créé par toi, les conteneurs se trouvent par leur nom."
+
+  - id: internal
+    type: single
+    points: 3
+    question: "Que change l'option --internal d'un réseau ?"
+    choices:
+      - "Le réseau n'a pas d'accès vers l'extérieur"
+      - "Le réseau est chiffré"
+      - "Le réseau n'est visible que par root"
+    answer: [0]
+    explanation: "Idéal pour la base de données : elle n'a aucune raison de sortir sur Internet."
+
+  - id: cnm-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "La sandbox d'un conteneur est son namespace réseau"
+      - "Un endpoint est une paire d'interfaces veth"
+      - "Deux conteneurs communiquent s'ils partagent un réseau"
+      - "Traefik peut joindre Postgres s'ils sont sur deux réseaux différents"
+      - "Les réseaux par défaut sont web et internal"
+    answer: [0, 1, 2]
+    explanation: "Sans réseau commun, pas de communication. Les réseaux par défaut sont bridge, host et none."

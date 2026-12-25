@@ -1,0 +1,70 @@
+questions:
+  - id: dct
+    type: single
+    points: 3
+    question: "Quelle variable active Docker Content Trust ?"
+    choices:
+      - "DOCKER_TRUST=on"
+      - "DOCKER_CONTENT_TRUST=1"
+      - "COSIGN_ENABLED=1"
+    answer: [1]
+    explanation: "Avec elle, docker pull refuse les images non signées."
+
+  - id: cle-prod
+    type: single
+    points: 3
+    question: "Quelle clé Cosign va sur les serveurs de production ?"
+    choices:
+      - "cosign.key"
+      - "cosign.pub"
+      - "Les deux"
+    answer: [1]
+    explanation: "La publique sert à vérifier. La privée, qui signe, reste chez toi ou dans la CI."
+
+  - id: digest-pas-tag
+    type: single
+    points: 3
+    question: "Pourquoi signer le digest plutôt que le tag ?"
+    choices:
+      - "Parce que c'est plus rapide"
+      - "Le tag peut être déplacé ; le digest identifie un contenu précis"
+      - "Parce que Cosign ne lit pas les tags"
+    answer: [1]
+    explanation: "C'est ce qui a permis de détecter l'attaque de l'étape 4."
+
+  - id: ou-signature
+    type: single
+    points: 3
+    question: "Où Cosign stocke-t-il la signature ?"
+    choices:
+      - "Dans ~/cosign"
+      - "Dans le registre, à côté de l'image"
+      - "Dans l'image elle-même"
+    answer: [1]
+    explanation: "Sous un tag dérivé du digest (sha256-…) dans le même dépôt."
+
+  - id: dct-fin-de-vie
+    type: single
+    points: 3
+    question: "Pourquoi utiliser Cosign plutôt que Docker Content Trust aujourd'hui ?"
+    choices:
+      - "DCT (Notary v1) est en fin de vie et demande un serveur Notary en plus du registre"
+      - "DCT est payant"
+      - "DCT ne fonctionne pas sous Linux"
+    answer: [0]
+    explanation: "Cosign stocke la signature directement dans le registre, sans serveur supplémentaire."
+
+  - id: signature-garantit
+    type: multiple
+    points: 5
+    question: "Que garantit une signature vérifiée ? (plusieurs réponses)"
+    choices:
+      - "Le contenu de l'image n'a pas été modifié"
+      - "L'image vient bien du détenteur de la clé privée"
+      - "Une image remplacée derrière le même tag est détectée"
+      - "L'image ne contient aucune faille de sécurité"
+      - "L'image est la plus récente"
+    answer: [0, 1, 2]
+    explanation: >-
+      Une signature prouve l'origine et l'intégrité, pas la qualité du contenu :
+      pour les failles, c'est le rôle d'un scanner comme Trivy.

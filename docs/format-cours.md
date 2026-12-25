@@ -18,7 +18,7 @@ courses/
             └── quiz.yaml           ← ✅ quiz noté (optionnel)
 ```
 
-Les étapes sont triées par nom de fichier : préfixe `01-`, `02-`…
+Les étapes sont triées par nom de fichier : préfixe `01-`, `02-`… Un chapitre de théorie pure peut n'avoir aucune étape, à condition d'avoir un quiz.
 
 ## `course.yaml`
 
@@ -109,3 +109,40 @@ python -m app.content.validate
 ```
 
 La CI lance la même commande : un cours invalide ne peut pas être fusionné.
+
+## Onglets dans les blocs de code
+
+Des blocs consécutifs avec `tab="…"` sont regroupés en un seul bloc à onglets (une variante par système, par outil…) :
+
+````markdown
+```bash tab="Ubuntu"
+sudo apt install docker-ce
+```
+
+```bash tab="macOS"
+brew install --cask docker
+```
+````
+
+## Encadrés
+
+Une citation qui commence par `⚠️` devient une alerte, toute autre citation une note :
+
+```markdown
+> ⚠️ **Piège d'examen** : le cache accélère le build mais ne réduit pas la taille.
+```
+
+## Glossaire
+
+`courses/glossaire.yaml` définit les termes. Dans les chapitres, la **première** apparition de chaque terme (ou d'un de ses `aliases`) est soulignée automatiquement, avec la définition en infobulle. Rien à écrire dans les chapitres.
+
+```yaml
+entries:
+  - id: layer
+    term: layer
+    aliases: [layers]
+    definition: "Couche de fichiers d'une image…"   # 280 caractères max
+    see: docker-dca/11-layers-copy-on-write          # chapitre qui détaille la notion
+```
+
+La validation refuse un terme en double ou un renvoi `see` vers un chapitre inexistant.

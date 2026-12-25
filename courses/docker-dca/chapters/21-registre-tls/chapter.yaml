@@ -1,0 +1,8 @@
+title: "Sécuriser le registre avec TLS"
+number: 21
+duration_minutes: 45
+objectives:
+  - Comprendre pourquoi l'authentification seule ne suffit pas sans chiffrement
+  - Créer une autorité de certification et le certificat du registre
+  - Servir le registre en HTTPS, avec authentification
+  - Faire confiance au registre côté client avec /etc/docker/certs.d

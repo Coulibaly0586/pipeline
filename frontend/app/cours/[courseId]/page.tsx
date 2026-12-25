@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDuration } from "@/components/CourseCard";
 import { CourseIcon } from "@/components/CourseIcon";
+import { Icon } from "@/components/Icon";
 import { ChapterBadge, CourseProgress } from "@/components/progress/CourseProgress";
 import { getCourse } from "@/lib/api";
 import { isChapter } from "@/lib/types";
@@ -115,16 +116,23 @@ export default async function CoursePage({ params }: Props) {
           {course.modules.map((module) => {
             const ready = module.entries.filter(isChapter).length;
             return (
-              <section key={module.number} id={`module-${module.number}`} className="card module">
-                <header className="module-head">
+              // Modules entièrement à venir : repliés pour laisser voir ce qui est disponible
+              <details
+                key={module.number}
+                id={`module-${module.number}`}
+                className={`card module ${ready ? "" : "is-soon"}`}
+                open={ready > 0}
+              >
+                <summary className="module-head">
                   <span className="module-label">Module {module.number}</span>
                   <h2>{module.title}</h2>
                   <p className="muted">{module.description}</p>
                   <span className="course-meta">
                     {module.entries.length} chapitres
-                    {ready > 0 && ` · ${ready} disponible${ready > 1 ? "s" : ""}`}
+                    {ready > 0 ? ` · ${ready} disponible${ready > 1 ? "s" : ""}` : " · bientôt"}
                   </span>
-                </header>
+                  <Icon name="chevron" size={18} className="module-chevron" />
+                </summary>
                 <ol className="lesson-list">
                   {module.entries.map((entry) =>
                     isChapter(entry) ? (
@@ -139,18 +147,16 @@ export default async function CoursePage({ params }: Props) {
                             quizPoints={entry.quiz_points > 0 ? entry.quiz_points : null}
                           />
                           <span className="lesson-meta">
-                            {entry.duration_minutes} min · {entry.max_score} pts
+                            <Icon name="clock" size={14} /> {entry.duration_minutes} min · {entry.max_score} pts
                           </span>
-                          <span className="lesson-go" aria-hidden>
-                            →
-                          </span>
+                          <Icon name="arrowRight" size={16} className="lesson-go" />
                         </Link>
                       </li>
                     ) : (
                       <li key={entry.title}>
                         <div className="lesson is-soon">
-                          <span className="lesson-num" aria-hidden>
-                            🔒
+                          <span className="lesson-num">
+                            <Icon name="lock" size={14} />
                           </span>
                           <span className="lesson-title">{entry.title}</span>
                           <span className="lesson-meta">Bientôt</span>
@@ -159,7 +165,7 @@ export default async function CoursePage({ params }: Props) {
                     ),
                   )}
                 </ol>
-              </section>
+              </details>
             );
           })}
         </div>

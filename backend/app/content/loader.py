@@ -25,6 +25,7 @@ from app.content.models import (
     ChapterMeta,
     Course,
     CourseMeta,
+    Glossary,
     Module,
     Quiz,
     SoonChapter,
@@ -76,11 +77,12 @@ def load_chapter(directory: Path) -> Chapter:
         raise ContentError(theory_path, "fichier introuvable")
 
     step_paths = sorted((directory / "steps").glob("*.md"))
-    if not step_paths:
-        raise ContentError(directory / "steps", "aucune étape : il faut au moins un fichier .md")
-
     quiz_path = directory / "quiz.yaml"
     quiz = _validate(Quiz, _read_yaml(quiz_path), quiz_path) if quiz_path.exists() else Quiz()
+    # Un chapitre de théorie pure (ex. « Anatomie de Docker ») peut se passer
+    # d'étapes, mais il doit toujours y avoir quelque chose à faire : un quiz.
+    if not step_paths and not quiz.questions:
+        raise ContentError(directory, "un chapitre sans étape (steps/*.md) doit avoir un quiz")
 
     return Chapter(
         id=directory.name,
@@ -130,3 +132,24 @@ def load_catalog(courses_dir: Path) -> dict[str, Course]:
 def get_catalog() -> dict[str, Course]:
     """Catalogue chargé une seule fois au démarrage de l'API."""
     return load_catalog(get_settings().courses_dir)
+
+
+def load_glossary(courses_dir: Path, catalog: dict[str, Course]) -> Glossary:
+    """courses/glossaire.yaml : optionnel. Chaque renvoi « see » doit viser un chapitre existant."""
+    path = courses_dir / "glossaire.yaml"
+    if not path.exists():
+        return Glossary(entries=[])
+    glossary = _validate(Glossary, _read_yaml(path), path)
+    for entry in glossary.entries:
+        if entry.see is None:
+            continue
+        course_id, _, chapter_id = entry.see.partition("/")
+        course = catalog.get(course_id)
+        if course is None or course.chapter(chapter_id) is None:
+            raise ContentError(path, f"{entry.id} : renvoi vers un chapitre inconnu ({entry.see})")
+    return glossary
+
+
+@lru_cache
+def get_glossary() -> Glossary:
+    return load_glossary(get_settings().courses_dir, get_catalog())
