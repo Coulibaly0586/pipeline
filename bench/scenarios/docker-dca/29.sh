@@ -9,6 +9,14 @@ cp "$BENCH_FILES/gen-certs.sh" scripts/gen-certs.sh
 chmod +x scripts/gen-certs.sh
 ./scripts/gen-certs.sh >/dev/null 2>&1
 
+# Machine jetable : si un service occupe déjà 80, 443 ou 8080, on le montre puis on libère le port
+for port in 80 443 8080; do
+  if sudo ss -ltnpH "sport = :$port" | grep -q .; then
+    echo "port $port occupé : $(sudo ss -ltnpH "sport = :$port")" >&2
+    sudo fuser -k "$port/tcp" || true
+    sleep 1
+  fi
+done
 docker run -d --name traefik --network nourri_web \
   -p 80:80 -p 443:443 -p 8080:8080 \
   -v /var/run/docker.sock:/var/run/docker.sock:ro \
