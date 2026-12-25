@@ -4,6 +4,18 @@
 // donc pas de CORS ni d'URL d'API publique à exposer. Le jeton de session
 // est lu dans le cookie httpOnly côté serveur.
 import {
+  deleteAdminUser,
+  getContentFile,
+  proposeContent,
+  resetAdminUserProgress,
+  revokeAdminCertificate,
+  scaffoldChapter,
+  setAdminNewsHidden,
+  triggerAdminNewsFetch,
+  updateAdminUser,
+  validateContent,
+  type ContentChanges,
+  type Role,
   answerRevision,
   createCliToken,
   forfeitExamAttempt,
@@ -81,4 +93,52 @@ export async function answerRevisionAction(courseId: string, chapterId: string, 
 
 export async function issueCertificateAction(courseId: string) {
   return issueCertificate(courseId);
+}
+
+// ------------------------------------------------------------- Backoffice
+// L'API vérifie le rôle à chaque appel : ces actions ne donnent aucun droit par elles-mêmes.
+
+export async function updateUserAction(id: number, body: { role?: Role; suspended?: boolean }) {
+  return updateAdminUser(id, body);
+}
+
+export async function resetUserProgressAction(id: number) {
+  return resetAdminUserProgress(id);
+}
+
+export async function deleteUserAction(id: number) {
+  return deleteAdminUser(id);
+}
+
+export async function revokeCertificateAction(id: string) {
+  return revokeAdminCertificate(id);
+}
+
+export async function setNewsHiddenAction(id: number, hidden: boolean) {
+  return setAdminNewsHidden(id, hidden);
+}
+
+export async function fetchNewsAction() {
+  return triggerAdminNewsFetch();
+}
+
+export async function readContentFileAction(path: string) {
+  return getContentFile(path);
+}
+
+export async function validateContentAction(changes: ContentChanges) {
+  return validateContent(changes);
+}
+
+export async function scaffoldChapterAction(body: {
+  course_id: string;
+  module_index: number;
+  chapter_id: string;
+  title: string;
+}) {
+  return scaffoldChapter(body);
+}
+
+export async function proposeContentAction(body: { title: string; description: string; changes: ContentChanges }) {
+  return proposeContent(body);
 }

@@ -120,6 +120,8 @@ def test_validation_avec_le_vrai_chargeur():
     ok = validate_changes({"glossaire.yaml": open(get_settings().courses_dir / "glossaire.yaml", encoding="utf-8").read()})
     assert ok["ok"] and "tout est valide" in ok["summary"]
 
+    assert not validate_changes({"README.md": "# racine"})["ok"]  # seul le glossaire est à la racine
+
     broken = validate_changes({"docker-dca/chapters/13-multi-stage-build/chapter.yaml": "title: Sans numéro\n"})
     assert not broken["ok"] and "13-multi-stage-build/chapter.yaml" in broken["errors"][0]
     assert "\\" not in broken["errors"][0] and str(get_settings().courses_dir) not in broken["errors"][0]

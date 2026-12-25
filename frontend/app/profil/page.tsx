@@ -174,10 +174,10 @@ export default async function ProfilePage() {
               : `${revision.length} question${revision.length > 1 ? "s" : ""} ratée${revision.length > 1 ? "s" : ""} à revoir`}
           </span>
         </Link>
-        {me.is_admin && (
-          <Link href="/admin/avis" className="card shortcut">
-            <strong>Avis des élèves</strong>
-            <span className="muted">Administration</span>
+        {(me.is_admin || me.role === "editeur") && (
+          <Link href={me.is_admin ? "/admin" : "/admin/contenu"} className="card shortcut">
+            <strong>Backoffice</strong>
+            <span className="muted">{me.is_admin ? "Administration complète" : "Contenu des cours"}</span>
           </Link>
         )}
         {courses.map((course) => (

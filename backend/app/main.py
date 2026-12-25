@@ -1,3 +1,4 @@
+import threading
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -6,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.content.loader import get_catalog
+from app.content_editor import content_snapshot
 from app.observability import ObservabilityMiddleware, metrics_response, setup_logging
 from app.search import get_index
 from app.routers import admin, admin_content, auth, certificates, cli, courses, discover, exams, health, news, progress, quiz
@@ -21,6 +23,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     # Le schéma de la base est géré par Alembic (service « migrate »), pas ici.
     get_catalog()
     get_index()  # index de recherche construit au démarrage, pas à la 1re requête
+    # Copie locale des cours pour l'éditeur du backoffice, préparée sans retarder le démarrage
+    threading.Thread(target=content_snapshot, name="copie-des-cours", daemon=True).start()
     yield
 
 

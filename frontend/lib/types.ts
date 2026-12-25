@@ -97,7 +97,8 @@ export type QuizResult = {
 
 export type User = { id: number; login: string; name: string | null; avatar_url: string | null };
 
-export type Me = { user: User; quiz_attempts_per_day: number; is_admin?: boolean };
+export type Role = "eleve" | "editeur" | "admin";
+export type Me = { user: User; quiz_attempts_per_day: number; is_admin?: boolean; role?: Role };
 
 export type AuthResult = { token: string; user: User };
 
@@ -268,3 +269,103 @@ export type Certificate = {
   quiz_percent: number;
   issued_at: string;
 };
+
+// ------------------------------------------------------------- Backoffice
+
+export type AdminOverview = {
+  users: number;
+  active_7d: number;
+  editors: number;
+  admins: number;
+  suspended: number;
+  steps_done: number;
+  steps_verified: number;
+  quiz_attempts: number;
+  certificates: number;
+  feedback: number;
+  news_items: number;
+  proposals: number;
+  courses: number;
+  chapters: number;
+};
+
+export type AdminUserRow = {
+  id: number;
+  login: string;
+  name: string | null;
+  avatar_url: string | null;
+  role: Role;
+  role_locked: boolean;
+  suspended: boolean;
+  dev_account: boolean;
+  created_at: string;
+  steps: number;
+  verified: number;
+  quiz_attempts: number;
+  certificates: number;
+  last_activity: string | null;
+};
+
+export type Paged<T> = { items: T[]; total: number; page: number; pages: number };
+
+export type AdminCertificate = {
+  id: string;
+  course_id: string;
+  course_title: string;
+  holder_login: string;
+  quiz_percent: number;
+  issued_at: string;
+};
+
+export type AdminNewsSource = {
+  id: string;
+  name: string;
+  url: string;
+  lang: string;
+  filtered: boolean;
+  items: number;
+  hidden: number;
+  last_run: string | null;
+  last_status: string | null;
+};
+
+export type AdminNewsItem = { id: number; title: string; url: string; source: string; published_at: string; hidden: boolean };
+
+export type AuditRow = {
+  id: number;
+  actor_login: string;
+  action: string;
+  target: string;
+  details: Record<string, unknown>;
+  at: string;
+};
+
+export type ContentStatus = { github_configured: boolean; repo: string; base: string };
+
+export type ContentTree = {
+  courses: {
+    id: string;
+    title: string;
+    status: string;
+    modules: { index: number; number: number; title: string; chapters: { id: string; number: number; title: string }[] }[];
+  }[];
+  files: { path: string; size: number }[];
+};
+
+export type ContentChanges = Record<string, string | null>;
+export type ContentValidation = { ok: boolean; errors: string[]; summary?: string | null };
+
+export type ContentProposal = {
+  id: string;
+  title: string;
+  author_login: string;
+  files: string[];
+  pr_number: number;
+  pr_url: string;
+  state: "open" | "merged" | "closed" | "unknown";
+  created_at: string;
+};
+
+export type ApiResult<T> =
+  | { ok: true; data: T }
+  | { ok: false; status: number; detail?: unknown };

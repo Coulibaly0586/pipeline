@@ -11,7 +11,9 @@ Le backoffice ne modifie JAMAIS les fichiers du serveur :
 import re
 import shutil
 import tempfile
+import threading
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path, PurePosixPath
 from typing import Annotated
 
@@ -20,9 +22,10 @@ from fastapi import Depends
 from pydantic import ValidationError
 
 from app.config import get_settings
-from app.content.loader import ContentError, load_catalog, load_glossary
+from app.content.loader import ContentError, get_catalog, load_course, load_glossary
 
 EDITABLE_SUFFIXES = {".md", ".yaml", ".yml"}
+GLOSSARY = "glossaire.yaml"
 MAX_FILE_BYTES = 200_000
 _SAFE_PART = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
@@ -48,7 +51,7 @@ def courses_dir() -> Path:
 
 
 def list_files() -> list[dict]:
-    root = courses_dir()
+    root = content_snapshot()
     files = []
     for file in sorted(root.rglob("*")):
         if file.is_file() and file.suffix in EDITABLE_SUFFIXES:
@@ -58,16 +61,43 @@ def list_files() -> list[dict]:
 
 
 def read_file(path: str) -> str | None:
-    file = courses_dir() / check_path(path)
+    file = content_snapshot() / check_path(path)
     return file.read_text(encoding="utf-8") if file.is_file() else None
 
 
+_snapshot_lock = threading.Lock()
+
+
+@lru_cache
+def _make_snapshot() -> Path:
+    target = Path(tempfile.mkdtemp(prefix="pipeline-cours-")) / "courses"
+    shutil.copytree(courses_dir(), target)
+    return target
+
+
+def content_snapshot() -> Path:
+    """Copie de référence des cours sur le disque local, faite une seule fois par processus.
+
+    Le contenu ne change qu'au déploiement (nouveau conteneur) ; en développement,
+    l'API redémarre quand courses/ change. Copier depuis un dossier monté (Docker
+    Desktop) est lent ; copier cette copie locale est quasi instantané.
+    """
+    with _snapshot_lock:  # une seule copie, même si plusieurs requêtes arrivent ensemble
+        return _make_snapshot()
+
+
 def validate_changes(changes: dict[str, str | None]) -> dict:
-    """Applique les changements sur une copie et charge tout le contenu, comme la CI."""
+    """Applique les changements sur une copie et charge le contenu, avec les règles de la CI.
+
+    Seuls les cours touchés sont rechargés depuis la copie ; les autres viennent du
+    catalogue déjà validé au démarrage. Le glossaire est validé contre l'ensemble.
+    """
     errors: list[str] = []
     for path, content in changes.items():
         try:
-            check_path(path)
+            pure = check_path(path)
+            if len(pure.parts) == 1 and pure.name != GLOSSARY:
+                errors.append(f"À la racine des cours, seul {GLOSSARY} est modifiable : {path}")
         except PathError as exc:
             errors.append(str(exc))
         if content is not None and len(content.encode()) > MAX_FILE_BYTES:
@@ -75,9 +105,16 @@ def validate_changes(changes: dict[str, str | None]) -> dict:
     if errors:
         return {"ok": False, "errors": errors}
 
+    snapshot = content_snapshot()
+    touched = {PurePosixPath(path).parts[0] for path in changes if len(PurePosixPath(path).parts) > 1}
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "courses"
-        shutil.copytree(courses_dir(), copy)
+        copy.mkdir()
+        for course_id in touched:
+            if (snapshot / course_id).is_dir():
+                shutil.copytree(snapshot / course_id, copy / course_id)
+        if (snapshot / GLOSSARY).is_file():
+            shutil.copy2(snapshot / GLOSSARY, copy / GLOSSARY)
         for path, content in changes.items():
             target = copy / path
             if content is None:
@@ -86,11 +123,18 @@ def validate_changes(changes: dict[str, str | None]) -> dict:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(content, encoding="utf-8", newline="\n")
         try:
-            catalog = load_catalog(copy)
+            catalog = dict(get_catalog())
+            for course_id in sorted(touched):
+                if (copy / course_id / "course.yaml").is_file():
+                    catalog[course_id] = load_course(copy / course_id)
+                else:
+                    catalog.pop(course_id, None)  # course.yaml supprimé : le cours disparaît
             glossary = load_glossary(copy, catalog)
         except ContentError as exc:
             message = str(exc).replace(str(copy) + "/", "").replace(str(copy) + "\\", "").replace(str(copy), "")
-            return {"ok": False, "errors": [message.replace("\\", "/")]}
+            # Sans les liens vers la documentation de pydantic : seulement ce qui est utile à l'éditeur
+            lines = [line for line in message.replace("\\", "/").splitlines() if "errors.pydantic.dev" not in line]
+            return {"ok": False, "errors": [" ".join(part.strip() for part in lines if part.strip())]}
         except ValidationError as exc:  # pragma: no cover - le chargeur emballe déjà ces erreurs
             return {"ok": False, "errors": [str(exc)]}
     chapters = sum(len(c.chapters) for c in catalog.values())
@@ -110,8 +154,6 @@ def scaffold_chapter(course_id: str, module_index: int, chapter_id: str, title: 
         raise PathError(f"Cours inconnu : {course_id}")
     if (courses_dir() / course_id / "chapters" / chapter_id).exists():
         raise PathError(f"Le chapitre {chapter_id} existe déjà")
-
-    from app.content.loader import get_catalog  # import local : catalogue déjà chargé
 
     course = get_catalog().get(course_id)
     if course is None or not 0 <= module_index < len(course.modules):
