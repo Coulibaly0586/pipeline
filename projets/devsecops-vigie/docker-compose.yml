@@ -1,0 +1,10 @@
+# Compose volontairement mal configuré : chapitre 6
+services:
+  vigie:
+    build: .
+    image: vigie:latest
+    privileged: true
+    ports:
+      - "8000:8000"
+    environment:
+      ADMIN_PASSWORD: "admin123"
