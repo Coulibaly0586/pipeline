@@ -1,0 +1,134 @@
+# ===============================================================
+#  Pipeline - production (un serveur Linux, voir docs/deploiement.md)
+#  Sur le serveur, dans /opt/pipeline : ce fichier + .env
+#    docker compose -f docker-compose.prod.yml pull
+#    docker compose -f docker-compose.prod.yml up -d
+#
+#  Internet ──► traefik (80/443) ──► frontend ──► backend ──► db
+#               réseau proxy          réseau app    réseau data (interne)
+# ===============================================================
+name: pipeline
+
+# Rotation des logs (cours Docker, chapitre 06) : un disque plein = un site en panne
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-backend-image: &backend-image ghcr.io/${GHCR_OWNER:?définis GHCR_OWNER}/pipeline-backend:${TAG:-latest}
+
+services:
+  traefik:
+    image: traefik:v3.8
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false # seuls les services avec un label sont publiés
+      - --providers.docker.network=pipeline_proxy
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.le.acme.email=${ACME_EMAIL:?définis ACME_EMAIL}
+      - --certificatesresolvers.le.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.le.acme.httpchallenge.entrypoint=web
+      - --log.level=WARN
+      - --accesslog=true
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Lecture seule : Traefik lit les labels des conteneurs, il ne les pilote pas
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - letsencrypt:/letsencrypt
+    networks: [proxy]
+    restart: unless-stopped
+    logging: *logging
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?définis POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définis POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?définis POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    networks: [data]
+    restart: unless-stopped
+    logging: *logging
+
+  migrate:
+    image: *backend-image
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [data]
+    restart: "no"
+    logging: *logging
+
+  backend:
+    image: *backend-image
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:?définis GITHUB_CLIENT_ID}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:?définis GITHUB_CLIENT_SECRET}
+      AUTH_DEV_LOGIN: "false" # jamais de connexion sans GitHub en production
+      CORS_ORIGINS: '["https://${DOMAIN}"]'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [app, data]
+    restart: unless-stopped
+    logging: *logging
+    deploy:
+      resources:
+        limits: { memory: 512m }
+
+  frontend:
+    image: ghcr.io/${GHCR_OWNER}/pipeline-frontend:${TAG:-latest}
+    environment:
+      API_URL: http://backend:8000
+      PUBLIC_URL: https://${DOMAIN:?définis DOMAIN}
+      COOKIE_SECURE: "true"
+    depends_on:
+      backend:
+        condition: service_healthy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.pipeline.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.pipeline.entrypoints=websecure
+      - traefik.http.routers.pipeline.tls.certresolver=le
+      - traefik.http.routers.pipeline.middlewares=security-headers
+      - traefik.http.services.pipeline.loadbalancer.server.port=3000
+      # En-têtes de sécurité HTTP
+      - traefik.http.middlewares.security-headers.headers.stsSeconds=31536000
+      - traefik.http.middlewares.security-headers.headers.stsIncludeSubdomains=true
+      - traefik.http.middlewares.security-headers.headers.contentTypeNosniff=true
+      - traefik.http.middlewares.security-headers.headers.frameDeny=true
+      - traefik.http.middlewares.security-headers.headers.referrerPolicy=strict-origin-when-cross-origin
+    networks: [proxy, app]
+    restart: unless-stopped
+    logging: *logging
+    deploy:
+      resources:
+        limits: { memory: 512m }
+
+networks:
+  proxy:
+    name: pipeline_proxy
+  app:
+    internal: true
+  data:
+    internal: true # la base n'a aucun accès à Internet
+
+volumes:
+  pgdata:
+  letsencrypt:

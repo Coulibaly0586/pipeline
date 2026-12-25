@@ -1,5 +1,7 @@
 # ▸ pipeline
 
+[![CI/CD](https://github.com/Coulibaly0586/pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/Coulibaly0586/pipeline/actions/workflows/ci.yml)
+
 **Apprends le DevOps en pratiquant.** Des cours écrits, 10 % de théorie, 90 % de pratique sur un projet fil rouge réel, des vérifications automatiques et un score à la fin.
 
 > La plateforme est construite avec les technologies qu'elle enseigne : Docker, CI/CD, IaC, Kubernetes, observabilité, sécurité.
@@ -43,6 +45,10 @@ uvicorn app.main:app --reload
 - **Progression** : étapes faites, meilleur score de quiz, 3 tentatives de quiz par chapitre sur 24 h. Sans compte, la progression reste dans le navigateur, puis elle est importée à la connexion.
 - **CLI `pipeline`** ([cli/pipeline.py](cli/pipeline.py)) : l'élève l'installe sur sa VM depuis sa page profil, puis `pipeline check docker-dca 13` exécute les vérifications. Le serveur juge les résultats (les valeurs attendues ne quittent jamais la plateforme) et enregistre les étapes validées.
 
+## Production
+
+Un serveur Linux, Traefik (HTTPS Let's Encrypt) et Docker Compose, déployé par GitHub Actions à chaque push sur `main` : tests → build → scan Trivy → images sur ghcr.io → déploiement SSH. Guide pas à pas : [docs/deploiement.md](docs/deploiement.md).
+
 ## Structure
 
 ```
@@ -51,6 +57,7 @@ pipeline/
 ├── cli/          CLI `pipeline check` (Python, sans dépendance)
 ├── backend/      API FastAPI : chargement des cours, quiz, scores
 ├── frontend/     site Next.js
+├── deploy/       production : Compose + Traefik, préparation du serveur
 ├── docs/         documentation du projet
 ├── .github/      CI GitHub Actions
 └── docker-compose.yml
@@ -62,7 +69,8 @@ pipeline/
 |---|---|---|
 | 0 | Monorepo, Compose, format des cours, chapitre 13 converti | ✅ |
 | 1 | Module Images complet, comptes GitHub, progression et scores | ✅ |
-| 1 bis | Autres modules Docker, migrations Alembic, **mise en ligne** | ⏳ |
+| 1 bis | Migrations Alembic, CI/CD et fichiers de production | ✅ |
+| 1 ter | Serveur et domaine : **mise en ligne**, autres modules Docker | ⏳ |
 | 2 | CLI `pipeline check` : validation des étapes sur la machine de l'élève | ✅ |
 | 3 | Infra : Terraform, Ansible, K3s, Helm, ArgoCD, Prometheus/Grafana/Loki | |
 | 4 | Terminal dans le navigateur avec environnements isolés et éphémères | |
