@@ -83,11 +83,14 @@ services:
       AUTH_DEV_LOGIN: "false" # jamais de connexion sans GitHub en production
       CORS_ORIGINS: '["https://${DOMAIN}"]'
       LOG_FORMAT: json # une ligne JSON par requête, avec son X-Request-ID
-      ADMIN_LOGINS: ${ADMIN_LOGINS:-} # logins GitHub qui lisent les avis (/admin/avis)
+      ADMIN_LOGINS: ${ADMIN_LOGINS:-} # logins GitHub toujours admin du backoffice
+      GITHUB_CONTENT_TOKEN: ${GITHUB_CONTENT_TOKEN:-} # propositions de contenu en pull requests
+      GITHUB_CONTENT_REPO: ${GITHUB_CONTENT_REPO:-Coulibaly0586/pipeline}
     depends_on:
       migrate:
         condition: service_completed_successfully
-    networks: [app, data]
+    # egress : appels sortants vers GitHub (connexion OAuth, propositions de contenu), aucun port publié
+    networks: [app, data, egress]
     restart: unless-stopped
     logging: *logging
     deploy:
@@ -200,7 +203,7 @@ networks:
     internal: true
   data:
     internal: true # la base n'a aucun accès à Internet
-  egress: {} # sortie vers Internet du collecteur d'actualités (aucun port publié)
+  egress: {} # sortie vers Internet (API : GitHub ; collecteur d'actualités), aucun port publié
 
 volumes:
   pgdata:

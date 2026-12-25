@@ -17,7 +17,8 @@ test("l'administrateur lit les avis, chapitres les moins utiles en tête", async
   await expect(page.getByText("Merci pour ton avis")).toBeVisible();
 
   await loginDev(page, "/profil", "e2e-admin");
-  await page.getByRole("link", { name: /Avis des élèves/ }).click();
+  await page.getByRole("link", { name: /Backoffice/ }).click();
+  await page.getByRole("navigation", { name: "Backoffice" }).getByRole("link", { name: "Avis des élèves" }).click();
   await expect(page.locator("h1")).toHaveText("Avis des élèves");
   await expect(page.getByText("Il manque un schéma du stockage réseau").first()).toBeVisible();
 });

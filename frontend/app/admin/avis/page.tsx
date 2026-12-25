@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAdminFeedback, getMe } from "@/lib/api";
 
-export const metadata: Metadata = { title: "Avis des élèves", robots: { index: false } };
+export const metadata: Metadata = { title: "Avis des élèves" };
 
 /** Les avis « Ce chapitre t'a aidé ? », les chapitres les moins utiles en premier. */
 export default async function FeedbackAdminPage() {
@@ -15,10 +15,7 @@ export default async function FeedbackAdminPage() {
   const helpful = summary.reduce((n, s) => n + s.helpful, 0);
 
   return (
-    <div className="container narrow admin-page">
-      <nav className="breadcrumb">
-        <Link href="/profil">Mon profil</Link> / Administration
-      </nav>
+    <div className="admin-page">
       <h1>Avis des élèves</h1>
       <p className="lead">
         {total === 0

@@ -62,7 +62,8 @@ def optional_user(
             AuthSession.expires_at > utcnow(),
         )
     )
-    return auth.user if auth else None
+    # Un compte suspendu est traité comme déconnecté
+    return auth.user if auth and not auth.user.suspended else None
 
 
 def current_user(user: Annotated[User | None, Depends(optional_user)]) -> User:

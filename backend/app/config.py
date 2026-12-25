@@ -30,6 +30,13 @@ class Settings(BaseSettings):
     # Logins GitHub autorisés à lire les avis des élèves, séparés par des virgules
     admin_logins: str = ""
 
+    # Backoffice : les modifications de contenu deviennent des pull requests.
+    # Jeton GitHub « fine-grained » limité au dépôt : Contents et Pull requests en écriture.
+    github_content_token: str = ""
+    github_content_repo: str = "Coulibaly0586/pipeline"
+    github_content_base: str = "main"
+    github_content_prefix: str = "courses"  # dossier des cours dans le dépôt
+
     def is_admin(self, login: str) -> bool:
         return login.lower() in {name.strip().lower() for name in self.admin_logins.split(",") if name.strip()}
 

@@ -243,7 +243,8 @@ class UserPublic(BaseModel):
 class Me(BaseModel):
     user: UserPublic
     quiz_attempts_per_day: int
-    is_admin: bool = False  # peut lire les avis des élèves (ADMIN_LOGINS)
+    is_admin: bool = False  # accès à tout le backoffice
+    role: str = "eleve"  # eleve, editeur ou admin
 
 
 class AuthResult(BaseModel):

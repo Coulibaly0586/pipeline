@@ -6,6 +6,20 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 import type {
   Activity,
+  ApiResult,
+  AdminCertificate,
+  AdminNewsItem,
+  AdminNewsSource,
+  AdminOverview,
+  AdminUserRow,
+  AuditRow,
+  ContentChanges,
+  ContentProposal,
+  ContentStatus,
+  ContentTree,
+  ContentValidation,
+  Paged,
+  Role,
   AuthResult,
   Certificate,
   Chapter,
@@ -58,12 +72,9 @@ async function get<T>(path: string, { auth = false } = {}): Promise<T | null> {
   return response.json() as Promise<T>;
 }
 
-export type ApiResult<T> =
-  | { ok: true; data: T }
-  | { ok: false; status: number; detail?: unknown };
 
 export async function apiRequest<T>(
-  method: "POST" | "PUT",
+  method: "POST" | "PUT" | "PATCH" | "DELETE",
   path: string,
   body?: unknown,
   token?: string,
@@ -157,6 +168,48 @@ export const issueCertificate = (courseId: string) =>
 export const getCertificate = (certificateId: string) => get<Certificate>(`/api/certificates/${enc(certificateId)}`);
 
 // ------------------------------------------------------------- Administration
+
+// Backoffice : null quand le compte n'a pas le droit (l'API répond 404)
+const q = (params: Record<string, string | number | undefined>) => {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) if (value !== undefined && value !== "") query.set(key, String(value));
+  return query.size ? `?${query}` : "";
+};
+
+export const getAdminOverview = () => get<AdminOverview>("/api/admin/overview", { auth: true });
+export const getAdminUsers = (params: { q?: string; role?: string; page?: number }) =>
+  get<Paged<AdminUserRow>>(`/api/admin/users${q(params)}`, { auth: true });
+export const getAdminUser = (id: number) => get<AdminUserRow>(`/api/admin/users/${id}`, { auth: true });
+export const updateAdminUser = (id: number, body: { role?: Role; suspended?: boolean }) =>
+  apiRequest<AdminUserRow>("PATCH", `/api/admin/users/${id}`, body);
+export const resetAdminUserProgress = (id: number) => apiRequest<void>("DELETE", `/api/admin/users/${id}/progress`);
+export const deleteAdminUser = (id: number) => apiRequest<void>("DELETE", `/api/admin/users/${id}`);
+
+export const getAdminCertificates = () => get<AdminCertificate[]>("/api/admin/certificates", { auth: true });
+export const revokeAdminCertificate = (id: string) => apiRequest<void>("DELETE", `/api/admin/certificates/${enc(id)}`);
+
+export const getAdminNewsSources = () => get<AdminNewsSource[]>("/api/admin/news/sources", { auth: true });
+export const getAdminNewsItems = (search?: string) =>
+  get<AdminNewsItem[]>(`/api/admin/news/items${q({ q: search })}`, { auth: true });
+export const setAdminNewsHidden = (id: number, hidden: boolean) =>
+  apiRequest<AdminNewsItem>("PATCH", `/api/admin/news/items/${id}`, { hidden });
+export const triggerAdminNewsFetch = () => apiRequest<{ status: string }>("POST", "/api/admin/news/fetch");
+
+export const getAdminAudit = (params: { action?: string; page?: number }) =>
+  get<Paged<AuditRow>>(`/api/admin/audit${q(params)}`, { auth: true });
+
+export const getContentStatus = () => get<ContentStatus>("/api/admin/content/status", { auth: true });
+export const getContentTree = () => get<ContentTree>("/api/admin/content/tree", { auth: true });
+export const getContentFile = (path: string) =>
+  get<{ path: string; content: string | null }>(`/api/admin/content/file${q({ path })}`, { auth: true });
+export const validateContent = (changes: ContentChanges) =>
+  apiRequest<ContentValidation>("POST", "/api/admin/content/validate", { changes });
+export const scaffoldChapter = (body: { course_id: string; module_index: number; chapter_id: string; title: string }) =>
+  apiRequest<ContentChanges>("POST", "/api/admin/content/scaffold/chapter", body);
+export const proposeContent = (body: { title: string; description: string; changes: ContentChanges }) =>
+  apiRequest<ContentProposal>("POST", "/api/admin/content/proposals", body);
+export const getContentProposals = () => get<ContentProposal[]>("/api/admin/content/proposals", { auth: true });
+
 
 /** null pour un compte qui n'est pas administrateur (l'API répond 404). */
 export const getAdminFeedback = () => get<ChapterFeedbackSummary[]>("/api/admin/feedback", { auth: true });

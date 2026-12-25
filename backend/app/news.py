@@ -29,7 +29,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 from defusedxml import ElementTree
-from sqlalchemy import JSON, DateTime, Integer, String, select
+from sqlalchemy import JSON, Boolean, DateTime, Integer, String, false, select
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from app.db import Base
@@ -143,6 +143,8 @@ class NewsItem(Base):
     tags: Mapped[list[str]] = mapped_column(JSON, default=list)
     published_at: Mapped[datetime] = mapped_column(DateTime, index=True)
     fetched_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    # Masqué depuis le backoffice : gardé en base pour ne pas revenir à la collecte suivante
+    hidden: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
 
 
 class NewsSourceState(Base):
