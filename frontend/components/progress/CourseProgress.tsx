@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { chapterProgress, useProgress } from "@/lib/progress";
 
 type ChapterInfo = { id: string; step_count: number; has_quiz: boolean };
@@ -47,5 +48,37 @@ export function ChapterBadge({ courseId, chapterId, stepCount, quizPoints }: Bad
       {steps}/{stepCount} étapes
       {progress.bestQuiz !== null && quizPoints !== null && ` · quiz ${progress.bestQuiz}/${quizPoints}`}
     </span>
+  );
+}
+
+type StartChapter = ChapterInfo & { number: number; title: string };
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+function isComplete(store: ReturnType<typeof useProgress>, courseId: string, chapter: ChapterInfo) {
+  const progress = chapterProgress(store, courseId, chapter.id);
+  return progress.steps.length >= chapter.step_count && (!chapter.has_quiz || progress.bestQuiz !== null);
+}
+
+/** « Commencer », puis « Continuer » vers le premier chapitre inachevé, selon la progression. */
+export function CourseStart({ courseId, chapters }: { courseId: string; chapters: StartChapter[] }) {
+  const store = useProgress();
+  const started = chapters.some((c) => {
+    const p = chapterProgress(store, courseId, c.id);
+    return p.steps.length > 0 || p.bestQuiz !== null;
+  });
+  const next = chapters.find((c) => !isComplete(store, courseId, c));
+  const target = started ? (next ?? chapters[0]) : chapters[0];
+  if (!target) return null;
+  const label = !started ? "Commencer le cours" : next ? "Continuer" : "Revoir le cours";
+  return (
+    <>
+      <Link href={`/cours/${courseId}/${target.id}`} className="pill pill-lg">
+        {label} →
+      </Link>
+      <span className="muted">
+        {started && !next ? "Cours terminé, bravo !" : `Chapitre ${pad(target.number)} · ${target.title}`}
+      </span>
+    </>
   );
 }

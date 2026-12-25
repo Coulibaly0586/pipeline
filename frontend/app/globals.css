@@ -3440,3 +3440,74 @@ kbd {
     transform: none;
   }
 }
+
+
+/* ------------------------------------------------------------- Barre de lecture (chapitres) */
+
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 20;
+  pointer-events: none;
+}
+.reading-progress-bar {
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ------------------------------------------------------------- Reprendre (accueil) */
+
+.resume-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 28px 0 0;
+  padding: 14px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: inherit;
+  text-decoration: none;
+}
+.resume-banner:hover {
+  border-color: var(--accent);
+}
+.resume-banner:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.resume-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--surface);
+}
+.resume-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.resume-text strong {
+  overflow-wrap: anywhere;
+}
+.resume-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.resume-arrow {
+  flex: none;
+  font-size: 1.3rem;
+  color: var(--accent);
+}

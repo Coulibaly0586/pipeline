@@ -1,21 +1,9 @@
 import Link from "next/link";
 import { CourseCard, formatDuration } from "@/components/CourseCard";
 import { CourseIcon } from "@/components/CourseIcon";
+import { ResumeBanner } from "@/components/ResumeBanner";
 import { getCourses, getNews, getStats, type CourseSummary } from "@/lib/api";
-
-// L'ordre conseillé : chaque cours s'appuie sur les précédents (et réutilise le projet Mémo)
-const PATH: { id: string; why: string }[] = [
-  { id: "linux-essentiels", why: "Le terminal, les droits, systemd, SSH et nginx sur un vrai serveur." },
-  { id: "docker-dca", why: "Conteneuriser, composer et exploiter une application complète." },
-  { id: "cicd-github-actions", why: "Tester, construire et publier automatiquement à chaque commit." },
-  { id: "devsecops", why: "Secrets, dépendances, code et images : la sécurité dans le pipeline." },
-  { id: "terraform-iac", why: "Décrire l'infrastructure en code, avec un state partagé et des modules." },
-  { id: "kubernetes-cka", why: "Déployer, exposer, sécuriser et dépanner sur un cluster." },
-];
-const rank = (id: string) => {
-  const i = PATH.findIndex((p) => p.id === id);
-  return i === -1 ? PATH.length : i;
-};
+import { byPath, LEARNING_PATH } from "@/lib/path";
 
 const LEVELS: { id: CourseSummary["level"]; title: string; text: string }[] = [
   { id: "débutant", title: "Débutant", text: "Le terminal, Linux et Git : les fondations avant tout le reste." },
@@ -28,10 +16,10 @@ type Props = { searchParams: Promise<{ niveau?: string }> };
 export default async function HomePage({ searchParams }: Props) {
   const { niveau } = await searchParams;
   const [unsorted, stats, news] = await Promise.all([getCourses(), getStats(), getNews({})]);
-  const courses = [...unsorted].sort((a, b) => rank(a.id) - rank(b.id));
+  const courses = byPath(unsorted);
   const level = LEVELS.find((l) => l.id === niveau);
   const shown = level ? courses.filter((c) => c.level === level.id) : courses;
-  const path = PATH.map((p) => ({ ...p, course: courses.find((c) => c.id === p.id) })).filter(
+  const path = LEARNING_PATH.map((p) => ({ ...p, course: courses.find((c) => c.id === p.id) })).filter(
     (p): p is typeof p & { course: CourseSummary } => p.course?.status === "available",
   );
   const first = path[0]?.course;
@@ -101,6 +89,8 @@ export default async function HomePage({ searchParams }: Props) {
       </section>
 
       <div className="container">
+        <ResumeBanner />
+
         {path.length > 1 && (
           <section id="parcours" aria-labelledby="parcours-titre">
             <div className="section-head">

@@ -1,0 +1,19 @@
+// Le parcours conseillé : chaque cours s'appuie sur les précédents (et réutilise le projet Mémo).
+// Partagé par l'accueil et le pied de page.
+export const LEARNING_PATH: { id: string; why: string }[] = [
+  { id: "linux-essentiels", why: "Le terminal, les droits, systemd, SSH et nginx sur un vrai serveur." },
+  { id: "docker-dca", why: "Conteneuriser, composer et exploiter une application complète." },
+  { id: "cicd-github-actions", why: "Tester, construire et publier automatiquement à chaque commit." },
+  { id: "devsecops", why: "Secrets, dépendances, code et images : la sécurité dans le pipeline." },
+  { id: "terraform-iac", why: "Décrire l'infrastructure en code, avec un state partagé et des modules." },
+  { id: "kubernetes-cka", why: "Déployer, exposer, sécuriser et dépanner sur un cluster." },
+];
+
+/** Rang d'un cours dans le parcours (les cours hors parcours à la fin). */
+export function pathRank(id: string): number {
+  const i = LEARNING_PATH.findIndex((p) => p.id === id);
+  return i === -1 ? LEARNING_PATH.length : i;
+}
+
+export const byPath = <T extends { id: string }>(items: T[]): T[] =>
+  [...items].sort((a, b) => pathRank(a.id) - pathRank(b.id));
