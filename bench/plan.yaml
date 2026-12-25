@@ -1,0 +1,34 @@
+# Le parcours rejoué par le banc, dans l'ordre du cours.
+# scenario : bench/scenarios/<scenario>.sh, qui prépare l'état de la machine
+# checks   : « chapitre » (toutes les étapes) ou « chapitre:étape »
+# expect   : pass (défaut) ou fail (contre-test : l'étape DOIT être refusée)
+
+- scenario: images
+  checks: [14-dockerfile-strapi:04-construire-gardefou]
+
+- scenario: "27"
+  checks: [27-stockage-block-object]
+- scenario: "28"
+  checks: [28-volumes-nommes]
+- scenario: "29"
+  checks: [29-bind-mounts]
+- scenario: "30"
+  checks: [30-nettoyage-images-volumes]
+- scenario: "31"
+  checks: [31-stockage-cluster]
+
+- scenario: "32"
+  checks: [32-compose-syntaxe]
+- scenario: "33"
+  checks: [33-compose-stack-nourri]
+- scenario: "34"
+  checks: [34-depends-on-healthchecks]
+- scenario: 34-sans-healthcheck
+  checks: [34-depends-on-healthchecks:02-condition]
+  expect: fail
+- scenario: "35"
+  checks: [35-variables-env]
+- scenario: 36-piloter
+  checks: [36-commandes-compose:01-piloter]
+- scenario: 36-scale
+  checks: [36-commandes-compose:02-scale]
