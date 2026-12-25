@@ -24,7 +24,7 @@ def list_news(
     source: Annotated[str | None, Query(max_length=50)] = None,
     page: Annotated[int, Query(ge=1, le=100)] = 1,
 ) -> NewsPage:
-    rows = session.scalars(select(NewsItem).order_by(NewsItem.published_at.desc(), NewsItem.id.desc())).all()
+    rows = session.scalars(select(NewsItem).where(NewsItem.hidden.is_(False)).order_by(NewsItem.published_at.desc(), NewsItem.id.desc())).all()
     # Les thèmes sont comptés sur la source choisie, avant le filtre de thème
     scoped = [r for r in rows if source is None or r.source == source]
     counts = Counter(t for r in scoped for t in r.tags)

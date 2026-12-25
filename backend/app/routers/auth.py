@@ -14,6 +14,7 @@ from app.auth import (
     get_github,
     upsert_user,
 )
+from app.backoffice import role_of
 from app.config import get_settings
 from app.observability import LOGINS
 from app.schemas import AuthResult, DevLogin, GitHubCallback, Me, UserPublic
@@ -49,6 +50,8 @@ def github_login(payload: GitHubCallback, session: SessionDep, github: GitHubDep
     except GitHubError as exc:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
     user = upsert_user(session, profile.id, profile.login, profile.name, profile.avatar_url)
+    if user.suspended:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Compte suspendu")
     LOGINS.labels("github").inc()
     return AuthResult(token=create_session(session, user), user=_public(user))
 
@@ -63,6 +66,8 @@ def dev_login(payload: DevLogin, session: SessionDep) -> AuthResult:
     # à chaque redémarrage) : jamais en conflit avec un identifiant GitHub
     fake_id = -int(hashlib.sha256(login.encode()).hexdigest()[:12], 16) - 1
     user = upsert_user(session, fake_id, login, f"{login} (dev)", None)
+    if user.suspended:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Compte suspendu")
     LOGINS.labels("dev").inc()
     return AuthResult(token=create_session(session, user), user=_public(user))
 
@@ -80,8 +85,10 @@ def logout(
 @router.get("/api/me")
 def me(user: CurrentUser) -> Me:
     settings = get_settings()
+    role = role_of(user)
     return Me(
         user=_public(user),
         quiz_attempts_per_day=settings.quiz_attempts_per_day,
-        is_admin=settings.is_admin(user.login),
+        is_admin=role == "admin",
+        role=role,
     )

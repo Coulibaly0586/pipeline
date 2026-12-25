@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import BigInteger, Boolean, DateTime, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import BigInteger, Boolean, DateTime, ForeignKey, Integer, String, UniqueConstraint, false
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -20,6 +20,11 @@ class User(Base):
     name: Mapped[str | None] = mapped_column(String(200))
     avatar_url: Mapped[str | None] = mapped_column(String(500))
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    # Rôle dans le backoffice : eleve, editeur (contenu) ou admin (tout).
+    # Les logins de ADMIN_LOGINS sont toujours admin, quoi que dise cette colonne.
+    role: Mapped[str] = mapped_column(String(20), default="eleve", server_default="eleve")
+    # Compte suspendu : plus de connexion, sessions refusées
+    suspended: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
 
 
 class AuthSession(Base):
