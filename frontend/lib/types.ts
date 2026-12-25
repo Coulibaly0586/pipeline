@@ -369,3 +369,41 @@ export type ContentProposal = {
 export type ApiResult<T> =
   | { ok: true; data: T }
   | { ok: false; status: number; detail?: unknown };
+
+// ------------------------------------------------------------- Analyse pédagogique
+
+export type CourseAnalytics = {
+  course_id: string;
+  course_title: string;
+  days: number | null;
+  learners: number;
+  check_attempts: number;
+  steps_measured: number;
+  chapters: { id: string; number: number; title: string; started: number; completed: number; helpful: number; feedback: number }[];
+  blockers: {
+    chapter_id: string;
+    chapter_number: number;
+    step_id: string;
+    step_number: number;
+    step_title: string;
+    path: string;
+    attempts: number;
+    failures: number;
+    learners: number;
+    stuck: number;
+    success_rate: number;
+    avg_tries: number | null;
+    checks: { name: string; failures: number }[];
+  }[];
+  questions: {
+    chapter_id: string;
+    chapter_number: number;
+    question_id: string;
+    question: string;
+    answers: number;
+    wrong: number;
+    wrong_rate: number;
+    path: string;
+  }[];
+  courses: { id: string; title: string }[];
+};

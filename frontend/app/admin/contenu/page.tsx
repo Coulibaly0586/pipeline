@@ -4,7 +4,10 @@ import { getContentStatus, getContentTree } from "@/lib/api";
 
 export const metadata = { title: "Contenu des cours" };
 
-export default async function AdminContentPage() {
+type Props = { searchParams: Promise<{ fichier?: string }> };
+
+export default async function AdminContentPage({ searchParams }: Props) {
+  const { fichier } = await searchParams;
   const [tree, status] = await Promise.all([getContentTree(), getContentStatus()]);
   if (!tree || !status) notFound();
   return (
@@ -24,7 +27,7 @@ export default async function AdminContentPage() {
           quand même éditer et valider (voir <code>docs/backoffice.md</code>).
         </p>
       )}
-      <ContentEditor tree={tree} canPropose={status.github_configured} />
+      <ContentEditor tree={tree} canPropose={status.github_configured} initialPath={fichier} />
     </>
   );
 }

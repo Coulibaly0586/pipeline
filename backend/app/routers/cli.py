@@ -5,6 +5,7 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, Response, status
 from sqlalchemy import func, select
 
+from app.analytics import CheckAttempt
 from app.attempts import QuizAttempt
 from app.auth import CurrentUser, SessionDep, create_session
 from app.checks import evaluate
@@ -163,6 +164,17 @@ def verify_step(request: VerifyRequest, user: CurrentUser, session: SessionDep) 
         verdicts.append(CheckVerdict(name=check.name, passed=passed))
     passed = all(v.passed for v in verdicts)
     STEP_CHECKS.labels(request.course_id, chapter.id, "validee" if passed else "refusee").inc()
+    # Analyse pédagogique : le verdict et les vérifications ratées, jamais la sortie des commandes
+    session.add(
+        CheckAttempt(
+            user_id=user.id,
+            course_id=request.course_id,
+            chapter_id=chapter.id,
+            step_id=step.id,
+            passed=passed,
+            failed_checks=[i for i, v in enumerate(verdicts) if not v.passed],
+        )
+    )
 
     if passed:
         row = session.scalar(
@@ -185,7 +197,7 @@ def verify_step(request: VerifyRequest, user: CurrentUser, session: SessionDep) 
             )
         else:
             row.verified = True
-        session.commit()
+    session.commit()
 
     return VerifyResult(
         passed=passed,

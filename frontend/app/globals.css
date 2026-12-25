@@ -4408,3 +4408,107 @@ a.admin-tile:hover {
   padding: 0;
   list-style: none;
 }
+
+/* ------------------------------------------------------------- Analyse pédagogique */
+
+.funnel {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.funnel li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+@media (min-width: 900px) {
+  .funnel li {
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 90px 120px;
+  }
+}
+.funnel-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.funnel-bar {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.funnel-started,
+.funnel-completed {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 7px;
+}
+.funnel-started {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.funnel-completed {
+  background: var(--accent);
+}
+.funnel-figures small.is-low {
+  color: var(--tone-shield);
+  font-weight: 600;
+}
+.funnel-feedback {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.blockers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.blockers > li {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: 10px;
+}
+.blockers > li.has-stuck {
+  border-left-color: var(--tone-shield);
+}
+.blocker-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.blocker-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.blocker-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.blocker-stats strong {
+  color: var(--tone-shield);
+}
+.blocker-checks {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+.blocker-checks li {
+  padding: 2px 0;
+  color: var(--tone-shield);
+}

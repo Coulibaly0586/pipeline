@@ -6,6 +6,7 @@ import type { Role } from "@/lib/types";
 
 const LINKS: { href: string; label: string; roles: Role[] }[] = [
   { href: "/admin", label: "Vue d'ensemble", roles: ["admin"] },
+  { href: "/admin/analyse", label: "Analyse pédagogique", roles: ["admin", "editeur"] },
   { href: "/admin/contenu", label: "Contenu des cours", roles: ["admin", "editeur"] },
   { href: "/admin/propositions", label: "Propositions (PR)", roles: ["admin", "editeur"] },
   { href: "/admin/utilisateurs", label: "Utilisateurs et rôles", roles: ["admin"] },

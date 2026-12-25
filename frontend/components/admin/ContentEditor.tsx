@@ -35,9 +35,9 @@ hints:
 Ce que l'élève doit faire, avec les commandes.
 `;
 
-type Props = { tree: ContentTree; canPropose: boolean };
+type Props = { tree: ContentTree; canPropose: boolean; initialPath?: string };
 
-export function ContentEditor({ tree, canPropose }: Props) {
+export function ContentEditor({ tree, canPropose, initialPath }: Props) {
   const [basket, setBasket] = useState<ContentChanges>({});
   const [originals, setOriginals] = useState<Record<string, string | null>>({});
   const [selected, setSelected] = useState<string | null>(null);
@@ -96,6 +96,14 @@ export function ContentEditor({ tree, canPropose }: Props) {
     },
     [originals, basket],
   );
+
+  // Ouverture directe d'un fichier (lien « Améliorer l'étape » de l'analyse pédagogique)
+  const opened = useRef(false);
+  useEffect(() => {
+    if (opened.current || !initialPath || !tree.files.some((f) => f.path === initialPath)) return;
+    opened.current = true;
+    void open(initialPath);
+  }, [initialPath, open, tree.files]);
 
   const current = selected === null ? "" : (basket[selected] ?? originals[selected] ?? "");
   const deleted = selected !== null && selected in basket && basket[selected] === null;
