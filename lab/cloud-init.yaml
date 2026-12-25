@@ -1,0 +1,39 @@
+#cloud-config
+# =================================================================
+#  Lab Pipeline : une VM Ubuntu prête pour le chapitre 01
+#    multipass launch 24.04 --name pipeline --cpus 4 --memory 4G --disk 50G \
+#      --cloud-init https://raw.githubusercontent.com/Coulibaly0586/pipeline/main/lab/cloud-init.yaml
+#
+#  Docker n'est PAS installé : c'est l'exercice du chapitre 02.
+# =================================================================
+
+hostname: pipeline
+
+package_update: true
+packages:
+  - git
+  - curl
+  - tree
+  - python3
+  - ca-certificates
+
+write_files:
+  - path: /etc/update-motd.d/99-pipeline
+    permissions: "0755"
+    content: |
+      #!/bin/sh
+      cat <<'TXT'
+
+        ▸ pipeline - lab Docker
+          1. Connecte la CLI : pipeline login <jeton>   (jeton : page « Mon profil »)
+          2. Suis le chapitre 01 du cours, puis : pipeline check docker-dca 1
+          Où j'en suis ? pipeline status · Et après ? pipeline next
+
+      TXT
+
+runcmd:
+  # La CLI pipeline (un seul fichier Python, sans dépendance)
+  - curl -fsSL https://raw.githubusercontent.com/Coulibaly0586/pipeline/main/cli/pipeline.py -o /usr/local/bin/pipeline
+  - chmod 755 /usr/local/bin/pipeline
+
+final_message: "Lab Pipeline prêt en $UPTIME s : multipass shell pipeline"

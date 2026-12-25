@@ -20,6 +20,7 @@ const EMPTY: ProgressStore = {};
 const listeners = new Set<() => void>();
 let cache: ProgressStore | null = null;
 let serverMode = false;
+let lastServer: ProgressStore | null = null; // dernières données reçues du rendu serveur
 
 function readLocal(): ProgressStore {
   try {
@@ -88,7 +89,27 @@ export function initProgress(server: ProgressStore | null) {
     return;
   }
   serverMode = true;
-  cache = server;
+  // Un nouveau rendu avec les MÊMES données serveur ne doit pas écraser la
+  // progression relue depuis (étapes validées entre-temps par pipeline check).
+  if (server !== lastServer) cache = server;
+  lastServer = server;
+}
+
+/**
+ * Remplace la progression par celle relue sur le serveur (mode connecté).
+ * Renvoie les étapes nouvellement validées par `pipeline check`, sous la
+ * forme « cours/chapitre/étape », pour pouvoir les annoncer.
+ */
+export function applyServerProgress(next: ProgressStore): string[] {
+  if (!serverMode) return [];
+  const before = read();
+  const fresh: string[] = [];
+  for (const [chapterKey, progress] of Object.entries(next)) {
+    const known = new Set(before[chapterKey]?.verified ?? []);
+    for (const stepId of progress.verified) if (!known.has(stepId)) fresh.push(`${chapterKey}/${stepId}`);
+  }
+  if (JSON.stringify(before) !== JSON.stringify(next)) emit(next);
+  return fresh;
 }
 
 /** Envoie au serveur la progression faite avant la connexion, puis l'efface du navigateur. */

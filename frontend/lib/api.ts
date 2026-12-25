@@ -18,6 +18,7 @@ import type {
   SearchHit,
   Stats,
 } from "./types";
+import type { ProgressStore } from "./progress";
 
 export type * from "./types";
 
@@ -105,6 +106,20 @@ export const getMe = cache(() => get<Me>("/api/me", { auth: true }));
 export const getProgress = cache(
   async () => (await get<ChapterProgressOut[]>("/api/me/progress", { auth: true })) ?? [],
 );
+
+/** La progression au format du module client lib/progress (clé « cours/chapitre »). */
+export async function getProgressStore(): Promise<ProgressStore> {
+  const store: ProgressStore = {};
+  for (const p of await getProgress()) {
+    store[`${p.course_id}/${p.chapter_id}`] = {
+      steps: p.steps,
+      verified: p.verified,
+      bestQuiz: p.best_quiz,
+      attempts24h: p.attempts_24h,
+    };
+  }
+  return store;
+}
 
 export const getAuthConfig = async () =>
   (await get<{ github: boolean; dev: boolean }>("/api/auth/config")) ?? { github: false, dev: false };

@@ -23,7 +23,8 @@ export function CliToken({ site }: { site: string }) {
   return (
     <div className="cli-token">
       <p>
-        Sur ta VM de travail, installe la CLI <code>pipeline</code> (Python 3, aucune dépendance) :
+        Sur ta VM de travail, installe la CLI <code>pipeline</code> (Python 3, aucune dépendance). Déjà
+        faite si tu utilises le <strong>lab Pipeline</strong> (chapitre 01) :
       </p>
       <CodeBlock>
         <code>
@@ -49,10 +50,20 @@ chmod +x ~/.local/bin/pipeline`}
         </button>
       )}
       {error && <p className="error">{error}</p>}
-      <p className="muted">
-        Ensuite, dans chaque chapitre : <code>pipeline check docker-dca 13</code> valide toutes les
-        étapes, <code>pipeline check docker-dca 13 2</code> seulement l&apos;étape 2.
-      </p>
+      <ul className="muted cli-commands">
+        <li>
+          <code>pipeline check docker-dca 13</code> valide toutes les étapes du chapitre,{" "}
+          <code>pipeline check docker-dca 13 2</code> seulement l&apos;étape 2 ;
+        </li>
+        <li>
+          <code>pipeline status</code> : ta progression ; <code>pipeline next</code> : la prochaine
+          étape à faire ;
+        </li>
+        <li>
+          <code>pipeline hint docker-dca 13 2</code> : un indice, puis un autre à chaque appel.
+        </li>
+      </ul>
+      <p className="muted">Une étape validée s&apos;affiche toute seule sur la page du chapitre ouverte.</p>
     </div>
   );
 }
