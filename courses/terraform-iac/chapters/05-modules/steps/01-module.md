@@ -4,11 +4,13 @@ points: 80
 checks:
   - name: "Mémo est géré par le module"
     run: |-
+      [ ! -f backend.env ] || source ./backend.env
       terraform state list | grep -cx 'module.memo.docker_container.this'
     expect:
       equals: "1"
   - name: "Son volume aussi"
     run: |-
+      [ ! -f backend.env ] || source ./backend.env
       terraform state list | grep -cx 'module.memo.docker_volume.donnees[0]'
     expect:
       equals: "1"

@@ -6,7 +6,7 @@ export function formatDuration(minutes: number): string {
   if (minutes < 60) return `${minutes} min`;
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
-  return rest ? `${hours} h ${rest}` : `${hours} h`;
+  return rest ? `${hours} h ${String(rest).padStart(2, "0")}` : `${hours} h`;
 }
 
 export function CourseCard({ course }: { course: CourseSummary }) {
@@ -23,7 +23,10 @@ export function CourseCard({ course }: { course: CourseSummary }) {
         <p>{course.description}</p>
         <p className="course-meta">
           {course.module_count} modules · {course.total_chapters} chapitres
-          {available && ` · ${course.chapter_count} disponible${course.chapter_count > 1 ? "s" : ""}`}
+          {available &&
+            course.chapter_count < course.total_chapters &&
+            ` · ${course.chapter_count} disponible${course.chapter_count > 1 ? "s" : ""}`}
+          {available && course.duration_minutes > 0 && ` · ${formatDuration(course.duration_minutes)}`}
         </p>
         <span className={`pill ${available ? "" : "pill-muted"}`}>
           {available ? "Voir le cours →" : "Voir le programme"}
