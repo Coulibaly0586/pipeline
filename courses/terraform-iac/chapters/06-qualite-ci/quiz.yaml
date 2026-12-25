@@ -1,0 +1,68 @@
+questions:
+  - id: fmt
+    type: single
+    points: 3
+    question: "Que vérifie terraform fmt -check ?"
+    choices:
+      - "Que le code respecte la mise en forme standard, sans rien modifier"
+      - "Que l'infrastructure est conforme"
+      - "Que les providers sont à jour"
+    answer: [0]
+    explanation: "Sans -check, fmt corrige le format."
+
+  - id: tflint
+    type: single
+    points: 3
+    question: "Que trouve TFLint que terraform validate ne trouve pas ?"
+    choices:
+      - "Les manquements aux bonnes pratiques : versions non déclarées, variables inutilisées…"
+      - "Les erreurs de syntaxe"
+      - "Les failles des images"
+    answer: [0]
+    explanation: "validate vérifie que le code est correct, TFLint qu'il est bien écrit."
+
+  - id: version-module
+    type: single
+    points: 3
+    question: "Quelle contrainte de version pour un provider dans un module réutilisable ?"
+    choices:
+      - "Une version minimale (>= 4.7.0) ; le module racine épingle la version exacte"
+      - "Une version exacte, toujours"
+      - "Aucune contrainte"
+    answer: [0]
+    explanation: "Sinon, deux modules épinglés différemment deviendraient incompatibles."
+
+  - id: plan-pr
+    type: single
+    points: 3
+    question: "Pourquoi publier le terraform plan en commentaire de pull request ?"
+    choices:
+      - "Pour que les relecteurs voient exactement ce qui va changer avant la fusion"
+      - "Pour accélérer apply"
+      - "Pour sauvegarder le state"
+    answer: [0]
+    explanation: "On relit le changement d'infrastructure comme on relit le code."
+
+  - id: oidc
+    type: single
+    points: 3
+    question: "Pourquoi préférer OIDC à une clé d'accès stockée dans les secrets du pipeline ?"
+    choices:
+      - "Le pipeline obtient des identifiants temporaires : aucune clé longue durée à voler"
+      - "C'est plus rapide"
+      - "Les secrets n'existent pas sur GitHub"
+    answer: [0]
+    explanation: "Une clé longue durée qui fuit reste valable jusqu'à sa révocation."
+
+  - id: qualite-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces pratiques sont bonnes ? (plusieurs réponses)"
+    choices:
+      - "Le même script de vérification sur le poste et en CI"
+      - "Appliquer en production après fusion, derrière un environnement protégé"
+      - "Analyser la sécurité du code Terraform avec Trivy ou Checkov"
+      - "Lancer apply depuis son poste sur la production, sans relecture"
+      - "Commiter le state pour que la CI le trouve"
+    answer: [0, 1, 2]
+    explanation: "Le state va dans un backend, et la production se modifie par le pipeline relu."

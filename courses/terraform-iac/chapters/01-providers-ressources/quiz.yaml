@@ -1,0 +1,68 @@
+questions:
+  - id: declaratif
+    type: single
+    points: 3
+    question: "Que signifie « Terraform est déclaratif » ?"
+    choices:
+      - "On décrit l'état voulu et Terraform calcule les actions pour y arriver"
+      - "On écrit les commandes à exécuter, dans l'ordre"
+      - "On déclare les ressources dans une console web"
+    answer: [0]
+    explanation: "Comme Kubernetes : l'état désiré, pas la recette."
+
+  - id: provider
+    type: single
+    points: 3
+    question: "Qu'est-ce qu'un provider ?"
+    choices:
+      - "Un plugin qui sait parler à une API (Docker, AWS, Kubernetes…)"
+      - "Un hébergeur obligatoire"
+      - "Un fichier de variables"
+    answer: [0]
+    explanation: "terraform init le télécharge."
+
+  - id: plan
+    type: single
+    points: 3
+    question: "Que fait terraform plan ?"
+    choices:
+      - "Il montre les changements prévus sans rien modifier"
+      - "Il crée l'infrastructure"
+      - "Il supprime tout"
+    answer: [0]
+    explanation: "On relit toujours le plan avant apply."
+
+  - id: reference
+    type: single
+    points: 3
+    question: "image = docker_image.nginx.image_id : quel effet sur l'ordre de création ?"
+    choices:
+      - "L'image est créée avant le conteneur, grâce à la référence"
+      - "Aucun : Terraform crée tout en même temps"
+      - "Le conteneur est créé en premier"
+    answer: [0]
+    explanation: "Les références construisent le graphe de dépendances."
+
+  - id: lock
+    type: single
+    points: 3
+    question: "Faut-il commiter .terraform.lock.hcl ?"
+    choices:
+      - "Oui : il fige les versions et sommes de contrôle des providers"
+      - "Non, c'est un fichier temporaire"
+      - "Seulement en production"
+    answer: [0]
+    explanation: "Le dossier .terraform/, lui, ne se commite pas."
+
+  - id: iac-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "L'infrastructure as code se relit en pull request, comme du code"
+      - "terraform init télécharge les providers"
+      - "OpenTofu est une alternative libre compatible avec Terraform"
+      - "terraform plan crée les ressources"
+      - "Une infrastructure créée à la main est aussi reproductible que du code"
+    answer: [0, 1, 2]
+    explanation: "Le plan ne crée rien ; une infrastructure manuelle ne se reproduit pas à l'identique."

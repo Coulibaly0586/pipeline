@@ -1,0 +1,8 @@
+title: "Qualité et Terraform en CI"
+number: 6
+duration_minutes: 40
+objectives:
+  - Contrôler le format, la validité et les bonnes pratiques du code Terraform
+  - Corriger les avertissements de TFLint
+  - Assembler un script de vérification pour le poste et la CI
+  - Préparer un pipeline qui publie le plan dans les pull requests

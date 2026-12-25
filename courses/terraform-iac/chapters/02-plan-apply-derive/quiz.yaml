@@ -1,0 +1,68 @@
+questions:
+  - id: symboles
+    type: single
+    points: 3
+    question: "Que signifie -/+ dans un plan ?"
+    choices:
+      - "La ressource sera détruite puis recréée"
+      - "Elle sera modifiée sur place"
+      - "Rien ne change"
+    answer: [0]
+    explanation: "Sur une base de données, c'est la perte de ses données : à repérer avant apply."
+
+  - id: derive
+    type: single
+    points: 3
+    question: "Qu'est-ce qu'une dérive ?"
+    choices:
+      - "Un écart entre l'infrastructure réelle et le code, dû à une modification hors de Terraform"
+      - "Une nouvelle version du provider"
+      - "Une erreur de syntaxe"
+    answer: [0]
+    explanation: "Le plan la détecte en comparant code, state et réalité."
+
+  - id: exitcode
+    type: single
+    points: 3
+    question: "terraform plan -detailed-exitcode renvoie 2. Cela signifie :"
+    choices:
+      - "Des changements sont nécessaires"
+      - "Une erreur s'est produite"
+      - "Tout est conforme"
+    answer: [0]
+    explanation: "0 = conforme, 1 = erreur, 2 = changements."
+
+  - id: triggers
+    type: single
+    points: 3
+    question: "À quoi sert triggers dans la ressource docker_image ?"
+    choices:
+      - "À reconstruire l'image quand une valeur change (ici l'empreinte de memo.py)"
+      - "À lancer le conteneur"
+      - "À supprimer l'image"
+    answer: [0]
+    explanation: "Sans lui, Terraform ne saurait pas que le code a changé."
+
+  - id: upload
+    type: single
+    points: 3
+    question: "Que fait le bloc upload d'un docker_container ?"
+    choices:
+      - "Il dépose un fichier dans le conteneur (ici la configuration de nginx)"
+      - "Il publie l'image sur un registre"
+      - "Il sauvegarde le conteneur"
+    answer: [0]
+    explanation: "La configuration vit avec le code Terraform."
+
+  - id: cycle-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces pratiques sont bonnes ? (plusieurs réponses)"
+    choices:
+      - "Relire le plan et chercher les remplacements avant apply"
+      - "Détecter la dérive chaque nuit avec plan -detailed-exitcode"
+      - "Corriger une dérive en relançant apply depuis le code"
+      - "Modifier l'infrastructure à la main pour aller plus vite"
+      - "Taper yes sans lire le plan"
+    answer: [0, 1, 2]
+    explanation: "Les modifications manuelles créent justement la dérive."

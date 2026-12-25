@@ -1,0 +1,23 @@
+# Le parcours Terraform (provider Docker), machine GitHub Actions jetable.
+- scenario: "01"
+  checks: [01-providers-ressources]
+- scenario: "02"
+  checks: [02-plan-apply-derive:01-memo]
+# Contre-test : la dérive est constatée mais pas corrigée, l'étape doit être refusée
+- scenario: 02-derive
+  checks: [02-plan-apply-derive:02-derive]
+  expect: fail
+- scenario: 02-correction
+  checks: [02-plan-apply-derive:02-derive]
+- scenario: "03"
+  checks: [03-variables-outputs]
+- scenario: "04"
+  checks: [04-state-distant]
+- scenario: "05"
+  checks: [05-modules]
+# Contre-test : le module ne déclare pas encore ses versions, TFLint doit protester
+- scenario: 06-avant
+  checks: [06-qualite-ci:01-tflint]
+  expect: fail
+- scenario: "06"
+  checks: [06-qualite-ci]
