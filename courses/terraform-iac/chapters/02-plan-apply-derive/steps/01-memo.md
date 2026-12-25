@@ -10,13 +10,13 @@ checks:
   - name: "L'image de Mémo est construite par Terraform"
     run: |-
       [ ! -f backend.env ] || source ./backend.env
-      terraform state list | grep -cx 'docker_image.memo'
+      terraform state list | grep -Fcx 'docker_image.memo'
     expect:
       equals: "1"
   - name: "Les données vivent dans un volume géré par Terraform"
     run: |-
       [ ! -f backend.env ] || source ./backend.env
-      terraform state list | grep -cx 'docker_volume.donnees'
+      terraform state list | grep -Fcx 'docker_volume.donnees'
     expect:
       equals: "1"
 hints:

@@ -10,7 +10,7 @@ checks:
   - name: "Le conteneur proxy est géré par Terraform"
     run: |-
       [ ! -f backend.env ] || source ./backend.env
-      terraform state list | grep -cx 'docker_container.proxy'
+      terraform state list | grep -Fcx 'docker_container.proxy'
     expect:
       equals: "1"
   - name: "nginx répond sur le port 8090"

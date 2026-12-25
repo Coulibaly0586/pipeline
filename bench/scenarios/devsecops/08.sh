@@ -6,4 +6,4 @@ chmod +x securite.sh
 ./securite.sh
 docker compose down
 git add securite.sh && git commit -q -m "Pipeline de sécurité : sept barrières"
-git status --porcelain | sed "s/^/non commité : /" >&2
+if [ -n "$(git status --porcelain)" ]; then git status --porcelain --ignored=no | sed "s/^/non commité : /" >&2; ls -la >&2; exit 1; fi

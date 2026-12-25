@@ -5,13 +5,13 @@ checks:
   - name: "Mémo est géré par le module"
     run: |-
       [ ! -f backend.env ] || source ./backend.env
-      terraform state list | grep -cx 'module.memo.docker_container.this'
+      terraform state list | grep -Fcx 'module.memo.docker_container.this'
     expect:
       equals: "1"
   - name: "Son volume aussi"
     run: |-
       [ ! -f backend.env ] || source ./backend.env
-      terraform state list | grep -cx 'module.memo.docker_volume.donnees[0]'
+      terraform state list | grep -Fcx 'module.memo.docker_volume.donnees[0]'
     expect:
       equals: "1"
   - name: "La refactorisation n'a rien changé : plan sans aucun écart"
