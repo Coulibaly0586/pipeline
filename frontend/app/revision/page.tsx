@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { RevisionCard } from "@/components/RevisionCard";
+import { getMe, getRevision } from "@/lib/api";
+import type { RevisionItem } from "@/lib/types";
+
+export const metadata: Metadata = { title: "Révision" };
+
+export default async function RevisionPage() {
+  const me = await getMe();
+  if (!me) {
+    return (
+      <div className="container narrow">
+        <h1>Révision</h1>
+        <p className="callout">
+          <Link href="/connexion?next=/revision">Connecte-toi</Link> pour retrouver les questions que tu as ratées
+          aux quiz et aux examens blancs.
+        </p>
+      </div>
+    );
+  }
+
+  const items = await getRevision();
+  const byChapter = new Map<string, RevisionItem[]>();
+  for (const item of items) {
+    const key = `${item.course_id}/${item.chapter_id}`;
+    byChapter.set(key, [...(byChapter.get(key) ?? []), item]);
+  }
+
+  return (
+    <div className="container narrow revision-page">
+      <h1>Révision</h1>
+      <p className="lead">
+        Les questions dont ta dernière réponse était fausse, aux quiz comme aux examens blancs. Retente-les ici sans
+        limite : une bonne réponse les fait sortir de la liste.
+      </p>
+
+      {items.length === 0 ? (
+        <p className="callout">
+          ✔ Rien à revoir pour l&apos;instant. Passe des quiz ou un{" "}
+          <Link href="/cours/docker-dca/examen">examen blanc</Link> : tes erreurs arriveront ici.
+        </p>
+      ) : (
+        <>
+          <p className="muted">
+            {items.length} question{items.length > 1 ? "s" : ""} à revoir, dans {byChapter.size} chapitre
+            {byChapter.size > 1 ? "s" : ""}.
+          </p>
+          {[...byChapter.entries()].map(([key, chapterItems]) => (
+            <section key={key} className="revision-chapter">
+              <h2>
+                <Link href={`/cours/${chapterItems[0].course_id}/${chapterItems[0].chapter_id}`}>
+                  Chapitre {String(chapterItems[0].chapter_number).padStart(2, "0")} · {chapterItems[0].chapter_title}
+                </Link>
+              </h2>
+              <ul className="revision-list">
+                {chapterItems.map((item) => (
+                  <RevisionCard key={`${key}/${item.question.id}`} item={item} />
+                ))}
+              </ul>
+            </section>
+          ))}
+        </>
+      )}
+    </div>
+  );
+}

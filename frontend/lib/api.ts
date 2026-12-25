@@ -10,10 +10,17 @@ import type {
   ChapterProgressOut,
   CourseDetail,
   CourseSummary,
+  ExamForfeitReason,
+  ExamFormatId,
+  ExamInfo,
+  ExamResult,
+  ExamStart,
   ForfeitReason,
   Me,
   QuizResult,
   QuizStart,
+  RevisionFeedback,
+  RevisionItem,
   GlossaryTerm,
   SearchHit,
   Stats,
@@ -97,6 +104,29 @@ export const submitQuizAttempt = (attemptId: string, answers: Record<string, num
 
 export const forfeitQuizAttempt = (attemptId: string, reason: ForfeitReason) =>
   apiRequest<QuizResult>("POST", `/api/quiz-attempts/${enc(attemptId)}/forfeit`, { reason });
+
+// ------------------------------------------------------------- Examen blanc et révision
+
+export const getExamInfo = (courseId: string) => get<ExamInfo>(`/api/courses/${enc(courseId)}/exam`, { auth: true });
+
+export const startExamAttempt = (courseId: string, format: ExamFormatId) =>
+  apiRequest<ExamStart>("POST", `/api/courses/${enc(courseId)}/exam/start`, { format });
+
+export const submitExamAttempt = (attemptId: string, answers: Record<string, number[]>) =>
+  apiRequest<ExamResult>("POST", `/api/exam-attempts/${enc(attemptId)}/submit`, { answers });
+
+export const forfeitExamAttempt = (attemptId: string, reason: ExamForfeitReason) =>
+  apiRequest<ExamResult>("POST", `/api/exam-attempts/${enc(attemptId)}/forfeit`, { reason });
+
+export const getRevision = async () => (await get<RevisionItem[]>("/api/me/revision", { auth: true })) ?? [];
+
+export const answerRevision = (courseId: string, chapterId: string, questionId: string, answer: number[]) =>
+  apiRequest<RevisionFeedback>("POST", "/api/me/revision/answer", {
+    course_id: courseId,
+    chapter_id: chapterId,
+    question_id: questionId,
+    answer,
+  });
 
 // ------------------------------------------------------------- Comptes
 

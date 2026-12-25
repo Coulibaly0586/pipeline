@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { forfeitQuiz, startQuiz, submitQuiz } from "@/app/actions";
 import Link from "next/link";
 import { chapterProgress, recordQuizAttempt, recordQuizScore, useProgress } from "@/lib/progress";
-import type { ForfeitReason, QuizQuestion, QuizResult } from "@/lib/types";
+import { exitFullscreen, useExamGuard } from "@/lib/useExamGuard";
+import { needsMultipleHint, type ForfeitReason, type QuizQuestion, type QuizResult } from "@/lib/types";
 
 type Props = {
   courseId: string;
@@ -35,10 +36,6 @@ function startErrorMessage(status: number, detail: unknown): string {
   return "Impossible de démarrer le quiz. Réessaie dans un instant.";
 }
 
-function exitFullscreen() {
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-}
-
 export function Quiz({ courseId, chapterId, chapterNumber, questionCount, points, attemptsPerDay }: Props) {
   const [phase, setPhase] = useState<Phase>("intro");
   const [accepted, setAccepted] = useState(false);
@@ -55,7 +52,6 @@ export function Quiz({ courseId, chapterId, chapterNumber, questionCount, points
   // Une seule source de vérité, lue de façon synchrone par tous les écouteurs :
   // dès qu'elle passe à false, plus aucun abandon ne peut être déclenché.
   const runningRef = useRef(false);
-  const fullscreenEnteredRef = useRef(false);
 
   const forfeit = useCallback(
     async (reason: ForfeitReason) => {
@@ -82,38 +78,11 @@ export function Quiz({ courseId, chapterId, chapterNumber, questionCount, points
   }, []);
 
   // Surveillance active uniquement pendant le quiz.
-  useEffect(() => {
-    if (phase !== "running") return;
-
-    const onVisibility = () => {
-      if (document.visibilityState === "hidden") forfeit("visibility");
-    };
-    const onBlur = () => forfeit("blur");
-    const onFullscreenChange = () => {
-      if (fullscreenEnteredRef.current && !document.fullscreenElement) forfeit("fullscreen");
-    };
-    const onBeforeUnload = (event: BeforeUnloadEvent) => event.preventDefault(); // demande confirmation
-
-    // L'élève a pu sortir pendant le chargement des questions.
-    if (document.visibilityState === "hidden") forfeit("visibility");
-    else if (fullscreenEnteredRef.current && !document.fullscreenElement) forfeit("fullscreen");
-
-    document.addEventListener("visibilitychange", onVisibility);
-    document.addEventListener("fullscreenchange", onFullscreenChange);
-    window.addEventListener("blur", onBlur);
-    window.addEventListener("pagehide", beaconForfeit);
-    window.addEventListener("beforeunload", onBeforeUnload);
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibility);
-      document.removeEventListener("fullscreenchange", onFullscreenChange);
-      window.removeEventListener("blur", onBlur);
-      window.removeEventListener("pagehide", beaconForfeit);
-      window.removeEventListener("beforeunload", onBeforeUnload);
-    };
-  }, [phase, forfeit, beaconForfeit]);
-
-  // Navigation interne (bouton Retour) pendant le quiz = abandon.
-  useEffect(() => () => beaconForfeit(), [beaconForfeit]);
+  const { enterFullscreen } = useExamGuard({
+    active: phase === "running",
+    onForfeit: forfeit,
+    onBeacon: beaconForfeit,
+  });
 
   async function start() {
     setError(null);
@@ -121,14 +90,7 @@ export function Quiz({ courseId, chapterId, chapterNumber, questionCount, points
     setPhase("starting");
 
     // Le plein écran doit être demandé directement dans le clic.
-    fullscreenEnteredRef.current = false;
-    try {
-      await stageRef.current?.requestFullscreen({ navigationUI: "hide" });
-      fullscreenEnteredRef.current = true;
-    } catch {
-      // Non supporté (iPhone…) : l'écran de quiz couvre quand même toute la page,
-      // et la détection d'onglet / de fenêtre reste active.
-    }
+    await enterFullscreen(stageRef.current);
 
     const response = await startQuiz(courseId, chapterId);
     if (!response.ok) {
@@ -266,7 +228,7 @@ export function Quiz({ courseId, chapterId, chapterNumber, questionCount, points
                 <span className="muted">
                   {" "}
                   · {question.points} pt{question.points > 1 ? "s" : ""}
-                  {question.type === "multiple" ? " · plusieurs réponses" : ""}
+                  {needsMultipleHint(question) ? " · plusieurs réponses" : ""}
                 </span>
               </legend>
               {question.choices.map((choice, index) => (
@@ -353,9 +315,16 @@ export function Quiz({ courseId, chapterId, chapterNumber, questionCount, points
               })}
             </>
           )}
-          <button type="button" onClick={reset} className="button">
-            Nouvelle tentative
-          </button>
+          <div className="quiz-actions">
+            <button type="button" onClick={reset} className="button">
+              Nouvelle tentative
+            </button>
+            {result.status === "submitted" && result.score < result.max_score && (
+              <Link href="/revision" className="pill pill-ghost">
+                Revoir mes erreurs plus tard
+              </Link>
+            )}
+          </div>
         </div>
       )}
     </div>

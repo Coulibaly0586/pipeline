@@ -4,7 +4,9 @@
 // donc pas de CORS ni d'URL d'API publique à exposer. Le jeton de session
 // est lu dans le cookie httpOnly côté serveur.
 import {
+  answerRevision,
   createCliToken,
+  forfeitExamAttempt,
   forfeitQuizAttempt,
   getMe,
   getProgressStore,
@@ -12,8 +14,12 @@ import {
   searchCourses,
   sendFeedback,
   setStepDone,
+  startExamAttempt,
   startQuizAttempt,
+  submitExamAttempt,
   submitQuizAttempt,
+  type ExamForfeitReason,
+  type ExamFormatId,
   type ForfeitReason,
 } from "@/lib/api";
 
@@ -54,4 +60,20 @@ export async function searchAction(query: string) {
 
 export async function sendFeedbackAction(courseId: string, chapterId: string, helpful: boolean, comment: string) {
   return sendFeedback(courseId, chapterId, helpful, comment.trim().slice(0, 500) || null);
+}
+
+export async function startExam(courseId: string, format: ExamFormatId) {
+  return startExamAttempt(courseId, format);
+}
+
+export async function submitExam(attemptId: string, answers: Record<string, number[]>) {
+  return submitExamAttempt(attemptId, answers);
+}
+
+export async function forfeitExam(attemptId: string, reason: ExamForfeitReason) {
+  return forfeitExamAttempt(attemptId, reason);
+}
+
+export async function answerRevisionAction(courseId: string, chapterId: string, questionId: string, answer: number[]) {
+  return answerRevision(courseId, chapterId, questionId, answer);
 }

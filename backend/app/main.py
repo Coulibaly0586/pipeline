@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.content.loader import get_catalog
 from app.search import get_index
-from app.routers import auth, cli, courses, discover, health, progress, quiz
+from app.routers import auth, cli, courses, discover, exams, health, progress, quiz
 
 
 @asynccontextmanager
@@ -37,6 +37,7 @@ app.add_middleware(
 app.include_router(health.router)
 app.include_router(courses.router)
 app.include_router(quiz.router)
+app.include_router(exams.router)
 app.include_router(auth.router)
 app.include_router(progress.router)
 app.include_router(cli.router)

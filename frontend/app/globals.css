@@ -2933,3 +2933,184 @@ kbd {
   gap: 6px;
   padding-left: 20px;
 }
+
+/* ---------- Examen blanc ---------- */
+.exam-formats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.exam-format {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  cursor: pointer;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.exam-format input {
+  position: absolute;
+  opacity: 0;
+}
+
+.exam-format.is-selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.exam-format:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.exam-format span {
+  color: var(--muted);
+}
+
+.exam-timer {
+  font: 600 1rem var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-timer.is-low {
+  color: var(--ko);
+}
+
+.module-scores {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.module-scores li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(80px, 160px) 3.5em;
+  gap: 12px;
+  align-items: center;
+}
+
+.module-scores li > :last-child {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.module-bar {
+  height: 8px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: 99px;
+}
+
+.module-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+}
+
+.module-bar .is-ok {
+  background: var(--ok);
+}
+
+.module-bar .is-ko {
+  background: var(--ko);
+}
+
+.exam-corrections {
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+}
+
+.exam-corrections p {
+  margin: 0 0 6px;
+}
+
+.exam-history table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.exam-history th,
+.exam-history td {
+  padding: 8px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.text-ok {
+  font-weight: 600;
+  color: var(--ok);
+}
+
+.text-ko {
+  font-weight: 600;
+  color: var(--ko);
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ---------- Révision ---------- */
+.revision-list {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.revision-card {
+  display: grid;
+  gap: 10px;
+}
+
+.revision-card fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.revision-card.is-right {
+  border-color: var(--ok);
+}
+
+.revision-card.is-wrong {
+  border-color: var(--ko);
+}
+
+.choice.is-expected {
+  background: var(--ok-soft);
+  border-radius: 8px;
+  outline: 1.5px solid var(--ok);
+}
+
+.revision-feedback p {
+  margin: 6px 0 0;
+}
+
+.profile-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.shortcut {
+  display: grid;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.shortcut:hover {
+  border-color: var(--accent);
+}
