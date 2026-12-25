@@ -60,3 +60,17 @@ test("le thème se change et se retrouve après rechargement", async ({ page }) 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.getByRole("button", { name: /Thème : clair/ }).first()).toBeVisible();
 });
+
+test("les étapes restent dans leur colonne, sans passer sous le sommaire (écran portable)", async ({ page }) => {
+  // Une longue ligne de terminal (l'alias du chapitre 27) élargissait toute la carte
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/cours/docker-dca/27-stockage-block-object");
+  const overflow = await page.evaluate(() => {
+    const main = document.querySelector(".chapter-main")!.getBoundingClientRect();
+    const aside = document.querySelector(".chapter-aside")!.getBoundingClientRect();
+    const cards = [...document.querySelectorAll(".chapter-main li.step")].map((li) => li.getBoundingClientRect().right);
+    return { worst: Math.max(...cards) - main.right, gap: aside.left - Math.max(...cards) };
+  });
+  expect(overflow.worst).toBeLessThanOrEqual(1);
+  expect(overflow.gap).toBeGreaterThan(0); // la carte s'arrête avant le sommaire
+});
