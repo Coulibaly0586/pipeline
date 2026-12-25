@@ -1,28 +1,38 @@
 title: "Linux pour le DevOps"
 description: >-
-  Le terminal, les fichiers, les processus, les services et le réseau : tout
-  ce qu'il faut maîtriser avant de toucher à un conteneur.
+  Administre un vrai serveur de A à Z : arborescence, droits, analyse de
+  journaux, processus, services systemd, paquets, SSH, pare-feu, nginx et
+  sauvegardes automatiques. Le socle de tout le reste.
 level: débutant
-status: soon
+status: available
 icon: terminal
-fil_rouge: "Administrer un serveur web de zéro"
+fil_rouge: "Mémo - administrer le serveur d'une API de notes, de l'installation aux sauvegardes"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
 workdir: "~/serveur"
+
 modules:
   - title: Le terminal
-    description: Se déplacer, manipuler des fichiers, enchaîner des commandes.
+    description: Se repérer, poser les bons droits, faire parler les journaux.
     chapters:
-      - soon: Le shell et l'arborescence
-      - soon: Fichiers, droits et propriétaires
-      - soon: Pipes, redirections et filtres
+      - 01-shell-arborescence
+      - 02-droits-proprietaires
+      - 03-pipes-filtres
+
   - title: Le système
-    description: Processus, services et paquets.
+    description: Processus, services systemd et paquets.
     chapters:
-      - soon: Processus et signaux
-      - soon: systemd et journald
-      - soon: Gestionnaires de paquets
+      - 04-processus-signaux
+      - 05-systemd-journald
+      - 06-paquets
+
   - title: Réseau et sécurité
-    description: SSH, pare-feu et diagnostic réseau.
+    description: SSH, pare-feu, reverse proxy et diagnostic réseau.
     chapters:
-      - soon: SSH et clés
-      - soon: Pare-feu
-      - soon: Diagnostic réseau
+      - 07-ssh-cles
+      - 08-pare-feu
+      - 09-nginx-diagnostic-reseau
+
+  - title: Automatiser
+    description: Des scripts fiables et des tâches planifiées.
+    chapters:
+      - 10-scripts-sauvegardes

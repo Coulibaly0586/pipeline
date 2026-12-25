@@ -1,0 +1,8 @@
+title: "Pods et Deployments"
+number: 2
+duration_minutes: 50
+objectives:
+  - Construire l'image de Mémo et la charger dans le cluster
+  - Écrire un Deployment avec réplicas, ressources, sondes et contexte de sécurité
+  - Observer l'auto-réparation quand un pod disparaît
+  - Lire l'état d'un Deployment, de son ReplicaSet et de ses pods

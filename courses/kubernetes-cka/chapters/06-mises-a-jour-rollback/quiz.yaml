@@ -1,0 +1,68 @@
+questions:
+  - id: rolling
+    type: single
+    points: 3
+    question: "Que fait une mise à jour RollingUpdate ?"
+    choices:
+      - "Elle remplace les pods petit à petit, en attendant que chaque nouveau soit prêt"
+      - "Elle supprime tous les pods puis recrée les nouveaux"
+      - "Elle redémarre le nœud"
+    answer: [0]
+    explanation: "C'est Recreate qui supprime tout d'abord."
+
+  - id: revision
+    type: single
+    points: 3
+    question: "Qu'est-ce qui permet le retour arrière ?"
+    choices:
+      - "L'ancien ReplicaSet, conservé à 0 pod"
+      - "Une sauvegarde d'etcd"
+      - "L'image précédente téléchargée à nouveau"
+    answer: [0]
+    explanation: "rollout undo le remet simplement à l'échelle."
+
+  - id: undo
+    type: single
+    points: 3
+    question: "Quelle commande revient à la version précédente ?"
+    choices:
+      - "kubectl rollout undo deployment/memo"
+      - "kubectl delete deployment memo"
+      - "kubectl rollout restart deployment/memo"
+    answer: [0]
+    explanation: "restart relance les mêmes pods, sans changer de version."
+
+  - id: maxunavailable
+    type: single
+    points: 3
+    question: "Que garantit maxUnavailable: 0 ?"
+    choices:
+      - "Qu'aucun pod ne manque pendant la mise à jour"
+      - "Qu'aucune mise à jour n'est possible"
+      - "Que tous les pods sont supprimés"
+    answer: [0]
+    explanation: "Un ancien pod n'est retiré que quand un nouveau est prêt."
+
+  - id: imagepull
+    type: single
+    points: 3
+    question: "Que signifie ImagePullBackOff ?"
+    choices:
+      - "Kubernetes n'arrive pas à récupérer l'image et réessaie de plus en plus lentement"
+      - "L'image est trop grosse"
+      - "Le pod est prêt"
+    answer: [0]
+    explanation: "Une étiquette inexistante ou un registre inaccessible."
+
+  - id: rollout-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Chaque changement du modèle de pod crée une révision"
+      - "change-cause documente une révision dans l'historique"
+      - "rollout status attend la fin d'une mise à jour"
+      - "Changer le nombre de réplicas crée une nouvelle révision"
+      - "rollout undo supprime l'historique"
+    answer: [0, 1, 2]
+    explanation: "Changer les réplicas ne touche pas le modèle de pod ; l'historique est conservé."

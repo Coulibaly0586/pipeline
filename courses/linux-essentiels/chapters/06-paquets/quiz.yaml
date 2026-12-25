@@ -1,0 +1,68 @@
+questions:
+  - id: update
+    type: single
+    points: 3
+    question: "Que fait sudo apt update ?"
+    choices:
+      - "Il met à jour tous les paquets installés"
+      - "Il rafraîchit la liste des paquets disponibles, sans rien installer"
+      - "Il met à jour le noyau"
+    answer: [1]
+    explanation: "C'est apt upgrade qui met à jour les paquets installés."
+
+  - id: purge
+    type: single
+    points: 3
+    question: "Différence entre apt remove et apt purge ?"
+    choices:
+      - "purge supprime aussi les fichiers de configuration"
+      - "remove est réservé à root"
+      - "Aucune"
+    answer: [0]
+    explanation: "Avec remove, la configuration reste pour une éventuelle réinstallation."
+
+  - id: famille
+    type: single
+    points: 3
+    question: "Quel outil gère les paquets sur Rocky Linux ?"
+    choices:
+      - "apt"
+      - "dnf"
+      - "pacman"
+    answer: [1]
+    explanation: "Rocky, Alma et RHEL utilisent dnf et le format rpm."
+
+  - id: hold
+    type: single
+    points: 3
+    question: "À quoi sert apt-mark hold postgresql ?"
+    choices:
+      - "À désinstaller PostgreSQL"
+      - "À bloquer sa version : les mises à jour ne la changeront pas"
+      - "À le démarrer au boot"
+    answer: [1]
+    explanation: "Utile quand une montée de version demande une migration préparée."
+
+  - id: dpkg-s
+    type: single
+    points: 3
+    question: "Comment savoir quel paquet a installé /usr/sbin/nginx ?"
+    choices:
+      - "dpkg -S /usr/sbin/nginx"
+      - "dpkg -L /usr/sbin/nginx"
+      - "apt search /usr/sbin/nginx"
+    answer: [0]
+    explanation: "dpkg -L fait l'inverse : les fichiers d'un paquet."
+
+  - id: paquets-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "apt autoremove ne retire que les dépendances devenues inutiles"
+      - "Les dépôts sont signés : apt vérifie l'authenticité des paquets"
+      - "unattended-upgrades applique par défaut les mises à jour de sécurité"
+      - "apt install sans apt update préalable est toujours sans risque"
+      - "Un paquet .deb s'installe nativement sur RHEL"
+    answer: [0, 1, 2]
+    explanation: "Sans update, apt peut chercher des versions disparues ; RHEL utilise des .rpm."

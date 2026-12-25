@@ -88,6 +88,9 @@ def setup_logging(fmt: str) -> None:
     root.setLevel(logging.INFO)
     # Le journal d'accès d'uvicorn ferait doublon avec notre ligne par requête
     logging.getLogger("uvicorn.access").disabled = True
+    # Une ligne par requête sortante (collecteur d'actualités) : trop bavard
+    for name in ("httpx", "httpcore"):
+        logging.getLogger(name).setLevel(logging.WARNING)
     for name in ("uvicorn", "uvicorn.error"):
         logging.getLogger(name).handlers[:] = []
         logging.getLogger(name).propagate = True

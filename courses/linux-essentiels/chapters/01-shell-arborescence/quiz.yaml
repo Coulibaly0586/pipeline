@@ -1,0 +1,68 @@
+questions:
+  - id: etc
+    type: single
+    points: 3
+    question: "Où se trouve la configuration du système et des services ?"
+    choices:
+      - "/var"
+      - "/etc"
+      - "/usr"
+    answer: [1]
+    explanation: "/var contient les données qui changent (journaux), /usr les programmes."
+
+  - id: srv
+    type: single
+    points: 3
+    question: "Quel dossier est prévu pour les données des services hébergés, comme Mémo ?"
+    choices:
+      - "/srv"
+      - "/tmp"
+      - "/home"
+    answer: [0]
+    explanation: "/tmp est vidé au redémarrage, /home appartient aux utilisateurs."
+
+  - id: absolu
+    type: single
+    points: 3
+    question: "Lequel est un chemin absolu ?"
+    choices:
+      - "app/memo.py"
+      - "../logs"
+      - "/var/log/syslog"
+    answer: [2]
+    explanation: "Un chemin absolu commence par la racine /."
+
+  - id: substitution
+    type: single
+    points: 3
+    question: "Que fait $(uname -r) dans echo \"noyau: $(uname -r)\" ?"
+    choices:
+      - "Il affiche le texte uname -r"
+      - "Il est remplacé par le résultat de la commande uname -r"
+      - "Il crée une variable uname"
+    answer: [1]
+    explanation: "C'est la substitution de commande."
+
+  - id: redirection
+    type: single
+    points: 3
+    question: "Quelle différence entre > et >> ?"
+    choices:
+      - "Aucune"
+      - "> écrase le fichier, >> ajoute à la fin"
+      - "> ajoute à la fin, >> écrase"
+    answer: [1]
+    explanation: "Un > par erreur sur un fichier important, et son contenu est perdu."
+
+  - id: shell-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "~ désigne ton dossier personnel"
+      - ".. désigne le dossier parent"
+      - "/proc expose l'état du noyau sous forme de fichiers"
+      - "Linux range chaque disque sous une lettre comme C:"
+      - "Un service démarre toujours dans ton dossier courant"
+    answer: [0, 1, 2]
+    explanation: "Sous Linux, un disque est monté dans un dossier ; un service a son propre dossier de travail."

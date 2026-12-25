@@ -12,9 +12,10 @@ def test_health(client: TestClient) -> None:
 
 def test_list_courses_available_first(client: TestClient) -> None:
     courses = client.get("/api/courses").json()
-    assert courses[0]["id"] == "docker-dca"
-    assert courses[0]["status"] == "available"
-    assert {c["status"] for c in courses[1:]} == {"soon"}
+    statuses = [c["status"] for c in courses]
+    # Tous les cours disponibles d'abord, puis ceux à venir
+    assert statuses == sorted(statuses, key=lambda s: s != "available")
+    assert {"docker-dca", "linux-essentiels"} <= {c["id"] for c in courses if c["status"] == "available"}
 
 
 def test_course_detail_has_modules_in_program_order(client: TestClient) -> None:

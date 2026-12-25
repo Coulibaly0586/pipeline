@@ -294,3 +294,140 @@ entries:
       Commande lancée régulièrement dans un conteneur pour savoir s'il est prêt (healthy).
       Avec depends_on et service_healthy, Compose attend qu'un service soit vraiment prêt.
     see: docker-dca/34-depends-on-healthchecks
+
+  # ---------------------------------------------------------------- Linux
+
+  - id: systemd
+    term: systemd
+    definition: >-
+      Le gestionnaire de services de Linux : il démarre les services au boot, les
+      relance s'ils tombent et applique leurs limites. On le pilote avec systemctl,
+      et ses journaux se lisent avec journalctl.
+    see: linux-essentiels/05-systemd-journald
+
+  - id: ssh
+    term: SSH
+    aliases: [clé SSH, clés SSH]
+    definition: >-
+      Protocole chiffré pour se connecter à une machine distante. On s'authentifie par
+      une paire de clés (la privée reste sur ton poste) plutôt que par mot de passe.
+    see: linux-essentiels/07-ssh-cles
+
+  - id: pare-feu
+    term: pare-feu
+    aliases: [ufw]
+    definition: >-
+      Filtre qui décide quelles connexions réseau une machine accepte. Bonne pratique :
+      tout refuser en entrée par défaut, puis autoriser seulement les ports utiles (SSH, HTTP).
+    see: linux-essentiels/08-pare-feu
+
+  # ---------------------------------------------------------------- CI/CD et DevSecOps
+
+  - id: workflow
+    term: workflow
+    aliases: [workflows]
+    definition: >-
+      Fichier YAML de .github/workflows qui décrit un pipeline GitHub Actions : quand il
+      se déclenche (push, pull request…) et quels jobs il exécute.
+    see: cicd-github-actions/01-premier-pipeline
+
+  - id: devsecops
+    term: DevSecOps
+    definition: >-
+      Intégrer la sécurité à chaque étape de la chaîne logicielle (code, dépendances,
+      images, déploiement), automatiquement dans le pipeline, plutôt qu'en audit final.
+    see: devsecops/01-introduction-devsecops
+
+  - id: sca
+    term: SCA
+    definition: >-
+      Software Composition Analysis : l'analyse des dépendances d'un projet pour y
+      trouver les versions qui ont des failles connues (CVE).
+    see: devsecops/03-dependances-sca
+
+  - id: sast
+    term: SAST
+    definition: >-
+      Static Application Security Testing : l'analyse du code source sans l'exécuter,
+      pour y repérer les failles (injection SQL, commande shell…). Semgrep en est un exemple.
+    see: devsecops/04-code-sast
+
+  - id: sbom
+    term: SBOM
+    definition: >-
+      Software Bill of Materials : l'inventaire de tous les composants d'un logiciel ou
+      d'une image, avec leurs versions. Il permet de savoir en minutes si une faille te concerne.
+    see: devsecops/07-sbom-signature
+
+  # ---------------------------------------------------------------- Terraform
+
+  - id: iac
+    term: infrastructure as code
+    aliases: [IaC]
+    definition: >-
+      Décrire l'infrastructure (serveurs, réseaux, conteneurs) dans des fichiers versionnés
+      et relus comme du code, qu'un outil comme Terraform applique.
+    see: terraform-iac/01-providers-ressources
+
+  - id: derive
+    term: dérive
+    aliases: [drift]
+    definition: >-
+      Écart entre l'infrastructure réelle et son code, après une modification faite à la
+      main. terraform plan la détecte, terraform apply la corrige.
+    see: terraform-iac/02-plan-apply-derive
+
+  # ---------------------------------------------------------------- Kubernetes
+
+  - id: pod
+    term: pod
+    aliases: [pods]
+    definition: >-
+      La plus petite unité de Kubernetes : un ou plusieurs conteneurs qui partagent réseau
+      et volumes. Éphémère, il est en général créé par un Deployment.
+    see: kubernetes-cka/02-pods-deployments
+
+  - id: deployment
+    term: Deployment
+    aliases: [Deployments]
+    definition: >-
+      Objet Kubernetes qui maintient un nombre de pods identiques et gère leurs mises à
+      jour progressives et le retour arrière.
+    see: kubernetes-cka/02-pods-deployments
+
+  - id: gateway-api
+    term: Gateway API
+    definition: >-
+      L'API Kubernetes qui publie les applications HTTP (GatewayClass, Gateway, HTTPRoute),
+      successeur d'Ingress. Traefik, Envoy ou Cilium l'implémentent.
+    see: kubernetes-cka/03-services-gateway
+
+  - id: helm
+    term: Helm
+    definition: >-
+      Le gestionnaire de paquets de Kubernetes : il installe une application complète à
+      partir d'un chart versionné, paramétré par un fichier de valeurs.
+    see: kubernetes-cka/03-services-gateway
+
+  - id: pvc
+    term: PersistentVolumeClaim
+    aliases: [PVC]
+    definition: >-
+      Demande de stockage d'une application (taille, mode d'accès). Kubernetes la relie à
+      un volume persistant, créé à la demande par une StorageClass.
+    see: kubernetes-cka/05-volumes-persistants
+
+  - id: rbac
+    term: RBAC
+    definition: >-
+      Role-Based Access Control : qui peut faire quoi dans le cluster. Un Role liste des
+      droits, un RoleBinding les attribue à un utilisateur ou un compte de service.
+    see: kubernetes-cka/07-rbac-networkpolicies
+
+  - id: networkpolicy
+    term: NetworkPolicy
+    aliases: [NetworkPolicies]
+    definition: >-
+      Règle de pare-feu entre pods : dès qu'un pod est sélectionné, seul le trafic
+      explicitement autorisé lui parvient.
+    see: kubernetes-cka/07-rbac-networkpolicies

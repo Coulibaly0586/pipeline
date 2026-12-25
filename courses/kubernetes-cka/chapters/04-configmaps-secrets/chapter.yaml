@@ -1,0 +1,8 @@
+title: "ConfigMaps et Secrets"
+number: 4
+duration_minutes: 40
+objectives:
+  - Séparer la configuration de l'image avec une ConfigMap
+  - Stocker une donnée sensible dans un Secret, sans l'écrire dans Git
+  - Injecter configuration et secret dans le conteneur
+  - Comprendre ce que protège (et ne protège pas) un Secret Kubernetes

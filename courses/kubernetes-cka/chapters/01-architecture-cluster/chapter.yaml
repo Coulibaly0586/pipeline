@@ -1,0 +1,8 @@
+title: "Architecture d'un cluster"
+number: 1
+duration_minutes: 45
+objectives:
+  - Connaître les composants du plan de contrôle et des nœuds
+  - Installer kind, kubectl et Helm en versions épinglées, avec vérification des sommes de contrôle
+  - Créer un cluster local à trois nœuds à partir d'un fichier de configuration
+  - Interroger le cluster avec kubectl

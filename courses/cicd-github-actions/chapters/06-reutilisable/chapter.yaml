@@ -1,0 +1,8 @@
+title: "Workflows réutilisables et actions composites"
+number: 6
+duration_minutes: 40
+objectives:
+  - Factoriser des étapes répétées dans une action composite
+  - Transformer les tests en workflow réutilisable (workflow_call)
+  - Appeler un workflow réutilisable depuis une matrice
+  - Organiser un pipeline qui reste lisible quand il grandit

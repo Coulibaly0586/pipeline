@@ -1,0 +1,8 @@
+title: "systemd et journald"
+number: 5
+duration_minutes: 55
+objectives:
+  - Écrire une unité systemd pour Mémo, qui démarre au boot et redémarre en cas de panne
+  - Faire tourner le service sous son utilisateur dédié, avec des options de durcissement
+  - Lire les journaux d'un service avec journalctl
+  - Prouver le redémarrage automatique en simulant un plantage

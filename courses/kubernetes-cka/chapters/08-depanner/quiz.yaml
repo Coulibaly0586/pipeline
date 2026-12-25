@@ -1,0 +1,68 @@
+questions:
+  - id: premier
+    type: single
+    points: 3
+    question: "Un pod ne démarre pas. Quelle commande donne le plus souvent la cause ?"
+    choices:
+      - "kubectl describe pod (section Events)"
+      - "kubectl get nodes"
+      - "kubectl version"
+    answer: [0]
+    explanation: "Les événements racontent ce que Kubernetes a tenté et pourquoi ça a échoué."
+
+  - id: crashloop
+    type: single
+    points: 3
+    question: "Un pod est en CrashLoopBackOff. Que lire en priorité ?"
+    choices:
+      - "kubectl logs <pod> --previous"
+      - "kubectl get services"
+      - "La configuration du nœud"
+    answer: [0]
+    explanation: "--previous montre la sortie du conteneur qui vient de planter."
+
+  - id: ready
+    type: single
+    points: 3
+    question: "Un pod est Running mais 0/1 READY. Cause la plus probable ?"
+    choices:
+      - "La readinessProbe échoue (mauvais port, chemin, application lente)"
+      - "L'image est introuvable"
+      - "Le nœud est éteint"
+    answer: [0]
+    explanation: "L'image a bien été récupérée, puisque le conteneur tourne."
+
+  - id: pending
+    type: single
+    points: 3
+    question: "Un pod reste en Pending. Que soupçonner ?"
+    choices:
+      - "Aucun nœud ne convient : ressources trop grandes, PVC non lié, contrainte de placement"
+      - "Une faute dans le code de l'application"
+      - "Une sonde liveness trop stricte"
+    answer: [0]
+    explanation: "Pending veut dire : pas encore placé sur un nœud."
+
+  - id: imagepull
+    type: single
+    points: 3
+    question: "ErrImagePull sur memo:1.1 alors que memo:1.1.0 existe. Que corriger ?"
+    choices:
+      - "L'étiquette de l'image dans le Deployment"
+      - "La readinessProbe"
+      - "Le Service"
+    answer: [0]
+    explanation: "Une étiquette d'image doit correspondre exactement."
+
+  - id: depannage-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "kubectl get events --sort-by=.lastTimestamp donne la chronologie"
+      - "OOMKilled signale un dépassement de la limite de mémoire"
+      - "kubectl exec permet de tester de l'intérieur du conteneur"
+      - "Il faut supprimer le cluster à la première panne"
+      - "Une panne se corrige toujours en redémarrant les pods"
+    answer: [0, 1, 2]
+    explanation: "On diagnostique d'abord : redémarrer ne corrige ni une image fausse ni une sonde mal configurée."

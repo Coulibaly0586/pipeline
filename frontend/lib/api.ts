@@ -18,6 +18,7 @@ import type {
   ExamStart,
   ForfeitReason,
   Me,
+  NewsPage,
   QuizResult,
   QuizStart,
   RevisionFeedback,
@@ -128,6 +129,16 @@ export const answerRevision = (courseId: string, chapterId: string, questionId: 
     question_id: questionId,
     answer,
   });
+
+// ------------------------------------------------------------- Actualités
+
+export async function getNews(params: { tag?: string; source?: string; page?: number }) {
+  const query = new URLSearchParams();
+  if (params.tag) query.set("tag", params.tag);
+  if (params.source) query.set("source", params.source);
+  if (params.page && params.page > 1) query.set("page", String(params.page));
+  return get<NewsPage>(`/api/news${query.size ? `?${query}` : ""}`);
+}
 
 // ------------------------------------------------------------- Administration
 

@@ -1,0 +1,8 @@
+title: "Le DevSecOps et la cible Vigie"
+number: 1
+duration_minutes: 30
+objectives:
+  - Comprendre le « shift left » et le coût d'une faille découverte tard
+  - Connaître les étapes d'un pipeline DevSecOps (OWASP)
+  - Récupérer Vigie, l'application volontairement vulnérable du cours, avec son historique Git
+  - Préparer la boîte à outils, en conteneurs et en versions épinglées

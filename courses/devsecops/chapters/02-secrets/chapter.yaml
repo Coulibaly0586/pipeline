@@ -1,0 +1,8 @@
+title: "Les secrets dans le code et l'historique Git"
+number: 2
+duration_minutes: 45
+objectives:
+  - Scanner tout l'historique Git à la recherche de secrets avec Gitleaks
+  - Réagir à une fuite dans le bon ordre (révoquer d'abord, nettoyer ensuite)
+  - Documenter un secret révoqué pour que le scan reste exploitable
+  - Bloquer les nouvelles fuites dès le commit avec un hook pre-commit

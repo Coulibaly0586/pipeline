@@ -1,0 +1,8 @@
+title: "Variables et outputs"
+number: 3
+duration_minutes: 40
+objectives:
+  - Paramétrer la configuration avec des variables typées et documentées
+  - Valider une variable et refuser une valeur dangereuse
+  - Fournir les valeurs avec terraform.tfvars
+  - Exposer des informations utiles avec des outputs

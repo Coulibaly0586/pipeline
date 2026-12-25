@@ -1,0 +1,68 @@
+questions:
+  - id: sbom
+    type: single
+    points: 3
+    question: "Qu'est-ce qu'un SBOM ?"
+    choices:
+      - "L'inventaire complet des composants d'un logiciel, avec leurs versions"
+      - "Un antivirus pour images"
+      - "Un format de journal"
+    answer: [0]
+    explanation: "Software Bill of Materials, au format CycloneDX ou SPDX."
+
+  - id: usage
+    type: single
+    points: 3
+    question: "Une faille majeure est annoncée dans une bibliothèque. À quoi servent les SBOM ?"
+    choices:
+      - "À savoir en quelques minutes quelles images contiennent cette bibliothèque"
+      - "À corriger la faille automatiquement"
+      - "À rien, il faut inspecter chaque image"
+    answer: [0]
+    explanation: "Une recherche dans les SBOM remplace des heures d'inspection."
+
+  - id: cles
+    type: single
+    points: 3
+    question: "Quelle clé faut-il pour VÉRIFIER une signature Cosign ?"
+    choices:
+      - "La clé publique"
+      - "La clé privée"
+      - "Les deux"
+    answer: [0]
+    explanation: "La clé privée signe et reste secrète ; la publique peut être distribuée."
+
+  - id: modification
+    type: single
+    points: 3
+    question: "On ajoute un espace au fichier signé. Que se passe-t-il à la vérification ?"
+    choices:
+      - "Elle échoue : le fichier n'est plus celui qui a été signé"
+      - "Elle réussit, un espace ne compte pas"
+      - "Cosign corrige le fichier"
+    answer: [0]
+    explanation: "La signature porte sur l'empreinte exacte du contenu."
+
+  - id: keyless
+    type: single
+    points: 3
+    question: "Que permet la signature « keyless » de Cosign en CI ?"
+    choices:
+      - "Signer avec l'identité OIDC du pipeline, sans clé privée à stocker"
+      - "Signer sans aucune vérification possible"
+      - "Supprimer le besoin de SBOM"
+    answer: [0]
+    explanation: "La signature est enregistrée dans le journal de transparence public Rekor."
+
+  - id: chaine-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Des attaques récentes ont visé les outils de build et les registres, pas le code"
+      - "CycloneDX et SPDX sont deux formats de SBOM"
+      - "La clé privée de signature ne doit jamais être commitée"
+      - "Une signature prouve que le logiciel n'a aucune faille"
+      - "Le SBOM se génère une fois pour toutes, sans jamais le refaire"
+    answer: [0, 1, 2]
+    explanation: "Une signature prouve l'origine et l'intégrité, pas l'absence de faille ; le SBOM se refait à chaque build."

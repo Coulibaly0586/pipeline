@@ -1,0 +1,68 @@
+questions:
+  - id: role
+    type: single
+    points: 3
+    question: "Quelle différence entre Role et ClusterRole ?"
+    choices:
+      - "Un Role vaut dans un namespace, un ClusterRole dans tout le cluster"
+      - "Aucune"
+      - "Un ClusterRole ne s'applique qu'aux nœuds"
+    answer: [0]
+    explanation: "On les attribue avec RoleBinding ou ClusterRoleBinding."
+
+  - id: can-i
+    type: single
+    points: 3
+    question: "Comment vérifier les droits d'un compte de service ?"
+    choices:
+      - "kubectl auth can-i <verbe> <ressource> --as=system:serviceaccount:<ns>:<nom>"
+      - "kubectl get roles"
+      - "kubectl describe pod"
+    answer: [0]
+    explanation: "Indispensable pour tester une politique RBAC avant de s'y fier."
+
+  - id: defaut-reseau
+    type: single
+    points: 3
+    question: "Sans NetworkPolicy, quels pods peuvent joindre Mémo ?"
+    choices:
+      - "Tous les pods du cluster, tous namespaces confondus"
+      - "Aucun"
+      - "Seulement ceux du namespace memo"
+    answer: [0]
+    explanation: "Le réseau d'un cluster est ouvert par défaut."
+
+  - id: deny
+    type: single
+    points: 3
+    question: "Une NetworkPolicy sélectionne Mémo et autorise le namespace traefik. Que devient le reste du trafic entrant ?"
+    choices:
+      - "Il est refusé"
+      - "Il est autorisé"
+      - "Il est journalisé seulement"
+    answer: [0]
+    explanation: "Dès qu'un pod est sélectionné, seul ce qui est autorisé passe."
+
+  - id: cni
+    type: single
+    points: 3
+    question: "Qui applique réellement les NetworkPolicies ?"
+    choices:
+      - "Le plugin réseau (CNI) : kindnet, Calico, Cilium…"
+      - "kube-apiserver"
+      - "kubectl"
+    answer: [0]
+    explanation: "Avec un CNI qui ne les gère pas, elles seraient ignorées sans erreur."
+
+  - id: secu-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces pratiques appliquent le moindre privilège ? (plusieurs réponses)"
+    choices:
+      - "Un compte de supervision limité à get, list et watch"
+      - "Refuser par défaut le trafic entrant, puis autoriser au cas par cas"
+      - "Interdire la lecture des Secrets aux comptes qui n'en ont pas besoin"
+      - "Donner cluster-admin à chaque application"
+      - "Laisser tous les namespaces se joindre librement"
+    answer: [0, 1, 2]
+    explanation: "cluster-admin et un réseau ouvert donnent tout à un pod compromis."

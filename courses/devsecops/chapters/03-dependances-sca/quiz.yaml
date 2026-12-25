@@ -1,0 +1,68 @@
+questions:
+  - id: cve
+    type: single
+    points: 3
+    question: "Qu'est-ce qu'un CVE ?"
+    choices:
+      - "Un identifiant public pour une faille connue"
+      - "Un outil de scan"
+      - "Un format de fichier de dépendances"
+    answer: [0]
+    explanation: "Par exemple CVE-2020-14343 pour PyYAML."
+
+  - id: exit-code
+    type: single
+    points: 3
+    question: "À quoi sert --exit-code 1 dans trivy fs ?"
+    choices:
+      - "À faire échouer la commande s'il reste des failles aux gravités demandées"
+      - "À limiter le scan à un seul fichier"
+      - "À afficher moins de détails"
+    answer: [0]
+    explanation: "Sans lui, Trivy affiche les failles mais renvoie 0 : la CI ne s'arrêterait pas."
+
+  - id: correction
+    type: single
+    points: 3
+    question: "Quelle est la correction à privilégier pour une dépendance vulnérable ?"
+    choices:
+      - "Monter vers une version qui corrige la faille"
+      - "Supprimer le fichier requirements.txt"
+      - "Ignorer la faille"
+    answer: [0]
+    explanation: "Trivy indique la version corrigée (Fixed Version)."
+
+  - id: epingler
+    type: single
+    points: 3
+    question: "Pourquoi épingler PyYAML==6.0.4 plutôt que PyYAML>=6 ?"
+    choices:
+      - "Pour que chaque build installe exactement la version qui a été scannée"
+      - "Parce que >= n'est pas accepté par pip"
+      - "Pour installer plus vite"
+    answer: [0]
+    explanation: "Avec une plage, un build de demain peut installer une version jamais scannée."
+
+  - id: atteignable
+    type: single
+    points: 3
+    question: "Aucune version corrigée n'existe pour une faille. Que faire ?"
+    choices:
+      - "Évaluer si elle est atteignable dans notre usage, documenter et surveiller"
+      - "Désactiver le scanner"
+      - "Rien, ce n'est pas notre problème"
+    answer: [0]
+    explanation: "On peut aussi remplacer la dépendance si elle n'est plus maintenue."
+
+  - id: sca-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Une application contient souvent plus de code de dépendances que de code de l'équipe"
+      - "Trivy lit les fichiers de dépendances comme requirements.txt ou package-lock.json"
+      - "Une faille peut être découverte des années après la publication d'une version"
+      - "Un scan vert aujourd'hui garantit l'absence de faille demain"
+      - "La gravité CRITICAL correspond à une note CVSS faible"
+    answer: [0, 1, 2]
+    explanation: "Les bases de failles évoluent chaque jour : on rescanne à chaque build et régulièrement."

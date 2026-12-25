@@ -1,0 +1,68 @@
+questions:
+  - id: ci
+    type: single
+    points: 3
+    question: "Quel est le but premier de l'intégration continue ?"
+    choices:
+      - "Détecter un problème en quelques minutes, sur le commit qui l'a introduit"
+      - "Mettre en production chaque soir"
+      - "Remplacer les revues de code"
+    answer: [0]
+    explanation: "Plus un problème est détecté tôt, moins il coûte."
+
+  - id: job-step
+    type: single
+    points: 3
+    question: "Dans GitHub Actions, que contient un job ?"
+    choices:
+      - "Une suite de steps qui tournent sur une même machine"
+      - "Plusieurs workflows"
+      - "Un seul fichier YAML"
+    answer: [0]
+    explanation: "Les jobs, eux, tournent en parallèle sur des machines différentes."
+
+  - id: uses
+    type: single
+    points: 3
+    question: "À quoi sert uses: dans un step ?"
+    choices:
+      - "À appeler une action réutilisable, par exemple actions/checkout"
+      - "À choisir le système d'exploitation"
+      - "À déclarer une variable"
+    answer: [0]
+    explanation: "run: lance une commande, uses: une action ; with: la paramètre."
+
+  - id: echec
+    type: single
+    points: 3
+    question: "Quand un step échoue-t-il ?"
+    choices:
+      - "Quand sa commande renvoie un code de sortie non nul"
+      - "Quand il affiche du texte en rouge"
+      - "Quand il dure plus d'une minute"
+    answer: [0]
+    explanation: "C'est pourquoi les outils de test et d'analyse renvoient 1 en cas de problème."
+
+  - id: actionlint
+    type: single
+    points: 3
+    question: "Que vérifie actionlint ?"
+    choices:
+      - "La syntaxe des workflows, les expressions, les entrées des actions et le shell des run:"
+      - "Les failles des images Docker"
+      - "La couverture des tests"
+    answer: [0]
+    explanation: "Il évite de découvrir une faute de frappe après le push."
+
+  - id: ci-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Un runner hébergé par GitHub est une machine neuve pour chaque job"
+      - "Un workflow peut se déclencher sur push et sur pull_request"
+      - "gh run watch suit un pipeline en direct depuis le terminal"
+      - "Les fichiers créés par un job sont automatiquement disponibles dans le suivant"
+      - "Un workflow se place à la racine du dépôt, dans ci.yml"
+    answer: [0, 1, 2]
+    explanation: "Rien ne survit d'un job à l'autre (sauf artefacts et cache) ; les workflows vivent dans .github/workflows/."

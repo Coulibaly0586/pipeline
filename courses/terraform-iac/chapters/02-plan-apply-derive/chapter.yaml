@@ -1,0 +1,8 @@
+title: "Le cycle plan / apply et la dérive"
+number: 2
+duration_minutes: 45
+objectives:
+  - Décrire l'infrastructure complète de Mémo (image construite, volume, application, proxy)
+  - "Lire un plan : créer, modifier, remplacer"
+  - Détecter une dérive (une modification faite à la main) et la corriger
+  - Utiliser plan -detailed-exitcode dans un script

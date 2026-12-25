@@ -1,0 +1,8 @@
+title: "Dépanner une application"
+number: 8
+duration_minutes: 45
+objectives:
+  - Suivre une méthode de diagnostic (get, describe, logs, events)
+  - Reconnaître les pannes classiques (ImagePullBackOff, CrashLoopBackOff, pod jamais prêt)
+  - Corriger un Deployment cassé, panne après panne
+  - Garder une trace du diagnostic

@@ -1,0 +1,68 @@
+questions:
+  - id: module
+    type: single
+    points: 3
+    question: "Qu'est-ce qu'un module Terraform ?"
+    choices:
+      - "Un dossier de fichiers Terraform qu'on appelle avec des paramètres"
+      - "Un provider"
+      - "Un fichier de state"
+    answer: [0]
+    explanation: "Toute configuration est déjà le module racine."
+
+  - id: adresse
+    type: single
+    points: 3
+    question: "Quelle est l'adresse d'une ressource this dans le module memo ?"
+    choices:
+      - "module.memo.docker_container.this"
+      - "docker_container.memo.this"
+      - "memo.this"
+    answer: [0]
+    explanation: "C'est cette adresse que le state enregistre."
+
+  - id: moved
+    type: single
+    points: 3
+    question: "À quoi sert un bloc moved ?"
+    choices:
+      - "À indiquer qu'une ressource a changé d'adresse, pour éviter de la recréer"
+      - "À déplacer un conteneur sur une autre machine"
+      - "À renommer un fichier .tf"
+    answer: [0]
+    explanation: "Le plan annonce alors « has moved to » et rien n'est détruit."
+
+  - id: preuve
+    type: single
+    points: 3
+    question: "Comment prouver qu'une refactorisation n'a rien changé ?"
+    choices:
+      - "terraform plan -detailed-exitcode renvoie 0"
+      - "terraform apply ne renvoie pas d'erreur"
+      - "terraform fmt ne modifie rien"
+    answer: [0]
+    explanation: "0 : aucun écart entre le code et l'infrastructure."
+
+  - id: dynamic
+    type: single
+    points: 3
+    question: "Dans le module, comment le volume devient-il optionnel ?"
+    choices:
+      - "count = var.volume == null ? 0 : 1, et un bloc dynamic pour le montage"
+      - "En commentant la ressource"
+      - "Avec un fichier séparé"
+    answer: [0]
+    explanation: "count, for_each et dynamic rendent un module configurable."
+
+  - id: modules-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Un module peut venir d'un dossier local, d'un dépôt Git ou du registre public"
+      - "Il faut relancer terraform init après avoir ajouté un module"
+      - "Les outputs d'un module se lisent avec module.<nom>.<output>"
+      - "Déplacer une ressource dans un module est toujours sans risque, même sans moved"
+      - "Un module ne peut pas avoir de variables"
+    answer: [0, 1, 2]
+    explanation: "Sans moved, Terraform détruirait puis recréerait la ressource."

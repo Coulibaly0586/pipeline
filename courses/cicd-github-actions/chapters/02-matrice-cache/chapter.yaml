@@ -1,0 +1,8 @@
+title: "Matrice, lint et cache"
+number: 2
+duration_minutes: 40
+objectives:
+  - Tester sur plusieurs versions de Python avec une matrice
+  - Ajouter un job de lint parallèle aux tests
+  - Accélérer le pipeline avec le cache pip
+  - Annuler les pipelines devenus inutiles avec concurrency

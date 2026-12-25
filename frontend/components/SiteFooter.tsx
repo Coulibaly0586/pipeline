@@ -43,6 +43,7 @@ export async function SiteFooter({ loggedIn }: { loggedIn: boolean }) {
         <nav aria-label="Plateforme">
           <h4>Plateforme</h4>
           <Link href="/#methode">La méthode</Link>
+          <Link href="/informations">Informations</Link>
           <Link href="/a-propos">À propos</Link>
           <Link href="/a-propos#feuille-de-route">Feuille de route</Link>
           <Link href={loggedIn ? "/profil" : "/connexion"}>{loggedIn ? "Mon profil" : "Se connecter"}</Link>

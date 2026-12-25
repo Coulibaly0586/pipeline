@@ -1,0 +1,68 @@
+questions:
+  - id: pvc
+    type: single
+    points: 3
+    question: "Qu'exprime un PersistentVolumeClaim ?"
+    choices:
+      - "Un besoin de stockage (taille, mode d'accès)"
+      - "Un disque physique précis"
+      - "Une sauvegarde"
+    answer: [0]
+    explanation: "Le PV fournit le stockage, la StorageClass dit comment le créer."
+
+  - id: storageclass
+    type: single
+    points: 3
+    question: "À quoi sert une StorageClass ?"
+    choices:
+      - "À créer automatiquement un PV pour chaque PVC (provisionnement dynamique)"
+      - "À chiffrer les volumes"
+      - "À limiter la taille des images"
+    answer: [0]
+    explanation: "Dans kind, la classe standard utilise local-path."
+
+  - id: rwo
+    type: single
+    points: 3
+    question: "Que signifie ReadWriteOnce ?"
+    choices:
+      - "Le volume est monté en écriture par un seul nœud à la fois"
+      - "Le volume n'est écrit qu'une fois"
+      - "Tous les nœuds peuvent écrire"
+    answer: [0]
+    explanation: "C'est le mode de la plupart des disques."
+
+  - id: recreate
+    type: single
+    points: 3
+    question: "Pourquoi la stratégie Recreate avec un volume RWO ?"
+    choices:
+      - "L'ancien pod libère le volume avant que le nouveau démarre"
+      - "Elle est plus rapide"
+      - "Elle évite d'utiliser un PVC"
+    answer: [0]
+    explanation: "Avec RollingUpdate, le nouveau pod attendrait un volume encore monté."
+
+  - id: statefulset
+    type: single
+    points: 3
+    question: "Quel objet utiliser pour une base de données répliquée ?"
+    choices:
+      - "Un StatefulSet, avec un volume par réplica"
+      - "Un Deployment à plusieurs réplicas sur le même volume RWO"
+      - "Une ConfigMap"
+    answer: [0]
+    explanation: "Chaque réplica garde son identité et son propre stockage."
+
+  - id: volumes-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Le système de fichiers d'un conteneur disparaît avec lui"
+      - "Un PVC peut être créé avant le pod qui l'utilise"
+      - "ReadWriteMany demande un stockage partagé comme NFS"
+      - "Supprimer un pod supprime son PVC"
+      - "Deux réplicas sur deux nœuds partagent sans problème un volume RWO"
+    answer: [0, 1, 2]
+    explanation: "Le PVC vit indépendamment du pod ; RWO ne se monte que sur un nœud."

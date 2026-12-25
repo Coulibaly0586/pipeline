@@ -1,0 +1,8 @@
+title: "Les dépendances vulnérables (SCA)"
+number: 3
+duration_minutes: 35
+objectives:
+  - Comprendre d'où viennent les failles des dépendances (CVE, bases de vulnérabilités)
+  - Analyser les dépendances Python de Vigie avec Trivy
+  - Lire un résultat (gravité, version corrigée) et corriger en montant de version
+  - Transformer le scan en barrière qui fait échouer un build

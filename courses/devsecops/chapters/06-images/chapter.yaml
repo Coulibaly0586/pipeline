@@ -1,0 +1,8 @@
+title: "Scanner les images"
+number: 6
+duration_minutes: 40
+objectives:
+  - Comprendre d'où viennent les failles d'une image (image de base, paquets du système)
+  - Comparer l'image d'origine et l'image durcie avec Trivy
+  - Choisir une barrière réaliste (failles critiques corrigeables)
+  - Vérifier que l'image durcie tourne, sans root, et se déclare en bonne santé

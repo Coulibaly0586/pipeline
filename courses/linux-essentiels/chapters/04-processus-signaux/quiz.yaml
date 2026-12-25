@@ -1,0 +1,68 @@
+questions:
+  - id: pid1
+    type: single
+    points: 3
+    question: "Quel processus porte le PID 1 sur une distribution moderne ?"
+    choices:
+      - "bash"
+      - "systemd"
+      - "le noyau"
+    answer: [1]
+    explanation: "Tous les autres processus en descendent."
+
+  - id: sigterm
+    type: single
+    points: 3
+    question: "Quel signal la commande kill envoie-t-elle par défaut ?"
+    choices:
+      - "SIGKILL (9)"
+      - "SIGTERM (15)"
+      - "SIGHUP (1)"
+    answer: [1]
+    explanation: "SIGTERM demande poliment au programme de se terminer."
+
+  - id: sigkill
+    type: single
+    points: 3
+    question: "Pourquoi éviter kill -9 en premier recours ?"
+    choices:
+      - "Il est plus lent"
+      - "Le programme ne peut pas l'intercepter : il ne termine pas son travail proprement"
+      - "Il redémarre la machine"
+    answer: [1]
+    explanation: "Fichiers à moitié écrits, verrous non libérés : à réserver aux programmes bloqués."
+
+  - id: nohup
+    type: single
+    points: 3
+    question: "À quoi sert nohup ?"
+    choices:
+      - "À ignorer SIGHUP pour survivre à la fermeture du terminal"
+      - "À lancer un programme en root"
+      - "À limiter la mémoire d'un programme"
+    answer: [0]
+    explanation: "Sans nohup, fermer le terminal tue les tâches lancées depuis lui."
+
+  - id: dollar-bang
+    type: single
+    points: 3
+    question: "Que contient la variable $! ?"
+    choices:
+      - "Le code de sortie de la dernière commande"
+      - "Le PID de la dernière commande lancée en arrière-plan"
+      - "Le PID du shell"
+    answer: [1]
+    explanation: "$? est le code de sortie, $$ le PID du shell."
+
+  - id: signaux-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Ctrl+C envoie SIGINT"
+      - "systemctl stop envoie SIGTERM, puis SIGKILL après un délai"
+      - "kill -0 teste l'existence d'un processus sans rien lui envoyer"
+      - "SIGKILL peut être intercepté par le programme"
+      - "Un processus lancé avec & survit toujours à la fermeture du terminal"
+    answer: [0, 1, 2]
+    explanation: "SIGKILL ne s'intercepte pas ; sans nohup, la tâche reçoit SIGHUP à la fermeture."

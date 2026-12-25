@@ -1,0 +1,52 @@
+# La partie « Informations »
+
+La page `/informations` rassemble les actualités DevOps et DevSecOps : nouvelles versions des outils, annonces des projets, avis de sécurité. Elles sont collectées **chaque matin à 6 h (heure de Paris)**.
+
+## Comment ça marche
+
+```
+service news (python -m app.news schedule --at 06:00)
+   │  chaque matin
+   ▼
+flux RSS / Atom officiels ──► lecture sécurisée (defusedxml) ──► classement par thème
+                                                                     │
+                                       PostgreSQL : news_items ◄─────┘ (dédoublonnage par URL)
+                                                │
+                         GET /api/news?tag=&source=&page= ──► page /informations
+```
+
+- **Sources** : uniquement des flux **publics et officiels**, prévus pour être lus par des programmes. Aucune page n'est « scrapée ».
+- **Langue** : titres et résumés d'origine (souvent en anglais), avec des **thèmes en français** : Kubernetes, Conteneurs, CI/CD, Infrastructure as code, Sécurité, Observabilité, Cloud, Linux, Serveurs et bases, IA et DevOps.
+- **Politesse** : chaque flux est demandé au plus une fois par jour, avec les en-têtes `If-None-Match` / `If-Modified-Since` (un flux inchangé répond 304, sans contenu).
+- **Conservation** : les 30 articles les plus récents par flux, gardés 90 jours.
+- **Versions** : les flux `releases.atom` de GitHub, en ne gardant que les versions stables (pas de bêta ni de release candidate).
+- **Sources généralistes** (Red Hat, The New Stack, LeMagIT, CERT-FR) : un article n'est gardé que s'il touche une technologie DevOps précise, pas seulement « la sécurité » ou « l'IA ».
+
+## Les sources
+
+| Thème | Sources |
+|---|---|
+| Projets et éditeurs | Kubernetes, GitHub Changelog, GitLab, HashiCorp, OpenTofu, AWS DevOps, Prometheus, Grafana, Red Hat |
+| Sécurité | GitHub Security, Snyk, GitGuardian, CERT-FR (ANSSI) |
+| Médias | The New Stack, DevOps.com, LeMagIT |
+| Versions (GitHub) | Kubernetes, Docker Engine, Terraform, OpenTofu, Ansible, Helm, Argo CD, Trivy, Prometheus |
+
+Certains sites (CNCF, Docker, OpenSSF, CISA) refusent les clients automatisés : ils ne sont **pas** contournés. Leurs annonces importantes arrivent par les flux de versions GitHub ou par les médias.
+
+Ajouter une source : une ligne `Source(...)` ou `_release(...)` dans [backend/app/news.py](../backend/app/news.py), puis `python -m app.news fetch` pour l'essayer.
+
+## Commandes
+
+```bash
+# Collecter tout de suite (dans le conteneur ou le venv du backend)
+docker compose exec news python -m app.news fetch
+
+# Le service planifié (lancé par docker-compose.yml)
+python -m app.news schedule --at 06:00 --tz Europe/Paris
+```
+
+En production, le service `news` sort vers Internet par son propre réseau `egress`, sans aucun port publié, avec une limite de 256 Mo de mémoire.
+
+## Tests
+
+`backend/tests/test_news.py` : lecture RSS et Atom, refus d'une « bombe XML », classement, nettoyage du HTML, calcul du prochain passage, dédoublonnage, filtrage des sources généralistes, cache HTTP (304) et API. `frontend/e2e/informations.spec.ts` : la page et ses filtres.

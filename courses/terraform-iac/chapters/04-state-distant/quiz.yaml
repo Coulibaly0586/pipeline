@@ -1,0 +1,68 @@
+questions:
+  - id: role
+    type: single
+    points: 3
+    question: "À quoi sert le state ?"
+    choices:
+      - "À relier chaque ressource du code à l'objet réel qu'elle a créé"
+      - "À stocker le code Terraform"
+      - "À sauvegarder les données des applications"
+    answer: [0]
+    explanation: "Sans lui, Terraform ne sait pas ce qu'il gère."
+
+  - id: equipe
+    type: single
+    points: 3
+    question: "Pourquoi un state local pose-t-il problème en équipe ?"
+    choices:
+      - "Il n'est ni partagé ni verrouillé, et contient des données sensibles"
+      - "Il est trop lent"
+      - "Terraform refuse de l'utiliser"
+    answer: [0]
+    explanation: "D'où les backends distants verrouillés."
+
+  - id: verrou
+    type: single
+    points: 3
+    question: "Que se passe-t-il si deux apply partent en même temps avec un backend verrouillé ?"
+    choices:
+      - "Le second attend ou échoue : impossible de corrompre l'infrastructure"
+      - "Les deux s'exécutent en parallèle"
+      - "Le state est supprimé"
+    answer: [0]
+    explanation: "Error acquiring the state lock."
+
+  - id: identifiants
+    type: single
+    points: 3
+    question: "Où mettre la chaîne de connexion du backend pg ?"
+    choices:
+      - "Dans la variable d'environnement PG_CONN_STR, hors du code"
+      - "Dans backend.tf, versionné"
+      - "Dans terraform.tfvars, versionné"
+    answer: [0]
+    explanation: "C'est la configuration partielle du backend."
+
+  - id: manuel
+    type: single
+    points: 3
+    question: "Comment renommer une ressource dans le state sans la recréer ?"
+    choices:
+      - "terraform state mv, ou un bloc moved dans le code"
+      - "En éditant terraform.tfstate à la main"
+      - "En la supprimant puis la recréant"
+    answer: [0]
+    explanation: "On ne modifie jamais le state à la main."
+
+  - id: state-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Le state peut contenir des secrets en clair"
+      - "terraform init -migrate-state copie le state vers un nouveau backend"
+      - "terraform state rm oublie une ressource sans la détruire"
+      - "Le state se commite dans Git avec le code"
+      - "La base du state peut être créée par le même Terraform qui y range son state"
+    answer: [0, 1, 2]
+    explanation: "Le state ne va jamais dans Git, et la base du state doit exister avant Terraform."

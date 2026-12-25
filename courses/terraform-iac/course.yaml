@@ -1,22 +1,27 @@
 title: "Terraform - l'infrastructure as code"
 description: >-
-  Décris tes serveurs, réseaux et DNS dans du code versionné, puis crée et
-  détruis ton infrastructure en une commande.
+  Décris toute l'infrastructure d'une application dans du code versionné :
+  réseau, volume, image, conteneurs et reverse proxy. Plan, apply, dérive,
+  variables, state distant verrouillé, modules et contrôle qualité, sans
+  compte cloud, grâce au provider Docker.
 level: intermédiaire
-status: soon
+status: available
 icon: infra
-fil_rouge: "L'infrastructure de production de Nourri"
-workdir: "~/nourri-infra"
+fil_rouge: "L'infrastructure de Mémo en code, du premier conteneur au module réutilisable"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-infra"
+
 modules:
   - title: Les bases
-    description: Providers, ressources et cycle plan / apply.
+    description: Providers, ressources, cycle plan / apply et dérive, variables et outputs.
     chapters:
-      - soon: Providers et ressources
-      - soon: Le cycle plan / apply / destroy
-      - soon: Variables et outputs
+      - 01-providers-ressources
+      - 02-plan-apply-derive
+      - 03-variables-outputs
+
   - title: En équipe
-    description: State distant, modules et CI.
+    description: State distant, modules et contrôle qualité.
     chapters:
-      - soon: Le state distant
-      - soon: Écrire des modules
-      - soon: Terraform dans la CI
+      - 04-state-distant
+      - 05-modules
+      - 06-qualite-ci

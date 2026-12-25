@@ -1,0 +1,36 @@
+title: "DevSecOps - sécuriser la chaîne logicielle"
+description: >-
+  Trouve et corrige les failles d'une vraie application avant la production :
+  secrets dans l'historique Git, dépendances vulnérables, code dangereux,
+  Dockerfile et images, SBOM et signature, puis un pipeline de sécurité complet.
+level: intermédiaire
+status: available
+icon: shield
+fil_rouge: "Vigie - sécuriser une API volontairement vulnérable, faille par faille"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/vigie"
+
+modules:
+  - title: Les fondations
+    description: Le DevSecOps, la cible Vigie, et la première faille à traquer.
+    chapters:
+      - 01-introduction-devsecops
+      - 02-secrets
+
+  - title: Le code et ses dépendances
+    description: Analyse de la composition (SCA) et analyse statique (SAST).
+    chapters:
+      - 03-dependances-sca
+      - 04-code-sast
+
+  - title: Conteneurs
+    description: Dockerfile, Compose et images.
+    chapters:
+      - 05-dockerfile-compose
+      - 06-images
+
+  - title: La chaîne de confiance
+    description: SBOM, signature et pipeline de sécurité automatique.
+    chapters:
+      - 07-sbom-signature
+      - 08-pipeline-securite

@@ -1,0 +1,68 @@
+questions:
+  - id: shift-left
+    type: single
+    points: 3
+    question: "Que signifie « shift left » ?"
+    choices:
+      - "Déplacer les contrôles de sécurité au plus tôt dans la chaîne, près du développeur"
+      - "Confier la sécurité à une équipe séparée, en fin de projet"
+      - "Supprimer les contrôles pour livrer plus vite"
+    answer: [0]
+    explanation: "Une faille trouvée au commit coûte des minutes ; en production, un incident."
+
+  - id: sca
+    type: single
+    points: 3
+    question: "Que vérifie une analyse SCA ?"
+    choices:
+      - "Les failles connues dans les dépendances"
+      - "Le style du code"
+      - "Les performances de l'application"
+    answer: [0]
+    explanation: "SCA : Software Composition Analysis, l'analyse de ce qu'on embarque."
+
+  - id: sast
+    type: single
+    points: 3
+    question: "Que fait une analyse SAST ?"
+    choices:
+      - "Elle attaque l'application en fonctionnement"
+      - "Elle lit le code source à la recherche de motifs dangereux, sans l'exécuter"
+      - "Elle vérifie les licences"
+    answer: [1]
+    explanation: "Le DAST, lui, teste l'application en fonctionnement."
+
+  - id: historique
+    type: single
+    points: 3
+    question: "Un jeton a été commité puis supprimé au commit suivant. Est-il en sécurité ?"
+    choices:
+      - "Oui, il n'est plus dans le fichier"
+      - "Non : il reste dans l'historique Git, lisible par quiconque a le dépôt"
+      - "Oui, si le dépôt est privé"
+    answer: [1]
+    explanation: "git show <commit>:fichier le retrouve en une commande."
+
+  - id: epingler
+    type: single
+    points: 3
+    question: "Pourquoi épingler les versions des outils de sécurité ?"
+    choices:
+      - "Pour obtenir les mêmes résultats partout et éviter qu'une mise à jour casse la CI par surprise"
+      - "Parce que :latest n'existe pas"
+      - "Pour économiser de la bande passante"
+    answer: [0]
+    explanation: "On met à jour volontairement, par exemple avec Dependabot."
+
+  - id: pipeline-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces étapes font partie du pipeline DevSecOps de base de l'OWASP ? (plusieurs réponses)"
+    choices:
+      - "La détection de secrets"
+      - "L'analyse des dépendances (SCA)"
+      - "L'analyse statique du code (SAST)"
+      - "La désactivation du pare-feu en CI"
+      - "La suppression des tests unitaires"
+    answer: [0, 1, 2]
+    explanation: "On y ajoute ensuite l'analyse de l'IaC, des images et le DAST."

@@ -1,0 +1,68 @@
+questions:
+  - id: apiserver
+    type: single
+    points: 3
+    question: "À quel composant kubectl parle-t-il ?"
+    choices:
+      - "kube-apiserver"
+      - "etcd"
+      - "kubelet"
+    answer: [0]
+    explanation: "Tout passe par l'API ; seul l'apiserver lit et écrit dans etcd."
+
+  - id: etcd
+    type: single
+    points: 3
+    question: "Que contient etcd ?"
+    choices:
+      - "Tout l'état du cluster"
+      - "Les images des conteneurs"
+      - "Les journaux des pods"
+    answer: [0]
+    explanation: "Sauvegarder etcd, c'est sauvegarder le cluster."
+
+  - id: scheduler
+    type: single
+    points: 3
+    question: "Quel composant choisit le nœud d'un nouveau pod ?"
+    choices:
+      - "kube-scheduler"
+      - "kube-proxy"
+      - "kubectl"
+    answer: [0]
+    explanation: "Le kubelet du nœud choisi lance ensuite le pod."
+
+  - id: declaratif
+    type: single
+    points: 3
+    question: "Que signifie « Kubernetes est déclaratif » ?"
+    choices:
+      - "On décrit l'état voulu, et des contrôleurs rapprochent sans cesse l'état réel de cet état"
+      - "On tape chaque commande dans l'ordre"
+      - "On déclare les nœuds à la main"
+    answer: [0]
+    explanation: "Un pod supprimé est recréé parce que l'état désiré en demande toujours un."
+
+  - id: kind
+    type: single
+    points: 3
+    question: "Comment kind fait-il tourner les nœuds ?"
+    choices:
+      - "Chaque nœud est un conteneur Docker"
+      - "Chaque nœud est une machine virtuelle"
+      - "Tous les pods tournent directement sur la VM"
+    answer: [0]
+    explanation: "D'où sa rapidité : un cluster multi-nœuds en une minute."
+
+  - id: archi-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Le kubelet lance et surveille les pods de son nœud"
+      - "kubectl explain affiche la documentation de l'API"
+      - "kube-proxy gère les règles réseau des Services"
+      - "kubectl parle directement à etcd"
+      - "Un cluster Kubernetes ne peut avoir qu'un seul nœud"
+    answer: [0, 1, 2]
+    explanation: "kubectl ne parle qu'à l'apiserver ; un cluster a en général plusieurs nœuds."

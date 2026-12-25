@@ -1,0 +1,68 @@
+questions:
+  - id: root
+    type: single
+    points: 3
+    question: "Pourquoi ajouter USER 10001 à un Dockerfile ?"
+    choices:
+      - "Pour que l'application ne tourne pas en root dans le conteneur"
+      - "Pour accélérer le build"
+      - "Pour ouvrir le port 10001"
+    answer: [0]
+    explanation: "Un conteneur compromis qui tourne en root facilite l'évasion vers l'hôte."
+
+  - id: privileged
+    type: single
+    points: 3
+    question: "Que donne privileged: true à un conteneur ?"
+    choices:
+      - "Presque tous les droits de l'hôte (périphériques, capacités)"
+      - "Plus de mémoire"
+      - "Un accès en lecture seule"
+    answer: [0]
+    explanation: "On retire au contraire toutes les capacités (cap_drop: [ALL])."
+
+  - id: secret-compose
+    type: single
+    points: 3
+    question: "Comment Compose transmet-il un secret de type fichier au conteneur ?"
+    choices:
+      - "Comme une variable d'environnement visible dans docker inspect"
+      - "Comme un fichier monté dans /run/secrets/"
+      - "Dans le nom de l'image"
+    answer: [1]
+    explanation: "L'application lit le fichier (ici via ADMIN_PASSWORD_FILE)."
+
+  - id: hadolint
+    type: single
+    points: 3
+    question: "Que vérifie Hadolint ?"
+    choices:
+      - "Les bonnes pratiques d'un Dockerfile et le shell de ses instructions RUN"
+      - "Les failles des paquets de l'image"
+      - "Les secrets dans l'historique Git"
+    answer: [0]
+    explanation: "Les failles des paquets, c'est le scan d'image (chapitre 6)."
+
+  - id: localhost
+    type: single
+    points: 3
+    question: "Pourquoi publier \"127.0.0.1:8000:8000\" plutôt que \"8000:8000\" ?"
+    choices:
+      - "Le port n'est joignable que depuis la machine : un reverse proxy fait l'entrée publique"
+      - "C'est plus rapide"
+      - "Docker l'exige"
+    answer: [0]
+    explanation: "\"8000:8000\" écoute sur toutes les interfaces, et Docker contourne souvent le pare-feu."
+
+  - id: config-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces pratiques durcissent un conteneur ? (plusieurs réponses)"
+    choices:
+      - "read_only: true"
+      - "cap_drop: [ALL]"
+      - "no-new-privileges"
+      - "privileged: true pour éviter les erreurs de droits"
+      - "Un mot de passe dans environment pour simplifier"
+    answer: [0, 1, 2]
+    explanation: "Le mode privilégié et les secrets en clair sont exactement ce qu'on cherche à éliminer."

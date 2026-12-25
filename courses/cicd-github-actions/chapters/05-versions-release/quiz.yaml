@@ -1,0 +1,68 @@
+questions:
+  - id: semver
+    type: single
+    points: 3
+    question: "On corrige un bug sans rien casser. De 1.4.2, on passe à :"
+    choices:
+      - "1.4.3"
+      - "1.5.0"
+      - "2.0.0"
+    answer: [0]
+    explanation: "Le mineur sert aux fonctionnalités, le majeur aux changements incompatibles."
+
+  - id: majeur
+    type: single
+    points: 3
+    question: "Quand incrémenter la version majeure ?"
+    choices:
+      - "Quand un changement casse la compatibilité pour les utilisateurs"
+      - "À chaque nouvelle fonctionnalité"
+      - "Chaque année"
+    answer: [0]
+    explanation: "C'est le signal : attention, il faudra adapter."
+
+  - id: environnement
+    type: single
+    points: 3
+    question: "Que permet un environnement GitHub avec « Required reviewers » ?"
+    choices:
+      - "Le job attend qu'une personne désignée approuve avant de s'exécuter"
+      - "Il double le nombre de runners"
+      - "Il chiffre les secrets"
+    answer: [0]
+    explanation: "C'est le garde-fou humain avant la production."
+
+  - id: livraison
+    type: single
+    points: 3
+    question: "Quelle différence entre livraison continue et déploiement continu ?"
+    choices:
+      - "En livraison, tout est prêt et un humain décide ; en déploiement, personne n'intervient"
+      - "Aucune"
+      - "La livraison ne fait pas de tests"
+    answer: [0]
+    explanation: "L'environnement protégé fait du pipeline une livraison continue."
+
+  - id: tag
+    type: single
+    points: 3
+    question: "Comment publier une version v1.0.0 pour que le pipeline la voie ?"
+    choices:
+      - "git tag -a v1.0.0 -m \"…\" puis git push origin v1.0.0"
+      - "git commit -m \"v1.0.0\""
+      - "En renommant la branche main en v1.0.0"
+    answer: [0]
+    explanation: "Un git push simple n'envoie pas les tags."
+
+  - id: release-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "if: startsWith(github.ref, 'refs/tags/v') limite un job aux tags de version"
+      - "gh release create --generate-notes rédige les notes depuis les commits et pull requests"
+      - "Le job release peut avoir contents: write sans le donner aux autres jobs"
+      - "Une release GitHub supprime le tag correspondant"
+      - "git push envoie automatiquement tous les tags"
+    answer: [0, 1, 2]
+    explanation: "La release s'appuie sur le tag ; les tags se poussent explicitement."

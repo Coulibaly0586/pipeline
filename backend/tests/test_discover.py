@@ -38,14 +38,19 @@ def test_all_terms_required_and_empty_query(client: TestClient) -> None:
 
 
 def test_stats_are_computed_from_content(client: TestClient) -> None:
+    from app.content.loader import get_catalog
+
     stats = client.get("/api/stats").json()
-    assert stats["courses_available"] == 1
-    assert stats["chapters_available"] == 37
-    assert stats["chapters_total"] == 60
-    assert stats["steps"] == 117
-    assert stats["quiz_questions"] == 223
-    assert stats["checks"] > 100
-    assert stats["hours"] == 23.8
+    available = [c for c in get_catalog().values() if c.status == "available"]
+    chapters = [ch for c in available for ch in c.chapters]
+    # Les chiffres affichés sur l'accueil sont la somme du contenu réel, rien en dur
+    assert stats["courses_available"] == len(available) >= 2
+    assert stats["chapters_available"] == len(chapters)
+    assert stats["steps"] == sum(len(ch.steps) for ch in chapters)
+    assert stats["quiz_questions"] == sum(len(ch.quiz) for ch in chapters)
+    assert stats["checks"] == sum(len(s.checks) for ch in chapters for s in ch.steps)
+    assert stats["chapters_total"] >= stats["chapters_available"]
+    assert stats["hours"] == round(sum(ch.duration_minutes for ch in chapters) / 60, 1)
 
 
 def test_glossary_is_sorted_and_links_to_chapters(client: TestClient) -> None:

@@ -1,0 +1,8 @@
+title: "SSH et clés"
+number: 7
+duration_minutes: 45
+objectives:
+  - Comprendre l'authentification par clé publique
+  - Générer une paire de clés ed25519 et l'autoriser sur le serveur
+  - Durcir le serveur SSH sans se fermer la porte
+  - Vérifier la configuration réellement appliquée

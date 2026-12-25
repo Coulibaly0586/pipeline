@@ -1,0 +1,68 @@
+questions:
+  - id: octal
+    type: single
+    points: 3
+    question: "Que donne chmod 640 ?"
+    choices:
+      - "rw-r-----"
+      - "rwxr--r--"
+      - "rw-rw-r--"
+    answer: [0]
+    explanation: "6 = rw- (4+2), 4 = r--, 0 = ---."
+
+  - id: x-dossier
+    type: single
+    points: 3
+    question: "Sur un dossier, que permet le droit x ?"
+    choices:
+      - "Exécuter les fichiers qu'il contient"
+      - "Entrer dans le dossier (le traverser)"
+      - "Supprimer le dossier"
+    answer: [1]
+    explanation: "Sans x sur un dossier, on ne peut ni y entrer ni accéder à ce qu'il contient."
+
+  - id: setgid
+    type: single
+    points: 3
+    question: "Quel est l'effet du bit setgid sur un dossier ?"
+    choices:
+      - "Les fichiers créés dedans héritent du groupe du dossier"
+      - "Seul root peut y écrire"
+      - "Les fichiers deviennent exécutables"
+    answer: [0]
+    explanation: "Pratique pour un dossier partagé par une équipe."
+
+  - id: usermod
+    type: single
+    points: 3
+    question: "Pourquoi usermod -aG plutôt que usermod -G ?"
+    choices:
+      - "-a est plus rapide"
+      - "Sans -a, la liste des groupes secondaires est remplacée (tu peux perdre sudo)"
+      - "-G ne fonctionne qu'avec root"
+    answer: [1]
+    explanation: "-a ajoute le groupe sans retirer les autres."
+
+  - id: umask
+    type: single
+    points: 3
+    question: "Avec umask 077, quels droits a un nouveau fichier ?"
+    choices:
+      - "600 (rw-------)"
+      - "644 (rw-r--r--)"
+      - "777"
+    answer: [0]
+    explanation: "Le umask retire les droits : 666 - 077 donne 600 pour un fichier."
+
+  - id: moindre-privilege
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces pratiques appliquent le moindre privilège ? (plusieurs réponses)"
+    choices:
+      - "Un utilisateur dédié au service, sans shell"
+      - "Le service ne peut écrire que dans son dossier de données"
+      - "Le code du service n'est pas modifiable par le service lui-même"
+      - "Faire tourner le service en root pour éviter les erreurs de droits"
+      - "chmod 777 sur /srv/memo pour simplifier"
+    answer: [0, 1, 2]
+    explanation: "root et 777 donnent tout à tout le monde : exactement ce qu'on veut éviter."

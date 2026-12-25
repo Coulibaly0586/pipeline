@@ -1,0 +1,8 @@
+title: "Volumes persistants"
+number: 5
+duration_minutes: 40
+objectives:
+  - Comprendre PersistentVolume, PersistentVolumeClaim et StorageClass
+  - Donner à Mémo un stockage qui survit aux pods
+  - Choisir la bonne stratégie de mise à jour avec un volume ReadWriteOnce
+  - Prouver la persistance en supprimant le pod

@@ -1,0 +1,68 @@
+questions:
+  - id: set-e
+    type: single
+    points: 3
+    question: "Que fait set -e dans un script bash ?"
+    choices:
+      - "Il arrête le script dès qu'une commande échoue"
+      - "Il affiche chaque commande avant de l'exécuter"
+      - "Il exporte toutes les variables"
+    answer: [0]
+    explanation: "C'est set -x qui affiche les commandes."
+
+  - id: pipefail
+    type: single
+    points: 3
+    question: "Sans set -o pipefail, que vaut le code de sortie de « commande-qui-echoue | sort » ?"
+    choices:
+      - "Celui de la commande qui échoue"
+      - "Celui de sort, donc 0 : l'échec passe inaperçu"
+      - "Toujours 1"
+    answer: [1]
+    explanation: "Par défaut, seul le code de la dernière commande du pipe compte."
+
+  - id: guillemets
+    type: single
+    points: 3
+    question: "Pourquoi écrire \"$archive\" plutôt que $archive ?"
+    choices:
+      - "Pour aller plus vite"
+      - "Sans guillemets, un nom contenant un espace devient plusieurs arguments"
+      - "Pour que la variable soit exportée"
+    answer: [1]
+    explanation: "C'est l'avertissement SC2086 de ShellCheck, le plus fréquent."
+
+  - id: persistent
+    type: single
+    points: 3
+    question: "Que fait Persistent=true dans un timer systemd ?"
+    choices:
+      - "Il rattrape une exécution manquée parce que la machine était éteinte"
+      - "Il empêche de désactiver le timer"
+      - "Il garde les archives pour toujours"
+    answer: [0]
+    explanation: "cron, lui, perd simplement l'exécution prévue."
+
+  - id: restauration
+    type: single
+    points: 3
+    question: "Quand sait-on qu'une sauvegarde fonctionne ?"
+    choices:
+      - "Quand l'archive existe"
+      - "Quand on a réussi à la restaurer"
+      - "Quand le script n'affiche pas d'erreur"
+    answer: [1]
+    explanation: "Une sauvegarde jamais restaurée n'est qu'un espoir."
+
+  - id: scripts-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces pratiques rendent un script d'exploitation plus sûr ? (plusieurs réponses)"
+    choices:
+      - "set -u, pour qu'une variable inconnue soit une erreur"
+      - "Faire passer le script dans ShellCheck en CI"
+      - "Garder plusieurs archives (rotation) plutôt qu'une seule"
+      - "Restaurer par-dessus les données en service pour tester"
+      - "Analyser la sortie de ls pour trouver les fichiers"
+    answer: [0, 1, 2]
+    explanation: "On restaure à côté ; ls n'est pas fait pour être analysé (find à la place)."

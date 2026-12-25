@@ -1,0 +1,8 @@
+title: "Services et Gateway API"
+number: 3
+duration_minutes: 55
+objectives:
+  - Donner une adresse stable à des pods éphémères avec un Service
+  - Comprendre pourquoi la Gateway API remplace Ingress (et la fin d'ingress-nginx)
+  - Installer Traefik avec Helm comme implémentation de la Gateway API
+  - Publier Mémo sur memo.localhost avec une HTTPRoute

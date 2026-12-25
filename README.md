@@ -39,6 +39,23 @@ pytest                           # tests
 uvicorn app.main:app --reload
 ```
 
+## Les cours
+
+| Ordre conseillé | Cours | Projet fil rouge |
+|---|---|---|
+| 1 | [Linux pour le DevOps](courses/linux-essentiels) (10 chapitres) | Mémo sur un serveur : systemd, SSH, pare-feu, nginx |
+| 2 | [Docker - préparation DCA](courses/docker-dca) (37 chapitres) | Nourri : Next.js, Strapi, PostgreSQL, MinIO, Traefik |
+| 3 | [CI/CD avec GitHub Actions](courses/cicd-github-actions) (6 chapitres) | Mémo testé, construit et publié sur GHCR |
+| 4 | [DevSecOps](courses/devsecops) (8 chapitres) | Vigie, une API volontairement vulnérable à sécuriser |
+| 5 | [Terraform](courses/terraform-iac) (6 chapitres) | L'infrastructure de Mémo en code, provider Docker |
+| 6 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (8 chapitres) | Mémo sur un cluster kind, Gateway API |
+
+Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
+
+## Informations
+
+La page `/informations` rassemble chaque matin (6 h, heure de Paris) les actualités DevOps et DevSecOps tirées de flux RSS officiels, classées par thème en français. Détails : [docs/informations.md](docs/informations.md).
+
 ## Comptes et CLI
 
 - **Connexion** : GitHub OAuth (voir [docs/connexion-github.md](docs/connexion-github.md)). En local, `AUTH_DEV_LOGIN=true` ajoute une connexion sans GitHub.
@@ -83,6 +100,8 @@ pipeline/
 | 1 bis | Migrations Alembic, CI/CD et fichiers de production | ✅ |
 | 1 ter | Serveur et domaine : **mise en ligne**, autres modules Docker | ⏳ |
 | 2 | CLI `pipeline check` : validation des étapes sur la machine de l'élève | ✅ |
-| 3 | Infra : Terraform, Ansible, K3s, Helm, ArgoCD, Prometheus/Grafana/Loki | |
+| 3 | Infra de la plateforme : Ansible, K3s, Helm, ArgoCD, Loki | |
 | 4 | Terminal dans le navigateur avec environnements isolés et éphémères | |
-| 5 | Nouveaux cours : Linux, Git, CI/CD, Kubernetes, Terraform… | |
+| 5 | Nouveaux cours : Linux, DevSecOps, CI/CD, Terraform, Kubernetes | ✅ |
+| 5 bis | Partie « Informations » : actualités DevOps et DevSecOps chaque matin | ✅ |
+| 6 | Cours suivants : Git, Ansible, observabilité | |

@@ -1,0 +1,68 @@
+questions:
+  - id: premiere-action
+    type: single
+    points: 3
+    question: "Un jeton a fuité dans un dépôt public. Quelle est la première action ?"
+    choices:
+      - "Réécrire l'historique Git"
+      - "Révoquer le jeton chez le fournisseur"
+      - "Rendre le dépôt privé"
+    answer: [1]
+    explanation: "Le jeton a pu être copié : seule la révocation le rend inutilisable."
+
+  - id: git-vs-dir
+    type: single
+    points: 3
+    question: "Quelle différence entre gitleaks git et gitleaks dir ?"
+    choices:
+      - "git scanne tout l'historique ; dir scanne les fichiers tels qu'ils sont"
+      - "Aucune"
+      - "dir est plus complet"
+    answer: [0]
+    explanation: "Une fuite supprimée depuis n'est visible qu'en scannant l'historique."
+
+  - id: redact
+    type: single
+    points: 3
+    question: "Pourquoi utiliser --redact ?"
+    choices:
+      - "Pour accélérer le scan"
+      - "Pour que le rapport ne contienne pas le secret en clair"
+      - "Pour ignorer les faux positifs"
+    answer: [1]
+    explanation: "Un rapport archivé en CI ne doit pas devenir une nouvelle fuite."
+
+  - id: gitleaksignore
+    type: single
+    points: 3
+    question: "À quoi sert .gitleaksignore ?"
+    choices:
+      - "À désactiver Gitleaks"
+      - "À accepter des fuites précises, déjà traitées (révoquées), par leur empreinte"
+      - "À lister les fichiers à ne pas commiter"
+    answer: [1]
+    explanation: "Toute nouvelle fuite continue de faire échouer le scan."
+
+  - id: no-verify
+    type: single
+    points: 3
+    question: "Pourquoi refaire le scan de secrets en CI alors qu'il y a un hook pre-commit ?"
+    choices:
+      - "Parce qu'un hook local peut être absent ou contourné (git commit --no-verify)"
+      - "Parce que le hook ne fonctionne pas avec Docker"
+      - "Ce n'est pas nécessaire"
+    answer: [0]
+    explanation: "La CI est le contrôle que personne ne peut sauter."
+
+  - id: secrets-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces pratiques sont bonnes ? (plusieurs réponses)"
+    choices:
+      - "Ranger les secrets dans des variables d'environnement ou un gestionnaire de secrets"
+      - "Installer un hook pre-commit qui lance un scanner de secrets"
+      - "Scanner tout l'historique Git, pas seulement le dernier commit"
+      - "Supprimer le secret au commit suivant et considérer le problème réglé"
+      - "Réécrire l'historique sans révoquer le secret"
+    answer: [0, 1, 2]
+    explanation: "Tant que le secret n'est pas révoqué, il reste dangereux, historique réécrit ou non."

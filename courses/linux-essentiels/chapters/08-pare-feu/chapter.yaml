@@ -1,0 +1,8 @@
+title: "Pare-feu"
+number: 8
+duration_minutes: 35
+objectives:
+  - Comprendre le filtrage entrant par défaut (tout refuser, ouvrir au cas par cas)
+  - Configurer ufw pour SSH et HTTP sans se couper l'accès
+  - Vérifier qu'un service interne n'écoute que sur localhost
+  - "Combiner pare-feu et adresse d'écoute : la défense en profondeur"

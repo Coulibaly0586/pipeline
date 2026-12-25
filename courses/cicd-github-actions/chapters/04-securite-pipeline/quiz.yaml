@@ -1,0 +1,68 @@
+questions:
+  - id: sha
+    type: single
+    points: 3
+    question: "Pourquoi épingler une action par SHA plutôt que par étiquette @v7 ?"
+    choices:
+      - "Une étiquette peut être déplacée vers un autre code ; une empreinte de commit, non"
+      - "C'est plus rapide"
+      - "Les étiquettes ne fonctionnent pas"
+    answer: [0]
+    explanation: "Des attaques réelles ont déplacé l'étiquette d'une action populaire."
+
+  - id: permissions
+    type: single
+    points: 3
+    question: "Que fait permissions: contents: read en haut du workflow ?"
+    choices:
+      - "Par défaut, le jeton de chaque job ne peut que lire le dépôt"
+      - "Il rend le dépôt privé"
+      - "Il interdit les push"
+    answer: [0]
+    explanation: "Chaque job demande ensuite seulement les droits supplémentaires dont il a besoin."
+
+  - id: load
+    type: single
+    points: 3
+    question: "Pourquoi construire l'image avec load: true avant de la publier ?"
+    choices:
+      - "Pour l'analyser avec Trivy et ne publier que si l'analyse passe"
+      - "Pour la rendre plus légère"
+      - "Parce que push: true ne fonctionne pas seul"
+    answer: [0]
+    explanation: "Le second build réutilise le cache et ne coûte presque rien."
+
+  - id: dependabot
+    type: single
+    points: 3
+    question: "Que fait Dependabot avec des actions épinglées par SHA ?"
+    choices:
+      - "Il propose des pull requests qui montent le SHA et le commentaire de version"
+      - "Il ne peut pas les mettre à jour"
+      - "Il les met à jour directement sur main, sans pull request"
+    answer: [0]
+    explanation: "Le pipeline teste la mise à jour avant la fusion."
+
+  - id: cible
+    type: single
+    points: 3
+    question: "Pourquoi un pipeline CI/CD est-il une cible pour un attaquant ?"
+    choices:
+      - "Il a accès au code, aux secrets et au registre : il peut publier une version piégée"
+      - "Il consomme beaucoup de CPU"
+      - "Il contient les mots de passe des utilisateurs"
+    answer: [0]
+    explanation: "D'où le moindre privilège et l'épinglage des actions."
+
+  - id: secu-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces pratiques sécurisent un pipeline ? (plusieurs réponses)"
+    choices:
+      - "Épingler les actions tierces par SHA"
+      - "Donner packages: write seulement au job qui publie"
+      - "Scanner l'image avant de la publier"
+      - "Donner write-all à tous les jobs pour éviter les erreurs"
+      - "Utiliser @main pour avoir toujours la dernière version d'une action"
+    answer: [0, 1, 2]
+    explanation: "write-all et @main sont exactement ce qu'un attaquant espère trouver."

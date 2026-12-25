@@ -1,0 +1,68 @@
+questions:
+  - id: sql
+    type: single
+    points: 3
+    question: "Comment corriger une injection SQL ?"
+    choices:
+      - "Avec une requête paramétrée : la valeur est passée à part, jamais collée dans le texte SQL"
+      - "En retirant les apostrophes de la saisie"
+      - "En mettant la requête dans une f-string"
+    answer: [0]
+    explanation: "Filtrer les caractères à la main finit toujours par laisser passer un cas."
+
+  - id: shell
+    type: single
+    points: 3
+    question: "Pourquoi subprocess.run(f\"ping {hote}\", shell=True) est-il dangereux ?"
+    choices:
+      - "Le shell interprète ; && | et peut exécuter les commandes de l'attaquant"
+      - "Il est trop lent"
+      - "ping n'existe pas sous Python"
+    answer: [0]
+    explanation: "Une liste d'arguments, sans shell, ne laisse rien interpréter."
+
+  - id: yaml
+    type: single
+    points: 3
+    question: "Que faut-il utiliser pour lire un YAML venu de l'extérieur ?"
+    choices:
+      - "yaml.load(contenu, Loader=yaml.Loader)"
+      - "yaml.safe_load(contenu)"
+      - "eval(contenu)"
+    answer: [1]
+    explanation: "safe_load ne construit que des types simples : impossible d'exécuter du code."
+
+  - id: metavariable
+    type: single
+    points: 3
+    question: "Dans une règle Semgrep, que représente $DB ?"
+    choices:
+      - "Une variable d'environnement"
+      - "Une métavariable : n'importe quelle expression à cet endroit"
+      - "Un nom de base de données"
+    answer: [1]
+    explanation: "$DB.execute(...) trouve l'appel, quel que soit le nom de la connexion."
+
+  - id: faux-positif
+    type: single
+    points: 3
+    question: "Un outil SAST signale une ligne. Que faire ?"
+    choices:
+      - "Lire et comprendre le résultat, puis corriger ou justifier un faux positif"
+      - "Désactiver la règle"
+      - "Ignorer, c'est sûrement un faux positif"
+    answer: [0]
+    explanation: "Un SAST signale des motifs, pas des certitudes."
+
+  - id: sast-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Les trois failles de Vigie viennent d'une confiance excessive dans les données extérieures"
+      - "Semgrep cherche des motifs de code, pas du simple texte"
+      - "git apply --check vérifie un patch sans rien modifier"
+      - "Un SAST exécute l'application pour trouver les failles"
+      - "Valider la saisie rend inutiles les requêtes paramétrées"
+    answer: [0, 1, 2]
+    explanation: "Le SAST lit le code sans l'exécuter ; la validation complète la paramétrisation, elle ne la remplace pas."

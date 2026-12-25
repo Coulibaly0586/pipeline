@@ -1,0 +1,68 @@
+questions:
+  - id: tfvars
+    type: single
+    points: 3
+    question: "Quel fichier de valeurs Terraform charge-t-il automatiquement ?"
+    choices:
+      - "terraform.tfvars"
+      - "variables.tf"
+      - "values.yaml"
+    answer: [0]
+    explanation: "Les autres fichiers se passent avec -var-file."
+
+  - id: priorite
+    type: single
+    points: 3
+    question: "Qui l'emporte : default, terraform.tfvars ou -var en ligne de commande ?"
+    choices:
+      - "-var en ligne de commande"
+      - "default"
+      - "terraform.tfvars"
+    answer: [0]
+    explanation: "La ligne de commande passe en dernier, donc gagne."
+
+  - id: validation
+    type: single
+    points: 3
+    question: "À quoi sert un bloc validation ?"
+    choices:
+      - "À refuser une valeur dès le plan, avec un message clair"
+      - "À tester l'infrastructure après apply"
+      - "À chiffrer la variable"
+    answer: [0]
+    explanation: "Mieux qu'une erreur obscure de l'API au milieu d'un apply."
+
+  - id: sensitive
+    type: single
+    points: 3
+    question: "Une variable sensitive = true est-elle protégée dans le state ?"
+    choices:
+      - "Non : masquée dans le plan et les journaux, elle reste en clair dans le state"
+      - "Oui, elle y est chiffrée"
+      - "Elle n'est pas enregistrée"
+    answer: [0]
+    explanation: "D'où l'importance de protéger le state."
+
+  - id: output
+    type: single
+    points: 3
+    question: "Comment un script récupère-t-il l'adresse de Mémo ?"
+    choices:
+      - "terraform output -raw url"
+      - "En lisant main.tf"
+      - "terraform show url"
+    answer: [0]
+    explanation: "-raw donne la valeur seule, sans guillemets."
+
+  - id: vars-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "TF_VAR_nom fournit la variable nom par l'environnement"
+      - "Une même configuration peut servir plusieurs environnements grâce aux variables"
+      - "Un output peut être lu par un autre module ou un script"
+      - "Les variables remplacent le state"
+      - "Une validation s'exécute après apply"
+    answer: [0, 1, 2]
+    explanation: "Les validations s'exécutent avant tout changement, et le state reste indispensable."

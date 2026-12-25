@@ -34,10 +34,14 @@ def test_compose_files_are_valid_yaml(tmp_path):
     assert "POSTGRES_PASSWORD: nourri" not in c35 and "${POSTGRES_PASSWORD}" in c35
 
 
-def test_plan_references_existing_scenarios():
-    plan = yaml.safe_load((REPO / "bench" / "plan.yaml").read_text(encoding="utf-8"))
-    for entry in plan:
-        assert (REPO / "bench" / "scenarios" / f"{entry['scenario']}.sh").is_file(), entry["scenario"]
+def test_plans_reference_existing_scenarios_and_chapters():
+    for plan_file in sorted((REPO / "bench" / "plans").glob("*.yaml")):
+        course = plan_file.stem
+        chapters = {p.name for p in (REPO / "courses" / course / "chapters").iterdir()}
+        for entry in yaml.safe_load(plan_file.read_text(encoding="utf-8")):
+            assert (REPO / "bench" / "scenarios" / course / f"{entry['scenario']}.sh").is_file(), entry
+            for ref in entry["checks"]:
+                assert ref.split(":")[0] in chapters, (course, ref)
 
 
 def test_images_are_found_in_courses():
@@ -45,3 +49,10 @@ def test_images_are_found_in_courses():
     assert "postgres:16-alpine" in images
     assert "chrislusf/seaweedfs:4.59" in images
     assert not any(ref.startswith(("nourri-", "localhost")) for ref in images)
+
+
+def test_memo_is_identical_in_both_projects():
+    # Mémo sert au cours Linux et au cours CI/CD : une seule version, deux copies
+    linux = (REPO / "projets" / "linux-serveur" / "memo.py").read_bytes()
+    cicd = (REPO / "projets" / "cicd-memo" / "memo.py").read_bytes()
+    assert linux == cicd, "copie projets/linux-serveur/memo.py vers projets/cicd-memo/memo.py"

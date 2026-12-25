@@ -40,9 +40,14 @@ const ROADMAP: { done: boolean; title: string; text: string }[] = [
   { done: true, title: "Expérience élève", text: "Lab Multipass, pipeline status / next / hint, résultats en direct." },
   { done: true, title: "Examen blanc et révision", text: "Examen chronométré façon DCA, score par module, questions ratées." },
   { done: true, title: "Observabilité", text: "Métriques Prometheus, tableau de bord Grafana, logs JSON, avis des élèves." },
+  { done: true, title: "Cours Linux pour le DevOps", text: "10 chapitres : droits, systemd, SSH, pare-feu, nginx, sauvegardes." },
+  { done: true, title: "Cours DevSecOps", text: "8 chapitres : secrets, SCA, SAST, images, SBOM, signature, pipeline." },
+  { done: true, title: "Cours CI/CD avec GitHub Actions", text: "6 chapitres : matrice, cache, GHCR, actions épinglées, releases." },
+  { done: true, title: "Cours Terraform et Kubernetes", text: "Infrastructure as code, state distant, modules ; kind et Gateway API." },
+  { done: true, title: "Informations", text: "Les actualités DevOps et DevSecOps, collectées chaque matin." },
   { done: false, title: "Mise en ligne", text: "Pipeline CI/CD prêt ; reste un serveur et un domaine." },
-  { done: false, title: "Infrastructure as code", text: "Terraform, Ansible, K3s, ArgoCD, supervision." },
-  { done: false, title: "Nouveaux cours", text: "Linux, Kubernetes, Terraform : déjà au programme." },
+  { done: false, title: "Plateforme sur Kubernetes", text: "Ansible, K3s, ArgoCD et supervision pour Pipeline elle-même." },
+  { done: false, title: "Nouveaux cours", text: "Git, Ansible, observabilité : les prochains au programme." },
 ];
 
 const STACK = [

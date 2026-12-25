@@ -1,0 +1,68 @@
+questions:
+  - id: code-sortie
+    type: single
+    points: 3
+    question: "Comment la CI sait-elle que le pipeline de sécurité a échoué ?"
+    choices:
+      - "Au code de sortie du script (différent de 0)"
+      - "En lisant les couleurs dans le terminal"
+      - "Grâce à un courriel"
+    answer: [0]
+    explanation: "Toute étape de CI qui renvoie un code non nul fait échouer le job."
+
+  - id: ordre
+    type: single
+    points: 3
+    question: "Dans quel ordre lancer les contrôles ?"
+    choices:
+      - "Du moins cher au plus cher : secrets d'abord, scan d'image à la fin"
+      - "Au hasard"
+      - "Le scan d'image d'abord, c'est le plus important"
+    answer: [0]
+    explanation: "Les retours rapides arrivent en premier."
+
+  - id: meme-script
+    type: single
+    points: 3
+    question: "Pourquoi utiliser le même script sur le poste et en CI ?"
+    choices:
+      - "Pour éviter les écarts du type « ça passait chez moi »"
+      - "Parce que la CI ne sait pas lancer d'autres commandes"
+      - "Pour aller plus vite"
+    answer: [0]
+    explanation: "Un développeur peut reproduire exactement l'échec de la CI."
+
+  - id: preuve
+    type: single
+    points: 3
+    question: "Pourquoi réintroduire volontairement une faille ?"
+    choices:
+      - "Pour prouver que le contrôle sait réellement échouer"
+      - "Pour tester les performances"
+      - "Pour remplir le rapport"
+    answer: [0]
+    explanation: "Un contrôle qui n'a jamais échoué n'a jamais rien prouvé."
+
+  - id: vert
+    type: single
+    points: 3
+    question: "Un pipeline de sécurité entièrement vert prouve-t-il qu'il n'y a aucune faille ?"
+    choices:
+      - "Non : il prouve l'absence des failles qu'il sait détecter"
+      - "Oui, définitivement"
+      - "Oui, s'il a sept barrières"
+    answer: [0]
+    explanation: "On l'enrichit règle après règle, et on ajoute DAST et détection à l'exécution."
+
+  - id: pipeline-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces pratiques sont bonnes ? (plusieurs réponses)"
+    choices:
+      - "Commencer avec peu de règles toujours respectées, puis resserrer"
+      - "Séparer barrières (qui bloquent) et tableau de bord (qui informe)"
+      - "Relancer le scan d'image régulièrement sur les images en production"
+      - "Bloquer sur toute faille LOW dès le premier jour"
+      - "Lancer les contrôles seulement avant les grosses versions"
+    answer: [0, 1, 2]
+    explanation: "Trop strict, le pipeline est contourné ; trop rare, il arrive trop tard."

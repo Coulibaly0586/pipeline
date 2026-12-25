@@ -20,6 +20,7 @@ checks:
 hints:
   - "RW=false correspond au :ro de la commande."
   - "Lance la commande depuis ~/nourri : $(pwd) doit pointer vers le dossier qui contient traefik/."
+  - "« address already in use » sur 80 ou 443 : un autre serveur web tourne déjà (nginx du cours Linux ?). sudo ss -ltnp | grep -E ':(80|443) ' le montre ; sudo systemctl stop nginx le libère."
 ---
 
 ```bash

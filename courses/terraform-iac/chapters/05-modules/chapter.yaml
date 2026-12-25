@@ -1,0 +1,8 @@
+title: "Écrire des modules"
+number: 5
+duration_minutes: 45
+objectives:
+  - Factoriser des ressources dans un module réutilisable
+  - Concevoir les entrées et sorties d'un module
+  - Refactoriser sans rien recréer grâce aux blocs moved
+  - Vérifier qu'une refactorisation ne change rien à l'infrastructure

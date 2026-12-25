@@ -1,0 +1,8 @@
+title: "Providers et ressources"
+number: 1
+duration_minutes: 40
+objectives:
+  - Comprendre l'infrastructure as code et le modèle déclaratif de Terraform
+  - Installer Terraform en vérifiant sa somme de contrôle
+  - Déclarer un provider épinglé et ses premières ressources
+  - Créer l'infrastructure avec init, plan et apply
