@@ -31,6 +31,20 @@ const PATHS: Record<IconName, React.ReactNode> = {
       <path d="M7.5 6h.01M7.5 12h.01M7.5 18h.01" />
     </>
   ),
+  shield: (
+    <>
+      <path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6l-7-3Z" />
+      <path d="m9 12 2.2 2.2L15.5 10" />
+    </>
+  ),
+  flow: (
+    <>
+      <circle cx="5.5" cy="7" r="2.2" />
+      <circle cx="5.5" cy="17" r="2.2" />
+      <circle cx="18.5" cy="12" r="2.2" />
+      <path d="M7.7 7h3.3a3 3 0 0 1 3 3v0a2 2 0 0 0 2 2h.3M7.7 17h3.3a3 3 0 0 0 3-3" />
+    </>
+  ),
 };
 
 export function CourseIcon({ name, size = 28 }: { name: IconName; size?: number }) {

@@ -31,6 +31,7 @@ nginx sera le **reverse proxy** de Mémo au chapitre 9 :
 ```bash
 sudo apt update
 sudo apt install -y nginx
+sudo systemctl enable --now nginx            # déjà fait sur Ubuntu ; indispensable sur d'autres systèmes
 apt show nginx 2>/dev/null | head -12
 systemctl status nginx --no-pager
 curl -sI http://localhost | head -3          # la page d'accueil par défaut

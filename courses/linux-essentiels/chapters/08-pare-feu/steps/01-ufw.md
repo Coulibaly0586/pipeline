@@ -12,11 +12,16 @@ checks:
       grep -E '^Default:' rapports/pare-feu.txt
     expect:
       contains: "deny (incoming)"
-  - name: "SSH et HTTP sont ouverts"
+  - name: "SSH est ouvert"
     run: |-
-      grep -cE '^(22/tcp|OpenSSH|80/tcp) +ALLOW IN' rapports/pare-feu.txt
+      grep -cE '^(OpenSSH|22/tcp)\b.*ALLOW IN' rapports/pare-feu.txt
     expect:
-      gt: 1
+      gt: 0
+  - name: "HTTP est ouvert"
+    run: |-
+      grep -cE '^80/tcp\b.*ALLOW IN' rapports/pare-feu.txt
+    expect:
+      gt: 0
   - name: "Le port 8080 de Mémo n'est PAS ouvert"
     run: |-
       grep -c '8080' rapports/pare-feu.txt

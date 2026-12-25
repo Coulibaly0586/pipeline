@@ -6,6 +6,8 @@ const TONES: Record<IconName, [string, string]> = {
   terminal: ["#a15c07", "#f0b257"],
   cluster: ["#3d4fb8", "#93a3f5"],
   infra: ["#7a3fa8", "#c79bef"],
+  shield: ["#b4232c", "#f2878c"],
+  flow: ["#0b6e99", "#7cc7ea"],
 };
 
 type Props = {

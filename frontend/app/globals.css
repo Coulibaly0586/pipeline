@@ -28,6 +28,10 @@
   --tone-cluster-soft: #e3e7fa;
   --tone-infra: #7a3fa8;
   --tone-infra-soft: #efe4f8;
+  --tone-shield: #b4232c;
+  --tone-shield-soft: #fbe4e5;
+  --tone-flow: #0b6e99;
+  --tone-flow-soft: #def0f8;
   --shadow: 0 1px 2px rgb(16 24 20 / 0.05), 0 8px 24px -12px rgb(16 24 20 / 0.18);
   --grid-line: rgb(15 123 108 / 0.07);
   --radius: 12px;
@@ -66,6 +70,10 @@
     --tone-cluster-soft: #1f2547;
     --tone-infra: #c79bef;
     --tone-infra-soft: #2f1f3f;
+    --tone-shield: #f2878c;
+    --tone-shield-soft: #3d1d20;
+    --tone-flow: #7cc7ea;
+    --tone-flow-soft: #15303d;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
     --grid-line: rgb(255 255 255 / 0.04);
     color-scheme: dark;
@@ -101,6 +109,10 @@
   --tone-cluster-soft: #1f2547;
   --tone-infra: #c79bef;
   --tone-infra-soft: #2f1f3f;
+  --tone-shield: #f2878c;
+  --tone-shield-soft: #3d1d20;
+  --tone-flow: #7cc7ea;
+  --tone-flow-soft: #15303d;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
   --grid-line: rgb(255 255 255 / 0.04);
   color-scheme: dark;
@@ -475,6 +487,16 @@ code {
 .tone-infra {
   --tone: var(--tone-infra);
   --tone-soft: var(--tone-infra-soft);
+}
+
+.tone-shield {
+  --tone: var(--tone-shield);
+  --tone-soft: var(--tone-shield-soft);
+}
+
+.tone-flow {
+  --tone: var(--tone-flow);
+  --tone-soft: var(--tone-flow-soft);
 }
 
 .course-card {

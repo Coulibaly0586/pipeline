@@ -148,7 +148,7 @@ class CourseMeta(_Strict):
     description: str
     level: Literal["débutant", "intermédiaire", "avancé"]
     status: Literal["available", "soon"] = "available"
-    icon: Literal["container", "terminal", "cluster", "infra"]
+    icon: Literal["container", "terminal", "cluster", "infra", "shield", "flow"]
     fil_rouge: str
     workdir: str
     modules: list[ModuleMeta] = Field(min_length=1)
