@@ -14,12 +14,18 @@ checks:
       equals: "3"
   - name: "Le site répond toujours"
     run: |-
-      curl -sk -o /dev/null -w '%{http_code}' --resolve nourri.localhost:443:127.0.0.1 https://nourri.localhost
+      for i in $(seq 1 15); do
+        code=$(curl -sk -o /dev/null -w '%{http_code}' --resolve nourri.localhost:443:127.0.0.1 https://nourri.localhost)
+        [ "$code" = 200 ] && break
+        sleep 1
+      done
+      echo "$code"
     expect:
       equals: "200"
 hints:
   - "Le tableau de bord de Traefik (:8080) liste les serveurs du service nextjs@docker."
   - "Laisse les 3 instances tourner le temps de la vérification."
+  - "Une erreur 502 juste après le scale ? Les nouvelles instances démarrent encore, mais Traefik leur envoie déjà du trafic. Attends quelques secondes."
 ---
 
 ```bash
@@ -29,6 +35,8 @@ for i in 1 2 3 4 5 6; do curl -sk https://nourri.localhost -o /dev/null; done
 docker compose logs nextjs | tail                 # les requêtes passent par plusieurs instances
 curl -s http://localhost:8080/api/http/services/nextjs@docker | python3 -m json.tool
 ```
+
+Si tu lances les `curl` tout de suite, l'un d'eux peut renvoyer **502 Bad Gateway** : les nouvelles instances sont déjà inscrites chez Traefik mais Next.js n'écoute pas encore. En production, on ajoute un **healthcheck** au service `nextjs` : Traefik ignore les conteneurs qui ne sont pas encore *healthy*, et le passage à l'échelle se fait sans aucune erreur.
 
 Essaie la même chose avec `traefik` : `docker compose up -d --scale traefik=2` échoue, car le port 80 de l'hôte est déjà pris par la première instance.
 
