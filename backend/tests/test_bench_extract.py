@@ -1,0 +1,47 @@
+"""Le banc d'essai extrait ses fichiers des étapes du cours : si une étape
+change de forme, on le sait dès les tests, sans attendre le banc complet."""
+
+import sys
+from pathlib import Path
+
+import yaml
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "bench"))
+
+from extract import extract  # noqa: E402
+from images import collect  # noqa: E402
+
+
+def test_extract_writes_every_file(tmp_path):
+    names = extract(tmp_path)
+    assert len(names) == 16
+    for name in names:
+        content = (tmp_path / name).read_bytes()
+        assert content.strip(), name
+        assert b"\r" not in content, f"{name} : fins de ligne Windows"
+
+
+def test_compose_files_are_valid_yaml(tmp_path):
+    extract(tmp_path)
+    for n in (32, 33, 34, 35):
+        compose = yaml.safe_load((tmp_path / f"compose{n}.yml").read_text(encoding="utf-8"))
+        assert compose["name"] == "nourri"
+    c34 = yaml.safe_load((tmp_path / "compose34.yml").read_text(encoding="utf-8"))
+    assert c34["services"]["strapi"]["depends_on"]["postgres"]["condition"] == "service_healthy"
+    assert "pg_isready" in c34["services"]["postgres"]["healthcheck"]["test"][1]
+    c35 = (tmp_path / "compose35.yml").read_text(encoding="utf-8")
+    assert "POSTGRES_PASSWORD: nourri" not in c35 and "${POSTGRES_PASSWORD}" in c35
+
+
+def test_plan_references_existing_scenarios():
+    plan = yaml.safe_load((REPO / "bench" / "plan.yaml").read_text(encoding="utf-8"))
+    for entry in plan:
+        assert (REPO / "bench" / "scenarios" / f"{entry['scenario']}.sh").is_file(), entry["scenario"]
+
+
+def test_images_are_found_in_courses():
+    images = collect()
+    assert "postgres:16-alpine" in images
+    assert "chrislusf/seaweedfs:4.59" in images
+    assert not any(ref.startswith(("nourri-", "localhost")) for ref in images)

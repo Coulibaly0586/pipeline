@@ -25,10 +25,14 @@ export function SearchDialog() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listId = useId();
   const [query, setQuery] = useState("");
-  const [hits, setHits] = useState<SearchHit[]>([]);
+  const [results, setHits] = useState<SearchHit[]>([]);
   const [active, setActive] = useState(0);
-  const [searched, setSearched] = useState("");
+  const [lastSearch, setSearched] = useState("");
   const [pending, startTransition] = useTransition();
+  // Moins de 2 caractères : on n'affiche rien, sans vider l'état dans un effet
+  const tooShort = query.trim().length < 2;
+  const hits = tooShort ? [] : results;
+  const searched = tooShort ? "" : lastSearch;
 
   function open() {
     dialogRef.current?.showModal();
@@ -55,11 +59,7 @@ export function SearchDialog() {
   // Recherche avec un léger délai pendant la frappe
   useEffect(() => {
     const value = query.trim();
-    if (value.length < 2) {
-      setHits([]);
-      setSearched("");
-      return;
-    }
+    if (value.length < 2) return;
     const timer = setTimeout(() => {
       startTransition(async () => {
         setHits(await searchAction(value));

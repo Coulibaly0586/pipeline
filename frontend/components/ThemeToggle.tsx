@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useBrowserValue } from "@/lib/useBrowserValue";
 import { Icon, type IconName } from "./Icon";
 
 type Theme = "system" | "light" | "dark";
@@ -30,13 +31,16 @@ function apply(theme: Theme) {
   }
 }
 
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("system");
+function readTheme(): Theme {
+  const current = document.documentElement.dataset.theme;
+  return current === "light" || current === "dark" ? current : "system";
+}
 
-  useEffect(() => {
-    const current = document.documentElement.dataset.theme;
-    if (current === "light" || current === "dark") setTheme(current);
-  }, []);
+export function ThemeToggle() {
+  // Le thème posé par themeInitScript avant l'affichage, tant qu'on n'a pas cliqué
+  const initial = useBrowserValue(readTheme, "system");
+  const [chosen, setTheme] = useState<Theme | null>(null);
+  const theme = chosen ?? initial;
 
   const { icon, label } = META[theme];
   return (
