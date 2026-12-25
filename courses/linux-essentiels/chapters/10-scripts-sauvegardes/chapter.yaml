@@ -1,0 +1,8 @@
+title: "Scripts bash et sauvegardes automatiques"
+number: 10
+duration_minutes: 55
+objectives:
+  - Écrire un script bash robuste (set -euo pipefail, variables entre guillemets)
+  - Faire vérifier un script par ShellCheck avant de l'utiliser
+  - Planifier une tâche avec un timer systemd plutôt qu'avec cron
+  - Sauvegarder les données de Mémo avec une rotation, et tester la restauration

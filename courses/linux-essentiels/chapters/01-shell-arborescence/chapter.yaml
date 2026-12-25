@@ -1,0 +1,8 @@
+title: "Le shell et l'arborescence"
+number: 1
+duration_minutes: 35
+objectives:
+  - Se déplacer dans l'arborescence Linux et savoir à quoi sert chaque grand dossier
+  - Distinguer chemin absolu et chemin relatif
+  - Créer l'arborescence du projet Mémo et récupérer son code
+  - Interroger le système (noyau, distribution, ressources) depuis le terminal

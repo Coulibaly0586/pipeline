@@ -1,0 +1,68 @@
+questions:
+  - id: ou
+    type: single
+    points: 3
+    question: "Où placer l'unité systemd d'un service que tu écris ?"
+    choices:
+      - "/etc/systemd/system/"
+      - "/usr/lib/systemd/system/"
+      - "/var/lib/systemd/"
+    answer: [0]
+    explanation: "/usr/lib/systemd/system/ appartient aux paquets : une mise à jour écraserait tes modifications."
+
+  - id: enable
+    type: single
+    points: 3
+    question: "Que fait systemctl enable --now memo ?"
+    choices:
+      - "Il démarre le service une seule fois"
+      - "Il active le démarrage au boot ET démarre le service maintenant"
+      - "Il relit les fichiers d'unités"
+    answer: [1]
+    explanation: "Sans --now, enable ne fait que préparer le démarrage au boot."
+
+  - id: daemon-reload
+    type: single
+    points: 3
+    question: "Quand faut-il lancer systemctl daemon-reload ?"
+    choices:
+      - "Après chaque modification d'un fichier d'unité"
+      - "Après chaque redémarrage du service"
+      - "Jamais"
+    answer: [0]
+    explanation: "systemd garde une copie en mémoire des unités ; daemon-reload la met à jour."
+
+  - id: restart
+    type: single
+    points: 3
+    question: "Avec Restart=on-failure, systemd relance-t-il le service après systemctl stop ?"
+    choices:
+      - "Oui"
+      - "Non : un arrêt demandé n'est pas une panne"
+      - "Seulement la nuit"
+    answer: [1]
+    explanation: "Il relance après un code d'erreur ou un signal fatal comme SIGKILL."
+
+  - id: protectsystem
+    type: single
+    points: 3
+    question: "Que fait ProtectSystem=strict ?"
+    choices:
+      - "Il rend tout le système de fichiers en lecture seule pour le service, sauf les ReadWritePaths"
+      - "Il interdit le réseau au service"
+      - "Il chiffre les données du service"
+    answer: [0]
+    explanation: "Un service compromis ne peut alors rien modifier hors de ses données."
+
+  - id: systemd-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "La sortie standard d'un service part dans journald"
+      - "journalctl -u memo -f suit le journal en direct"
+      - "systemctl edit crée une surcharge sans modifier l'unité d'origine"
+      - "Un service systemd tourne forcément en root"
+      - "NoNewPrivileges=yes permet au service de devenir root"
+    answer: [0, 1, 2]
+    explanation: "User= choisit l'utilisateur ; NoNewPrivileges interdit au contraire tout gain de privilèges."

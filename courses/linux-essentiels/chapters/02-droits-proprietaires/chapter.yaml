@@ -1,0 +1,8 @@
+title: "Fichiers, droits et propriétaires"
+number: 2
+duration_minutes: 45
+objectives:
+  - Lire et modifier les droits rwx d'un fichier (notation symbolique et octale)
+  - Créer un utilisateur système dédié à un service, sans shell
+  - Organiser une équipe avec un groupe et le bit setgid
+  - Installer Mémo dans /srv avec le principe du moindre privilège

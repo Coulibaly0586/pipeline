@@ -1,0 +1,8 @@
+title: "Pipes, redirections et filtres"
+number: 3
+duration_minutes: 50
+objectives:
+  - Enchaîner des commandes avec le pipe et rediriger leurs sorties
+  - Extraire et compter avec grep, awk, sort, uniq, head et wc
+  - Transformer un fichier avec sed (anonymiser des adresses IP)
+  - Répondre à une vraie question d'exploitation à partir d'un journal d'accès

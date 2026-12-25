@@ -5,6 +5,7 @@ Le code de départ des projets construits pas à pas dans les cours.
 | Projet | Cours | Contenu |
 |---|---|---|
 | [`nourri-depart/`](nourri-depart/) | Docker - préparation DCA | Next.js + Strapi V5, **sans aucun fichier Docker** : tu les écris toi-même, chapitre après chapitre |
+| [`linux-serveur/`](linux-serveur/) | Linux pour le DevOps | Mémo, une API de notes en Python sans dépendance, à administrer de A à Z |
 
 Récupérer seulement ce dossier sur ta VM (sans télécharger tout le dépôt) :
 

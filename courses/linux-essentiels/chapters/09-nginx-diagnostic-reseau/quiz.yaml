@@ -1,0 +1,68 @@
+questions:
+  - id: proxy
+    type: single
+    points: 3
+    question: "Quel est le rôle de nginx devant Mémo ?"
+    choices:
+      - "Il remplace Mémo"
+      - "Il reçoit les requêtes et les relaie à Mémo (reverse proxy)"
+      - "Il sert de base de données"
+    answer: [1]
+    explanation: "Il prend en charge HTTPS, journaux, limites, plusieurs sites sur un port."
+
+  - id: nginx-t
+    type: single
+    points: 3
+    question: "Pourquoi lancer sudo nginx -t avant de recharger ?"
+    choices:
+      - "Pour tester la configuration sans risquer de couper le site"
+      - "Pour accélérer nginx"
+      - "Pour vider les journaux"
+    answer: [0]
+    explanation: "Une erreur de syntaxe est signalée, et le site continue avec l'ancienne configuration."
+
+  - id: erreur-502
+    type: single
+    points: 3
+    question: "nginx renvoie 502 Bad Gateway. Où chercher en premier ?"
+    choices:
+      - "Dans la configuration DNS"
+      - "Du côté de l'application derrière nginx (est-elle démarrée ?)"
+      - "Dans le pare-feu du client"
+    answer: [1]
+    explanation: "nginx fonctionne, mais il n'arrive pas à joindre l'application."
+
+  - id: sites
+    type: single
+    points: 3
+    question: "Sur Debian / Ubuntu, comment active-t-on un site nginx ?"
+    choices:
+      - "Avec un lien de sites-available vers sites-enabled"
+      - "En renommant le fichier en .active"
+      - "En le copiant dans /var/www"
+    answer: [0]
+    explanation: "Désactiver un site revient à supprimer le lien, sans perdre le fichier."
+
+  - id: forwarded
+    type: single
+    points: 3
+    question: "À quoi sert proxy_set_header X-Real-IP $remote_addr ?"
+    choices:
+      - "À transmettre l'adresse du vrai client à l'application"
+      - "À cacher l'adresse du serveur"
+      - "À activer HTTPS"
+    answer: [0]
+    explanation: "Sans cet en-tête, l'application ne voit que 127.0.0.1, l'adresse de nginx."
+
+  - id: couches
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces associations commande / couche sont justes ? (plusieurs réponses)"
+    choices:
+      - "ip -br a : interfaces et adresses"
+      - "getent hosts : résolution de noms"
+      - "ss -ltn : ports en écoute"
+      - "ping : contenu de la réponse HTTP"
+      - "curl -v : table de routage"
+    answer: [0, 1, 2]
+    explanation: "ping teste la joignabilité réseau ; ip route montre les routes, curl -v la réponse HTTP."

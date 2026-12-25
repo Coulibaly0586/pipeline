@@ -1,0 +1,8 @@
+title: "nginx et le diagnostic réseau"
+number: 9
+duration_minutes: 50
+objectives:
+  - Publier Mémo derrière nginx en reverse proxy
+  - Valider et recharger une configuration nginx sans coupure
+  - Diagnostiquer méthodiquement, couche par couche (interface, port, DNS, HTTP)
+  - Lire les journaux d'accès et d'erreur de nginx

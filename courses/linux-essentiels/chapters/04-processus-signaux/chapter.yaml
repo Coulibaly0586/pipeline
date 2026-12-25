@@ -1,0 +1,8 @@
+title: "Processus et signaux"
+number: 4
+duration_minutes: 40
+objectives:
+  - Observer les processus (ps, pgrep, top) et leurs relations parent / enfant
+  - Lancer un programme en arrière-plan qui survit à la fermeture du terminal
+  - Arrêter un programme proprement avec SIGTERM, et savoir quand utiliser SIGKILL
+  - Comprendre pourquoi un service doit gérer ses signaux

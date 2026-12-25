@@ -1,0 +1,8 @@
+title: "Gestionnaires de paquets"
+number: 6
+duration_minutes: 35
+objectives:
+  - Installer, rechercher et inspecter des paquets avec apt
+  - Distinguer paquets installés à la main et dépendances
+  - Bloquer la version d'un paquet critique
+  - Activer les mises à jour de sécurité automatiques

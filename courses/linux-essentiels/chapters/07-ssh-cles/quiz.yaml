@@ -1,0 +1,68 @@
+questions:
+  - id: privee
+    type: single
+    points: 3
+    question: "Où va la clé publique ?"
+    choices:
+      - "Dans ~/.ssh/authorized_keys sur chaque serveur"
+      - "Dans /etc/ssh/sshd_config"
+      - "Elle reste sur ton poste avec la clé privée, nulle part ailleurs"
+    answer: [0]
+    explanation: "La clé privée, elle, ne quitte jamais ton poste."
+
+  - id: algo
+    type: single
+    points: 3
+    question: "Quel algorithme choisir pour une nouvelle clé ?"
+    choices:
+      - "DSA"
+      - "ed25519"
+      - "RSA 1024"
+    answer: [1]
+    explanation: "DSA et RSA 1024 sont obsolètes."
+
+  - id: droits
+    type: single
+    points: 3
+    question: "Pourquoi SSH refuse-t-il une clé quand authorized_keys est en 666 ?"
+    choices:
+      - "Par bug"
+      - "N'importe qui pourrait y ajouter sa propre clé : SSH exige des droits stricts"
+      - "666 est un nombre interdit"
+    answer: [1]
+    explanation: "~/.ssh en 700, authorized_keys et clé privée en 600."
+
+  - id: ordre
+    type: single
+    points: 3
+    question: "10-durcissement.conf dit PasswordAuthentication no, 50-cloud-init.conf dit yes. Quelle valeur gagne ?"
+    choices:
+      - "no : sshd garde la première valeur lue, et 10- est lu avant 50-"
+      - "yes : le dernier fichier l'emporte"
+      - "sshd refuse de démarrer"
+    answer: [0]
+    explanation: "C'est l'inverse de beaucoup d'autres logiciels : d'où l'intérêt de vérifier avec sshd -T."
+
+  - id: porte
+    type: single
+    points: 3
+    question: "Avant de recharger sshd avec une nouvelle configuration, que faire ?"
+    choices:
+      - "Fermer toutes les sessions"
+      - "Tester avec sshd -t et garder une session ouverte pour pouvoir corriger"
+      - "Redémarrer le serveur"
+    answer: [1]
+    explanation: "Une session ouverte survit au rechargement : c'est ton filet de sécurité."
+
+  - id: ssh-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces pratiques sont recommandées ? (plusieurs réponses)"
+    choices:
+      - "PermitRootLogin no"
+      - "Une phrase de passe sur la clé privée"
+      - "sshd -T pour voir la configuration effective"
+      - "Copier sa clé privée sur chaque serveur"
+      - "Garder PasswordAuthentication yes sur un serveur exposé à Internet"
+    answer: [0, 1, 2]
+    explanation: "La clé privée ne se copie jamais ; les mots de passe attirent les attaques par force brute."

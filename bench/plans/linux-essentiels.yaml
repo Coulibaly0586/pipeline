@@ -1,0 +1,22 @@
+# Le parcours du cours Linux, rejoué sur une machine GitHub Actions jetable
+# (systemd, sudo sans mot de passe) : pare-feu et durcissement SSH sans risque.
+- scenario: "01"
+  checks: [01-shell-arborescence]
+- scenario: "02"
+  checks: [02-droits-proprietaires]
+- scenario: "03"
+  checks: [03-pipes-filtres]
+- scenario: "04"
+  checks: [04-processus-signaux]
+- scenario: "05"
+  checks: [05-systemd-journald]
+- scenario: "06"
+  checks: [06-paquets]
+- scenario: "07"
+  checks: [07-ssh-cles]
+- scenario: "08"
+  checks: [08-pare-feu]
+- scenario: "09"
+  checks: [09-nginx-diagnostic-reseau]
+- scenario: "10"
+  checks: [10-scripts-sauvegardes]

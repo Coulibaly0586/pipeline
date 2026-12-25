@@ -1,0 +1,68 @@
+questions:
+  - id: defaut
+    type: single
+    points: 3
+    question: "Quelle politique par défaut en entrée pour un serveur ?"
+    choices:
+      - "Tout autoriser, puis fermer ce qui gêne"
+      - "Tout refuser, puis ouvrir uniquement ce qui doit l'être"
+      - "Pas de pare-feu si le mot de passe est fort"
+    answer: [1]
+    explanation: "Ce qui n'est pas explicitement autorisé est refusé."
+
+  - id: ordre
+    type: single
+    points: 3
+    question: "Que se passe-t-il si tu lances ufw enable avant ufw allow OpenSSH sur un serveur distant ?"
+    choices:
+      - "Rien, ufw ouvre SSH automatiquement"
+      - "La session SSH est coupée et tu ne peux plus te reconnecter"
+      - "ufw refuse de s'activer"
+    answer: [1]
+    explanation: "Il ne reste alors que la console de l'hébergeur."
+
+  - id: local
+    type: single
+    points: 3
+    question: "Un service écoute sur 127.0.0.1:8080. Qui peut le joindre ?"
+    choices:
+      - "Tout Internet"
+      - "Seulement les programmes de la même machine"
+      - "Les machines du même réseau local"
+    answer: [1]
+    explanation: "127.0.0.1 est la boucle locale."
+
+  - id: rhel
+    type: single
+    points: 3
+    question: "Quel outil de pare-feu trouve-t-on par défaut sur Rocky Linux ?"
+    choices:
+      - "ufw"
+      - "firewalld"
+      - "iptables-save"
+    answer: [1]
+    explanation: "Ubuntu utilise ufw ; les deux pilotent netfilter dans le noyau."
+
+  - id: ss
+    type: single
+    points: 3
+    question: "Quelle commande liste les ports TCP en écoute ?"
+    choices:
+      - "ss -ltn"
+      - "ps -ef"
+      - "ip route"
+    answer: [0]
+    explanation: "netstat -ltn faisait pareil, mais il est obsolète."
+
+  - id: profondeur
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces mesures relèvent de la défense en profondeur pour Mémo ? (plusieurs réponses)"
+    choices:
+      - "Mémo n'écoute que sur 127.0.0.1"
+      - "Le port 8080 n'est pas ouvert dans le pare-feu"
+      - "Seul nginx est exposé sur le port 80"
+      - "Ouvrir 8080 pour pouvoir tester depuis son poste"
+      - "Désactiver le pare-feu puisque Mémo écoute en local"
+    answer: [0, 1, 2]
+    explanation: "Chaque couche compense l'éventuelle erreur d'une autre."

@@ -1,0 +1,68 @@
+questions:
+  - id: pipe
+    type: single
+    points: 3
+    question: "Que fait le pipe | ?"
+    choices:
+      - "Il enregistre la sortie dans un fichier"
+      - "Il branche la sortie standard d'une commande sur l'entrée de la suivante"
+      - "Il lance les deux commandes en parallèle sans lien"
+    answer: [1]
+    explanation: "C'est le cœur de la philosophie Unix : de petits outils enchaînés."
+
+  - id: uniq
+    type: single
+    points: 3
+    question: "Pourquoi faut-il un sort avant uniq -c ?"
+    choices:
+      - "uniq ne compte que les lignes identiques consécutives"
+      - "uniq ne lit pas les fichiers non triés"
+      - "Pour aller plus vite"
+    answer: [0]
+    explanation: "Sans tri, la même IP apparaît en plusieurs morceaux et le compte est faux."
+
+  - id: stderr
+    type: single
+    points: 3
+    question: "Que signifie 2>&1 ?"
+    choices:
+      - "Envoyer la sortie d'erreur au même endroit que la sortie standard"
+      - "Lancer la commande deux fois"
+      - "Rediriger l'entrée vers le fichier 1"
+    answer: [0]
+    explanation: "Le flux 2 (stderr) rejoint le flux 1 (stdout)."
+
+  - id: awk
+    type: single
+    points: 3
+    question: "Dans un journal nginx, que renvoie awk '{print $9}' ?"
+    choices:
+      - "L'adresse du client"
+      - "Le code de statut HTTP"
+      - "Le chemin demandé"
+    answer: [1]
+    explanation: "$1 est le client, $7 le chemin, $9 le statut."
+
+  - id: rgpd
+    type: single
+    points: 3
+    question: "Pourquoi anonymiser un journal d'accès avant de le partager ?"
+    choices:
+      - "Pour le rendre plus petit"
+      - "Parce qu'une adresse IP est une donnée personnelle"
+      - "Parce que nginx l'exige"
+    answer: [1]
+    explanation: "Le RGPD s'applique aux journaux techniques aussi."
+
+  - id: outils
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces associations sont justes ? (plusieurs réponses)"
+    choices:
+      - "grep : garder les lignes qui correspondent à un motif"
+      - "wc -l : compter les lignes"
+      - "sed : rechercher et remplacer dans un flux"
+      - "head : afficher la fin d'un fichier"
+      - "> : ajouter à la fin d'un fichier"
+    answer: [0, 1, 2]
+    explanation: "head affiche le début (tail la fin) ; > écrase, >> ajoute."
