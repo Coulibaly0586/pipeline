@@ -1,0 +1,8 @@
+title: "SBOM et signature"
+number: 7
+duration_minutes: 40
+objectives:
+  - Comprendre les attaques sur la chaîne d'approvisionnement logicielle
+  - Produire le SBOM (inventaire logiciel) de l'image de Vigie avec Syft
+  - Signer le SBOM avec Cosign et vérifier la signature
+  - Prouver qu'une modification, même minime, est détectée

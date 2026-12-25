@@ -1,0 +1,8 @@
+title: "Le code dangereux (SAST)"
+number: 4
+duration_minutes: 50
+objectives:
+  - Reconnaître trois failles classiques (injection SQL, injection de commande, désérialisation)
+  - Écrire ses propres règles Semgrep pour les détecter
+  - Corriger le code en appliquant un patch avec git apply
+  - Faire échouer l'analyse tant qu'une faille subsiste

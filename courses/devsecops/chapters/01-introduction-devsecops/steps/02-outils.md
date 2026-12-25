@@ -30,7 +30,7 @@ _socket=(-v /var/run/docker.sock:/var/run/docker.sock --group-add "$(stat -c %g 
 
 gitleaks() { docker run --rm "${_moi[@]}" -v "$PWD:/src" -w /src zricethezav/gitleaks:v8.30.1 "$@"; }
 semgrep()  { docker run --rm "${_moi[@]}" -v "$PWD:/src" -w /src semgrep/semgrep:1.189.0 semgrep "$@"; }
-hadolint() { docker run --rm -i hadolint/hadolint:v2.16.1 hadolint "$@"; }
+hadolint() { docker run --rm -i -v "$PWD:/src" -w /src hadolint/hadolint:v2.16.1 hadolint "$@"; }
 trivy() {
   mkdir -p "$HOME/.cache/trivy"
   docker run --rm "${_moi[@]}" "${_socket[@]}" -v "$HOME/.cache/trivy:/tmp/.cache/trivy" \
@@ -47,6 +47,7 @@ source ./outils.sh
 gitleaks version
 trivy --version | head -1
 semgrep --version
+git add outils.sh && git commit -m "Boîte à outils DevSecOps, versions épinglées"
 ```
 
 Le premier lancement de chaque outil télécharge son image : compte quelques minutes.

@@ -27,6 +27,8 @@ cp -r /tmp/pipeline/projets/devsecops-vigie ~/vigie && rm -rf /tmp/pipeline
 cd ~/vigie
 ./init-historique.sh
 git log --oneline --stat
+git config user.name "Ton Nom"              # ton identité pour les commits, dans ce dépôt seulement
+git config user.email "toi@example.org"
 ```
 
 L'équipe a commité un jeton par erreur, puis l'a « retiré » au commit suivant. Regarde le fichier aujourd'hui, puis tel qu'il était au premier commit :

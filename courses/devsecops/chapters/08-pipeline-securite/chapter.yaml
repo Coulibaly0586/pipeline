@@ -1,0 +1,8 @@
+title: "Le pipeline de sécurité"
+number: 8
+duration_minutes: 45
+objectives:
+  - Assembler tous les contrôles dans un script unique, avec des barrières claires
+  - Garantir qu'une seule barrière en échec fait échouer l'ensemble
+  - Prouver que le pipeline bloque une faille réintroduite
+  - Préparer l'intégration en CI (cours CI/CD GitHub Actions)

@@ -1,0 +1,22 @@
+# Le parcours DevSecOps, rejoué sur une machine GitHub Actions jetable avec Docker.
+- scenario: "01"
+  checks: [01-introduction-devsecops]
+- scenario: "02"
+  checks: [02-secrets]
+- scenario: "03"
+  checks: [03-dependances-sca]
+- scenario: "04"
+  checks: [04-code-sast]
+- scenario: "05"
+  checks: [05-dockerfile-compose]
+- scenario: "06"
+  checks: [06-images]
+- scenario: "07"
+  checks: [07-sbom-signature]
+- scenario: "08"
+  checks: [08-pipeline-securite:01-script]
+- scenario: 08-preuve
+  checks: [08-pipeline-securite:02-preuve]
+- scenario: 08-sans-correction
+  checks: [08-pipeline-securite:01-script]
+  expect: fail

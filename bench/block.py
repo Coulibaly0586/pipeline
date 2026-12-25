@@ -21,4 +21,4 @@ if __name__ == "__main__":
     blocks = [body for blang, body in fenced(REPO / "courses" / course / "chapters" / step) if blang == lang]
     if index >= len(blocks):
         sys.exit(f"{course}/{step} : pas de bloc {lang!r} numéro {index}")
-    sys.stdout.write(blocks[index])
+    sys.stdout.buffer.write(blocks[index].encode("utf-8"))  # UTF-8 et fins de ligne Unix, partout

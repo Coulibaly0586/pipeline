@@ -1,0 +1,68 @@
+questions:
+  - id: origine
+    type: single
+    points: 3
+    question: "D'où vient l'essentiel des failles d'une image ?"
+    choices:
+      - "De l'image de base et des paquets du système"
+      - "Du code de l'application"
+      - "Du Dockerfile lui-même"
+    answer: [0]
+    explanation: "Changer d'image de base est souvent la correction la plus efficace."
+
+  - id: ignore-unfixed
+    type: single
+    points: 3
+    question: "Que fait --ignore-unfixed ?"
+    choices:
+      - "Il ignore les failles pour lesquelles aucune version corrigée n'existe"
+      - "Il ignore toutes les failles"
+      - "Il corrige automatiquement les failles"
+    answer: [0]
+    explanation: "La barrière ne bloque alors que sur ce qu'on peut réellement corriger."
+
+  - id: rescanner
+    type: single
+    points: 3
+    question: "Pourquoi rescanner une image déjà en production ?"
+    choices:
+      - "Parce que de nouvelles failles sont publiées chaque jour"
+      - "Parce que l'image change toute seule"
+      - "Ce n'est pas utile"
+    answer: [0]
+    explanation: "Une image propre au build peut être vulnérable un mois plus tard."
+
+  - id: slim
+    type: single
+    points: 3
+    question: "Pourquoi python:3.13-slim plutôt que python:3.13 ?"
+    choices:
+      - "Moins de paquets, donc moins de failles et une image plus légère"
+      - "Elle est plus rapide à l'exécution"
+      - "Elle contient plus d'outils de débogage"
+    answer: [0]
+    explanation: "Chaque paquet inutile est une surface d'attaque."
+
+  - id: reconstruire
+    type: single
+    points: 3
+    question: "Comment récupérer les correctifs de l'image de base ?"
+    choices:
+      - "En reconstruisant régulièrement l'image"
+      - "En redémarrant le conteneur"
+      - "En lançant apt upgrade dans le conteneur en production"
+    answer: [0]
+    explanation: "Un conteneur est jetable : on reconstruit et on redéploie, on ne le modifie pas en place."
+
+  - id: images-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Un HEALTHCHECK permet à Docker de savoir si l'application répond"
+      - "Bloquer le build sur toute faille, quelle qu'elle soit, est irréaliste"
+      - "Une image distroless contient très peu de paquets"
+      - "Une image scannée une fois est sûre pour toujours"
+      - "Les failles HIGH sans correctif doivent bloquer tous les builds"
+    answer: [0, 1, 2]
+    explanation: "On rescanne régulièrement, et on bloque sur ce qu'on peut corriger."

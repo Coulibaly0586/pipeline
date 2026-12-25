@@ -1,0 +1,8 @@
+title: "Dockerfile et Compose sûrs"
+number: 5
+duration_minutes: 45
+objectives:
+  - Analyser un Dockerfile avec Hadolint et Trivy (bonnes pratiques et mauvaises configurations)
+  - Écrire des règles Semgrep pour un fichier Compose
+  - Réécrire le Dockerfile de Vigie (image minimale, utilisateur non-root, healthcheck)
+  - Durcir le Compose (pas de mode privilégié, capacités retirées, secret en fichier)
