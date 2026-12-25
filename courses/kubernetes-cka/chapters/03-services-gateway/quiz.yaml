@@ -1,0 +1,68 @@
+questions:
+  - id: service
+    type: single
+    points: 3
+    question: "Pourquoi un Service plutôt que l'adresse d'un pod ?"
+    choices:
+      - "L'adresse d'un pod change à chaque recréation ; celle du Service est stable"
+      - "Un Service est plus rapide"
+      - "Les pods n'ont pas d'adresse"
+    answer: [0]
+    explanation: "Le Service répartit aussi le trafic entre les pods."
+
+  - id: clusterip
+    type: single
+    points: 3
+    question: "Un Service ClusterIP est joignable depuis :"
+    choices:
+      - "L'intérieur du cluster uniquement"
+      - "Internet"
+      - "Seulement le nœud du pod"
+    answer: [0]
+    explanation: "Pour l'extérieur : NodePort, LoadBalancer ou une Gateway."
+
+  - id: ingress-nginx
+    type: single
+    points: 3
+    question: "Pourquoi ce cours n'utilise-t-il pas ingress-nginx ?"
+    choices:
+      - "Le projet a été mis à la retraite en mars 2026 : plus aucun correctif, même de sécurité"
+      - "Il ne fonctionne pas avec kind"
+      - "Il est payant"
+    answer: [0]
+    explanation: "La Gateway API est la voie recommandée par le projet Kubernetes."
+
+  - id: roles
+    type: single
+    points: 3
+    question: "Dans la Gateway API, qui écrit les HTTPRoute ?"
+    choices:
+      - "Les équipes applicatives"
+      - "L'éditeur de l'implémentation"
+      - "Le kubelet"
+    answer: [0]
+    explanation: "La plateforme gère la Gateway, chaque équipe ses routes."
+
+  - id: helm
+    type: single
+    points: 3
+    question: "Qu'apporte Helm ?"
+    choices:
+      - "L'installation d'une application complète depuis un chart versionné et paramétrable"
+      - "Un nouveau moteur de conteneurs"
+      - "Le remplacement de kubectl"
+    answer: [0]
+    explanation: "Les valeurs vivent dans un fichier versionné, comme le reste."
+
+  - id: gateway-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Une GatewayClass désigne l'implémentation (Traefik, Envoy, Cilium…)"
+      - "Une HTTPRoute relie un nom d'hôte à un Service"
+      - "Le DNS interne résout memo.memo.svc.cluster.local"
+      - "Un NodePort peut utiliser n'importe quel port, comme 80"
+      - "Ingress-nginx reçoit encore des correctifs de sécurité"
+    answer: [0, 1, 2]
+    explanation: "Les NodePorts vont de 30000 à 32767 ; ingress-nginx est archivé."

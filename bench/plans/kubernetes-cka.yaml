@@ -1,0 +1,23 @@
+# Le parcours Kubernetes sur un cluster kind à trois nœuds, machine GitHub Actions jetable.
+- scenario: "01"
+  checks: [01-architecture-cluster]
+- scenario: "02"
+  checks: [02-pods-deployments]
+- scenario: "03"
+  checks: [03-services-gateway]
+- scenario: "04"
+  checks: [04-configmaps-secrets]
+- scenario: "05"
+  checks: [05-volumes-persistants]
+- scenario: "06"
+  checks: [06-mises-a-jour-rollback]
+- scenario: 07-rbac
+  checks: [07-rbac-networkpolicies:01-rbac]
+# Contre-test : sans NetworkPolicy, le pod intrus joint Mémo, l'étape doit être refusée
+- scenario: 07-rbac
+  checks: [07-rbac-networkpolicies:02-networkpolicy]
+  expect: fail
+- scenario: "07"
+  checks: [07-rbac-networkpolicies:02-networkpolicy]
+- scenario: "08"
+  checks: [08-depanner]

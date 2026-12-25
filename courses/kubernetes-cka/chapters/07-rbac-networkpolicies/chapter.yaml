@@ -1,0 +1,8 @@
+title: "RBAC et NetworkPolicies"
+number: 7
+duration_minutes: 50
+objectives:
+  - Donner à un compte de service des droits minimaux avec Role et RoleBinding
+  - Vérifier les droits avec kubectl auth can-i
+  - Isoler Mémo du reste du cluster avec une NetworkPolicy
+  - Prouver qu'un pod non autorisé ne joint plus Mémo

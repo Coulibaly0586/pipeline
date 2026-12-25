@@ -1,0 +1,8 @@
+title: "Mises à jour et rollback"
+number: 6
+duration_minutes: 40
+objectives:
+  - Publier une nouvelle version avec une mise à jour progressive
+  - Suivre et annoter l'historique des révisions
+  - Détecter une mise à jour bloquée (image introuvable)
+  - Revenir à la version précédente en une commande

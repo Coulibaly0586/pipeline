@@ -1,0 +1,68 @@
+questions:
+  - id: hierarchie
+    type: single
+    points: 3
+    question: "Qui crée les pods d'un Deployment ?"
+    choices:
+      - "Le ReplicaSet créé par le Deployment"
+      - "kubectl directement"
+      - "Le Service"
+    answer: [0]
+    explanation: "Deployment → ReplicaSet → pods."
+
+  - id: readiness
+    type: single
+    points: 3
+    question: "Que se passe-t-il quand la readinessProbe d'un pod échoue ?"
+    choices:
+      - "Le pod ne reçoit plus de trafic du Service"
+      - "Le pod est redémarré"
+      - "Le Deployment est supprimé"
+    answer: [0]
+    explanation: "C'est la livenessProbe qui redémarre le conteneur."
+
+  - id: limits
+    type: single
+    points: 3
+    question: "Un conteneur dépasse sa limite de mémoire. Que se passe-t-il ?"
+    choices:
+      - "Il est tué (OOMKilled) puis redémarré"
+      - "Il ralentit"
+      - "Kubernetes lui donne plus de mémoire"
+    answer: [0]
+    explanation: "Pour le CPU, au contraire, il est seulement freiné."
+
+  - id: pullpolicy
+    type: single
+    points: 3
+    question: "Pourquoi imagePullPolicy: IfNotPresent avec une image chargée par kind load ?"
+    choices:
+      - "Pour utiliser l'image déjà présente sur le nœud au lieu de la chercher sur un registre"
+      - "Pour accélérer les sondes"
+      - "C'est obligatoire pour tous les Deployments"
+    answer: [0]
+    explanation: "memo:1.0.0 n'existe sur aucun registre public."
+
+  - id: labels
+    type: single
+    points: 3
+    question: "Comment un Deployment retrouve-t-il ses pods ?"
+    choices:
+      - "Par les étiquettes (selector.matchLabels)"
+      - "Par leur nom"
+      - "Par leur adresse IP"
+    answer: [0]
+    explanation: "Le Service utilise le même mécanisme."
+
+  - id: deploy-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Un pod supprimé est recréé par son ReplicaSet"
+      - "requests sert au scheduler pour choisir un nœud"
+      - "runAsNonRoot: true refuse de lancer un conteneur qui tournerait en root"
+      - "Un pod est fait pour durer indéfiniment"
+      - "On crée en général les pods un par un avec kubectl run"
+    answer: [0, 1, 2]
+    explanation: "Les pods sont éphémères ; on passe par un Deployment."

@@ -1,0 +1,68 @@
+questions:
+  - id: base64
+    type: single
+    points: 3
+    question: "Un Secret Kubernetes est-il chiffré ?"
+    choices:
+      - "Non : il est encodé en base64, protégé par les droits d'accès (et le chiffrement d'etcd s'il est activé)"
+      - "Oui, toujours en AES"
+      - "Oui, avec la clé de l'utilisateur"
+    answer: [0]
+    explanation: "base64 -d le relit en une commande."
+
+  - id: git
+    type: single
+    points: 3
+    question: "Comment éviter qu'une valeur secrète finisse dans Git ?"
+    choices:
+      - "La créer avec kubectl create secret, ou passer par Sealed Secrets / External Secrets"
+      - "L'encoder en base64 dans le manifeste"
+      - "Mettre le dépôt en privé"
+    answer: [0]
+    explanation: "base64 n'est pas une protection."
+
+  - id: configmap
+    type: single
+    points: 3
+    question: "Que mettre dans une ConfigMap ?"
+    choices:
+      - "La configuration non sensible : environnement, options, adresses"
+      - "Les mots de passe"
+      - "L'image du conteneur"
+    answer: [0]
+    explanation: "Les données sensibles vont dans un Secret."
+
+  - id: restart
+    type: single
+    points: 3
+    question: "On modifie une ConfigMap injectée en variables d'environnement. Que faut-il faire ?"
+    choices:
+      - "Redémarrer les pods (kubectl rollout restart)"
+      - "Rien, les variables se mettent à jour seules"
+      - "Recréer le cluster"
+    answer: [0]
+    explanation: "Les variables d'environnement sont lues au démarrage."
+
+  - id: envfrom
+    type: single
+    points: 3
+    question: "Que fait envFrom avec un configMapRef ?"
+    choices:
+      - "Il injecte toutes les clés de la ConfigMap comme variables d'environnement"
+      - "Il monte la ConfigMap comme volume"
+      - "Il copie la ConfigMap dans l'image"
+    answer: [0]
+    explanation: "valueFrom, lui, injecte une clé précise."
+
+  - id: config-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces pratiques sont bonnes ? (plusieurs réponses)"
+    choices:
+      - "Une même image pour tous les environnements, la configuration à part"
+      - "Limiter par RBAC qui peut lire les Secrets"
+      - "Préférer des fichiers montés aux variables pour les secrets sensibles"
+      - "Écrire les secrets en base64 dans les manifestes versionnés"
+      - "Construire une image différente par environnement"
+    answer: [0, 1, 2]
+    explanation: "base64 dans Git, c'est un secret publié."

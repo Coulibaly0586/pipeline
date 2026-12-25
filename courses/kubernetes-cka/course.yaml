@@ -1,27 +1,32 @@
 title: "Kubernetes - préparation CKA"
 description: >-
-  Déploie, expose, sécurise et observe une application sur un vrai cluster,
-  en reprenant la stack Nourri du cours Docker.
+  Déploie, expose, configure, persiste, met à jour, sécurise et dépanne une
+  vraie application sur un cluster Kubernetes local à trois nœuds, avec la
+  Gateway API, le successeur d'Ingress.
 level: avancé
-status: soon
+status: available
 icon: cluster
-fil_rouge: "Nourri sur Kubernetes"
-workdir: "~/nourri-k8s"
+fil_rouge: "Mémo sur Kubernetes - de l'image au cluster sécurisé"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-k8s"
+
 modules:
   - title: Les fondations
-    description: Architecture d'un cluster, pods et déploiements.
+    description: Architecture d'un cluster, pods, déploiements et exposition.
     chapters:
-      - soon: Architecture d'un cluster
-      - soon: Pods et Deployments
-      - soon: Services et Ingress
+      - 01-architecture-cluster
+      - 02-pods-deployments
+      - 03-services-gateway
+
   - title: Configuration et stockage
     description: ConfigMaps, Secrets et volumes persistants.
     chapters:
-      - soon: ConfigMaps et Secrets
-      - soon: Volumes persistants
+      - 04-configmaps-secrets
+      - 05-volumes-persistants
+
   - title: Exploitation
-    description: Sécurité, mises à jour et dépannage.
+    description: Mises à jour, sécurité et dépannage.
     chapters:
-      - soon: RBAC et NetworkPolicies
-      - soon: Mises à jour et rollback
-      - soon: Dépanner un cluster
+      - 06-mises-a-jour-rollback
+      - 07-rbac-networkpolicies
+      - 08-depanner
