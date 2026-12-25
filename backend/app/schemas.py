@@ -424,3 +424,36 @@ class NewsPage(BaseModel):
     tags: list[NewsTagCount]
     sources: list[NewsSourceOut]
     last_update: datetime | None  # dernier passage du collecteur
+
+
+# ------------------------------------------------------------- Activité et certificats
+
+
+class ActivityOut(BaseModel):
+    days: list[str]  # dates ISO (heure de Paris) des 12 dernières semaines
+    streak: int
+    best_streak: int
+    active_days: int
+    today: str
+
+
+class CourseCertificateStatus(BaseModel):
+    course_id: str
+    course_title: str
+    validated: int
+    total: int
+    eligible: bool
+    certificate_id: str | None
+    issued_at: datetime | None
+
+
+class CertificateOut(BaseModel):
+    id: str
+    course_id: str
+    course_title: str
+    holder_name: str
+    holder_login: str
+    chapters: int
+    hours: float
+    quiz_percent: int
+    issued_at: datetime

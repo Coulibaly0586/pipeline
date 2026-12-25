@@ -61,6 +61,8 @@ La page `/informations` rassemble chaque matin (6 h, heure de Paris) les actuali
 - **Connexion** : GitHub OAuth (voir [docs/connexion-github.md](docs/connexion-github.md)). En local, `AUTH_DEV_LOGIN=true` ajoute une connexion sans GitHub.
 - **Progression** : étapes faites, meilleur score de quiz, 3 tentatives de quiz par chapitre sur 24 h. Sans compte, la progression reste dans le navigateur, puis elle est importée à la connexion.
 - **CLI `pipeline`** ([cli/pipeline.py](cli/pipeline.py)) : l'élève l'installe sur sa VM depuis sa page profil, puis `pipeline check docker-dca 13` exécute les vérifications. Le serveur juge les résultats (les valeurs attendues ne quittent jamais la plateforme) et enregistre les étapes validées.
+- **Tableau de bord et certificats** : le profil montre les chapitres terminés, la série de jours d'affilée, un calendrier d'activité et le prochain chapitre conseillé. Un cours entièrement validé (étapes vérifiées par `pipeline check`, 70 % à chaque quiz) donne un certificat à l'adresse publique vérifiable, à ajouter sur LinkedIn.
+- **Mode focus** : sur un chapitre, masque l'en-tête et le sommaire pour pratiquer sans distraction (Échap pour sortir).
 - **Examen blanc et révision** : examen chronométré sur tout le cours (55 questions en 90 min), score par module ; la page Révision reprend les questions ratées.
 - **Lab** ([lab/](lab/)) : une VM Multipass prête pour le chapitre 01, en une commande.
 

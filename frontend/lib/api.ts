@@ -5,10 +5,13 @@ import "server-only";
 import { cookies } from "next/headers";
 import { cache } from "react";
 import type {
+  Activity,
   AuthResult,
+  Certificate,
   Chapter,
   ChapterFeedbackSummary,
   ChapterProgressOut,
+  CourseCertificateStatus,
   CourseDetail,
   CourseSummary,
   ExamForfeitReason,
@@ -139,6 +142,19 @@ export async function getNews(params: { tag?: string; source?: string; page?: nu
   if (params.page && params.page > 1) query.set("page", String(params.page));
   return get<NewsPage>(`/api/news${query.size ? `?${query}` : ""}`);
 }
+
+// ------------------------------------------------------------- Activité et certificats
+
+export const getActivity = () => get<Activity>("/api/me/activity", { auth: true });
+
+export const getMyCertificates = async () =>
+  (await get<CourseCertificateStatus[]>("/api/me/certificates", { auth: true })) ?? [];
+
+export const issueCertificate = (courseId: string) =>
+  apiRequest<Certificate>("POST", `/api/me/certificates/${enc(courseId)}`);
+
+/** Public : n'importe qui peut vérifier un certificat. */
+export const getCertificate = (certificateId: string) => get<Certificate>(`/api/certificates/${enc(certificateId)}`);
 
 // ------------------------------------------------------------- Administration
 
