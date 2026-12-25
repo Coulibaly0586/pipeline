@@ -1,0 +1,71 @@
+questions:
+  - id: start-enable
+    type: single
+    points: 3
+    question: "Quelle est la différence entre systemctl start et systemctl enable ?"
+    choices:
+      - "Aucune"
+      - "start démarre maintenant, enable fait démarrer le service à chaque boot"
+      - "start démarre au boot, enable démarre maintenant"
+    answer: [1]
+    explanation: "enable --now fait les deux à la fois."
+
+  - id: conteneur-absent
+    type: single
+    points: 3
+    question: "Docker est enabled, mais après un reboot un conteneur ne revient pas. Pourquoi ?"
+    choices:
+      - "Docker n'était pas vraiment enabled"
+      - "Le conteneur n'a pas de politique --restart (la valeur par défaut est no)"
+      - "Les conteneurs ne survivent jamais à un reboot"
+    answer: [1]
+    explanation: "Le daemon revient grâce à enable, le conteneur grâce à sa politique de redémarrage."
+
+  - id: apres-edit
+    type: single
+    points: 3
+    question: "Tu as modifié l'unité avec systemctl edit docker. Que faut-il faire pour l'appliquer ?"
+    choices:
+      - "Rien, c'est immédiat"
+      - "Redémarrer le service (systemctl restart docker), après le daemon-reload"
+      - "Redémarrer la machine obligatoirement"
+    answer: [1]
+    explanation: "edit fait le daemon-reload, mais le service doit être redémarré pour prendre la nouvelle commande."
+
+  - id: always-unless
+    type: single
+    points: 3
+    question: "Quelle différence entre --restart always et --restart unless-stopped ?"
+    choices:
+      - "Aucune"
+      - "unless-stopped ne relance pas un conteneur que tu avais arrêté à la main avant le reboot"
+      - "always ne fonctionne qu'après un crash"
+    answer: [1]
+    explanation: "always relance tout, même ce que tu avais volontairement arrêté. unless-stopped respecte ton arrêt."
+
+  - id: docker-socket
+    type: single
+    points: 3
+    question: "Tu fais systemctl stop docker, puis docker ps : le daemon tourne à nouveau. Pourquoi ?"
+    choices:
+      - "Le stop a échoué silencieusement"
+      - "docker.socket a réveillé le daemon à la première connexion"
+      - "Un conteneur l'a relancé"
+    answer: [1]
+    explanation: "L'activation par socket démarre dockerd à la demande. Il faut aussi arrêter docker.socket."
+
+  - id: vrai-faux-systemd
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "enable fait démarrer le service à chaque boot"
+      - "enable --now démarre aussi le service immédiatement"
+      - "systemctl edit modifie le fichier d'unité livré par le paquet"
+      - "Si Docker est démarré, tous les conteneurs le sont aussi"
+      - "Après avoir modifié une unité, il faut un daemon-reload"
+    answer: [0, 1, 4]
+    explanation: >-
+      edit crée un override à côté du fichier d'origine, sans le modifier. Et un
+      daemon démarré ne relance que les conteneurs qui ont une politique de
+      redémarrage.

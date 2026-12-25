@@ -1,0 +1,8 @@
+title: "Les logging drivers"
+number: 6
+duration_minutes: 30
+objectives:
+  - Comprendre pourquoi une application conteneurisée écrit ses logs sur stdout
+  - Choisir un logging driver et limiter la taille des logs
+  - Distinguer configuration globale et configuration par conteneur
+  - Envoyer les logs d'un conteneur vers journald

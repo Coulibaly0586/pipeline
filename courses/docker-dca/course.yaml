@@ -21,14 +21,14 @@ modules:
   - title: Installation et configuration du daemon
     description: Installer Docker Engine, le configurer, le sécuriser et le surveiller.
     chapters:
-      - soon: Installer Docker Engine
-      - soon: Le service systemd
-      - soon: Configurer daemon.json
-      - soon: Le storage driver
-      - soon: Les logging drivers
-      - soon: Sécuriser le daemon avec TLS
-      - soon: Namespaces et cgroups
-      - soon: Inspecter et monitorer le daemon
+      - 02-installation-docker
+      - 03-service-docker-systemd
+      - 04-daemon-json
+      - 05-storage-driver
+      - 06-logging-drivers
+      - 07-securiser-daemon-tls
+      - 08-namespaces-cgroups
+      - 09-inspecter-monitorer-daemon
 
   - title: Images et Dockerfile
     description: Écrire des Dockerfiles optimisés, légers et sûrs pour Next.js et Strapi.

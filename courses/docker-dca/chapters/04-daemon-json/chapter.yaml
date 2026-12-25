@@ -1,0 +1,8 @@
+title: "Configurer le daemon : daemon.json"
+number: 4
+duration_minutes: 40
+objectives:
+  - Écrire et valider le fichier /etc/docker/daemon.json
+  - Savoir quelles options demandent un reload ou un restart
+  - Garder les conteneurs en vie pendant un redémarrage du daemon (live-restore)
+  - Diagnostiquer un daemon qui ne démarre plus à cause de sa configuration

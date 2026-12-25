@@ -1,0 +1,8 @@
+title: "Installer Docker Engine"
+number: 2
+duration_minutes: 40
+objectives:
+  - Vérifier que la VM a les ressources nécessaires (CPU, RAM, disque)
+  - Installer Docker Engine depuis le dépôt officiel, sur Debian/Ubuntu ou Red Hat
+  - Utiliser Docker sans sudo, en connaissant le risque du groupe docker
+  - Diagnostiquer les erreurs d'installation les plus fréquentes

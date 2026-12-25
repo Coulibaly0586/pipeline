@@ -1,0 +1,8 @@
+title: "Namespaces et cgroups : isoler et limiter"
+number: 8
+duration_minutes: 40
+objectives:
+  - Savoir ce que les namespaces isolent (ce que le conteneur voit)
+  - Limiter CPU et mémoire avec les cgroups (ce que le conteneur consomme)
+  - Observer un conteneur depuis l'hôte et depuis l'intérieur
+  - Prouver qu'un conteneur n'est pas une machine virtuelle

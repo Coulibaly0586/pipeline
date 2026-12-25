@@ -120,3 +120,65 @@ entries:
       Dépendances npm utiles seulement pour développer ou compiler (outils de build,
       tests). Elles n'ont rien à faire dans l'image de production.
     see: docker-dca/14-dockerfile-strapi
+
+  - id: daemon
+    term: daemon
+    aliases: [dockerd]
+    definition: >-
+      Le service dockerd qui tourne en arrière-plan : il construit les images, lance
+      les conteneurs et gère réseaux et volumes. La commande docker n'est qu'un client
+      qui lui parle.
+    see: docker-dca/02-installation-docker
+
+  - id: live-restore
+    term: live-restore
+    definition: >-
+      Option de daemon.json qui garde les conteneurs en marche pendant un redémarrage
+      ou une mise à jour du daemon.
+    see: docker-dca/04-daemon-json
+
+  - id: storage-driver
+    term: storage driver
+    definition: >-
+      Composant qui empile les layers d'une image et gère la couche en écriture des
+      conteneurs. overlay2 est le choix recommandé ; les volumes ne passent pas par lui.
+    see: docker-dca/05-storage-driver
+
+  - id: logging-driver
+    term: logging driver
+    definition: >-
+      Décide où partent les logs écrits sur stdout / stderr par un conteneur :
+      json-file (défaut), journald, syslog, fluentd… Toujours limiter leur taille.
+    see: docker-dca/06-logging-drivers
+
+  - id: mtls
+    term: mTLS
+    definition: >-
+      TLS mutuel : le serveur ET le client présentent un certificat signé par la même
+      autorité. Docker l'active avec tlsverify pour un accès distant sûr.
+    see: docker-dca/07-securiser-daemon-tls
+
+  - id: namespace
+    term: namespace
+    aliases: [namespaces]
+    definition: >-
+      Mécanisme du noyau Linux qui isole ce qu'un processus voit : processus (pid),
+      réseau (net), fichiers (mnt), nom de machine (uts), mémoire partagée (ipc),
+      utilisateurs (user).
+    see: docker-dca/08-namespaces-cgroups
+
+  - id: cgroup
+    term: cgroup
+    aliases: [cgroups]
+    definition: >-
+      Control group : mécanisme du noyau qui limite ce qu'un processus consomme
+      (CPU, mémoire, I/O, nombre de processus). Utilisé par --memory et --cpus.
+    see: docker-dca/08-namespaces-cgroups
+
+  - id: oom-killer
+    term: OOM killer
+    aliases: [OOMKilled]
+    definition: >-
+      Mécanisme du noyau qui tue un processus quand la mémoire manque. Un conteneur qui
+      dépasse sa limite --memory est tué et marqué OOMKilled.
+    see: docker-dca/08-namespaces-cgroups

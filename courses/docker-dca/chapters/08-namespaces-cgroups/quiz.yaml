@@ -1,0 +1,69 @@
+questions:
+  - id: namespaces-cgroups
+    type: single
+    points: 3
+    question: "Namespaces et cgroups, en une phrase ?"
+    choices:
+      - "Namespaces = ce que le conteneur voit ; cgroups = ce qu'il consomme"
+      - "Namespaces = ce qu'il consomme ; cgroups = ce qu'il voit"
+      - "Ce sont deux noms pour la même chose"
+    answer: [0]
+    explanation: "Isolation d'un côté, limites de ressources de l'autre."
+
+  - id: namespace-ip
+    type: single
+    points: 3
+    question: "Quel namespace donne à un conteneur sa propre adresse IP ?"
+    choices:
+      - "pid"
+      - "net"
+      - "uts"
+      - "mnt"
+    answer: [1]
+    explanation: "Le namespace net : interfaces, IP, ports, tables de routage."
+
+  - id: depasse-memoire
+    type: single
+    points: 3
+    question: "Que se passe-t-il quand un conteneur dépasse --memory ?"
+    choices:
+      - "Il est ralenti"
+      - "Il est tué par l'OOM killer (State.OOMKilled = true)"
+      - "Docker lui donne plus de mémoire"
+    answer: [1]
+    explanation: "C'est une limite dure. --memory-reservation, elle, est souple."
+
+  - id: meme-noyau
+    type: single
+    points: 3
+    question: "Pourquoi uname -r donne-t-il le même résultat dans le conteneur et sur l'hôte ?"
+    choices:
+      - "C'est un bug d'affichage"
+      - "Le noyau est partagé : il n'y a pas de namespace pour le noyau"
+      - "Parce que l'image est basée sur la même distribution"
+    answer: [1]
+    explanation: "C'est la différence fondamentale avec une machine virtuelle."
+
+  - id: pid-hote
+    type: single
+    points: 3
+    question: "Que renvoie docker inspect -f '{{.State.Pid}}' ?"
+    choices:
+      - "Toujours 1"
+      - "Le PID du processus principal tel que l'hôte le voit"
+      - "Le PID du daemon dockerd"
+    answer: [1]
+    explanation: "Dans le conteneur, ce même processus est le PID 1 grâce au namespace pid."
+
+  - id: liste-namespaces
+    type: multiple
+    points: 5
+    question: "Lesquels sont des namespaces Linux ? (plusieurs réponses)"
+    choices:
+      - "pid"
+      - "net"
+      - "mnt"
+      - "kernel"
+      - "cpu"
+    answer: [0, 1, 2]
+    explanation: "PUNIMU : pid, uts, net, ipc, mnt, user (plus cgroup). Le CPU se limite avec les cgroups, et le noyau n'est jamais isolé."

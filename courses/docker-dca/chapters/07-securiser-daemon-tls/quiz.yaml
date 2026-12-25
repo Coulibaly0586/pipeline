@@ -1,0 +1,72 @@
+questions:
+  - id: ports
+    type: single
+    points: 3
+    question: "Quels sont les ports conventionnels de Docker en TCP, non chiffré puis chiffré ?"
+    choices:
+      - "2375 et 2376"
+      - "2376 et 2375"
+      - "80 et 443"
+      - "5000 et 5001"
+    answer: [0]
+    explanation: "2375 en clair (dangereux), 2376 avec TLS."
+
+  - id: tlsverify
+    type: single
+    points: 3
+    question: "Que garantit l'option tlsverify ?"
+    choices:
+      - "Que la connexion est compressée"
+      - "L'authentification mutuelle : le client doit présenter un certificat signé par la CA"
+      - "Que seul localhost peut se connecter"
+    answer: [1]
+    explanation: "Sans tlsverify, le trafic est chiffré mais n'importe quel client est accepté."
+
+  - id: conflit-hosts
+    type: single
+    points: 3
+    question: "Sur Debian, après avoir ajouté hosts dans daemon.json, le daemon ne démarre plus. Pourquoi ?"
+    choices:
+      - "Le port 2376 est déjà pris"
+      - "Conflit avec l'option -H fd:// de l'unité systemd"
+      - "daemon.json ne supporte pas la clé hosts"
+    answer: [1]
+    explanation: "La même option est définie deux fois : il faut un override systemd sans -H."
+
+  - id: ca-key
+    type: single
+    points: 3
+    question: "Quel fichier ne doit JAMAIS quitter la machine qui a créé la CA ?"
+    choices:
+      - "ca.pem"
+      - "cert.pem"
+      - "ca-key.pem"
+      - "server-cert.pem"
+    answer: [2]
+    explanation: "La clé privée de la CA permet de signer de nouveaux certificats acceptés par le daemon."
+
+  - id: execstart-vide
+    type: single
+    points: 3
+    question: "Dans l'override systemd, à quoi sert la ligne ExecStart= vide ?"
+    choices:
+      - "À rien, c'est une faute de frappe"
+      - "Elle efface la commande d'origine avant d'en définir une nouvelle"
+      - "Elle désactive le service"
+    answer: [1]
+    explanation: "Sans elle, systemd refuse deux ExecStart pour un service simple."
+
+  - id: fichiers-client
+    type: multiple
+    points: 5
+    question: "Quels fichiers copier sur le poste client ? (plusieurs réponses)"
+    choices:
+      - "ca.pem"
+      - "cert.pem"
+      - "key.pem"
+      - "server-key.pem"
+      - "ca-key.pem"
+    answer: [0, 1, 2]
+    explanation: >-
+      Le client a besoin de la CA (pour vérifier le serveur) et de son propre
+      couple certificat / clé. Les clés du serveur et de la CA restent où elles sont.

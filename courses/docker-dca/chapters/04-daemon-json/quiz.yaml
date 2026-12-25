@@ -1,0 +1,70 @@
+questions:
+  - id: emplacement
+    type: single
+    points: 3
+    question: "Où se trouve le fichier de configuration du daemon ?"
+    choices:
+      - "/etc/docker/daemon.json"
+      - "/var/lib/docker/config.json"
+      - "~/.docker/config.json"
+    answer: [0]
+    explanation: "~/.docker/config.json configure le CLIENT (identifiants des registres, contextes), pas le daemon."
+
+  - id: data-root-restart
+    type: single
+    points: 3
+    question: "Tu changes data-root. Reload ou restart ?"
+    choices:
+      - "Reload suffit"
+      - "Restart, et les données existantes ne sont pas déplacées automatiquement"
+      - "Ni l'un ni l'autre : il faut réinstaller Docker"
+    answer: [1]
+    explanation: "Après le restart, Docker repart d'un dossier vide : il faut copier l'ancien contenu soi-même."
+
+  - id: live-restore
+    type: single
+    points: 3
+    question: "À quoi sert live-restore ?"
+    choices:
+      - "À restaurer une sauvegarde des volumes"
+      - "À garder les conteneurs en marche pendant un redémarrage ou une mise à jour du daemon"
+      - "À redémarrer automatiquement les conteneurs plantés"
+    answer: [1]
+    explanation: "Les conteneurs continuent de tourner, le daemon se reconnecte à eux à son retour."
+
+  - id: log-opts-existants
+    type: single
+    points: 3
+    question: "Tu modifies log-opts dans daemon.json. Les conteneurs existants sont-ils concernés ?"
+    choices:
+      - "Oui, immédiatement"
+      - "Non, seulement les conteneurs créés après"
+      - "Oui, mais après un reload"
+    answer: [1]
+    explanation: "La configuration de logs est figée à la création du conteneur."
+
+  - id: option-en-double
+    type: single
+    points: 3
+    question: "La même option est définie dans daemon.json et dans la commande dockerd de l'unité systemd. Que se passe-t-il ?"
+    choices:
+      - "daemon.json l'emporte"
+      - "La commande l'emporte"
+      - "Conflit : le daemon refuse de démarrer"
+    answer: [2]
+    explanation: "C'est le piège classique du chapitre 07 avec hosts et -H fd://."
+
+  - id: options-reload
+    type: multiple
+    points: 5
+    question: "Quelles options sont prises en compte par un simple reload ? (plusieurs réponses)"
+    choices:
+      - "live-restore"
+      - "debug"
+      - "insecure-registries"
+      - "data-root"
+      - "storage-driver"
+    answer: [0, 1, 2]
+    explanation: >-
+      Le reload relit seulement certaines options. data-root et storage-driver
+      changent la façon de stocker les données : il faut un restart.

@@ -1,0 +1,8 @@
+title: "Inspecter et monitorer le daemon"
+number: 9
+duration_minutes: 35
+objectives:
+  - "Connaître les 3 niveaux d'inspection : logs du daemon, état, métriques"
+  - Lire docker info section par section
+  - Activer les métriques Prometheus du daemon
+  - Suivre les événements en direct avec docker events

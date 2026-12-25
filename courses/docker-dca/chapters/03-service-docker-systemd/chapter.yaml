@@ -1,0 +1,8 @@
+title: "Le service Docker et systemd"
+number: 3
+duration_minutes: 30
+objectives:
+  - Distinguer démarrer maintenant (start) et démarrer au boot (enable)
+  - Choisir une politique de redémarrage pour les conteneurs
+  - Prouver qu'un conteneur survit à un redémarrage de la machine
+  - Personnaliser une unité systemd sans modifier le fichier d'origine

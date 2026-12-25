@@ -1,0 +1,69 @@
+questions:
+  - id: daemon-demarre-pas
+    type: single
+    points: 3
+    question: "Le daemon ne démarre pas. Où regarder en premier ?"
+    choices:
+      - "docker logs"
+      - "journalctl -u docker"
+      - "docker info"
+    answer: [1]
+    explanation: "docker logs et docker info ont besoin d'un daemon qui tourne. Le journal systemd, non."
+
+  - id: port-metriques
+    type: single
+    points: 3
+    question: "Sur quel port les métriques du daemon sont-elles exposées par convention ?"
+    choices:
+      - "2376"
+      - "9323"
+      - "9090"
+      - "8080"
+    answer: [1]
+    explanation: "9323. Le 9090 est celui de Prometheus lui-même."
+
+  - id: espace-disque
+    type: single
+    points: 3
+    question: "Quelle commande donne l'espace disque utilisé par Docker ?"
+    choices:
+      - "docker system df"
+      - "docker info --disk"
+      - "df -h /var/lib/docker uniquement"
+    answer: [0]
+    explanation: "Elle détaille images, conteneurs, volumes et cache de build."
+
+  - id: experimental
+    type: single
+    points: 3
+    question: "Faut-il \"experimental\": true pour activer metrics-addr sur un Docker récent ?"
+    choices:
+      - "Oui, toujours"
+      - "Non, plus depuis Docker 20.10"
+      - "Seulement sur Red Hat"
+    answer: [1]
+    explanation: "C'était nécessaire sur les anciennes versions : piège fréquent dans les vieux supports."
+
+  - id: localhost-metriques
+    type: single
+    points: 3
+    question: "Pourquoi écrire 127.0.0.1:9323 plutôt que 0.0.0.0:9323 ?"
+    choices:
+      - "Pour que les métriques ne soient accessibles qu'en local"
+      - "Parce que 0.0.0.0 n'est pas une adresse valide"
+      - "Pour aller plus vite"
+    answer: [0]
+    explanation: "On n'expose les métriques au réseau que si Prometheus tourne sur une autre machine."
+
+  - id: docker-info-contient
+    type: multiple
+    points: 5
+    question: "Quelles informations trouve-t-on dans docker info ? (plusieurs réponses)"
+    choices:
+      - "Le storage driver"
+      - "Le logging driver"
+      - "Si live-restore est activé"
+      - "L'historique des événements"
+      - "La consommation CPU de chaque conteneur en direct"
+    answer: [0, 1, 2]
+    explanation: "L'historique, c'est docker events ; la consommation en direct, docker stats."
