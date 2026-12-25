@@ -9,23 +9,35 @@ Bibliothèque standard uniquement (rien à installer). Elle écoute sur
     POST /notes        -> ajoute une note (corps : {"texte": "..."})
 
 Variables d'environnement :
+    MEMO_HOST      adresse d'écoute (défaut 127.0.0.1 ; 0.0.0.0 dans un conteneur)
     MEMO_PORT      port d'écoute (défaut 8080)
     MEMO_DATA_DIR  dossier des données (défaut ./data)
 """
 
+import getpass
 import json
 import os
-import pwd
 import signal
 import sys
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+HOST = os.environ.get("MEMO_HOST", "127.0.0.1")
 PORT = int(os.environ.get("MEMO_PORT", "8080"))
 DATA_DIR = Path(os.environ.get("MEMO_DATA_DIR", "data"))
 NOTES = DATA_DIR / "notes.json"
 STARTED = datetime.now(timezone.utc)
+
+
+def utilisateur() -> str:
+    """L'utilisateur réel du processus (pwd sous Linux ; getpass ailleurs, par exemple sous Windows)."""
+    try:
+        import pwd
+
+        return pwd.getpwuid(os.geteuid()).pw_name
+    except ImportError:
+        return getpass.getuser()
 
 
 def log(message: str) -> None:
@@ -55,7 +67,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802 (nom imposé par http.server)
         if self.path == "/sante":
             uptime = int((datetime.now(timezone.utc) - STARTED).total_seconds())
-            self._send(200, {"statut": "ok", "pid": os.getpid(), "utilisateur": pwd.getpwuid(os.geteuid()).pw_name,
+            self._send(200, {"statut": "ok", "pid": os.getpid(), "utilisateur": utilisateur(),
                              "uptime_s": uptime})
         elif self.path == "/notes":
             self._send(200, read_notes())
@@ -86,7 +98,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    server = ThreadingHTTPServer((HOST, PORT), Handler)
 
     def stop(signum: int, _frame) -> None:
         # SIGTERM (kill, systemctl stop) : on termine proprement (chapitre 4)
@@ -95,7 +107,7 @@ def main() -> None:
 
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
-    log(f"démarré sur 127.0.0.1:{PORT} (pid {os.getpid()}, données : {DATA_DIR.resolve()})")
+    log(f"démarré sur {HOST}:{PORT} (pid {os.getpid()}, données : {DATA_DIR.resolve()})")
     import threading
 
     thread = threading.Thread(target=server.serve_forever, daemon=True)

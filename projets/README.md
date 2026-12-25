@@ -6,6 +6,8 @@ Le code de départ des projets construits pas à pas dans les cours.
 |---|---|---|
 | [`nourri-depart/`](nourri-depart/) | Docker - préparation DCA | Next.js + Strapi V5, **sans aucun fichier Docker** : tu les écris toi-même, chapitre après chapitre |
 | [`linux-serveur/`](linux-serveur/) | Linux pour le DevOps | Mémo, une API de notes en Python sans dépendance, à administrer de A à Z |
+| [`devsecops-vigie/`](devsecops-vigie/) | DevSecOps | Vigie, une API **volontairement vulnérable** à sécuriser faille par faille |
+| [`cicd-memo/`](cicd-memo/) | CI/CD GitHub Actions | Mémo avec ses tests et son Dockerfile, pour construire un pipeline complet |
 
 Récupérer seulement ce dossier sur ta VM (sans télécharger tout le dépôt) :
 

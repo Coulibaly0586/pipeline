@@ -49,3 +49,10 @@ def test_images_are_found_in_courses():
     assert "postgres:16-alpine" in images
     assert "chrislusf/seaweedfs:4.59" in images
     assert not any(ref.startswith(("nourri-", "localhost")) for ref in images)
+
+
+def test_memo_is_identical_in_both_projects():
+    # Mémo sert au cours Linux et au cours CI/CD : une seule version, deux copies
+    linux = (REPO / "projets" / "linux-serveur" / "memo.py").read_bytes()
+    cicd = (REPO / "projets" / "cicd-memo" / "memo.py").read_bytes()
+    assert linux == cicd, "copie projets/linux-serveur/memo.py vers projets/cicd-memo/memo.py"
