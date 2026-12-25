@@ -61,7 +61,7 @@ kubectl -n memo describe pod -l app=memo-casse | tee rapports/diagnostic.txt | t
 ```bash
 nano manifests/memo-casse.yaml           # image: memo:1.1.0
 kubectl apply -f manifests/memo-casse.yaml
-sleep 20
+sleep 45                                 # le temps que la sonde échoue plusieurs fois
 kubectl -n memo get pods -l app=memo-casse          # Running, mais 0/1 READY
 kubectl -n memo describe pod -l app=memo-casse | tee -a rapports/diagnostic.txt | tail -10
 ```
