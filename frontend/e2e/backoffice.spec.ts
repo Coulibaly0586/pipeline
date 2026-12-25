@@ -62,3 +62,17 @@ test("l'éditeur de contenu valide en direct et refuse un fichier cassé", async
   await page.getByRole("button", { name: "Annuler les modifications" }).click();
   await expect(page.locator(".content-basket")).toContainText("Aucune modification en attente.");
 });
+
+test("l'analyse pédagogique affiche l'entonnoir et filtre par cours et période", async ({ page }) => {
+  await loginDev(page, "/admin/analyse", "e2e-admin");
+  await expect(page.getByRole("heading", { name: "Analyse pédagogique" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Parcours chapitre par chapitre" })).toBeVisible();
+  await expect(page.locator(".funnel li").first()).toContainText("01");
+
+  await page.getByRole("navigation", { name: "Cours analysé" }).getByRole("link", { name: "Kubernetes" }).click();
+  await expect(page).toHaveURL(/cours=kubernetes-cka/);
+  await expect(page.locator(".funnel")).toContainText("Architecture d'un cluster");
+  await page.getByRole("navigation", { name: "Période analysée" }).getByRole("link", { name: "30 jours" }).click();
+  await expect(page).toHaveURL(/jours=30/);
+  await expect(page.getByRole("heading", { name: "Étapes qui bloquent" })).toBeVisible();
+});

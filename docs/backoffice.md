@@ -26,6 +26,16 @@ Le backoffice (`/admin`) permet de gérer la plateforme sans toucher au serveur 
 | Avis des élèves | les chapitres les moins utiles en tête, avec les commentaires |
 | Journal d'audit | qui a fait quoi, sur quoi, quand ; rien ne s'y efface |
 
+## Analyse pédagogique
+
+Ouverte aux éditeurs et aux admins (`/admin/analyse`), par cours et par période (7, 30, 90 jours ou depuis le début) :
+
+- **parcours chapitre par chapitre** : élèves qui ont commencé, puis terminé chaque chapitre (toutes les étapes et le quiz), avec l'avis « ce chapitre t'a aidé ? ». Une chute brutale signale un abandon ;
+- **étapes qui bloquent** : seulement les vraies difficultés (au moins un élève bloqué, 2 essais ou plus en moyenne, ou un passage sur deux en échec), avec les vérifications qui échouent le plus et un lien direct vers le fichier dans l'éditeur ;
+- **questions les plus ratées** : taux d'erreur aux quiz, examens et révisions ; une question avec moins de 3 réponses passe après les tendances solides.
+
+Chaque `pipeline check` est enregistré (table `check_attempts`) : le verdict et les numéros des vérifications ratées, **jamais la sortie des commandes**, qui peut contenir des informations de la machine de l'élève. Supprimer un compte efface aussi ces données.
+
 ## Le contenu, en GitOps
 
 Le backoffice ne modifie **jamais** les fichiers du serveur : ils seraient écrasés au déploiement suivant, sans relecture ni historique. Une modification suit le même chemin que du code :

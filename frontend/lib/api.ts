@@ -18,6 +18,7 @@ import type {
   ContentStatus,
   ContentTree,
   ContentValidation,
+  CourseAnalytics,
   Paged,
   Role,
   AuthResult,
@@ -197,6 +198,9 @@ export const triggerAdminNewsFetch = () => apiRequest<{ status: string }>("POST"
 
 export const getAdminAudit = (params: { action?: string; page?: number }) =>
   get<Paged<AuditRow>>(`/api/admin/audit${q(params)}`, { auth: true });
+
+export const getAnalytics = (courseId: string, days?: number) =>
+  get<CourseAnalytics>(`/api/admin/analytics${q({ course_id: courseId, days })}`, { auth: true });
 
 export const getContentStatus = () => get<ContentStatus>("/api/admin/content/status", { auth: true });
 export const getContentTree = () => get<ContentTree>("/api/admin/content/tree", { auth: true });
