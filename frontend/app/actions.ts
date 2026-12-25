@@ -7,6 +7,7 @@ import {
   createCliToken,
   forfeitQuizAttempt,
   importProgress,
+  searchCourses,
   setStepDone,
   startQuizAttempt,
   submitQuizAttempt,
@@ -37,4 +38,8 @@ export async function importProgressAction(
 
 export async function createCliTokenAction() {
   return createCliToken();
+}
+
+export async function searchAction(query: string) {
+  return query.trim().length >= 2 ? searchCourses(query.trim().slice(0, 100)) : [];
 }

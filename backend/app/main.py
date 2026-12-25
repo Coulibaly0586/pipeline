@@ -6,7 +6,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.content.loader import get_catalog
-from app.routers import auth, cli, courses, health, progress, quiz
+from app.search import get_index
+from app.routers import auth, cli, courses, discover, health, progress, quiz
 
 
 @asynccontextmanager
@@ -15,6 +16,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     # plutôt qu'au premier élève qui ouvre la page.
     # Le schéma de la base est géré par Alembic (service « migrate »), pas ici.
     get_catalog()
+    get_index()  # index de recherche construit au démarrage, pas à la 1re requête
     yield
 
 
@@ -38,3 +40,4 @@ app.include_router(quiz.router)
 app.include_router(auth.router)
 app.include_router(progress.router)
 app.include_router(cli.router)
+app.include_router(discover.router)

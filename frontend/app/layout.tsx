@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { MobileMenu } from "@/components/MobileMenu";
 import { ProgressSync } from "@/components/progress/ProgressSync";
+import { SearchDialog } from "@/components/SearchDialog";
+import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
 import { getMe, getProgress } from "@/lib/api";
 import type { ProgressStore } from "@/lib/progress";
@@ -65,7 +67,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <nav className="main-nav">
               <Link href="/#cours">Cours</Link>
               <Link href="/#methode">La méthode</Link>
+              <Link href="/a-propos">À propos</Link>
             </nav>
+            <SearchDialog />
             <ThemeToggle />
             {me ? (
               <Link href="/profil" className="user-chip desktop-only">
@@ -95,35 +99,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
 
-        <footer className="site-footer">
-          <div className="footer-inner">
-            <div className="footer-brand">
-              <span className="logo">
-                <span className="logo-mark" aria-hidden>
-                  ▸
-                </span>
-                pipeline
-              </span>
-              <p className="muted">
-                Des cours DevOps en français, 10 % théorie, 90 % pratique, sur des projets réels.
-              </p>
-            </div>
-            <div>
-              <h4>Cours</h4>
-              <Link href="/cours/docker-dca">Docker - DCA</Link>
-              <Link href="/cours/linux-essentiels">Linux</Link>
-              <Link href="/cours/kubernetes-cka">Kubernetes - CKA</Link>
-              <Link href="/cours/terraform-iac">Terraform</Link>
-            </div>
-            <div>
-              <h4>Plateforme</h4>
-              <Link href="/#methode">La méthode</Link>
-              <Link href="/#niveaux">Les niveaux</Link>
-              <Link href={me ? "/profil" : "/connexion"}>{me ? "Mon profil" : "Se connecter"}</Link>
-            </div>
-          </div>
-          <p className="footer-bottom muted">© {new Date().getFullYear()} Pipeline</p>
-        </footer>
+        <SiteFooter loggedIn={me !== null} />
       </body>
     </html>
   );

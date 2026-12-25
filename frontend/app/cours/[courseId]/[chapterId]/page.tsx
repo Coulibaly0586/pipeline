@@ -7,6 +7,7 @@ import { ChapterToc } from "@/components/progress/ChapterToc";
 import { StepDone } from "@/components/progress/StepDone";
 import { Quiz } from "@/components/Quiz";
 import { getChapter, getMe } from "@/lib/api";
+import { chapterSourceUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ courseId: string; chapterId: string }> };
 
@@ -141,6 +142,16 @@ export default async function ChapterPage({ params }: Props) {
             />
           </section>
         )}
+
+        <aside className="chapter-contribute">
+          <Icon name="pencil" size={16} />
+          <span>
+            Une erreur, une explication à améliorer ?{" "}
+            <a href={chapterSourceUrl(courseId, chapter.id)} target="_blank" rel="noreferrer">
+              Proposer une correction sur GitHub
+            </a>
+          </span>
+        </aside>
 
         <nav className="chapter-nav" aria-label="Navigation entre chapitres">
           {chapter.previous ? (

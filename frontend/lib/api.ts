@@ -14,6 +14,8 @@ import type {
   Me,
   QuizResult,
   QuizStart,
+  SearchHit,
+  Stats,
 } from "./types";
 
 export type * from "./types";
@@ -136,3 +138,25 @@ export const importProgress = (items: { course_id: string; chapter_id: string; s
   apiRequest<void>("POST", "/api/me/progress/import", { items });
 
 export const createCliToken = () => apiRequest<{ token: string }>("POST", "/api/cli/token");
+
+// ------------------------------------------------------------- Découverte
+
+export async function searchCourses(query: string): Promise<SearchHit[]> {
+  try {
+    return (await get<SearchHit[]>(`/api/search?q=${enc(query)}`)) ?? [];
+  } catch {
+    return [];
+  }
+}
+
+export const getStats = () => get<Stats>("/api/stats").catch(() => null);
+
+/** État réel de la plateforme (affiché dans le pied de page). */
+export async function getPlatformStatus(): Promise<"ok" | "degraded"> {
+  try {
+    const response = await fetch(apiUrl("/health/ready"), { cache: "no-store" });
+    return response.ok ? "ok" : "degraded";
+  } catch {
+    return "degraded";
+  }
+}
