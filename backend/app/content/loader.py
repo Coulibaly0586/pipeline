@@ -77,11 +77,12 @@ def load_chapter(directory: Path) -> Chapter:
         raise ContentError(theory_path, "fichier introuvable")
 
     step_paths = sorted((directory / "steps").glob("*.md"))
-    if not step_paths:
-        raise ContentError(directory / "steps", "aucune étape : il faut au moins un fichier .md")
-
     quiz_path = directory / "quiz.yaml"
     quiz = _validate(Quiz, _read_yaml(quiz_path), quiz_path) if quiz_path.exists() else Quiz()
+    # Un chapitre de théorie pure (ex. « Anatomie de Docker ») peut se passer
+    # d'étapes, mais il doit toujours y avoir quelque chose à faire : un quiz.
+    if not step_paths and not quiz.questions:
+        raise ContentError(directory, "un chapitre sans étape (steps/*.md) doit avoir un quiz")
 
     return Chapter(
         id=directory.name,

@@ -1,0 +1,69 @@
+questions:
+  - id: seul-expose
+    type: single
+    points: 3
+    question: "Quel service de Nourri est le seul exposé à l'extérieur ?"
+    choices:
+      - "Next.js"
+      - "Traefik"
+      - "Strapi"
+      - "PostgreSQL"
+    answer: [1]
+    explanation: "Traefik est le point d'entrée unique : il reçoit le trafic HTTPS et le répartit."
+
+  - id: postgres-internal
+    type: single
+    points: 3
+    question: "Pourquoi PostgreSQL n'est-il que sur le réseau internal ?"
+    choices:
+      - "Pour aller plus vite"
+      - "Par sécurité : une base de données ne doit jamais être joignable depuis l'extérieur"
+      - "Parce que Traefik ne sait pas parler à PostgreSQL"
+    answer: [1]
+    explanation: "Seul Strapi a besoin de la base : personne d'autre ne doit pouvoir s'y connecter."
+
+  - id: donnees-a-garder
+    type: single
+    points: 3
+    question: "Quelles données doivent survivre à la suppression des conteneurs ?"
+    choices:
+      - "Le code de Next.js"
+      - "La base (postgres_data) et les fichiers envoyés (strapi_uploads)"
+      - "Les logs de Traefik"
+    answer: [1]
+    explanation: "Le code est dans l'image ; les données vivantes vont dans des volumes."
+
+  - id: images-construites
+    type: single
+    points: 3
+    question: "Quelles images construis-tu toi-même ?"
+    choices:
+      - "traefik et postgres"
+      - "nourri-nextjs et nourri-strapi"
+      - "Toutes les quatre"
+    answer: [1]
+    explanation: "Traefik et PostgreSQL utilisent des images officielles."
+
+  - id: noms-dns
+    type: single
+    points: 3
+    question: "Pourquoi Strapi cherche-t-il sa base sur l'hôte « postgres » par défaut ?"
+    choices:
+      - "C'est un nom réservé par Linux"
+      - "Ce sera le nom DNS du conteneur PostgreSQL sur le réseau Docker"
+      - "C'est le nom de la VM"
+    answer: [1]
+    explanation: "Sur un réseau Docker, chaque conteneur est joignable par son nom (chapitre 25)."
+
+  - id: variables
+    type: multiple
+    points: 5
+    question: "Quelles variables de configuration sont lues par Strapi ? (plusieurs réponses)"
+    choices:
+      - "DATABASE_HOST"
+      - "APP_KEYS"
+      - "DATABASE_PASSWORD"
+      - "STRAPI_URL"
+      - "NEXT_PUBLIC_SITE_URL"
+    answer: [0, 1, 2]
+    explanation: "STRAPI_URL et NEXT_PUBLIC_SITE_URL sont lues par Next.js, pas par Strapi."

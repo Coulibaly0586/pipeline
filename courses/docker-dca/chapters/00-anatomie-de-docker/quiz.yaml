@@ -1,0 +1,83 @@
+questions:
+  - id: vm-conteneur
+    type: single
+    points: 4
+    question: "Quelle est la différence fondamentale entre une VM et un conteneur ?"
+    choices:
+      - "Le conteneur est plus sécurisé"
+      - "Le conteneur partage le noyau de l'hôte, la VM embarque son propre système et son noyau"
+      - "La VM est plus légère"
+      - "Aucune, c'est la même technologie"
+    answer: [1]
+    explanation: "C'est pour ça qu'un conteneur pèse des Mo et démarre en quelques secondes."
+
+  - id: modifiable
+    type: single
+    points: 4
+    question: "Une image est-elle modifiable ? Et un conteneur ?"
+    choices:
+      - "Les deux sont en lecture seule"
+      - "L'image est en lecture seule ; le conteneur a une couche en écriture par-dessus"
+      - "L'image est modifiable, le conteneur non"
+    answer: [1]
+    explanation: "Modifier un conteneur ne change jamais son image (copy-on-write, chapitre 11)."
+
+  - id: qui-cree
+    type: single
+    points: 4
+    question: "Quel composant crée réellement le conteneur au niveau du noyau ?"
+    choices:
+      - "Le client docker"
+      - "dockerd"
+      - "runc"
+      - "Docker Hub"
+    answer: [2]
+    explanation: "runc crée les namespaces et cgroups, lance le processus, puis s'arrête."
+
+  - id: trajet
+    type: single
+    points: 4
+    question: "Par où passe un docker run avant d'arriver au noyau ?"
+    choices:
+      - "CLI → noyau directement"
+      - "CLI → API (socket) → dockerd → containerd → shim → runc → noyau"
+      - "CLI → runc → dockerd → noyau"
+    answer: [1]
+    explanation: "Le client ne fait qu'envoyer une requête HTTP ; toute la chaîne travaille ensuite."
+
+  - id: un-processus
+    type: single
+    points: 4
+    question: "Qu'est-ce qu'un conteneur, vu par le système ?"
+    choices:
+      - "Une petite machine virtuelle"
+      - "Un processus Linux isolé par des namespaces et limité par des cgroups"
+      - "Un fichier zip exécutable"
+    answer: [1]
+    explanation: "Tu le prouveras au chapitre 08 : le processus apparaît dans ps sur l'hôte."
+
+  - id: oci
+    type: single
+    points: 4
+    question: "À quoi sert la norme OCI ?"
+    choices:
+      - "À rendre les images utilisables par d'autres outils que Docker (Podman, Kubernetes…)"
+      - "À chiffrer les images"
+      - "À accélérer les téléchargements"
+    answer: [0]
+    explanation: "Elle standardise le format des images et des runtimes."
+
+  - id: objets-de-base
+    type: multiple
+    points: 6
+    question: "Associe correctement : lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Un Dockerfile décrit comment construire une image"
+      - "Un registre stocke des images"
+      - "Une image peut donner plusieurs conteneurs"
+      - "docker push télécharge une image depuis un registre"
+      - "Un conteneur contient son propre noyau Linux"
+    answer: [0, 1, 2]
+    explanation: >-
+      docker push ENVOIE vers le registre (c'est pull qui télécharge), et un
+      conteneur n'a jamais son propre noyau.

@@ -1,0 +1,15 @@
+# Projets fil rouge
+
+Le code de départ des projets construits pas à pas dans les cours.
+
+| Projet | Cours | Contenu |
+|---|---|---|
+| [`nourri-depart/`](nourri-depart/) | Docker - préparation DCA | Next.js + Strapi V5, **sans aucun fichier Docker** : tu les écris toi-même, chapitre après chapitre |
+
+Récupérer seulement ce dossier sur ta VM (sans télécharger tout le dépôt) :
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/Coulibaly0586/pipeline.git /tmp/pipeline
+git -C /tmp/pipeline sparse-checkout set projets/nourri-depart
+cp -r /tmp/pipeline/projets/nourri-depart ~/nourri && rm -rf /tmp/pipeline
+```

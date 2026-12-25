@@ -15,8 +15,8 @@ modules:
   - title: Les bases
     description: Comprendre ce qu'est Docker et préparer la VM du projet Nourri.
     chapters:
-      - soon: Anatomie de Docker
-      - soon: Présentation du projet Nourri
+      - 00-anatomie-de-docker
+      - 01-projet-nourri
 
   - title: Installation et configuration du daemon
     description: Installer Docker Engine, le configurer, le sécuriser et le surveiller.

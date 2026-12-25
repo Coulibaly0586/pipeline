@@ -92,3 +92,11 @@ def test_cli_token_works_for_the_cli(client: TestClient, auth: dict) -> None:
     token = client.post("/api/cli/token", headers=auth).json()["token"]
     me = client.get("/api/cli/whoami", headers={"Authorization": f"Bearer {token}"})
     assert me.status_code == 200
+
+
+def test_chapter_zero_and_padded_numbers(client: TestClient, auth: dict) -> None:
+    for number in ("0", "00"):
+        response = client.get(f"/api/cli/chapters/docker-dca/{number}", headers=auth)
+        assert response.status_code == 200
+        assert response.json()["chapter_id"] == "00-anatomie-de-docker"
+    assert client.get("/api/cli/chapters/docker-dca/013", headers=auth).json()["number"] == 13

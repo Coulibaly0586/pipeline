@@ -1,0 +1,8 @@
+title: "Le projet fil rouge : la stack Nourri"
+number: 1
+duration_minutes: 25
+objectives:
+  - Connaître les 4 services de Nourri et leur rôle
+  - Comprendre le schéma cible (réseaux, volumes, point d'entrée unique)
+  - Préparer la VM de travail et y récupérer le code de départ
+  - Repérer les variables de configuration dont dépend chaque service

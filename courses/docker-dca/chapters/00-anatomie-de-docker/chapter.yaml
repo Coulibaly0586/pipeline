@@ -1,0 +1,8 @@
+title: "Anatomie de Docker"
+number: 0
+duration_minutes: 20
+objectives:
+  - Comprendre le problème que Docker résout
+  - Distinguer un conteneur d'une machine virtuelle
+  - Connaître les 4 objets de base (image, conteneur, registre, Dockerfile)
+  - Suivre le trajet d'un docker run, de la commande jusqu'au noyau

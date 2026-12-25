@@ -64,10 +64,10 @@ def test_unknown_key_is_rejected(course_dir: Path) -> None:
 def test_quiz_answer_out_of_range_is_rejected(course_dir: Path) -> None:
     _write(
         course_dir / "chapters" / "01-intro" / "quiz.yaml",
-        "questions:\n  - id: q\n    type: single\n    question: ?\n"
+        "questions:\n  - id: q\n    type: single\n    question: Q\n"
         "    choices: [a, b]\n    answer: [2]\n    explanation: e\n",
     )
-    with pytest.raises(ContentError, match="quiz.yaml"):
+    with pytest.raises(ContentError, match="answer pointe hors de la liste choices"):
         load_course(course_dir)
 
 
@@ -100,3 +100,17 @@ def test_not_contains_without_exit_code_is_rejected(course_dir: Path) -> None:
     )
     with pytest.raises(ContentError, match="exit_code"):
         load_course(course_dir)
+
+
+def test_theory_only_chapter_needs_a_quiz(course_dir: Path) -> None:
+    chapter = course_dir / "chapters" / "01-intro"
+    (chapter / "steps" / "01-a.md").unlink()
+    with pytest.raises(ContentError, match="doit avoir un quiz"):
+        load_course(course_dir)
+    _write(
+        chapter / "quiz.yaml",
+        "questions:\n  - id: q\n    type: single\n    question: Q\n"
+        "    choices: [a, b]\n    answer: [0]\n    explanation: e\n",
+    )
+    loaded = load_course(course_dir).chapters[0]
+    assert loaded.steps == [] and loaded.practice_points == 0

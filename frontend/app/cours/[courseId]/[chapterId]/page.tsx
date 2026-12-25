@@ -45,7 +45,7 @@ export default async function ChapterPage({ params }: Props) {
               <span>
                 <Icon name="clock" size={15} /> {chapter.duration_minutes} min
               </span>
-              <span>pratique {chapter.practice_points} pts</span>
+              {chapter.steps.length > 0 && <span>pratique {chapter.practice_points} pts</span>}
               <span>quiz {chapter.quiz_points} pts</span>
             </p>
           </div>
@@ -76,6 +76,7 @@ export default async function ChapterPage({ params }: Props) {
           </div>
         </section>
 
+        {chapter.steps.length > 0 && (
         <section>
           <h2 className="section-title">
             <span className="section-icon">
@@ -130,6 +131,7 @@ export default async function ChapterPage({ params }: Props) {
             ))}
           </ol>
         </section>
+        )}
 
         {chapter.quiz && (
           <section id="quiz" className="anchor">

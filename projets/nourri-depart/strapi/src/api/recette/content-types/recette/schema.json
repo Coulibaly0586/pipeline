@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "recettes",
+  "info": {
+    "singularName": "recette",
+    "pluralName": "recettes",
+    "displayName": "Recette",
+    "description": "Recettes affichées par le frontend Nourri"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "titre": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "duree_minutes": { "type": "integer", "min": 1 },
+    "difficulte": { "type": "enumeration", "enum": ["facile", "moyen", "difficile"], "default": "facile" },
+    "photo": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

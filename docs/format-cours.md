@@ -18,7 +18,7 @@ courses/
             └── quiz.yaml           ← ✅ quiz noté (optionnel)
 ```
 
-Les étapes sont triées par nom de fichier : préfixe `01-`, `02-`…
+Les étapes sont triées par nom de fichier : préfixe `01-`, `02-`… Un chapitre de théorie pure peut n'avoir aucune étape, à condition d'avoir un quiz.
 
 ## `course.yaml`
 

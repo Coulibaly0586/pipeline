@@ -20,7 +20,7 @@ def test_list_courses_available_first(client: TestClient) -> None:
 def test_course_detail_has_modules_in_program_order(client: TestClient) -> None:
     course = client.get("/api/courses/docker-dca").json()
     assert course["module_count"] == 7
-    assert course["chapter_count"] == 14
+    assert course["chapter_count"] == 16
     images = course["modules"][2]
     assert images["title"] == "Images et Dockerfile"
     titles = [e.get("id") or e["title"] for e in images["entries"]]
@@ -49,9 +49,9 @@ def test_chapter_hides_quiz_questions_and_check_commands(client: TestClient) -> 
 
 
 def test_chapter_navigation_follows_program_order(client: TestClient) -> None:
-    first = client.get("/api/courses/docker-dca/chapters/02-installation-docker").json()
+    first = client.get("/api/courses/docker-dca/chapters/00-anatomie-de-docker").json()
     assert first["previous"] is None
-    assert first["next"]["id"] == "03-service-docker-systemd"
+    assert first["next"]["id"] == "01-projet-nourri"
     # On passe d'un module à l'autre sans trou : 09 (module 1) -> 10 (module 2)
     module_change = client.get("/api/courses/docker-dca/chapters/10-dockerfile-instructions").json()
     assert module_change["previous"]["id"] == "09-inspecter-monitorer-daemon"
