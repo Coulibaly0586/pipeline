@@ -1,0 +1,8 @@
+title: "Push, pull et cycle de vie des images"
+number: 18
+duration_minutes: 45
+objectives:
+  - Explorer un registre privé avec l'API V2 (Distribution n'a pas de recherche)
+  - Distinguer un tag (mobile) d'un digest (immuable)
+  - Supprimer une version du registre en deux temps (manifest puis garbage collect)
+  - Nettoyer les images orphelines (dangling) côté local

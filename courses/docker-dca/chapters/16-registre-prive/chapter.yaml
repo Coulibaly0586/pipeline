@@ -1,0 +1,8 @@
+title: "Déployer un registre privé"
+number: 16
+duration_minutes: 35
+objectives:
+  - Comprendre pourquoi les images de production ne vont pas sur Docker Hub
+  - Lancer un registre Distribution avec ses données dans un volume
+  - Décortiquer le nom complet d'une image (registre, dépôt, tag)
+  - Pousser une première image et la retrouver via l'API V2

@@ -182,3 +182,40 @@ entries:
       Mécanisme du noyau qui tue un processus quand la mémoire manque. Un conteneur qui
       dépasse sa limite --memory est tué et marqué OOMKilled.
     see: docker-dca/08-namespaces-cgroups
+
+  - id: registre
+    term: registre
+    aliases: [registres]
+    definition: >-
+      Serveur qui stocke et distribue les images (Docker Hub, ou un registre privé
+      comme Distribution). On y pousse avec docker push, on en tire avec docker pull.
+    see: docker-dca/16-registre-prive
+
+  - id: tag
+    term: tag
+    aliases: [tags]
+    definition: >-
+      Étiquette lisible d'une image (1.0.0, latest). Elle est mobile : on peut la
+      déplacer sur une autre image. latest n'est que le tag par défaut.
+    see: docker-dca/19-versionnage-images
+
+  - id: digest
+    term: digest
+    definition: >-
+      Empreinte sha256 du contenu d'une image. Contrairement au tag, elle ne change
+      jamais : image@sha256:… désigne toujours exactement la même image.
+    see: docker-dca/18-registre-push-pull-cycle-de-vie
+
+  - id: dangling
+    term: dangling
+    definition: >-
+      Image orpheline, affichée <none>:<none> : son tag a été déplacé sur une version
+      plus récente. Elle prend de la place pour rien ; docker image prune la supprime.
+    see: docker-dca/18-registre-push-pull-cycle-de-vie
+
+  - id: cosign
+    term: Cosign
+    definition: >-
+      Outil de signature d'images du projet Sigstore. La clé privée signe le digest,
+      la clé publique vérifie ; la signature est stockée dans le registre.
+    see: docker-dca/20-signature-images

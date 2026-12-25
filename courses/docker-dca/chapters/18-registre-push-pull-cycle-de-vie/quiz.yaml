@@ -1,0 +1,68 @@
+questions:
+  - id: docker-search
+    type: single
+    points: 3
+    question: "docker search fonctionne-t-il avec un registre Distribution privé ?"
+    choices:
+      - "Oui, avec l'option --registry"
+      - "Non : il interroge Docker Hub. Sur un registre privé, on utilise l'API V2"
+      - "Oui, automatiquement"
+    answer: [1]
+    explanation: "Distribution n'a pas d'API de recherche : /v2/_catalog et /v2/<dépôt>/tags/list."
+
+  - id: par-digest
+    type: single
+    points: 3
+    question: "Pourquoi supprimer une image du registre par digest et pas par tag ?"
+    choices:
+      - "Parce que c'est plus court à taper"
+      - "Le tag est mobile ; le registre identifie le contenu par son digest"
+      - "Parce que les tags sont chiffrés"
+    answer: [1]
+    explanation: "Plusieurs tags peuvent pointer vers le même manifest, identifié par son digest."
+
+  - id: delete-espace
+    type: single
+    points: 3
+    question: "Pourquoi le DELETE ne libère-t-il pas l'espace disque ?"
+    choices:
+      - "Il faut redémarrer le registre"
+      - "Il ne supprime que la référence ; le garbage collect supprime les layers orphelins"
+      - "C'est un bug de Distribution"
+    answer: [1]
+    explanation: "Les layers peuvent être partagés : seul le garbage collect sait lesquels ne servent plus."
+
+  - id: dangling
+    type: single
+    points: 3
+    question: "Qu'est-ce qu'une dangling image ?"
+    choices:
+      - "Une image corrompue"
+      - "Une image sans tag ni référence (<none>:<none>)"
+      - "Une image en cours de téléchargement"
+    answer: [1]
+    explanation: "Elle apparaît quand un tag est déplacé sur une nouvelle image."
+
+  - id: push-intelligent
+    type: single
+    points: 3
+    question: "Que signifie « Layer already exists » pendant un push ?"
+    choices:
+      - "Une erreur : le push a échoué"
+      - "Le registre a déjà ce layer : Docker ne le renvoie pas"
+      - "Le layer va être écrasé"
+    answer: [1]
+    explanation: "Les layers sont identifiés par leur empreinte et partagés entre images."
+
+  - id: tag-digest
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "Un digest identifie un contenu précis et ne change jamais"
+      - "Un tag peut être déplacé sur une autre image"
+      - "docker pull image@sha256:… garantit d'obtenir exactement la même image"
+      - "latest désigne toujours la version la plus récente"
+      - "Supprimer un manifest libère immédiatement le disque"
+    answer: [0, 1, 2]
+    explanation: "latest n'est qu'un tag par défaut (chapitre 19), et le disque attend le garbage collect."

@@ -43,12 +43,12 @@ modules:
   - title: Registre privé
     description: Héberger, sécuriser, versionner et signer ses propres images.
     chapters:
-      - soon: Déployer un registre privé
-      - soon: Authentification
-      - soon: Push, pull et cycle de vie
-      - soon: Versionner ses images
-      - soon: Signer ses images (DCT / Cosign)
-      - soon: Le registre en TLS
+      - 16-registre-prive
+      - 17-registre-authentification
+      - 18-registre-push-pull-cycle-de-vie
+      - 19-versionnage-images
+      - 20-signature-images
+      - 21-registre-tls
 
   - title: Réseau
     description: Faire communiquer les conteneurs et diagnostiquer les pannes.

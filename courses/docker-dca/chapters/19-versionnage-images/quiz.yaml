@@ -1,0 +1,68 @@
+questions:
+  - id: latest-danger
+    type: single
+    points: 3
+    question: "Pourquoi latest seul est-il dangereux en production ?"
+    choices:
+      - "Parce qu'il est plus lent à télécharger"
+      - "Il ne dit pas quelle version tourne et empêche un rollback fiable"
+      - "Parce qu'il est réservé à Docker Hub"
+    answer: [1]
+    explanation: "Une nouvelle image écrase l'étiquette : l'ancienne version n'est plus identifiable."
+
+  - id: latest-sens
+    type: single
+    points: 3
+    question: "Que signifie le tag latest ?"
+    choices:
+      - "La version la plus récente, toujours"
+      - "Rien de particulier : c'est le tag par défaut quand on n'en précise pas"
+      - "La version stable"
+    answer: [1]
+    explanation: "Personne ne garantit qu'il pointe sur la dernière version."
+
+  - id: semver-majeur
+    type: single
+    points: 3
+    question: "Que signifie passer de la version 1.4.2 à 2.0.0 ?"
+    choices:
+      - "Un correctif"
+      - "Une nouvelle fonctionnalité compatible"
+      - "Un changement incompatible (version majeure)"
+    answer: [2]
+    explanation: "MAJEUR.MINEUR.CORRECTIF : le premier nombre change quand la compatibilité est rompue."
+
+  - id: deux-tags
+    type: single
+    points: 3
+    question: "Deux tags avec le même IMAGE ID : combien de place prennent-ils ?"
+    choices:
+      - "Le double"
+      - "Une seule fois : ce sont deux étiquettes sur la même image"
+      - "Ça dépend du registre"
+    answer: [1]
+    explanation: "Un tag n'est qu'un nom qui pointe vers une image."
+
+  - id: copie-postgres
+    type: single
+    points: 3
+    question: "Pourquoi garder une copie de postgres:16-alpine dans son propre registre ?"
+    choices:
+      - "Pour la modifier"
+      - "Pour ne plus dépendre de Docker Hub en production"
+      - "Parce que Docker Hub l'interdit"
+    answer: [1]
+    explanation: "Si l'image publique change ou devient indisponible, la production n'est pas touchée."
+
+  - id: bons-tags
+    type: multiple
+    points: 5
+    question: "Lesquels sont de bons tags pour une image de production ? (plusieurs réponses)"
+    choices:
+      - "1.2.0"
+      - "1.2.0-alpine"
+      - "1.2.0-a1b2c3d"
+      - "latest, et rien d'autre"
+      - "test"
+    answer: [0, 1, 2]
+    explanation: "Un tag de production dit précisément ce qu'il contient : version, variante, commit."

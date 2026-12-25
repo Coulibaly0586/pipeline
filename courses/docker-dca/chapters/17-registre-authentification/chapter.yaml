@@ -1,0 +1,8 @@
+title: "Authentification et identifiants du registre"
+number: 17
+duration_minutes: 35
+objectives:
+  - Protéger le registre par mot de passe (htpasswd et bcrypt)
+  - Se connecter avec docker login sans laisser le mot de passe dans l'historique
+  - Savoir où Docker range les identifiants, et pourquoi ce n'est pas chiffré
+  - Appliquer les bonnes pratiques de gestion des identifiants

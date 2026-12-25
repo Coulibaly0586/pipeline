@@ -1,0 +1,8 @@
+title: "Versionner ses images"
+number: 19
+duration_minutes: 35
+objectives:
+  - Comprendre pourquoi latest seul est dangereux en production
+  - Appliquer le versionnage sémantique (MAJEUR.MINEUR.CORRECTIF)
+  - Donner plusieurs tags à une même image
+  - Revenir à une version précédente en quelques secondes (rollback)
