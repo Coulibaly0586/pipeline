@@ -883,6 +883,10 @@ code {
   padding: 0;
   margin: 0;
   display: grid;
+  /* minmax(0, 1fr) : sans ça, une longue ligne de terminal élargit toute la
+     carte (min-width: auto des éléments de grille) et la fait passer sous le
+     sommaire « Sur cette page ». Le bloc de code défile dans la carte. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
@@ -2985,6 +2989,7 @@ kbd {
   gap: 10px;
   padding: 0;
   list-style: none;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .module-scores li {
@@ -3024,6 +3029,7 @@ kbd {
   display: grid;
   gap: 12px;
   padding-left: 20px;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .exam-corrections p {
@@ -3065,6 +3071,7 @@ kbd {
   gap: 14px;
   padding: 0;
   list-style: none;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .revision-card {
@@ -3121,6 +3128,7 @@ kbd {
   gap: 12px;
   padding: 0;
   list-style: none;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .admin-feedback-head {
