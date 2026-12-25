@@ -6,6 +6,8 @@
 import {
   createCliToken,
   forfeitQuizAttempt,
+  getMe,
+  getProgressStore,
   importProgress,
   searchCourses,
   sendFeedback,
@@ -35,6 +37,11 @@ export async function importProgressAction(
   items: { course_id: string; chapter_id: string; steps: string[] }[],
 ) {
   return importProgress(items);
+}
+
+/** La progression à jour (étapes validées par `pipeline check` depuis le terminal). */
+export async function refreshProgressAction() {
+  return (await getMe()) ? getProgressStore() : null;
 }
 
 export async function createCliTokenAction() {

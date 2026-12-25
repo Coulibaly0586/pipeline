@@ -205,6 +205,40 @@ class CliStep(BaseModel):
     title: str
     points: int
     checks: list[CliCheck]
+    hints: list[str] = []  # déjà visibles sur le site ; pipeline hint les montre un par un
+
+
+class CliStepStatus(BaseModel):
+    index: int
+    id: str
+    title: str
+    points: int
+    verified: bool
+
+
+class CliChapterStatus(BaseModel):
+    number: int
+    id: str
+    title: str
+    steps: list[CliStepStatus]
+    quiz_best: int | None
+    quiz_points: int
+
+
+class CliNext(BaseModel):
+    chapter_number: int
+    chapter_id: str
+    chapter_title: str
+    step_index: int
+    step_id: str
+    step_title: str
+
+
+class CliStatus(BaseModel):
+    course_id: str
+    title: str
+    chapters: list[CliChapterStatus]
+    next: CliNext | None  # None : toutes les étapes pratiques sont validées
 
 
 class CliChapter(BaseModel):

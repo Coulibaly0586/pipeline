@@ -3,8 +3,9 @@
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Response, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 
+from app.attempts import QuizAttempt
 from app.auth import CurrentUser, SessionDep, create_session
 from app.checks import evaluate
 from app.content.loader import get_catalog
@@ -12,8 +13,12 @@ from app.content.models import Chapter, Course
 from app.schemas import (
     CheckVerdict,
     CliChapter,
+    CliChapterStatus,
     CliCheck,
+    CliNext,
+    CliStatus,
     CliStep,
+    CliStepStatus,
     VerifyRequest,
     VerifyResult,
 )
@@ -75,10 +80,71 @@ def get_chapter_checks(course_id: str, chapter: str, _: CurrentUser) -> CliChapt
                 title=step.title,
                 points=step.points,
                 checks=[CliCheck(index=j, name=c.name, run=c.run) for j, c in enumerate(step.checks)],
+                hints=step.hints,
             )
             for i, step in enumerate(found.steps, start=1)
         ],
     )
+
+
+@router.get("/status/{course_id}")
+def course_status(course_id: str, user: CurrentUser, session: SessionDep) -> CliStatus:
+    """Progression d'un cours pour `pipeline status` et `pipeline next`.
+
+    Seules les étapes validées par `pipeline check` comptent ici : cocher
+    « étape faite » sur le site ne remplace pas la vérification."""
+    course = get_catalog().get(course_id)
+    if course is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Cours inconnu : {course_id}")
+    verified = set(
+        session.execute(
+            select(StepProgress.chapter_id, StepProgress.step_id).where(
+                StepProgress.user_id == user.id,
+                StepProgress.course_id == course_id,
+                StepProgress.verified.is_(True),
+            )
+        ).all()
+    )
+    best = dict(
+        session.execute(
+            select(QuizAttempt.chapter_id, func.max(QuizAttempt.score))
+            .where(
+                QuizAttempt.user_id == user.id,
+                QuizAttempt.course_id == course_id,
+                QuizAttempt.status == "submitted",
+            )
+            .group_by(QuizAttempt.chapter_id)
+        ).all()
+    )
+
+    chapters: list[CliChapterStatus] = []
+    upcoming: CliNext | None = None
+    for chapter in course.chapters:
+        steps = [
+            CliStepStatus(index=i, id=s.id, title=s.title, points=s.points, verified=(chapter.id, s.id) in verified)
+            for i, s in enumerate(chapter.steps, start=1)
+        ]
+        chapters.append(
+            CliChapterStatus(
+                number=chapter.number,
+                id=chapter.id,
+                title=chapter.title,
+                steps=steps,
+                quiz_best=best.get(chapter.id),
+                quiz_points=chapter.quiz_points,
+            )
+        )
+        todo = next((s for s in steps if not s.verified), None)
+        if upcoming is None and todo is not None:
+            upcoming = CliNext(
+                chapter_number=chapter.number,
+                chapter_id=chapter.id,
+                chapter_title=chapter.title,
+                step_index=todo.index,
+                step_id=todo.id,
+                step_title=todo.title,
+            )
+    return CliStatus(course_id=course.id, title=course.title, chapters=chapters, next=upcoming)
 
 
 @router.post("/verify")

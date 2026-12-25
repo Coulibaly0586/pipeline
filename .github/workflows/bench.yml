@@ -8,9 +8,9 @@ name: Banc d'essai des cours
 on:
   push:
     branches: [main]
-    paths: ["courses/**", "bench/**", "projets/**", "backend/app/checks.py", "cli/**"]
+    paths: ["courses/**", "bench/**", "projets/**", "lab/**", "backend/app/checks.py", "cli/**"]
   pull_request:
-    paths: ["courses/**", "bench/**", "projets/**", "backend/app/checks.py", "cli/**", ".github/workflows/bench.yml"]
+    paths: ["courses/**", "bench/**", "projets/**", "lab/**", "backend/app/checks.py", "cli/**", ".github/workflows/bench.yml"]
   schedule:
     - cron: "0 5 * * 1"     # le lundi à 5 h (UTC)
   workflow_dispatch:
@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   images:
-    name: Images citées dans les cours
+    name: Images citées dans les cours, configuration du lab
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -33,6 +33,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python bench/images.py
+      - name: Configuration du lab (cloud-init)
+        run: |
+          sudo apt-get install -y -qq cloud-init > /dev/null
+          cloud-init schema --config-file lab/cloud-init.yaml
 
   parcours:
     name: Parcours élève (modules Stockage et Compose)

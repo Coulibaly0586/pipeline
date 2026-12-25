@@ -6,7 +6,7 @@ import { ProgressSync } from "@/components/progress/ProgressSync";
 import { SearchDialog } from "@/components/SearchDialog";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
-import { getMe, getProgress } from "@/lib/api";
+import { getMe, getProgressStore } from "@/lib/api";
 import type { ProgressStore } from "@/lib/progress";
 import "./globals.css";
 
@@ -32,18 +32,7 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const me = await getMe();
-  let server: ProgressStore | null = null;
-  if (me) {
-    server = {};
-    for (const p of await getProgress()) {
-      server[`${p.course_id}/${p.chapter_id}`] = {
-        steps: p.steps,
-        verified: p.verified,
-        bestQuiz: p.best_quiz,
-        attempts24h: p.attempts_24h,
-      };
-    }
-  }
+  const server: ProgressStore | null = me ? await getProgressStore() : null;
 
   return (
     // suppressHydrationWarning : data-theme est posé par le script avant React

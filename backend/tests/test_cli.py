@@ -100,3 +100,38 @@ def test_chapter_zero_and_padded_numbers(client: TestClient, auth: dict) -> None
         assert response.status_code == 200
         assert response.json()["chapter_id"] == "00-anatomie-de-docker"
     assert client.get("/api/cli/chapters/docker-dca/013", headers=auth).json()["number"] == 13
+
+
+def test_status_requires_login_and_known_course(client: TestClient, auth: dict) -> None:
+    assert client.get("/api/cli/status/docker-dca").status_code == 401
+    assert client.get("/api/cli/status/inconnu", headers=auth).status_code == 404
+
+
+def test_status_of_a_new_student_points_to_the_first_practical_step(client: TestClient, auth: dict) -> None:
+    status = client.get("/api/cli/status/docker-dca", headers=auth).json()
+    assert len(status["chapters"]) == 37
+    assert not any(s["verified"] for c in status["chapters"] for s in c["steps"])
+    # Le chapitre 00 n'a que de la théorie : la première étape est au chapitre 01
+    assert status["chapters"][0]["steps"] == []
+    assert status["next"]["chapter_number"] == 1 and status["next"]["step_index"] == 1
+    assert "expect" not in str(status)
+
+
+def test_status_counts_only_verified_steps(client: TestClient, auth: dict) -> None:
+    # Cocher « étape faite » sur le site ne compte pas comme une vérification
+    client.put(
+        "/api/me/progress/steps",
+        json={"course_id": "docker-dca", "chapter_id": "13-multi-stage-build", "step_id": "01-mode-standalone", "done": True},
+        headers=auth,
+    )
+    ch13 = lambda s: next(c for c in s["chapters"] if c["number"] == 13)  # noqa: E731
+    assert not ch13(client.get("/api/cli/status/docker-dca", headers=auth).json())["steps"][0]["verified"]
+
+    assert _verify(client, auth, [{"index": 0, "exit_code": 0, "stdout": ""}]).json()["passed"]
+    step = ch13(client.get("/api/cli/status/docker-dca", headers=auth).json())["steps"][0]
+    assert step["verified"] and step["id"] == "01-mode-standalone"
+
+
+def test_chapter_sends_hints_for_pipeline_hint(client: TestClient, auth: dict) -> None:
+    steps = client.get(CH13, headers=auth).json()["steps"]
+    assert any(step["hints"] for step in steps)

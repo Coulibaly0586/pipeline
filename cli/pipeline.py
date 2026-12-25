@@ -10,6 +10,9 @@ Utilisation :
     pipeline login <jeton> [--site https://<site>]   # jeton : page « Mon profil »
     pipeline check docker-dca 13                      # toutes les étapes du chapitre 13
     pipeline check docker-dca 13 2                    # seulement l'étape 2
+    pipeline status                                   # ta progression
+    pipeline next                                     # la prochaine étape à faire
+    pipeline hint docker-dca 13 2                     # un indice (un de plus à chaque appel)
     pipeline whoami
 
 Aucune dépendance : uniquement la bibliothèque standard de Python 3.8+.
@@ -30,7 +33,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 CONFIG_FILE = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "pipeline" / "config.json"
 DEFAULT_SITE = "http://localhost:3000"
 CHECK_TIMEOUT = 120  # secondes par commande (un docker build peut être long)
@@ -221,7 +224,108 @@ def cmd_check(args: argparse.Namespace) -> int:
     print(f"\n{bold('Score pratique')} : {color(f'{earned}/{total}')}")
     if earned == total:
         print(green("✔ Étapes validées et enregistrées sur ton compte."))
+    else:
+        print(dim(f"  Bloqué ? pipeline hint {args.course} {chapter['number']} <étape>"))
+    config["last_course"] = args.course
+    save_config(config)
     return 0 if earned == total else 1
+
+
+def bar(done: int, total: int, width: int = 20) -> str:
+    filled = round(width * done / total) if total else 0
+    return green("█" * filled) + dim("░" * (width - filled))
+
+
+def connected_config() -> dict | None:
+    config = load_config()
+    if not config.get("token"):
+        fail("pas connecté. Génère un jeton sur ta page « Mon profil », puis : pipeline login <jeton>")
+        return None
+    return config
+
+
+def cmd_status(args: argparse.Namespace) -> int:
+    config = connected_config()
+    if config is None:
+        return 1
+    course = args.course or config.get("last_course", "docker-dca")
+    try:
+        status = api(config, "GET", f"/api/cli/status/{course}")
+    except ApiError as exc:
+        return fail(str(exc))
+
+    chapters = status["chapters"]
+    done = sum(s["verified"] for c in chapters for s in c["steps"])
+    total = sum(len(c["steps"]) for c in chapters)
+    percent = round(100 * done / total) if total else 0
+    print(bold(status["title"]) + f"  {bar(done, total)} {done}/{total} étapes validées ({percent} %)\n")
+    for chapter in chapters:
+        steps = chapter["steps"]
+        ok = sum(s["verified"] for s in steps)
+        mark = green("✔") if steps and ok == len(steps) else ("·" if ok == 0 else "◐")
+        practice = f"{ok}/{len(steps)} étapes" if steps else dim("théorie")
+        quiz = (f"quiz {chapter['quiz_best']}/{chapter['quiz_points']}" if chapter["quiz_best"] is not None
+                else dim("quiz à faire"))
+        title = chapter["title"] if len(chapter["title"]) <= 44 else chapter["title"][:43] + "…"
+        print(f" {mark} {chapter['number']:02d}  {title:<45} {practice:<12} {quiz}")
+    if status["next"]:
+        nxt = status["next"]
+        print(dim(f"\nEnsuite : chapitre {nxt['chapter_number']:02d}, étape {nxt['step_index']}  (pipeline next)"))
+    else:
+        print(green("\n✔ Toutes les étapes pratiques du cours sont validées. Bravo !"))
+    return 0
+
+
+def cmd_next(args: argparse.Namespace) -> int:
+    config = connected_config()
+    if config is None:
+        return 1
+    course = args.course or config.get("last_course", "docker-dca")
+    try:
+        nxt = api(config, "GET", f"/api/cli/status/{course}")["next"]
+    except ApiError as exc:
+        return fail(str(exc))
+    if nxt is None:
+        print(green("✔ Tout est validé : il ne reste que les quiz que tu veux améliorer."))
+        return 0
+    site = config.get("site", DEFAULT_SITE).rstrip("/")
+    print(bold(f"Chapitre {nxt['chapter_number']:02d} · {nxt['chapter_title']}"))
+    print(f"  Étape {nxt['step_index']} : {nxt['step_title']}")
+    print(dim(f"  {site}/cours/{course}/{nxt['chapter_id']}#step-{nxt['step_id']}"))
+    command = "pipeline check {} {} {}".format(course, nxt["chapter_number"], nxt["step_index"])
+    print(f"\nQuand c'est fait : {bold(command)}")
+    return 0
+
+
+def cmd_hint(args: argparse.Namespace) -> int:
+    config = connected_config()
+    if config is None:
+        return 1
+    try:
+        chapter = api(config, "GET", f"/api/cli/chapters/{args.course}/{args.chapter}")
+    except ApiError as exc:
+        return fail(str(exc))
+    step = next((s for s in chapter["steps"] if s["index"] == args.step), None)
+    if step is None:
+        return fail(f"le chapitre {chapter['number']} n'a pas d'étape {args.step}")
+    hints = [h.replace("**", "").replace("`", "") for h in step.get("hints", [])]
+    if not hints:
+        print(dim("Pas d'indice pour cette étape : relis les commandes du cours, tout y est."))
+        return 0
+
+    # Un indice à la fois : on n'en révèle pas plus que nécessaire
+    key = f"{chapter['course_id']}/{chapter['chapter_id']}/{step['id']}"
+    seen = config.setdefault("hints_seen", {})
+    shown = len(hints) if args.all else min(seen.get(key, 0) + 1, len(hints))
+    seen[key] = max(seen.get(key, 0), shown)
+    save_config(config)
+
+    print(bold(f"Chapitre {chapter['number']:02d}, étape {step['index']} · {step['title']}"))
+    for i, hint in enumerate(hints[:shown], start=1):
+        print(f"  {dim(f'Indice {i}/{len(hints)}')}  {hint}")
+    if shown < len(hints):
+        print(dim("\n  Encore bloqué ? Relance la même commande pour l'indice suivant."))
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -243,6 +347,21 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("step", nargs="?", type=int, help="numéro de l'étape (toutes si absent)")
     check.add_argument("--workdir", help="dossier de travail (défaut : celui du cours, ex. ~/nourri)")
     check.set_defaults(func=cmd_check)
+
+    status = sub.add_parser("status", help="ta progression dans un cours")
+    status.add_argument("course", nargs="?", help="identifiant du cours (défaut : le dernier vérifié)")
+    status.set_defaults(func=cmd_status)
+
+    nxt = sub.add_parser("next", help="la prochaine étape à valider")
+    nxt.add_argument("course", nargs="?", help="identifiant du cours (défaut : le dernier vérifié)")
+    nxt.set_defaults(func=cmd_next)
+
+    hint = sub.add_parser("hint", help="un indice pour une étape (un de plus à chaque appel)")
+    hint.add_argument("course")
+    hint.add_argument("chapter")
+    hint.add_argument("step", type=int)
+    hint.add_argument("--all", action="store_true", help="afficher tous les indices d'un coup")
+    hint.set_defaults(func=cmd_hint)
 
     args = parser.parse_args(argv)
     return args.func(args)
