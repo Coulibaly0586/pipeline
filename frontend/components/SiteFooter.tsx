@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCourses, getPlatformStatus } from "@/lib/api";
 import { REPO_URL } from "@/lib/site";
 import { Icon } from "./Icon";
+import { byPath } from "@/lib/path";
 
 /** Version déployée : le tag d'image (sha-xxxxxxx) injecté au build par la CI. */
 const VERSION = process.env.APP_VERSION ?? "dev";
@@ -31,7 +32,7 @@ export async function SiteFooter({ loggedIn }: { loggedIn: boolean }) {
 
         <nav aria-label="Cours">
           <h4>Apprendre</h4>
-          {courses.map((course) => (
+          {byPath(courses).map((course) => (
             <Link key={course.id} href={`/cours/${course.id}`}>
               {course.title.split(" - ")[0]}
               {course.status === "soon" && <span className="footer-soon">bientôt</span>}

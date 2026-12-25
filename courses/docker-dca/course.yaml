@@ -11,6 +11,9 @@ workdir: "~/nourri"
 
 # Modules dans l'ordre. Dans "chapters", une entrée est soit le nom d'un
 # dossier de chapters/ (chapitre disponible), soit "soon: <titre>" (à venir).
+# Le cours commence par un « module 0 » : les bases
+first_module: 0
+
 modules:
   - title: Les bases
     description: Comprendre ce qu'est Docker et préparer la VM du projet Nourri.

@@ -151,6 +151,8 @@ class CourseMeta(_Strict):
     icon: Literal["container", "terminal", "cluster", "infra", "shield", "flow"]
     fil_rouge: str
     workdir: str
+    # Numéro du premier module (le cours Docker commence par un « module 0 : les bases »)
+    first_module: int = Field(default=1, ge=0)
     modules: list[ModuleMeta] = Field(min_length=1)
 
     @model_validator(mode="after")

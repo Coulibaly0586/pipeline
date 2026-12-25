@@ -11,6 +11,7 @@ import {
   getMe,
   getProgressStore,
   importProgress,
+  issueCertificate,
   searchCourses,
   sendFeedback,
   setStepDone,
@@ -76,4 +77,8 @@ export async function forfeitExam(attemptId: string, reason: ExamForfeitReason) 
 
 export async function answerRevisionAction(courseId: string, chapterId: string, questionId: string, answer: number[]) {
   return answerRevision(courseId, chapterId, questionId, answer);
+}
+
+export async function issueCertificateAction(courseId: string) {
+  return issueCertificate(courseId);
 }

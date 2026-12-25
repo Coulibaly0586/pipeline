@@ -236,3 +236,35 @@ export type NewsPage = {
   sources: { id: string; name: string; lang: string }[];
   last_update: string | null;
 };
+
+// ------------------------------------------------------------- Activité et certificats
+
+export type Activity = {
+  days: string[]; // dates ISO (heure de Paris) des 12 dernières semaines
+  streak: number;
+  best_streak: number;
+  active_days: number;
+  today: string;
+};
+
+export type CourseCertificateStatus = {
+  course_id: string;
+  course_title: string;
+  validated: number;
+  total: number;
+  eligible: boolean;
+  certificate_id: string | null;
+  issued_at: string | null;
+};
+
+export type Certificate = {
+  id: string;
+  course_id: string;
+  course_title: string;
+  holder_name: string;
+  holder_login: string;
+  chapters: number;
+  hours: number;
+  quiz_percent: number;
+  issued_at: string;
+};

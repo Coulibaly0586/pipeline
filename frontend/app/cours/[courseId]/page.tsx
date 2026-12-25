@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { formatDuration } from "@/components/CourseCard";
 import { CourseIcon } from "@/components/CourseIcon";
 import { Icon } from "@/components/Icon";
-import { ChapterBadge, CourseProgress } from "@/components/progress/CourseProgress";
+import { ChapterBadge, CourseProgress, CourseStart } from "@/components/progress/CourseProgress";
 import { getCourse } from "@/lib/api";
 import { isChapter } from "@/lib/types";
 
@@ -44,12 +44,16 @@ export default async function CoursePage({ params }: Props) {
           <p className="lead">{course.description}</p>
           {firstChapter && (
             <div className="hero-actions">
-              <Link href={`/cours/${course.id}/${firstChapter.id}`} className="pill pill-lg">
-                Commencer le cours →
-              </Link>
-              <span className="muted">
-                Chapitre {pad(firstChapter.number)} · {firstChapter.title}
-              </span>
+              <CourseStart
+                courseId={course.id}
+                chapters={chapters.map((c) => ({
+                  id: c.id,
+                  number: c.number,
+                  title: c.title,
+                  step_count: c.step_count,
+                  has_quiz: c.quiz_points > 0,
+                }))}
+              />
               {available && (
                 <Link href={`/cours/${course.id}/examen`} className="pill pill-ghost">
                   Examen blanc

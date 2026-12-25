@@ -9,6 +9,9 @@ import { Quiz } from "@/components/Quiz";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
 import { getChapter, getGlossary, getMe } from "@/lib/api";
 import { chapterSourceUrl } from "@/lib/site";
+import { FocusMode } from "@/components/FocusMode";
+import { ReadingProgress } from "@/components/ReadingProgress";
+import { RememberChapter } from "@/components/ResumeBanner";
 
 type Props = { params: Promise<{ courseId: string; chapterId: string }> };
 
@@ -29,6 +32,15 @@ export default async function ChapterPage({ params }: Props) {
 
   return (
     <div className="container chapter-layout">
+      <ReadingProgress target=".chapter-main" />
+      <FocusMode />
+      <RememberChapter
+        courseId={courseId}
+        courseTitle={chapter.course_title}
+        chapterId={chapterId}
+        number={chapter.number}
+        title={chapter.title}
+      />
       <article className="chapter-main">
         <nav className="breadcrumb">
           <Link href={`/cours/${courseId}`}>{chapter.course_title}</Link> /{" "}

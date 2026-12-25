@@ -27,9 +27,10 @@ title: "Docker - préparation DCA"
 description: "…"
 level: intermédiaire          # débutant | intermédiaire | avancé
 status: available             # available | soon (programme seul, rien de rédigé)
-icon: container               # container | terminal | cluster | infra
+icon: container               # container | terminal | cluster | infra | shield | flow
 fil_rouge: "Nourri - …"
 workdir: "~/nourri"           # dossier où les vérifications s'exécutent
+first_module: 0               # facultatif : numéro du premier module (1 par défaut)
 modules:                      # dans l'ordre du programme
   - title: Images et Dockerfile
     description: "…"

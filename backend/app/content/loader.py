@@ -97,7 +97,7 @@ def load_course(directory: Path) -> Course:
     meta_path = directory / "course.yaml"
     meta = _validate(CourseMeta, _read_yaml(meta_path), meta_path)
     modules = []
-    for number, module_meta in enumerate(meta.modules):
+    for number, module_meta in enumerate(meta.modules, start=meta.first_module):
         entries: list[Chapter | SoonChapter] = []
         for entry in module_meta.chapters:
             if isinstance(entry, SoonChapter):

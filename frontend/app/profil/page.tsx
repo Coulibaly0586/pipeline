@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ActivityHeatmap } from "@/components/ActivityHeatmap";
+import { CertificateButton } from "@/components/CertificateButton";
 import { CliToken } from "@/components/CliToken";
 import { SkillBadge } from "@/components/SkillBadge";
-import { getCourse, getCourses, getMe, getProgress, getRevision } from "@/lib/api";
+import { getActivity, getCourse, getCourses, getMe, getMyCertificates, getProgress, getRevision } from "@/lib/api";
+import { byPath } from "@/lib/path";
 import { publicUrl } from "@/lib/session";
 import { isChapter } from "@/lib/types";
 
@@ -15,10 +18,35 @@ export default async function ProfilePage() {
   const me = await getMe();
   if (!me) redirect("/connexion?next=/profil");
 
-  const [progress, revision] = await Promise.all([getProgress(), getRevision()]);
+  const [progress, revision, activity, certificates] = await Promise.all([
+    getProgress(),
+    getRevision(),
+    getActivity(),
+    getMyCertificates(),
+  ]);
   const byChapter = new Map(progress.map((p) => [`${p.course_id}/${p.chapter_id}`, p]));
-  const available = (await getCourses()).filter((c) => c.status === "available");
+  const available = byPath((await getCourses()).filter((c) => c.status === "available"));
   const courses = (await Promise.all(available.map((c) => getCourse(c.id)))).filter((c) => c !== null);
+
+  // Chiffres du tableau de bord
+  const all = courses.flatMap((course) =>
+    course.modules
+      .flatMap((m) => m.entries)
+      .filter(isChapter)
+      .map((chapter) => ({ course, chapter, p: byChapter.get(`${course.id}/${chapter.id}`) })),
+  );
+  const isDone = ({ chapter, p }: (typeof all)[number]) =>
+    (p?.steps.length ?? 0) >= chapter.step_count && (chapter.quiz_points === 0 || p?.best_quiz != null);
+  const started = (courseId: string) => all.some((e) => e.course.id === courseId && e.p);
+  const finishedChapters = all.filter(isDone).length;
+  const verifiedSteps = progress.reduce((total, p) => total + p.verified.length, 0);
+  // Prochain chapitre : le premier inachevé du premier cours commencé (dans l'ordre du parcours)
+  const startedCourse = courses.find((c) => started(c.id) && all.some((e) => e.course.id === c.id && !isDone(e)));
+  const nextUp = startedCourse
+    ? all.find((e) => e.course.id === startedCourse.id && !isDone(e))
+    : all.find((e) => !isDone(e));
+  const certificateOf = new Map(certificates.map((c) => [c.course_id, c]));
+  const plural = (n: number) => (n > 1 ? "s" : "");
 
   return (
     <div className="container narrow">
@@ -41,6 +69,101 @@ export default async function ProfilePage() {
           </button>
         </form>
       </header>
+
+      <section className="card dashboard" aria-labelledby="tableau-de-bord">
+        <h2 id="tableau-de-bord">Tableau de bord</h2>
+        <dl className="dashboard-stats">
+          <div>
+            <dt>Chapitres terminés</dt>
+            <dd>
+              {finishedChapters}
+              <small>/{all.length}</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Étapes validées par pipeline check</dt>
+            <dd>{verifiedSteps}</dd>
+          </div>
+          <div>
+            <dt>Série en cours</dt>
+            <dd>
+              {activity?.streak ?? 0}
+              <small> jour{plural(activity?.streak ?? 0)}</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Meilleure série</dt>
+            <dd>
+              {activity?.best_streak ?? 0}
+              <small> jour{plural(activity?.best_streak ?? 0)}</small>
+            </dd>
+          </div>
+        </dl>
+        <div className="dashboard-row">
+          {activity && (
+            <div className="dashboard-activity">
+              <h3>Activité des 12 dernières semaines</h3>
+              <ActivityHeatmap days={activity.days} today={activity.today} />
+              <p className="muted dashboard-hint">
+                {activity.streak > 0
+                  ? "Continue aujourd\u2019hui pour prolonger ta série."
+                  : "Fais une étape ou un quiz aujourd\u2019hui pour lancer une série."}
+              </p>
+            </div>
+          )}
+          {nextUp && (
+            <Link href={`/cours/${nextUp.course.id}/${nextUp.chapter.id}`} className="next-up">
+              <span className="resume-label">{progress.length > 0 ? "Prochain chapitre conseillé" : "Pour commencer"}</span>
+              <strong>
+                {pad(nextUp.chapter.number)} · {nextUp.chapter.title}
+              </strong>
+              <span className="muted">{nextUp.course.title}</span>
+              <span className="next-up-cta">Y aller →</span>
+            </Link>
+          )}
+        </div>
+      </section>
+
+      <section className="card certificates" aria-labelledby="certificats">
+        <h2 id="certificats">Certificats</h2>
+        <p className="muted">
+          Un certificat par cours terminé : chaque étape <strong>validée par pipeline check</strong> et au
+          moins <strong>70 % à chaque quiz</strong>. Il a une adresse publique que tout le monde peut vérifier.
+        </p>
+        <ul className="certificate-list">
+          {courses.map((course) => {
+            const state = certificateOf.get(course.id);
+            if (!state) return null;
+            const percent = state.total ? Math.round((state.validated / state.total) * 100) : 0;
+            return (
+              <li key={course.id} className={state.certificate_id ? "is-earned" : ""}>
+                <div className="certificate-info">
+                  <strong>{course.title}</strong>
+                  <span className="muted">
+                    {state.validated}/{state.total} chapitres validés
+                  </span>
+                  {!state.certificate_id && (
+                    <div className="progress">
+                      <div className="progress-bar" style={{ width: `${percent}%` }} />
+                    </div>
+                  )}
+                </div>
+                <div className="certificate-action">
+                  {state.certificate_id ? (
+                    <Link href={`/certificat/${state.certificate_id}`} className="pill">
+                      Voir le certificat
+                    </Link>
+                  ) : state.eligible ? (
+                    <CertificateButton courseId={course.id} />
+                  ) : (
+                    <span className="badge">À valider</span>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <section className="profile-shortcuts">
         <Link href="/revision" className="card shortcut">
@@ -120,8 +243,8 @@ export default async function ProfilePage() {
         const percent = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
 
         return (
-          <section key={course.id} className="card profile-course">
-            <div className="profile-course-head">
+          <details key={course.id} className="card profile-course" open={started(course.id)}>
+            <summary className="profile-course-head">
               <div>
                 <h2>
                   <Link href={`/cours/${course.id}`}>{course.title}</Link>
@@ -134,7 +257,7 @@ export default async function ProfilePage() {
                 {score}
                 <small>/{max}</small>
               </span>
-            </div>
+            </summary>
             <div className="progress">
               <div className="progress-bar" style={{ width: `${percent}%` }} />
             </div>
@@ -175,7 +298,7 @@ export default async function ProfilePage() {
                 })}
               </tbody>
             </table>
-          </section>
+          </details>
         );
       })}
 
