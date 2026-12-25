@@ -25,4 +25,7 @@ commit "2026-11-03T17:42:00+01:00" "Retire le jeton du fichier de configuration"
 printf '# Vigie\n\nUne petite API de surveillance de sites.\n' > LISEZMOI.md
 git add LISEZMOI.md
 commit "2026-11-05T11:05:00+01:00" "Ajoute le LISEZMOI"
+
+# Ce script et le README servent seulement à préparer le dépôt : on les retire
+rm -f README.md "$0"
 git log --oneline

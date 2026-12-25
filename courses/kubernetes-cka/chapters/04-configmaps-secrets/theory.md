@@ -19,6 +19,12 @@ Les bonnes pratiques :
 - limiter qui peut lire les Secrets d'un namespace ;
 - préférer les fichiers montés aux variables d'environnement pour les secrets (les variables fuient plus facilement dans les journaux).
 
+## Le piège des « service links »
+
+Par défaut, Kubernetes injecte dans chaque pod des variables pour **chaque Service** du namespace : pour un Service nommé `memo`, il ajoute `MEMO_PORT=tcp://10.96.51.41:80`, `MEMO_SERVICE_HOST`… Or Mémo lit justement `MEMO_PORT` pour choisir son port : sans précaution, le pod plante (`ValueError: invalid literal for int()`, puis `CrashLoopBackOff`).
+
+C'est pourquoi le Deployment du chapitre 2 contient `enableServiceLinks: false` : ces variables héritées des débuts de Kubernetes sont inutiles (le DNS du cluster les remplace) et peuvent écraser ta configuration. Retiens le réflexe : une variable qui a une valeur inattendue ? `kubectl exec deploy/memo -- env`.
+
 ## Modifier une configuration
 
 Une variable d'environnement est lue **au démarrage** : après un changement de ConfigMap, il faut redémarrer les pods (`kubectl rollout restart deployment/memo`).

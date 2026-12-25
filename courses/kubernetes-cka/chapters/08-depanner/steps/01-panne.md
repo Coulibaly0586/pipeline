@@ -35,6 +35,7 @@ spec:
       labels:
         app: memo-casse
     spec:
+      enableServiceLinks: false
       containers:
         - name: memo
           image: memo:1.1

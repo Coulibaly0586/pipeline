@@ -47,6 +47,7 @@ spec:
       labels:
         app: memo
     spec:
+      enableServiceLinks: false   # voir le piège du chapitre 4
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
