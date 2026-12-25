@@ -1,0 +1,8 @@
+title: "Nettoyer images et volumes : libérer l'espace disque"
+number: 30
+duration_minutes: 30
+objectives:
+  - Mesurer ce qui encombre le disque avant de supprimer quoi que ce soit
+  - Connaître la portée exacte de chaque commande prune
+  - Nettoyer progressivement, sans jamais toucher aux données par accident
+  - Mettre en place une routine de nettoyage prudente

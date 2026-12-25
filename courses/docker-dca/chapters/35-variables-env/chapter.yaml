@@ -1,0 +1,8 @@
+title: "Les variables d'environnement : le fichier .env de Nourri"
+number: 35
+duration_minutes: 40
+objectives:
+  - Sortir les valeurs sensibles du fichier Compose versionné
+  - Distinguer l'interpolation ${VAR} et env_file
+  - Générer un .env avec des secrets aléatoires et documenter les variables dans .env.example
+  - Connaître la différence entre une variable d'environnement et un secret Docker

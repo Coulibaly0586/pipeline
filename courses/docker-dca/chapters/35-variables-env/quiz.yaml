@@ -1,0 +1,68 @@
+questions:
+  - id: fichier-lu
+    type: single
+    points: 3
+    question: "Quel fichier Compose lit-il automatiquement pour remplacer ${VAR} ?"
+    choices:
+      - "Le .env situé à côté du docker-compose.yml"
+      - "~/.bashrc"
+      - "/etc/environment"
+    answer: [0]
+    explanation: "Les variables du shell sont aussi prises en compte, et l'emportent sur le .env."
+
+  - id: versionner
+    type: single
+    points: 3
+    question: "Quel fichier versionner dans Git ?"
+    choices:
+      - ".env"
+      - ".env.example"
+      - "Les deux"
+    answer: [1]
+    explanation: ".env contient les vrais secrets : il va dans le .gitignore."
+
+  - id: secret
+    type: single
+    points: 3
+    question: "Quelle différence entre une variable d'environnement et un secret Docker ?"
+    choices:
+      - "Aucune"
+      - "La variable est visible dans docker inspect ; le secret est un fichier dans /run/secrets"
+      - "Le secret est plus rapide"
+    answer: [1]
+    explanation: "Le secret n'apparaît pas dans la configuration du conteneur."
+
+  - id: obligatoire
+    type: single
+    points: 3
+    question: "Que fait ${VAR:?erreur} ?"
+    choices:
+      - "Utilise « erreur » comme valeur par défaut"
+      - "Arrête Compose avec une erreur si VAR n'est pas définie"
+      - "Masque la valeur dans les logs"
+    answer: [1]
+    explanation: "${VAR:-defaut} donne une valeur par défaut ; ${VAR:?msg} rend la variable obligatoire."
+
+  - id: mdp-pg
+    type: single
+    points: 3
+    question: "Tu changes POSTGRES_PASSWORD dans .env et relances. Que se passe-t-il sur un volume existant ?"
+    choices:
+      - "Le mot de passe est mis à jour"
+      - "Rien : il n'est lu qu'à la création de la base"
+      - "La base est supprimée"
+    answer: [1]
+    explanation: "D'où le down -v en formation, ou un ALTER USER en production."
+
+  - id: env-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sont vraies ? (plusieurs réponses)"
+    choices:
+      - "docker compose config montre les valeurs après remplacement"
+      - "env_file injecte les variables d'un fichier dans le conteneur"
+      - "Une variable du shell l'emporte sur le fichier .env"
+      - "$$ dans un fichier Compose est remplacé par la valeur de la variable"
+      - "Les variables d'environnement sont invisibles dans docker inspect"
+    answer: [0, 1, 2]
+    explanation: "$$ produit un $ littéral, et les variables d'environnement s'affichent en clair dans inspect."

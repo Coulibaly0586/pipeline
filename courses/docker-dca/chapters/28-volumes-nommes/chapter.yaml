@@ -1,0 +1,8 @@
+title: "Les volumes nommés : rendre les données persistantes"
+number: 28
+duration_minutes: 45
+objectives:
+  - Comprendre pourquoi les données d'un conteneur disparaissent avec lui
+  - Créer et utiliser des volumes nommés pour la base et les envois de Strapi
+  - Prouver que les données survivent à la destruction des conteneurs
+  - Reconnaître et éviter les volumes anonymes orphelins

@@ -1,0 +1,68 @@
+questions:
+  - id: ports
+    type: single
+    points: 3
+    question: "Quel est le seul service de Nourri qui publie des ports ?"
+    choices:
+      - "nextjs"
+      - "traefik"
+      - "strapi"
+    answer: [1]
+    explanation: "Traefik est le point d'entrée unique ; les autres sont joints par lui sur le réseau web."
+
+  - id: build-image
+    type: single
+    points: 3
+    question: "À quoi sert image: à côté de build: ?"
+    choices:
+      - "À télécharger l'image au lieu de la construire"
+      - "À nommer et taguer l'image construite, pour la pousser ensuite"
+      - "À rien, c'est redondant"
+    answer: [1]
+    explanation: "Sans image:, Compose inventerait un nom à partir du projet et du service."
+
+  - id: port-interne
+    type: single
+    points: 3
+    question: "Comment Traefik sait-il vers quel port interne envoyer le trafic de Next.js ?"
+    choices:
+      - "Il essaie tous les ports"
+      - "Grâce au label traefik.http.services.nextjs.loadbalancer.server.port=3000"
+      - "Grâce au ports: du service nextjs"
+    answer: [1]
+    explanation: "Le service nextjs ne publie aucun port : Traefik le joint directement sur le réseau web."
+
+  - id: nom-reseau
+    type: single
+    points: 3
+    question: "Pourquoi fixer name: nourri_web sur le réseau web ?"
+    choices:
+      - "Parce que traefik.yml cherche les conteneurs sur le réseau nourri_web"
+      - "Parce que Compose l'exige"
+      - "Pour le rendre interne"
+    answer: [0]
+    explanation: "Le nom exact évite de dépendre du préfixe ajouté par Compose."
+
+  - id: localhost
+    type: single
+    points: 3
+    question: "Pourquoi nourri.localhost fonctionne-t-il sans serveur DNS sur la VM ?"
+    choices:
+      - "Traefik fait office de DNS"
+      - "Les noms en .localhost désignent toujours la machine locale (127.0.0.1)"
+      - "Docker ajoute le nom dans /etc/hosts"
+    answer: [1]
+    explanation: "Depuis une autre machine, il faut en revanche une entrée dans son fichier hosts."
+
+  - id: stack-vrai
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sur la stack sont vraies ? (plusieurs réponses)"
+    choices:
+      - "postgres n'est relié qu'au réseau internal"
+      - "Un réseau internal: true n'a pas d'accès vers l'extérieur"
+      - "Les labels Traefik se déclarent dans le service concerné"
+      - "nextjs doit publier le port 3000 pour que Traefik le joigne"
+      - "depends_on garantit que Postgres accepte les connexions avant Strapi"
+    answer: [0, 1, 2]
+    explanation: "Aucun port publié n'est nécessaire derrière Traefik, et depends_on seul n'attend que le démarrage (chapitre 34)."

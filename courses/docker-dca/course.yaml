@@ -62,17 +62,17 @@ modules:
   - title: Stockage
     description: Persister les données avec les volumes et les bind mounts.
     chapters:
-      - soon: Block vs object storage
-      - soon: Les volumes nommés
-      - soon: Les bind mounts
-      - soon: Nettoyer images et volumes
-      - soon: Le stockage en cluster
+      - 27-stockage-block-object
+      - 28-volumes-nommes
+      - 29-bind-mounts
+      - 30-nettoyage-images-volumes
+      - 31-stockage-cluster
 
   - title: Docker Compose
     description: Décrire et piloter toute la stack Nourri dans un seul fichier.
     chapters:
-      - soon: La syntaxe Compose
-      - soon: La stack Nourri en Compose
-      - soon: depends_on et healthchecks
-      - soon: Variables et .env
-      - soon: Les commandes Compose
+      - 32-compose-syntaxe
+      - 33-compose-stack-nourri
+      - 34-depends-on-healthchecks
+      - 35-variables-env
+      - 36-commandes-compose

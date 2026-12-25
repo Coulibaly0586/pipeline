@@ -1,0 +1,8 @@
+title: "Docker Compose : syntaxe, services, réseaux, volumes"
+number: 32
+duration_minutes: 40
+objectives:
+  - Comprendre ce que Compose apporte par rapport aux docker run à la main
+  - Connaître les blocs de premier niveau d'un fichier Compose
+  - Traduire des options de docker run en YAML Compose
+  - Valider un fichier avec docker compose config avant de lancer quoi que ce soit

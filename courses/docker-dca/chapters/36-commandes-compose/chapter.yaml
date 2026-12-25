@@ -1,0 +1,8 @@
+title: "Les commandes Compose : up, down, logs, exec, run, scale"
+number: 36
+duration_minutes: 40
+objectives:
+  - Piloter la stack au quotidien avec les commandes Compose
+  - Distinguer down et down -v, exec et run
+  - Prouver que les données survivent à un down
+  - Mettre Next.js à l'échelle derrière Traefik, et connaître les limites du scale

@@ -1,0 +1,8 @@
+title: "depends_on et healthchecks : attendre que Postgres soit prêt"
+number: 34
+duration_minutes: 35
+objectives:
+  - Distinguer un conteneur démarré d'un service prêt
+  - Écrire un healthcheck pour PostgreSQL avec pg_isready
+  - Faire attendre Strapi grâce à depends_on et condition service_healthy
+  - Lire l'état de santé d'un conteneur

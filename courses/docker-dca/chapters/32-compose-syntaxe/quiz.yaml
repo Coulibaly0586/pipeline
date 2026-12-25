@@ -1,0 +1,68 @@
+questions:
+  - id: blocs
+    type: single
+    points: 3
+    question: "Quels sont les blocs de premier niveau d'un fichier Compose (hors name) ?"
+    choices:
+      - "services, networks, volumes, secrets"
+      - "containers, images, ports, env"
+      - "build, run, deploy, test"
+    answer: [0]
+    explanation: "Les conteneurs sont décrits dans services ; le reste décrit ce qu'ils partagent."
+
+  - id: dns
+    type: single
+    points: 3
+    question: "Par quel nom un service en joint-il un autre ?"
+    choices:
+      - "Par l'adresse IP du conteneur"
+      - "Par le nom du service"
+      - "Par le nom de l'image"
+    answer: [1]
+    explanation: "Le DNS intégré de Docker résout le nom du service sur les réseaux qu'ils partagent."
+
+  - id: config
+    type: single
+    points: 3
+    question: "Quelle commande valide le fichier sans rien lancer ?"
+    choices:
+      - "docker compose up --dry"
+      - "docker compose config"
+      - "docker compose check"
+    answer: [1]
+    explanation: "-q pour ne rien afficher : seul le code de sortie compte."
+
+  - id: prefixe
+    type: single
+    points: 3
+    question: "Comment Compose nomme-t-il le volume postgres_data du projet nourri ?"
+    choices:
+      - "postgres_data"
+      - "nourri_postgres_data"
+      - "nourri-postgres-data-1"
+    answer: [1]
+    explanation: "Il préfixe par le nom du projet, pour éviter les collisions entre projets."
+
+  - id: down
+    type: single
+    points: 3
+    question: "Que supprime docker compose down ?"
+    choices:
+      - "Les conteneurs, les réseaux et les volumes"
+      - "Les conteneurs et les réseaux, mais garde les volumes"
+      - "Seulement les conteneurs"
+    answer: [1]
+    explanation: "Il faut -v pour supprimer aussi les volumes (chapitre 36)."
+
+  - id: yaml
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces règles YAML sont vraies ? (plusieurs réponses)"
+    choices:
+      - "L'indentation se fait en espaces, jamais en tabulations"
+      - "Il faut un espace après les deux-points"
+      - "Mieux vaut écrire \"1337:1337\" entre guillemets"
+      - "L'indentation n'a pas d'importance"
+      - "Les listes s'écrivent avec des virgules uniquement"
+    answer: [0, 1, 2]
+    explanation: "En YAML, l'indentation définit la structure ; les listes s'écrivent avec des tirets."

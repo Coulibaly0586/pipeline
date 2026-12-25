@@ -254,3 +254,43 @@ entries:
       Adresse du serveur DNS embarqué dans chaque conteneur d'un réseau créé par
       l'utilisateur : il résout les autres conteneurs par leur nom.
     see: docker-dca/25-dns-docker
+
+  - id: volume
+    term: volume
+    aliases: [volumes]
+    definition: >-
+      Espace de stockage géré par Docker, indépendant du cycle de vie des conteneurs :
+      ses données survivent à leur suppression. Il contourne le storage driver.
+    see: docker-dca/28-volumes-nommes
+
+  - id: bind-mount
+    term: bind mount
+    aliases: [bind mounts]
+    definition: >-
+      Montage d'un dossier ou d'un fichier de l'hôte dans un conteneur. Idéal pour la
+      configuration (en :ro), à éviter pour les données d'une base.
+    see: docker-dca/29-bind-mounts
+
+  - id: object-storage
+    term: stockage objet
+    aliases: [object storage]
+    definition: >-
+      Stockage de fichiers adressés par une URL via une API HTTP (S3…), partageable
+      entre machines. Idéal pour les médias et les sauvegardes, pas pour une base.
+    see: docker-dca/27-stockage-block-object
+
+  - id: compose
+    term: Docker Compose
+    aliases: [Compose, docker-compose.yml]
+    definition: >-
+      Outil qui décrit toute une stack (services, réseaux, volumes) dans un fichier YAML
+      versionné, et la pilote en une commande : docker compose up -d.
+    see: docker-dca/32-compose-syntaxe
+
+  - id: healthcheck
+    term: healthcheck
+    aliases: [healthchecks]
+    definition: >-
+      Commande lancée régulièrement dans un conteneur pour savoir s'il est prêt (healthy).
+      Avec depends_on et service_healthy, Compose attend qu'un service soit vraiment prêt.
+    see: docker-dca/34-depends-on-healthchecks
