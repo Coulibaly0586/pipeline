@@ -1,0 +1,69 @@
+# ▸ pipeline
+
+**Apprends le DevOps en pratiquant.** Des cours écrits, 10 % de théorie, 90 % de pratique sur un projet fil rouge réel, des vérifications automatiques et un score à la fin.
+
+> La plateforme est construite avec les technologies qu'elle enseigne : Docker, CI/CD, IaC, Kubernetes, observabilité, sécurité.
+
+## Démarrer
+
+### Tout dans Docker
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+- Site : http://localhost:3000
+- API (documentation interactive) : http://localhost:8000/docs
+
+Modifier un fichier dans `courses/` ou `backend/app/` recharge l'API automatiquement.
+
+### Développement du frontend (rechargement à chaud)
+
+```bash
+docker compose up db backend     # API + base dans Docker
+cd frontend && npm install && npm run dev
+```
+
+### Backend sans Docker
+
+```bash
+cd backend
+python -m venv .venv
+.venv/Scripts/activate           # Windows (Linux/macOS : source .venv/bin/activate)
+pip install -r requirements-dev.txt
+python -m app.content.validate   # valide les cours
+pytest                           # tests
+uvicorn app.main:app --reload
+```
+
+## Comptes et CLI
+
+- **Connexion** : GitHub OAuth (voir [docs/connexion-github.md](docs/connexion-github.md)). En local, `AUTH_DEV_LOGIN=true` ajoute une connexion sans GitHub.
+- **Progression** : étapes faites, meilleur score de quiz, 3 tentatives de quiz par chapitre sur 24 h. Sans compte, la progression reste dans le navigateur, puis elle est importée à la connexion.
+- **CLI `pipeline`** ([cli/pipeline.py](cli/pipeline.py)) : l'élève l'installe sur sa VM depuis sa page profil, puis `pipeline check docker-dca 13` exécute les vérifications. Le serveur juge les résultats (les valeurs attendues ne quittent jamais la plateforme) et enregistre les étapes validées.
+
+## Structure
+
+```
+pipeline/
+├── courses/      contenu des cours (Markdown + YAML) → docs/format-cours.md
+├── cli/          CLI `pipeline check` (Python, sans dépendance)
+├── backend/      API FastAPI : chargement des cours, quiz, scores
+├── frontend/     site Next.js
+├── docs/         documentation du projet
+├── .github/      CI GitHub Actions
+└── docker-compose.yml
+```
+
+## Feuille de route
+
+| Phase | Contenu | Statut |
+|---|---|---|
+| 0 | Monorepo, Compose, format des cours, chapitre 13 converti | ✅ |
+| 1 | Module Images complet, comptes GitHub, progression et scores | ✅ |
+| 1 bis | Autres modules Docker, migrations Alembic, **mise en ligne** | ⏳ |
+| 2 | CLI `pipeline check` : validation des étapes sur la machine de l'élève | ✅ |
+| 3 | Infra : Terraform, Ansible, K3s, Helm, ArgoCD, Prometheus/Grafana/Loki | |
+| 4 | Terminal dans le navigateur avec environnements isolés et éphémères | |
+| 5 | Nouveaux cours : Linux, Git, CI/CD, Kubernetes, Terraform… | |

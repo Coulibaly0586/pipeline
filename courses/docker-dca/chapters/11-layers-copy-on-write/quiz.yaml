@@ -1,0 +1,71 @@
+questions:
+  - id: instructions-layer
+    type: multiple
+    points: 5
+    question: "Quelles instructions créent un layer de fichiers ? (plusieurs réponses)"
+    choices:
+      - "RUN"
+      - "COPY"
+      - "ADD"
+      - "ENV"
+      - "CMD"
+    answer: [0, 1, 2]
+    explanation: >-
+      RUN, COPY et ADD ajoutent des fichiers. ENV et CMD ne modifient que les
+      métadonnées (layer de 0 B dans docker history).
+
+  - id: cow
+    type: single
+    points: 3
+    question: "Un conteneur modifie un fichier qui vient de l'image. Que se passe-t-il ?"
+    choices:
+      - "Le fichier est modifié directement dans l'image"
+      - "Le fichier est copié dans la couche en écriture du conteneur, puis modifié"
+      - "Docker refuse la modification : l'image est en lecture seule"
+      - "Docker crée une nouvelle image automatiquement"
+    answer: [1]
+    explanation: "C'est le copy-on-write : l'image reste intacte, seule la couche du conteneur change."
+
+  - id: rm-layer
+    type: single
+    points: 3
+    question: "Pourquoi un RUN rm dans un layer suivant ne réduit-il pas la taille de l'image ?"
+    choices:
+      - "Parce que rm ne fonctionne pas pendant un build"
+      - "Parce que le fichier existe toujours dans le layer précédent, il est seulement masqué"
+      - "Parce que Docker compresse les fichiers supprimés"
+    answer: [1]
+    explanation: "Chaque layer est figé. Pour gagner de la place, il faut supprimer dans le même RUN, ou passer au multi-stage."
+
+  - id: suppression-conteneur
+    type: single
+    points: 3
+    question: "Que deviennent les modifications faites dans un conteneur quand on le supprime ?"
+    choices:
+      - "Elles sont enregistrées dans l'image"
+      - "Elles sont perdues avec la couche en écriture"
+      - "Elles sont déplacées dans un volume automatiquement"
+    answer: [1]
+    explanation: "La couche en écriture disparaît avec le conteneur. Pour garder des données : les volumes (chapitre 28)."
+
+  - id: partage
+    type: single
+    points: 3
+    question: "10 images sont construites FROM node:22. Combien de fois les layers de node:22 sont-ils stockés ?"
+    choices:
+      - "10 fois"
+      - "Une seule fois, ils sont partagés"
+      - "Deux fois : une copie de sécurité et l'originale"
+    answer: [1]
+    explanation: "Les layers sont identifiés par leur hash et partagés entre toutes les images qui les utilisent."
+
+  - id: docker-diff
+    type: single
+    points: 3
+    question: "Que montre la commande docker diff <conteneur> ?"
+    choices:
+      - "Les différences entre deux images"
+      - "Les fichiers ajoutés, changés ou supprimés dans la couche en écriture du conteneur"
+      - "Les différences entre deux versions du Dockerfile"
+    answer: [1]
+    explanation: "A = ajouté, C = changé, D = supprimé, par rapport à l'image d'origine."

@@ -1,0 +1,80 @@
+questions:
+  - id: run-vs-cmd
+    type: single
+    points: 3
+    question: "Quelle est la différence entre RUN et CMD ?"
+    choices:
+      - "RUN s'exécute au démarrage, CMD au build"
+      - "RUN s'exécute au build, CMD à chaque démarrage du conteneur"
+      - "Les deux s'exécutent au build"
+      - "RUN est réservé aux commandes shell, CMD aux binaires"
+    answer: [1]
+    explanation: >-
+      RUN produit un layer figé pendant le build. CMD est la commande lancée à
+      chaque démarrage d'un conteneur.
+
+  - id: expose
+    type: single
+    points: 3
+    question: "EXPOSE 3000 suffit-il pour accéder au port depuis l'hôte ?"
+    choices:
+      - "Oui, EXPOSE publie le port"
+      - "Non, il faut publier le port avec -p au docker run"
+      - "Oui, mais seulement en forme exec"
+    answer: [1]
+    explanation: "EXPOSE ne fait que documenter. Il faut `-p 3000:3000` pour publier le port."
+
+  - id: forme-exec
+    type: single
+    points: 3
+    question: "Pourquoi préférer la forme exec CMD [\"node\",\"server.js\"] ?"
+    choices:
+      - "Elle est plus rapide à écrire"
+      - "Le processus devient PID 1 et reçoit les signaux : docker stop est propre"
+      - "Elle permet d'utiliser les variables d'environnement"
+      - "Elle réduit la taille de l'image"
+    answer: [1]
+    explanation: >-
+      En forme shell, c'est /bin/sh qui est PID 1 : node ne reçoit pas SIGTERM
+      et docker stop finit par tuer le conteneur après 10 s.
+
+  - id: entrypoint-cmd
+    type: single
+    points: 3
+    question: "Avec ENTRYPOINT [\"node\"] et CMD [\"server.js\"], que lance « docker run img debug.js » ?"
+    choices:
+      - "debug.js"
+      - "node server.js"
+      - "node debug.js"
+      - "node server.js debug.js"
+    answer: [2]
+    explanation: "L'argument remplace le CMD, l'ENTRYPOINT reste : node debug.js."
+
+  - id: dockerignore-node-modules
+    type: single
+    points: 3
+    question: "Pourquoi mettre node_modules dans .dockerignore ?"
+    choices:
+      - "Parce que Docker ne sait pas copier les dossiers"
+      - "Pour installer les dépendances dans l'image (bon OS et architecture) et alléger le contexte"
+      - "Pour que npm install soit plus rapide sur l'hôte"
+    answer: [1]
+    explanation: >-
+      Les node_modules locaux peuvent contenir des binaires compilés pour un
+      autre système. On les installe dans l'image, et le contexte est plus léger.
+
+  - id: contexte
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces affirmations sur le contexte de build sont vraies ? (plusieurs réponses)"
+    choices:
+      - "COPY ne peut copier que ce qui se trouve dans le contexte"
+      - ".dockerignore évite d'envoyer des fichiers au daemon"
+      - ".dockerignore empêche des fichiers .env d'arriver dans l'image avec COPY . ."
+      - "EXPOSE ouvre le port sur l'hôte"
+      - "ADD est recommandé plutôt que COPY pour copier des fichiers"
+    answer: [0, 1, 2]
+    explanation: >-
+      Le contexte est tout ce que Docker peut copier, et .dockerignore le
+      filtre. EXPOSE n'ouvre rien, et on préfère COPY (ADD décompresse et
+      télécharge, ce qui surprend).

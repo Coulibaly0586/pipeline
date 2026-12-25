@@ -1,0 +1,8 @@
+title: "Les layers et le copy-on-write"
+number: 11
+duration_minutes: 35
+objectives:
+  - Savoir quelles instructions créent un layer
+  - Comprendre le copy-on-write et la couche en écriture d'un conteneur
+  - Prouver qu'un fichier supprimé dans un layer suivant pèse toujours dans l'image
+  - Disséquer l'image naïve de Nourri

@@ -1,0 +1,28 @@
+title: "Linux pour le DevOps"
+description: >-
+  Le terminal, les fichiers, les processus, les services et le réseau : tout
+  ce qu'il faut maîtriser avant de toucher à un conteneur.
+level: débutant
+status: soon
+icon: terminal
+fil_rouge: "Administrer un serveur web de zéro"
+workdir: "~/serveur"
+modules:
+  - title: Le terminal
+    description: Se déplacer, manipuler des fichiers, enchaîner des commandes.
+    chapters:
+      - soon: Le shell et l'arborescence
+      - soon: Fichiers, droits et propriétaires
+      - soon: Pipes, redirections et filtres
+  - title: Le système
+    description: Processus, services et paquets.
+    chapters:
+      - soon: Processus et signaux
+      - soon: systemd et journald
+      - soon: Gestionnaires de paquets
+  - title: Réseau et sécurité
+    description: SSH, pare-feu et diagnostic réseau.
+    chapters:
+      - soon: SSH et clés
+      - soon: Pare-feu
+      - soon: Diagnostic réseau

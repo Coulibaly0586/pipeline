@@ -1,0 +1,69 @@
+questions:
+  - id: arg-ou-env
+    type: single
+    points: 3
+    question: "Une variable n'est nécessaire que pendant le build. ARG ou ENV ?"
+    choices:
+      - "ARG"
+      - "ENV"
+      - "Les deux sont équivalents"
+    answer: [0]
+    explanation: "ARG n'existe que pendant le build et ne reste pas dans la configuration de l'image."
+
+  - id: arg-multistage
+    type: single
+    points: 3
+    question: "Un ARG déclaré dans l'étape builder est-il visible dans l'image finale ?"
+    choices:
+      - "Oui, toujours"
+      - "Non, il est limité à son étape et l'étape builder est jetée"
+      - "Oui, s'il a une valeur par défaut"
+    answer: [1]
+    explanation: "Un ARG a pour portée l'étape où il est déclaré. Il faut le redéclarer ailleurs si besoin."
+
+  - id: build-arg-secret
+    type: single
+    points: 3
+    question: "Pourquoi ne jamais passer un mot de passe avec --build-arg ?"
+    choices:
+      - "Parce que --build-arg ne gère pas les caractères spéciaux"
+      - "Parce qu'il reste visible dans l'historique de l'image"
+      - "Parce que le build échoue"
+    answer: [1]
+    explanation: "docker history --no-trunc le révèle. Au build, on utilise RUN --mount=type=secret."
+
+  - id: arg-avant-from
+    type: single
+    points: 3
+    question: "À quoi sert un ARG déclaré avant le premier FROM ?"
+    choices:
+      - "À toutes les instructions du Dockerfile"
+      - "Uniquement aux lignes FROM (par exemple pour choisir la version de l'image de base)"
+      - "À rien, Docker l'ignore"
+    answer: [1]
+    explanation: "Exemple : ARG NODE_VERSION=22 puis FROM node:${NODE_VERSION}-alpine."
+
+  - id: next-public
+    type: single
+    points: 3
+    question: "Pourquoi les variables NEXT_PUBLIC_* de Next.js se passent-elles en ARG ?"
+    choices:
+      - "Parce qu'elles sont gravées dans le JavaScript au moment du build"
+      - "Parce que Next.js ne lit jamais les variables d'environnement"
+      - "Pour qu'elles soient modifiables avec docker run -e"
+    answer: [0]
+    explanation: "Elles sont remplacées par leur valeur dans le code compilé : les changer au run ne sert à rien."
+
+  - id: env-visible
+    type: multiple
+    points: 5
+    question: "Où une variable définie avec ENV est-elle visible ? (plusieurs réponses)"
+    choices:
+      - "Dans docker image inspect (Config.Env)"
+      - "Dans le conteneur, à l'exécution"
+      - "Pendant le build, dans les instructions suivantes"
+      - "Elle se modifie avec --build-arg"
+    answer: [0, 1, 2]
+    explanation: >-
+      ENV vaut pour la suite du build et pour l'exécution, et reste inscrite
+      dans l'image. On la surcharge avec docker run -e, pas --build-arg.

@@ -1,0 +1,8 @@
+title: "Le Dockerfile de Strapi V5 : multi-stage et dépendances natives"
+number: 14
+duration_minutes: 60
+objectives:
+  - Compiler des dépendances natives au build sans garder les compilateurs dans l'image
+  - Écrire un script d'entrée (entrypoint) qui vérifie la config et attend la base
+  - Utiliser tini comme init en PID 1
+  - Faire tourner Next.js, Strapi et PostgreSQL ensemble

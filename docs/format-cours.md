@@ -1,0 +1,111 @@
+# Format d'un cours Pipeline
+
+Les cours sont du **contenu as code** : des fichiers Markdown et YAML dans `courses/`, versionnés avec Git et validés par la CI. Aucune interface d'admin.
+
+## Arborescence
+
+```
+courses/
+└── docker-dca/                     ← identifiant du cours (dans l'URL)
+    ├── course.yaml                 ← métadonnées + ordre des chapitres
+    └── chapters/
+        └── 13-multi-stage-build/   ← identifiant du chapitre (dans l'URL)
+            ├── chapter.yaml        ← titre, numéro, durée, objectifs
+            ├── theory.md           ← 🧠 l'essentiel (10 %) : court !
+            ├── steps/              ← 🔧 la pratique (90 %), une étape par fichier
+            │   ├── 01-xxx.md
+            │   └── 02-yyy.md
+            └── quiz.yaml           ← ✅ quiz noté (optionnel)
+```
+
+Les étapes sont triées par nom de fichier : préfixe `01-`, `02-`…
+
+## `course.yaml`
+
+```yaml
+title: "Docker - préparation DCA"
+description: "…"
+level: intermédiaire          # débutant | intermédiaire | avancé
+status: available             # available | soon (programme seul, rien de rédigé)
+icon: container               # container | terminal | cluster | infra
+fil_rouge: "Nourri - …"
+workdir: "~/nourri"           # dossier où les vérifications s'exécutent
+modules:                      # dans l'ordre du programme
+  - title: Images et Dockerfile
+    description: "…"
+    chapters:
+      - soon: Le cache de build     # chapitre annoncé, pas encore rédigé
+      - 13-multi-stage-build        # dossier de chapters/ (disponible)
+```
+
+Un cours `available` doit avoir au moins un chapitre rédigé. Un chapitre ne peut apparaître que dans un seul module.
+
+## `chapter.yaml`
+
+```yaml
+title: "Le multi-stage build"
+number: 13
+duration_minutes: 45
+objectives:
+  - "…"
+```
+
+## Une étape : `steps/NN-nom.md`
+
+Un en-tête YAML (*front matter*) suivi de la consigne en Markdown :
+
+```markdown
+---
+title: Construire l'image
+points: 20
+checks:
+  - name: "L'image fait moins de 300 Mo"     # affiché à l'élève
+    run: docker image inspect img --format '{{.Size}}'   # caché
+    expect:
+      lt: 300000000
+hints:
+  - "Premier indice, le plus vague"
+  - "Deuxième indice, plus précis"
+---
+
+La consigne, avec des explications et des blocs de code.
+```
+
+### Critères `expect`
+
+Ils sont tous combinés (ET). Sans `expect`, la valeur par défaut est `exit_code: 0`.
+
+| Critère | Réussi si… |
+|---|---|
+| `exit_code: 0` | la commande se termine avec ce code |
+| `equals: "1001"` | la sortie (sans espaces autour) vaut exactement ça |
+| `contains: "server.js"` | la sortie contient ce texte |
+| `not_contains: "npm ci"` | la sortie ne contient pas ce texte |
+| `matches: "^v\\d+"` | la sortie correspond à l'expression régulière (Python) |
+| `lt: 300000000` / `gt: 2` | la sortie est un nombre `<` / `>` à la valeur |
+
+Les commandes sont exécutées avec `bash`, depuis le `workdir` du cours. Elles doivent **observer** sans rien modifier.
+
+## `quiz.yaml`
+
+```yaml
+questions:
+  - id: image-finale          # unique dans le chapitre
+    type: single              # single (radio) | multiple (cases à cocher)
+    points: 3
+    question: "…"
+    choices: ["A", "B", "C"]
+    answer: [1]               # indices des bonnes réponses (0 = premier choix)
+    explanation: "Affichée après la correction."
+```
+
+Une question vaut ses points uniquement si l'élève coche **exactement** les bonnes réponses.
+
+## Vérifier son contenu
+
+```bash
+cd backend
+python -m app.content.validate
+```
+
+La CI lance la même commande : un cours invalide ne peut pas être fusionné.

@@ -1,0 +1,22 @@
+title: "Terraform - l'infrastructure as code"
+description: >-
+  Décris tes serveurs, réseaux et DNS dans du code versionné, puis crée et
+  détruis ton infrastructure en une commande.
+level: intermédiaire
+status: soon
+icon: infra
+fil_rouge: "L'infrastructure de production de Nourri"
+workdir: "~/nourri-infra"
+modules:
+  - title: Les bases
+    description: Providers, ressources et cycle plan / apply.
+    chapters:
+      - soon: Providers et ressources
+      - soon: Le cycle plan / apply / destroy
+      - soon: Variables et outputs
+  - title: En équipe
+    description: State distant, modules et CI.
+    chapters:
+      - soon: Le state distant
+      - soon: Écrire des modules
+      - soon: Terraform dans la CI

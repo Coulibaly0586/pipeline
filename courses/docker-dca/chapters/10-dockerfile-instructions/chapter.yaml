@@ -1,0 +1,8 @@
+title: "Le Dockerfile : structure et instructions"
+number: 10
+duration_minutes: 45
+objectives:
+  - Connaître le rôle des instructions d'un Dockerfile
+  - Distinguer RUN (au build) de CMD (au démarrage), et CMD d'ENTRYPOINT
+  - Comprendre le contexte de build et le rôle de .dockerignore
+  - Construire et lancer la première image de Nourri

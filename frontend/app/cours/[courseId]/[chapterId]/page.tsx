@@ -1,0 +1,165 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Markdown } from "@/components/Markdown";
+import { ChapterToc } from "@/components/progress/ChapterToc";
+import { StepDone } from "@/components/progress/StepDone";
+import { Quiz } from "@/components/Quiz";
+import { getChapter, getMe } from "@/lib/api";
+
+type Props = { params: Promise<{ courseId: string; chapterId: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { courseId, chapterId } = await params;
+  const chapter = await getChapter(courseId, chapterId);
+  return { title: chapter?.title ?? "Chapitre introuvable" };
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+export default async function ChapterPage({ params }: Props) {
+  const { courseId, chapterId } = await params;
+  const [chapter, me] = await Promise.all([getChapter(courseId, chapterId), getMe()]);
+  if (!chapter) notFound();
+
+  return (
+    <div className="container chapter-layout">
+      <article className="chapter-main">
+        <nav className="breadcrumb">
+          <Link href={`/cours/${courseId}`}>{chapter.course_title}</Link> /{" "}
+          <Link href={`/cours/${courseId}#module-${chapter.module.number}`}>
+            Module {chapter.module.number} · {chapter.module.title}
+          </Link>
+        </nav>
+
+        <header className="chapter-header">
+          <span className="chapter-number big">{pad(chapter.number)}</span>
+          <div>
+            <h1>{chapter.title}</h1>
+            <p className="muted">
+              {chapter.duration_minutes} min · pratique {chapter.practice_points} pts · quiz{" "}
+              {chapter.quiz_points} pts
+            </p>
+          </div>
+        </header>
+
+        {chapter.objectives.length > 0 && (
+          <div className="callout">
+            <strong>À la fin de ce chapitre, tu sauras :</strong>
+            <ul>
+              {chapter.objectives.map((objective) => (
+                <li key={objective}>{objective}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <section id="essentiel" className="anchor">
+          <h2 className="section-title">
+            🧠 L&apos;essentiel <span className="ratio">10 %</span>
+          </h2>
+          <div className="card prose">
+            <Markdown>{chapter.theory}</Markdown>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="section-title">
+            🔧 Pratique <span className="ratio">90 %</span>
+          </h2>
+          <ol className="steps">
+            {chapter.steps.map((step, index) => (
+              <li key={step.id} id={`step-${step.id}`} className="card step anchor">
+                <div className="step-head">
+                  <span className="step-index">{index + 1}</span>
+                  <h3>{step.title}</h3>
+                  <span className="badge">{step.points} pts</span>
+                </div>
+                <div className="prose">
+                  <Markdown>{step.body}</Markdown>
+                </div>
+
+                {step.hints.length > 0 && (
+                  <div className="hints">
+                    {step.hints.map((hint, i) => (
+                      <details key={hint}>
+                        <summary>Indice {i + 1}</summary>
+                        <Markdown>{hint}</Markdown>
+                      </details>
+                    ))}
+                  </div>
+                )}
+
+                <div className="checks">
+                  <strong>Ce qui sera vérifié</strong>
+                  <ul>
+                    {step.checks.map((check) => (
+                      <li key={check}>{check}</li>
+                    ))}
+                  </ul>
+                  <p className="muted">
+                    Valide l&apos;étape depuis ta VM :{" "}
+                    <code>
+                      pipeline check {courseId} {chapter.number} {index + 1}
+                    </code>{" "}
+                    (<Link href="/profil#cli">installer la CLI</Link>), ou coche-la toi-même.
+                  </p>
+                  <StepDone courseId={courseId} chapterId={chapter.id} stepId={step.id} />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {chapter.quiz && (
+          <section id="quiz" className="anchor">
+            <h2 className="section-title">✅ Quiz</h2>
+            <Quiz
+              courseId={courseId}
+              chapterId={chapter.id}
+              chapterNumber={chapter.number}
+              questionCount={chapter.quiz.question_count}
+              points={chapter.quiz.points}
+              attemptsPerDay={me ? me.quiz_attempts_per_day : null}
+            />
+          </section>
+        )}
+
+        <nav className="chapter-nav" aria-label="Navigation entre chapitres">
+          {chapter.previous ? (
+            <Link href={`/cours/${courseId}/${chapter.previous.id}`} className="chapter-nav-link">
+              <span className="muted">← Chapitre précédent</span>
+              <strong>
+                {pad(chapter.previous.number)} · {chapter.previous.title}
+              </strong>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {chapter.next ? (
+            <Link href={`/cours/${courseId}/${chapter.next.id}`} className="chapter-nav-link is-next">
+              <span className="muted">Chapitre suivant →</span>
+              <strong>
+                {pad(chapter.next.number)} · {chapter.next.title}
+              </strong>
+            </Link>
+          ) : (
+            <Link href={`/cours/${courseId}`} className="chapter-nav-link is-next">
+              <span className="muted">Fin des chapitres disponibles</span>
+              <strong>Retour au programme →</strong>
+            </Link>
+          )}
+        </nav>
+      </article>
+
+      <aside className="chapter-aside">
+        <ChapterToc
+          courseId={courseId}
+          chapterId={chapter.id}
+          steps={chapter.steps.map((s) => ({ id: s.id, title: s.title }))}
+          quizPoints={chapter.quiz ? chapter.quiz.points : null}
+        />
+      </aside>
+    </div>
+  );
+}

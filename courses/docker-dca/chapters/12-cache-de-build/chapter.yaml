@@ -1,0 +1,8 @@
+title: "Le cache de build et l'ordre des instructions"
+number: 12
+duration_minutes: 40
+objectives:
+  - Comprendre comment Docker décide de réutiliser un layer
+  - Ordonner un Dockerfile pour garder l'installation des dépendances en cache
+  - Choisir npm ci plutôt que npm install pour un build reproductible
+  - Mesurer le gain sur le build de Nourri

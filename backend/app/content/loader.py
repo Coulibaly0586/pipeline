@@ -1,0 +1,132 @@
+"""Charge et valide les cours depuis le dossier courses/.
+
+Arborescence attendue :
+
+    courses/<cours>/course.yaml
+    courses/<cours>/chapters/<chapitre>/chapter.yaml
+    courses/<cours>/chapters/<chapitre>/theory.md
+    courses/<cours>/chapters/<chapitre>/steps/NN-<etape>.md
+    courses/<cours>/chapters/<chapitre>/quiz.yaml      (optionnel)
+"""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+import frontmatter
+import yaml
+from pydantic import BaseModel, ValidationError
+
+from app.config import get_settings
+from app.content.models import (
+    Chapter,
+    ChapterMeta,
+    Course,
+    CourseMeta,
+    Module,
+    Quiz,
+    SoonChapter,
+    Step,
+    StepMeta,
+)
+
+
+class ContentError(Exception):
+    """Erreur de contenu, toujours rattachée au fichier fautif."""
+
+    def __init__(self, path: Path, message: str) -> None:
+        super().__init__(f"{path}: {message}")
+        self.path = path
+
+
+def _read_yaml(path: Path) -> Any:
+    if not path.is_file():
+        raise ContentError(path, "fichier introuvable")
+    try:
+        return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as exc:
+        raise ContentError(path, f"YAML invalide : {exc}") from exc
+
+
+def _validate[M: BaseModel](model: type[M], data: Any, path: Path) -> M:
+    try:
+        return model.model_validate(data)
+    except ValidationError as exc:
+        raise ContentError(path, str(exc)) from exc
+
+
+def _load_step(path: Path) -> Step:
+    try:
+        post = frontmatter.loads(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as exc:
+        raise ContentError(path, f"en-tête YAML invalide : {exc}") from exc
+    meta = _validate(StepMeta, post.metadata, path)
+    if not post.content.strip():
+        raise ContentError(path, "la consigne (corps du fichier) est vide")
+    return Step(id=path.stem, body=post.content.strip(), **meta.model_dump())
+
+
+def load_chapter(directory: Path) -> Chapter:
+    meta = _validate(ChapterMeta, _read_yaml(directory / "chapter.yaml"), directory / "chapter.yaml")
+
+    theory_path = directory / "theory.md"
+    if not theory_path.is_file():
+        raise ContentError(theory_path, "fichier introuvable")
+
+    step_paths = sorted((directory / "steps").glob("*.md"))
+    if not step_paths:
+        raise ContentError(directory / "steps", "aucune étape : il faut au moins un fichier .md")
+
+    quiz_path = directory / "quiz.yaml"
+    quiz = _validate(Quiz, _read_yaml(quiz_path), quiz_path) if quiz_path.exists() else Quiz()
+
+    return Chapter(
+        id=directory.name,
+        theory=theory_path.read_text(encoding="utf-8").strip(),
+        steps=[_load_step(path) for path in step_paths],
+        quiz=quiz.questions,
+        **meta.model_dump(),
+    )
+
+
+def load_course(directory: Path) -> Course:
+    meta_path = directory / "course.yaml"
+    meta = _validate(CourseMeta, _read_yaml(meta_path), meta_path)
+    modules = []
+    for number, module_meta in enumerate(meta.modules):
+        entries: list[Chapter | SoonChapter] = []
+        for entry in module_meta.chapters:
+            if isinstance(entry, SoonChapter):
+                entries.append(entry)
+                continue
+            chapter_dir = directory / "chapters" / entry
+            if not chapter_dir.is_dir():
+                raise ContentError(meta_path, f"chapitre '{entry}' listé mais dossier absent")
+            entries.append(load_chapter(chapter_dir))
+        modules.append(
+            Module(
+                number=number,
+                title=module_meta.title,
+                description=module_meta.description,
+                entries=entries,
+            )
+        )
+    return Course(id=directory.name, modules=modules, **meta.model_dump(exclude={"modules"}))
+
+
+def load_catalog(courses_dir: Path) -> dict[str, Course]:
+    if not courses_dir.is_dir():
+        raise ContentError(courses_dir, "dossier des cours introuvable")
+    return {
+        directory.name: load_course(directory)
+        for directory in sorted(courses_dir.iterdir())
+        if (directory / "course.yaml").is_file()
+    }
+
+
+@lru_cache
+def get_catalog() -> dict[str, Course]:
+    """Catalogue chargé une seule fois au démarrage de l'API."""
+    return load_catalog(get_settings().courses_dir)

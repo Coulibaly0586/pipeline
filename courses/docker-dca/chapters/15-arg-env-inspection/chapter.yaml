@@ -1,0 +1,8 @@
+title: "ARG vs ENV, et inspecter une image"
+number: 15
+duration_minutes: 35
+objectives:
+  - Choisir entre ARG (build) et ENV (build et exécution)
+  - Comprendre la portée d'un ARG dans un build multi-stage
+  - Ne jamais laisser fuiter un secret dans une image
+  - Inspecter une image avec docker image inspect et docker history

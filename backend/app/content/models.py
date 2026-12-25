@@ -1,0 +1,201 @@
+"""Format d'un cours Pipeline (voir docs/format-cours.md).
+
+Ces modèles valident les fichiers de courses/ : une faute de frappe dans un
+YAML doit casser la CI, pas la page d'un élève.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+
+class _Strict(BaseModel):
+    # Refuse les clés inconnues : "expcet:" au lieu de "expect:" = erreur.
+    model_config = ConfigDict(extra="forbid")
+
+
+class Expect(_Strict):
+    """Critères que la sortie d'une commande doit respecter (tous combinés en ET)."""
+
+    exit_code: int | None = None
+    equals: str | None = None  # sortie standard, espaces de début/fin ignorés
+    contains: str | None = None
+    not_contains: str | None = None
+    matches: str | None = None  # expression régulière Python
+    lt: float | None = None  # la sortie est un nombre strictement inférieur
+    gt: float | None = None  # la sortie est un nombre strictement supérieur
+
+    @model_validator(mode="after")
+    def _at_least_one(self) -> Expect:
+        if all(value is None for value in self.model_dump().values()):
+            raise ValueError("expect doit contenir au moins un critère")
+        return self
+
+    @model_validator(mode="after")
+    def _no_false_positive(self) -> Expect:
+        # Une commande en échec (image absente, Docker arrêté…) produit une
+        # sortie vide, qui « ne contient pas » le texte : l'étape passerait à tort.
+        if self.not_contains is not None and self.exit_code is None:
+            raise ValueError(
+                "not_contains doit être accompagné de exit_code (souvent 0) : "
+                "sinon une commande en échec valide l'étape"
+            )
+        return self
+
+    @field_validator("matches")
+    @classmethod
+    def _valid_regex(cls, value: str | None) -> str | None:
+        if value is not None:
+            re.compile(value)
+        return value
+
+
+class Check(_Strict):
+    name: str
+    run: str
+    expect: Expect = Field(default_factory=lambda: Expect(exit_code=0))
+
+
+class StepMeta(_Strict):
+    """En-tête (front matter) d'un fichier steps/NN-xxx.md."""
+
+    title: str
+    points: int = Field(ge=0)
+    checks: list[Check] = Field(min_length=1)
+    hints: list[str] = []
+
+
+class Step(StepMeta):
+    id: str
+    body: str
+
+
+class QuizQuestion(_Strict):
+    id: str
+    type: Literal["single", "multiple"]
+    question: str
+    choices: list[str] = Field(min_length=2)
+    answer: list[int] = Field(min_length=1)
+    explanation: str
+    points: int = Field(default=1, ge=0)
+
+    @model_validator(mode="after")
+    def _valid_answer(self) -> QuizQuestion:
+        if len(set(self.answer)) != len(self.answer):
+            raise ValueError(f"{self.id} : réponse en double dans answer")
+        if any(not 0 <= index < len(self.choices) for index in self.answer):
+            raise ValueError(f"{self.id} : answer pointe hors de la liste choices")
+        if self.type == "single" and len(self.answer) != 1:
+            raise ValueError(f"{self.id} : une question 'single' a exactement 1 réponse")
+        return self
+
+
+class Quiz(_Strict):
+    questions: list[QuizQuestion] = []
+
+    @model_validator(mode="after")
+    def _unique_ids(self) -> Quiz:
+        ids = [question.id for question in self.questions]
+        if len(set(ids)) != len(ids):
+            raise ValueError("identifiants de questions en double")
+        return self
+
+
+class ChapterMeta(_Strict):
+    """Contenu de chapter.yaml."""
+
+    title: str
+    number: int = Field(ge=0)
+    duration_minutes: int = Field(gt=0)
+    objectives: list[str] = []
+
+
+class Chapter(ChapterMeta):
+    id: str
+    theory: str
+    steps: list[Step]
+    quiz: list[QuizQuestion]
+
+    @property
+    def practice_points(self) -> int:
+        return sum(step.points for step in self.steps)
+
+    @property
+    def quiz_points(self) -> int:
+        return sum(question.points for question in self.quiz)
+
+
+class SoonChapter(_Strict):
+    """Chapitre annoncé dans le programme mais pas encore rédigé."""
+
+    soon: str
+
+
+class ModuleMeta(_Strict):
+    title: str
+    description: str
+    # Nom d'un dossier de chapters/ (disponible) ou {soon: "Titre"} (à venir).
+    chapters: list[str | SoonChapter] = Field(min_length=1)
+
+
+class CourseMeta(_Strict):
+    """Contenu de course.yaml."""
+
+    title: str
+    description: str
+    level: Literal["débutant", "intermédiaire", "avancé"]
+    status: Literal["available", "soon"] = "available"
+    icon: Literal["container", "terminal", "cluster", "infra"]
+    fil_rouge: str
+    workdir: str
+    modules: list[ModuleMeta] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _consistent(self) -> CourseMeta:
+        ids = [c for module in self.modules for c in module.chapters if isinstance(c, str)]
+        if len(set(ids)) != len(ids):
+            raise ValueError("un chapitre apparaît dans plusieurs modules")
+        if self.status == "available" and not ids:
+            raise ValueError("un cours 'available' doit avoir au moins un chapitre rédigé")
+        return self
+
+
+class Module(BaseModel):
+    number: int
+    title: str
+    description: str
+    # Dans l'ordre du programme : chapitres rédigés et titres à venir mélangés.
+    entries: list[Chapter | SoonChapter]
+
+    @property
+    def chapters(self) -> list[Chapter]:
+        return [entry for entry in self.entries if isinstance(entry, Chapter)]
+
+
+class Course(BaseModel):
+    id: str
+    title: str
+    description: str
+    level: str
+    status: str
+    icon: str
+    fil_rouge: str
+    workdir: str
+    modules: list[Module]
+
+    @property
+    def chapters(self) -> list[Chapter]:
+        return [chapter for module in self.modules for chapter in module.chapters]
+
+    @property
+    def total_entries(self) -> int:
+        return sum(len(module.entries) for module in self.modules)
+
+    def chapter(self, chapter_id: str) -> Chapter | None:
+        return next((c for c in self.chapters if c.id == chapter_id), None)
+
+    def module_of(self, chapter_id: str) -> Module | None:
+        return next((m for m in self.modules if any(c.id == chapter_id for c in m.chapters)), None)

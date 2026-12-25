@@ -1,0 +1,169 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { formatDuration } from "@/components/CourseCard";
+import { CourseIcon } from "@/components/CourseIcon";
+import { ChapterBadge, CourseProgress } from "@/components/progress/CourseProgress";
+import { getCourse } from "@/lib/api";
+import { isChapter } from "@/lib/types";
+
+type Props = { params: Promise<{ courseId: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const course = await getCourse((await params).courseId);
+  return { title: course?.title ?? "Cours introuvable" };
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+export default async function CoursePage({ params }: Props) {
+  const course = await getCourse((await params).courseId);
+  if (!course) notFound();
+  const available = course.status === "available";
+  const chapters = course.modules.flatMap((module) => module.entries).filter(isChapter);
+  const firstChapter = chapters[0];
+
+  return (
+    <>
+      <section className={`course-hero tone-${course.icon}`}>
+        <div className="course-hero-inner">
+          <nav className="breadcrumb">
+            <Link href="/">Accueil</Link> / <Link href="/#cours">Cours</Link>
+          </nav>
+          <div className="course-hero-title">
+            <span className="course-hero-icon">
+              <CourseIcon name={course.icon} size={40} />
+            </span>
+            <div>
+              <span className="tag">{course.level}</span>
+              {!available && <span className="badge badge-soon">Bientôt</span>}
+              <h1>{course.title}</h1>
+            </div>
+          </div>
+          <p className="lead">{course.description}</p>
+          {firstChapter && (
+            <div className="hero-actions">
+              <Link href={`/cours/${course.id}/${firstChapter.id}`} className="pill pill-lg">
+                Commencer le cours →
+              </Link>
+              <span className="muted">
+                Chapitre {pad(firstChapter.number)} · {firstChapter.title}
+              </span>
+            </div>
+          )}
+          {available && (
+            <CourseProgress
+              courseId={course.id}
+              chapters={chapters.map((c) => ({
+                id: c.id,
+                step_count: c.step_count,
+                has_quiz: c.quiz_points > 0,
+              }))}
+            />
+          )}
+          <dl className="stats">
+            <div>
+              <dt>Modules</dt>
+              <dd>{course.module_count}</dd>
+            </div>
+            <div>
+              <dt>Chapitres</dt>
+              <dd>
+                {course.chapter_count}
+                <small>/{course.total_chapters} disponibles</small>
+              </dd>
+            </div>
+            {available && (
+              <div>
+                <dt>Durée disponible</dt>
+                <dd>{formatDuration(course.duration_minutes)}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Fil rouge</dt>
+              <dd className="stats-text">{course.fil_rouge}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <div className="container course-layout">
+        <aside className="course-sidebar">
+          <h2>Programme</h2>
+          <ol>
+            {course.modules.map((module) => {
+              const ready = module.entries.filter(isChapter).length;
+              return (
+                <li key={module.number}>
+                  <a href={`#module-${module.number}`}>
+                    <span className="sidebar-num">{module.number}</span>
+                    <span className="sidebar-title">{module.title}</span>
+                    {ready > 0 && <span className="dot" title={`${ready} disponible(s)`} />}
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+          {available && (
+            <p className="muted sidebar-workdir">
+              Dossier de travail : <code>{course.workdir}</code>
+            </p>
+          )}
+        </aside>
+
+        <div className="modules">
+          {course.modules.map((module) => {
+            const ready = module.entries.filter(isChapter).length;
+            return (
+              <section key={module.number} id={`module-${module.number}`} className="card module">
+                <header className="module-head">
+                  <span className="module-label">Module {module.number}</span>
+                  <h2>{module.title}</h2>
+                  <p className="muted">{module.description}</p>
+                  <span className="course-meta">
+                    {module.entries.length} chapitres
+                    {ready > 0 && ` · ${ready} disponible${ready > 1 ? "s" : ""}`}
+                  </span>
+                </header>
+                <ol className="lesson-list">
+                  {module.entries.map((entry) =>
+                    isChapter(entry) ? (
+                      <li key={entry.id}>
+                        <Link href={`/cours/${course.id}/${entry.id}`} className="lesson is-ready">
+                          <span className="lesson-num">{pad(entry.number)}</span>
+                          <span className="lesson-title">{entry.title}</span>
+                          <ChapterBadge
+                            courseId={course.id}
+                            chapterId={entry.id}
+                            stepCount={entry.step_count}
+                            quizPoints={entry.quiz_points > 0 ? entry.quiz_points : null}
+                          />
+                          <span className="lesson-meta">
+                            {entry.duration_minutes} min · {entry.max_score} pts
+                          </span>
+                          <span className="lesson-go" aria-hidden>
+                            →
+                          </span>
+                        </Link>
+                      </li>
+                    ) : (
+                      <li key={entry.title}>
+                        <div className="lesson is-soon">
+                          <span className="lesson-num" aria-hidden>
+                            🔒
+                          </span>
+                          <span className="lesson-title">{entry.title}</span>
+                          <span className="lesson-meta">Bientôt</span>
+                        </div>
+                      </li>
+                    ),
+                  )}
+                </ol>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+    </>
+  );
+}

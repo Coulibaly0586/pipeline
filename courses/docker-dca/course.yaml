@@ -1,0 +1,78 @@
+title: "Docker - préparation DCA"
+description: >-
+  Conteneurise un vrai projet de A à Z : du premier Dockerfile jusqu'à la
+  stack Compose complète, avec registre privé, réseau, volumes et sécurité.
+level: intermédiaire
+status: available
+icon: container
+fil_rouge: "Nourri - une stack Next.js + Strapi + PostgreSQL + Traefik"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/nourri"
+
+# Modules dans l'ordre. Dans "chapters", une entrée est soit le nom d'un
+# dossier de chapters/ (chapitre disponible), soit "soon: <titre>" (à venir).
+modules:
+  - title: Les bases
+    description: Comprendre ce qu'est Docker et préparer la VM du projet Nourri.
+    chapters:
+      - soon: Anatomie de Docker
+      - soon: Présentation du projet Nourri
+
+  - title: Installation et configuration du daemon
+    description: Installer Docker Engine, le configurer, le sécuriser et le surveiller.
+    chapters:
+      - soon: Installer Docker Engine
+      - soon: Le service systemd
+      - soon: Configurer daemon.json
+      - soon: Le storage driver
+      - soon: Les logging drivers
+      - soon: Sécuriser le daemon avec TLS
+      - soon: Namespaces et cgroups
+      - soon: Inspecter et monitorer le daemon
+
+  - title: Images et Dockerfile
+    description: Écrire des Dockerfiles optimisés, légers et sûrs pour Next.js et Strapi.
+    chapters:
+      - 10-dockerfile-instructions
+      - 11-layers-copy-on-write
+      - 12-cache-de-build
+      - 13-multi-stage-build
+      - 14-dockerfile-strapi
+      - 15-arg-env-inspection
+
+  - title: Registre privé
+    description: Héberger, sécuriser, versionner et signer ses propres images.
+    chapters:
+      - soon: Déployer un registre privé
+      - soon: Authentification
+      - soon: Push, pull et cycle de vie
+      - soon: Versionner ses images
+      - soon: Signer ses images (DCT / Cosign)
+      - soon: Le registre en TLS
+
+  - title: Réseau
+    description: Faire communiquer les conteneurs et diagnostiquer les pannes.
+    chapters:
+      - soon: Le modèle CNM
+      - soon: Les drivers réseau
+      - soon: IP, ports, Ingress vs Host
+      - soon: Le DNS de Docker
+      - soon: Diagnostic réseau
+
+  - title: Stockage
+    description: Persister les données avec les volumes et les bind mounts.
+    chapters:
+      - soon: Block vs object storage
+      - soon: Les volumes nommés
+      - soon: Les bind mounts
+      - soon: Nettoyer images et volumes
+      - soon: Le stockage en cluster
+
+  - title: Docker Compose
+    description: Décrire et piloter toute la stack Nourri dans un seul fichier.
+    chapters:
+      - soon: La syntaxe Compose
+      - soon: La stack Nourri en Compose
+      - soon: depends_on et healthchecks
+      - soon: Variables et .env
+      - soon: Les commandes Compose

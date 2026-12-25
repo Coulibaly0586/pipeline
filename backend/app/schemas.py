@@ -1,0 +1,241 @@
+"""Ce que l'API expose. Les réponses des quiz et les commandes de
+vérification ne sortent jamais : l'élève voit CE qui est vérifié, pas COMMENT."""
+
+import uuid
+from typing import Literal
+
+from pydantic import BaseModel
+
+from app.attempts import ForfeitReason
+
+
+class ChapterSummary(BaseModel):
+    id: str
+    number: int
+    title: str
+    duration_minutes: int
+    max_score: int
+    step_count: int
+    quiz_points: int  # 0 si le chapitre n'a pas de quiz
+
+
+class ChapterLink(BaseModel):
+    id: str
+    number: int
+    title: str
+
+
+class SoonEntry(BaseModel):
+    title: str
+
+
+class ModulePublic(BaseModel):
+    number: int
+    title: str
+    description: str
+    # Ordre du programme : chapitres disponibles et à venir mélangés
+    entries: list[ChapterSummary | SoonEntry]
+
+
+class CourseSummary(BaseModel):
+    id: str
+    title: str
+    description: str
+    level: str
+    status: str
+    icon: str
+    fil_rouge: str
+    module_count: int
+    chapter_count: int  # chapitres disponibles
+    total_chapters: int  # disponibles + à venir
+    duration_minutes: int  # des chapitres disponibles
+
+
+class CourseDetail(CourseSummary):
+    workdir: str
+    modules: list[ModulePublic]
+
+
+class StepPublic(BaseModel):
+    id: str
+    title: str
+    points: int
+    body: str
+    hints: list[str]
+    checks: list[str]  # uniquement les intitulés
+
+
+class QuizSummary(BaseModel):
+    """Les questions ne sont envoyées qu'au démarrage d'une tentative."""
+
+    question_count: int
+    points: int
+
+
+class ModuleRef(BaseModel):
+    number: int
+    title: str
+
+
+class ChapterPublic(BaseModel):
+    id: str
+    course_id: str
+    course_title: str
+    module: ModuleRef
+    number: int
+    title: str
+    duration_minutes: int
+    objectives: list[str]
+    theory: str
+    steps: list[StepPublic]
+    quiz: QuizSummary | None
+    practice_points: int
+    quiz_points: int
+    previous: ChapterLink | None
+    next: ChapterLink | None
+
+
+class QuizQuestionPublic(BaseModel):
+    id: str
+    type: str
+    question: str
+    choices: list[str]
+    points: int
+
+
+class QuizStart(BaseModel):
+    attempt_id: uuid.UUID
+    questions: list[QuizQuestionPublic]
+    max_score: int
+
+
+class QuizSubmission(BaseModel):
+    # identifiant de question -> indices des choix cochés
+    answers: dict[str, list[int]]
+
+
+class ForfeitRequest(BaseModel):
+    reason: ForfeitReason
+
+
+class QuestionResult(BaseModel):
+    id: str
+    correct: bool
+    points_earned: int
+    expected: list[int]
+    explanation: str
+
+
+class QuizResult(BaseModel):
+    status: Literal["submitted", "forfeited"]
+    forfeit_reason: str | None = None
+    score: int
+    max_score: int
+    # Vide en cas d'abandon : on ne révèle pas les réponses.
+    results: list[QuestionResult] = []
+
+
+# ---------------------------------------------------------------- Comptes
+
+
+class UserPublic(BaseModel):
+    id: int
+    login: str
+    name: str | None
+    avatar_url: str | None
+
+
+class Me(BaseModel):
+    user: UserPublic
+    quiz_attempts_per_day: int
+
+
+class AuthResult(BaseModel):
+    token: str
+    user: UserPublic
+
+
+class GitHubCallback(BaseModel):
+    code: str
+    redirect_uri: str
+
+
+class DevLogin(BaseModel):
+    login: str
+
+
+class ChapterProgressOut(BaseModel):
+    course_id: str
+    chapter_id: str
+    steps: list[str]
+    verified: list[str]  # sous-ensemble de steps validé par pipeline check
+    best_quiz: int | None
+    attempts_24h: int
+
+
+class StepUpdate(BaseModel):
+    course_id: str
+    chapter_id: str
+    step_id: str
+    done: bool
+
+
+class ImportItem(BaseModel):
+    course_id: str
+    chapter_id: str
+    steps: list[str]
+
+
+class ProgressImport(BaseModel):
+    items: list[ImportItem]
+
+
+# ---------------------------------------------------------------- CLI
+
+
+class CliCheck(BaseModel):
+    index: int
+    name: str
+    run: str  # la commande est envoyée à la CLI, le résultat attendu reste ici
+
+
+class CliStep(BaseModel):
+    index: int  # 1, 2, 3… comme affiché sur le site
+    id: str
+    title: str
+    points: int
+    checks: list[CliCheck]
+
+
+class CliChapter(BaseModel):
+    course_id: str
+    chapter_id: str
+    number: int
+    title: str
+    workdir: str
+    steps: list[CliStep]
+
+
+class CheckRun(BaseModel):
+    index: int
+    exit_code: int
+    stdout: str
+
+
+class VerifyRequest(BaseModel):
+    course_id: str
+    chapter_id: str
+    step_id: str
+    results: list[CheckRun]
+
+
+class CheckVerdict(BaseModel):
+    name: str
+    passed: bool
+
+
+class VerifyResult(BaseModel):
+    passed: bool
+    points: int  # points gagnés (tout ou rien par étape)
+    checks: list[CheckVerdict]
+    hints: list[str]  # indices de l'étape, envoyés seulement en cas d'échec

@@ -1,0 +1,83 @@
+questions:
+  - id: image-finale
+    type: single
+    points: 3
+    question: "Dans un Dockerfile multi-stage, quelle étape constitue l'image finale ?"
+    choices:
+      - "La première étape"
+      - "La dernière étape (sauf si on utilise --target)"
+      - "Obligatoirement l'étape nommée « runner »"
+      - "Toutes les étapes fusionnées"
+    answer: [1]
+    explanation: >-
+      Seule la dernière étape devient l'image, sauf si `--target` arrête le
+      build plus tôt. Le nom « runner » n'est qu'une convention.
+
+  - id: copy-from
+    type: single
+    points: 3
+    question: "À quoi sert COPY --from= ?"
+    choices:
+      - "À copier un fichier depuis Internet"
+      - "À copier des fichiers depuis une autre étape ou une autre image"
+      - "À copier un fichier depuis l'hôte en dehors du contexte de build"
+      - "À fusionner deux images"
+    answer: [1]
+    explanation: >-
+      `COPY --from=builder` récupère des fichiers d'une étape précédente.
+      On peut aussi viser une image : `COPY --from=nginx:alpine ...`.
+
+  - id: outils-builder
+    type: single
+    points: 3
+    question: "Les outils installés dans l'étape builder se retrouvent-ils dans l'image finale ?"
+    choices:
+      - "Oui, toujours"
+      - "Non, sauf si on les copie explicitement avec COPY --from"
+      - "Oui, mais seulement si l'étape est nommée"
+    answer: [1]
+    explanation: >-
+      Les étapes intermédiaires sont jetées. Seul ce qui est copié
+      explicitement dans la dernière étape survit.
+
+  - id: standalone
+    type: single
+    points: 3
+    question: "Pourquoi activer output: \"standalone\" dans Next.js ?"
+    choices:
+      - "Pour lancer Next.js sans Node.js"
+      - "Pour produire un server.js autonome avec le strict minimum de node_modules"
+      - "Pour désactiver le rendu côté serveur"
+      - "Pour accélérer le cache de build"
+    answer: [1]
+    explanation: >-
+      Le mode standalone trace les dépendances réellement utilisées et ne
+      garde qu'elles dans `.next/standalone`.
+
+  - id: target
+    type: single
+    points: 3
+    question: "Comment construire uniquement jusqu'à l'étape builder ?"
+    choices:
+      - "docker build --stage builder ."
+      - "docker build --target builder ."
+      - "docker build --from builder ."
+      - "docker build --only builder ."
+    answer: [1]
+    explanation: "`--target <nom>` arrête le build à l'étape nommée."
+
+  - id: leviers-taille
+    type: multiple
+    points: 5
+    question: "Lesquels de ces leviers réduisent la TAILLE de l'image finale ? (plusieurs réponses)"
+    choices:
+      - "Partir de node:22-alpine au lieu de node:22"
+      - "Activer output: \"standalone\""
+      - "Utiliser un build multi-stage"
+      - "Réordonner les instructions pour profiter du cache"
+      - "Ajouter USER nextjs"
+    answer: [0, 1, 2]
+    explanation: >-
+      Alpine, standalone et multi-stage réduisent la taille. Le cache
+      accélère le build mais ne change pas la taille (piège classique), et
+      USER est une mesure de sécurité, pas d'optimisation.

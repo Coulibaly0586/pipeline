@@ -1,0 +1,111 @@
+// Types partagés entre serveur et navigateur (miroir de backend/app/schemas.py).
+
+export type CourseIcon = "container" | "terminal" | "cluster" | "infra";
+
+export type CourseSummary = {
+  id: string;
+  title: string;
+  description: string;
+  level: "débutant" | "intermédiaire" | "avancé";
+  status: "available" | "soon";
+  icon: CourseIcon;
+  fil_rouge: string;
+  module_count: number;
+  chapter_count: number;
+  total_chapters: number;
+  duration_minutes: number;
+};
+
+export type ChapterSummary = {
+  id: string;
+  number: number;
+  title: string;
+  duration_minutes: number;
+  max_score: number;
+  step_count: number;
+  quiz_points: number;
+};
+
+export type ChapterLink = { id: string; number: number; title: string };
+
+export type SoonEntry = { title: string };
+
+export type Module = {
+  number: number;
+  title: string;
+  description: string;
+  entries: (ChapterSummary | SoonEntry)[];
+};
+
+export type CourseDetail = CourseSummary & { workdir: string; modules: Module[] };
+
+export const isChapter = (entry: ChapterSummary | SoonEntry): entry is ChapterSummary =>
+  "id" in entry;
+
+export type Step = {
+  id: string;
+  title: string;
+  points: number;
+  body: string;
+  hints: string[];
+  checks: string[];
+};
+
+export type Chapter = {
+  id: string;
+  course_id: string;
+  course_title: string;
+  module: { number: number; title: string };
+  number: number;
+  title: string;
+  duration_minutes: number;
+  objectives: string[];
+  theory: string;
+  steps: Step[];
+  quiz: { question_count: number; points: number } | null;
+  practice_points: number;
+  quiz_points: number;
+  previous: ChapterLink | null;
+  next: ChapterLink | null;
+};
+
+export type QuizQuestion = {
+  id: string;
+  type: "single" | "multiple";
+  question: string;
+  choices: string[];
+  points: number;
+};
+
+export type QuizStart = { attempt_id: string; questions: QuizQuestion[]; max_score: number };
+
+export type ForfeitReason = "visibility" | "blur" | "fullscreen" | "navigation";
+
+export type QuizResult = {
+  status: "submitted" | "forfeited";
+  forfeit_reason: ForfeitReason | null;
+  score: number;
+  max_score: number;
+  results: {
+    id: string;
+    correct: boolean;
+    points_earned: number;
+    expected: number[];
+    explanation: string;
+  }[];
+};
+
+export type User = { id: number; login: string; name: string | null; avatar_url: string | null };
+
+export type Me = { user: User; quiz_attempts_per_day: number };
+
+export type AuthResult = { token: string; user: User };
+
+export type ChapterProgressOut = {
+  course_id: string;
+  chapter_id: string;
+  steps: string[];
+  verified: string[];
+  best_quiz: number | null;
+  attempts_24h: number;
+};

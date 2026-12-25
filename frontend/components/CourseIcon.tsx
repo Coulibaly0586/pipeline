@@ -1,0 +1,52 @@
+import type { CourseIcon as IconName } from "@/lib/types";
+
+// Pictogrammes génériques (pas de logos de marque), trait = currentColor.
+const PATHS: Record<IconName, React.ReactNode> = {
+  container: (
+    <>
+      <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" />
+      <path d="M4 7.5 12 12l8-4.5M12 12v9" />
+    </>
+  ),
+  terminal: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="m7 9 3 3-3 3M13 15h4" />
+    </>
+  ),
+  cluster: (
+    <>
+      <circle cx="12" cy="5" r="2.2" />
+      <circle cx="5" cy="17" r="2.2" />
+      <circle cx="19" cy="17" r="2.2" />
+      <circle cx="12" cy="12.5" r="1.6" />
+      <path d="M12 7.2v3.7M10.7 13.6 6.8 15.8M13.3 13.6l3.9 2.2" />
+    </>
+  ),
+  infra: (
+    <>
+      <rect x="4" y="3.5" width="16" height="5" rx="1.2" />
+      <rect x="4" y="9.5" width="16" height="5" rx="1.2" />
+      <rect x="4" y="15.5" width="16" height="5" rx="1.2" />
+      <path d="M7.5 6h.01M7.5 12h.01M7.5 18h.01" />
+    </>
+  ),
+};
+
+export function CourseIcon({ name, size = 28 }: { name: IconName; size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      {PATHS[name]}
+    </svg>
+  );
+}

@@ -1,0 +1,70 @@
+questions:
+  - id: outils-builder
+    type: single
+    points: 3
+    question: "Pourquoi les outils de compilation sont-ils seulement dans l'étape builder ?"
+    choices:
+      - "Parce qu'Alpine ne peut pas les installer dans l'étape finale"
+      - "Ils sont nécessaires pour compiler, mais inutiles et risqués à l'exécution"
+      - "Pour accélérer le démarrage du conteneur"
+    answer: [1]
+    explanation: "Un compilateur dans l'image de production, c'est du poids en plus et une surface d'attaque en plus."
+
+  - id: exec-args
+    type: single
+    points: 3
+    question: "Que fait exec \"$@\" à la fin d'un entrypoint ?"
+    choices:
+      - "Il relance le script en boucle"
+      - "Il remplace le shell par la commande du CMD, qui devient PID 1"
+      - "Il exécute le CMD dans un sous-shell en arrière-plan"
+    answer: [1]
+    explanation: "Grâce à exec, la commande reçoit directement les signaux, et docker stop est propre."
+
+  - id: cmd-execute
+    type: single
+    points: 3
+    question: "Avec ENTRYPOINT [\"/sbin/tini\", \"--\", \"/usr/local/bin/entrypoint.sh\"] et CMD [\"npm\",\"run\",\"start\"], quelle commande finit par tourner ?"
+    choices:
+      - "tini seul"
+      - "entrypoint.sh seul"
+      - "npm run start, lancé par entrypoint.sh, lui-même lancé par tini"
+    answer: [2]
+    explanation: "tini lance entrypoint.sh avec le CMD en arguments, et entrypoint.sh fait exec npm run start."
+
+  - id: npm-prune
+    type: single
+    points: 3
+    question: "Pourquoi lancer npm prune --omit=dev dans l'étape builder ?"
+    choices:
+      - "Pour retirer les devDependencies avant de copier node_modules dans l'image finale"
+      - "Pour vider le cache npm"
+      - "Pour mettre à jour les dépendances"
+    answer: [0]
+    explanation: "Le build avait besoin des devDependencies, l'exécution non : on les retire avant la copie."
+
+  - id: tini
+    type: single
+    points: 3
+    question: "À quoi sert tini en PID 1 ?"
+    choices:
+      - "À compiler les modules natifs"
+      - "À transmettre les signaux et récupérer les processus zombies"
+      - "À attendre que Postgres soit prêt"
+    answer: [1]
+    explanation: "C'est un init minimal. docker run --init fait la même chose."
+
+  - id: runner-paquets
+    type: multiple
+    points: 5
+    question: "Quels paquets ont leur place dans l'étape runner de Strapi ? (plusieurs réponses)"
+    choices:
+      - "vips (bibliothèque utilisée par sharp)"
+      - "tini"
+      - "netcat-openbsd (pour nc dans l'entrypoint)"
+      - "build-base"
+      - "python3"
+    answer: [0, 1, 2]
+    explanation: >-
+      Le runner ne garde que ce qui sert à l'exécution. build-base et python3
+      ne servent qu'à compiler, dans le builder.

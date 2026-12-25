@@ -1,0 +1,94 @@
+# ===============================================================
+#  Pipeline - environnement de développement
+#    cp .env.example .env
+#    docker compose up --build
+#  Site : http://localhost:3000   API : http://localhost:8000/docs
+# ===============================================================
+name: pipeline
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?définis POSTGRES_USER dans .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définis POSTGRES_PASSWORD dans .env}
+      POSTGRES_DB: ${POSTGRES_DB:?définis POSTGRES_DB dans .env}
+    volumes:
+      # Postgres 18 : on monte le dossier parent (les données vont dans /var/lib/postgresql/18/docker)
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [internal]
+    restart: unless-stopped
+
+  # Applique les migrations Alembic puis s'arrête. L'API ne démarre qu'après
+  # sa réussite (même rôle qu'un Job d'initialisation dans Kubernetes).
+  migrate:
+    image: pipeline-backend:dev
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [internal]
+    restart: "no"
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: pipeline-backend:dev
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      # Comptes (voir docs/connexion-github.md). Vides = connexion GitHub désactivée.
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      # Connexion sans GitHub : pratique en local, à NE JAMAIS activer en production
+      AUTH_DEV_LOGIN: ${AUTH_DEV_LOGIN:-true}
+      # Rechargement à chaud : le polling fonctionne avec les dossiers montés depuis Windows
+      WATCHFILES_FORCE_POLLING: "true"
+    # En dev : on monte le code et les cours, et uvicorn recharge à chaque modification
+    command: >-
+      uvicorn app.main:app --host 0.0.0.0 --port 8000
+      --reload --reload-dir /app/app --reload-dir /app/courses
+      --reload-include *.md --reload-include *.yaml
+    volumes:
+      - ./backend/app:/app/app:ro
+      - ./courses:/app/courses:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [internal, web]
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: pipeline-frontend:dev
+    environment:
+      API_URL: http://backend:8000
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+      COOKIE_SECURE: "false" # "true" derrière HTTPS
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [web]
+    restart: unless-stopped
+
+networks:
+  web:
+  internal:
+    internal: true # la base n'a aucun accès à Internet
+
+volumes:
+  pgdata:

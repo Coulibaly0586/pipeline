@@ -1,0 +1,65 @@
+from fastapi.testclient import TestClient
+
+from app.content.loader import get_catalog
+
+CHAPTER = "/api/courses/docker-dca/chapters/13-multi-stage-build"
+
+
+def test_health(client: TestClient) -> None:
+    assert client.get("/health").json() == {"status": "ok"}
+    assert client.get("/health/ready").json()["database"] == "ok"
+
+
+def test_list_courses_available_first(client: TestClient) -> None:
+    courses = client.get("/api/courses").json()
+    assert courses[0]["id"] == "docker-dca"
+    assert courses[0]["status"] == "available"
+    assert {c["status"] for c in courses[1:]} == {"soon"}
+
+
+def test_course_detail_has_modules_in_program_order(client: TestClient) -> None:
+    course = client.get("/api/courses/docker-dca").json()
+    assert course["module_count"] == 7
+    assert course["chapter_count"] == 6
+    images = course["modules"][2]
+    assert images["title"] == "Images et Dockerfile"
+    titles = [e.get("id") or e["title"] for e in images["entries"]]
+    assert titles[3] == "13-multi-stage-build"  # entre les chapitres à venir
+    assert images["entries"][3]["max_score"] == 100
+
+
+def test_unknown_course_and_chapter_return_404(client: TestClient) -> None:
+    assert client.get("/api/courses/nope").status_code == 404
+    assert client.get("/api/courses/docker-dca/chapters/nope").status_code == 404
+
+
+def test_chapter_hides_quiz_questions_and_check_commands(client: TestClient) -> None:
+    response = client.get(CHAPTER)
+    assert response.status_code == 200
+    chapter = response.json()
+    assert chapter["module"] == {"number": 2, "title": "Images et Dockerfile"}
+    # Les questions n'arrivent qu'au démarrage du quiz
+    assert chapter["quiz"] == {"question_count": 6, "points": 20}
+    assert "image-finale" not in response.text
+    source = get_catalog()["docker-dca"].chapter("13-multi-stage-build")
+    for public, step in zip(chapter["steps"], source.steps, strict=True):
+        # seuls les intitulés des vérifications sont exposés, pas les commandes
+        assert public["checks"] == [check.name for check in step.checks]
+    assert chapter["practice_points"] == 80
+
+
+def test_chapter_navigation_follows_program_order(client: TestClient) -> None:
+    first = client.get("/api/courses/docker-dca/chapters/10-dockerfile-instructions").json()
+    assert first["previous"] is None
+    assert first["next"]["id"] == "11-layers-copy-on-write"
+    middle = client.get(CHAPTER).json()
+    assert middle["previous"]["id"] == "12-cache-de-build"
+    assert middle["next"] == {"id": "14-dockerfile-strapi", "number": 14, "title": middle["next"]["title"]}
+    last = client.get("/api/courses/docker-dca/chapters/15-arg-env-inspection").json()
+    assert last["next"] is None
+
+
+def test_chapter_summary_has_step_count(client: TestClient) -> None:
+    course = client.get("/api/courses/docker-dca").json()
+    entries = [e for m in course["modules"] for e in m["entries"] if "id" in e]
+    assert {e["id"]: e["step_count"] for e in entries}["13-multi-stage-build"] == 5

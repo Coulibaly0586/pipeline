@@ -1,0 +1,72 @@
+questions:
+  - id: invalidation
+    type: single
+    points: 3
+    question: "Une instruction est invalidée pendant le build. Que deviennent les instructions suivantes ?"
+    choices:
+      - "Elles restent en cache"
+      - "Elles sont toutes reconstruites"
+      - "Seules les instructions RUN sont reconstruites"
+    answer: [1]
+    explanation: "Chaque layer dépend de son parent : dès qu'un layer change, toute la suite est refaite."
+
+  - id: package-json-avant
+    type: single
+    points: 3
+    question: "Pourquoi copier package.json avant le reste du code ?"
+    choices:
+      - "Parce que npm exige ce fichier en premier"
+      - "Pour que l'installation des dépendances reste en cache quand seul le code change"
+      - "Pour réduire la taille de l'image"
+    answer: [1]
+    explanation: "Modifier le code n'invalide plus l'étape npm ci, qui ne dépend que des manifestes."
+
+  - id: npm-ci
+    type: single
+    points: 3
+    question: "Pourquoi préférer npm ci à npm install dans un Dockerfile ?"
+    choices:
+      - "npm ci est plus récent"
+      - "npm ci installe exactement les versions du package-lock.json : le build est reproductible"
+      - "npm ci n'a pas besoin de package.json"
+    answer: [1]
+    explanation: "npm ci suit le lockfile à la lettre et échoue s'il ne correspond pas à package.json."
+
+  - id: run-texte
+    type: single
+    points: 3
+    question: "Pour une instruction RUN, que compare Docker pour décider d'utiliser le cache ?"
+    choices:
+      - "Le résultat de la commande"
+      - "Le texte de la commande (et le layer parent)"
+      - "La date du dernier build"
+    answer: [1]
+    explanation: >-
+      Docker ne réexécute pas la commande pour comparer : même texte sur le
+      même parent = CACHED, même si le résultat aurait changé.
+
+  - id: apt-update-seul
+    type: single
+    points: 3
+    question: "RUN apt-get update est seul dans un layer en cache depuis 3 mois. Problème ?"
+    choices:
+      - "Non, Docker rafraîchit l'index automatiquement"
+      - "Oui : l'index des paquets est périmé, il faut combiner update && install dans le même RUN"
+      - "Oui, mais seulement sur Alpine"
+    answer: [1]
+    explanation: "Le texte n'a pas changé, donc le layer reste en cache avec un vieil index. D'où update && install."
+
+  - id: invalide-copy
+    type: multiple
+    points: 5
+    question: "Lesquelles de ces actions invalident le cache de COPY . . ? (plusieurs réponses)"
+    choices:
+      - "Modifier app/page.js"
+      - "Modifier README.md s'il n'est pas dans .dockerignore"
+      - "Modifier un fichier listé dans .dockerignore"
+      - "Changer la date et l'heure du système"
+      - "Ajouter une dépendance dans package.json"
+    answer: [0, 1, 4]
+    explanation: >-
+      COPY compare le contenu des fichiers du contexte. Un fichier ignoré
+      n'est pas dans le contexte, et la date ne compte pas.
