@@ -1,0 +1,49 @@
+questions:
+  - id: role
+    type: single
+    points: 4
+    question: "Qu'apporte un rôle par rapport à un long playbook ?"
+    choices:
+      - "Il regroupe tâches, handlers, templates et valeurs par défaut d'un composant, réutilisable ailleurs"
+      - "Il s'exécute plus vite"
+      - "Il remplace l'inventaire"
+    answer: [0]
+    explanation: "Le playbook se contente alors de dire quels rôles appliquer à quels serveurs."
+
+  - id: defaults
+    type: single
+    points: 4
+    question: "memo_port vaut 8080 dans roles/memo/defaults/main.yml et 9000 dans group_vars/web.yml. Que vaut-il ?"
+    choices: ["9000", "8080", "Ansible signale un conflit"]
+    answer: [0]
+    explanation: "Les defaults d'un rôle ont la priorité la plus basse : c'est fait pour être surchargé."
+
+  - id: prefixe
+    type: single
+    points: 4
+    question: "Pourquoi préfixer les variables d'un rôle par son nom (memo_port) ?"
+    choices:
+      - "Éviter qu'une variable d'un rôle écrase celle d'un autre"
+      - "Ansible l'exige pour lancer le rôle"
+      - "Pour qu'elles soient chiffrées"
+    answer: [0]
+    explanation: "Toutes les variables partagent le même espace de noms ; ansible-lint vérifie ce préfixe."
+
+  - id: loop
+    type: single
+    points: 4
+    question: "Dans une tâche avec loop:, comment s'appelle l'élément en cours ?"
+    choices: ["item", "element", "loop.value"]
+    answer: [0]
+    explanation: "Avec une liste de dictionnaires : item.path, item.mode…"
+
+  - id: daemon-reload
+    type: single
+    points: 4
+    question: "Pourquoi daemon_reload: true après avoir copié memo.service ?"
+    choices:
+      - "systemd doit relire ses fichiers d'unité pour voir la nouvelle version"
+      - "Pour redémarrer le serveur"
+      - "Pour recharger nginx"
+    answer: [0]
+    explanation: "C'est l'équivalent de systemctl daemon-reload."

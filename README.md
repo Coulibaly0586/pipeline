@@ -49,7 +49,8 @@ uvicorn app.main:app --reload
 | 4 | [CI/CD avec GitHub Actions](courses/cicd-github-actions) (6 chapitres) | Mémo testé, construit et publié sur GHCR |
 | 5 | [DevSecOps](courses/devsecops) (8 chapitres) | Vigie, une API volontairement vulnérable à sécuriser |
 | 6 | [Terraform](courses/terraform-iac) (6 chapitres) | L'infrastructure de Mémo en code, provider Docker |
-| 7 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (8 chapitres) | Mémo sur un cluster kind, Gateway API |
+| 7 | [Ansible](courses/ansible) (7 chapitres) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
+| 8 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (8 chapitres) | Mémo sur un cluster kind, Gateway API |
 
 Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
 
@@ -110,4 +111,5 @@ pipeline/
 | 5 | Nouveaux cours : Linux, DevSecOps, CI/CD, Terraform, Kubernetes | ✅ |
 | 5 bis | Partie « Informations » : actualités DevOps et DevSecOps chaque matin | ✅ |
 | 6 | Cours Git (8 chapitres) | ✅ |
-| 7 | Cours suivants : Ansible, observabilité | |
+| 7 | Cours Ansible (7 chapitres) | ✅ |
+| 8 | Cours suivants : observabilité, GitOps, sécurité de Kubernetes | |

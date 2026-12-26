@@ -1,0 +1,8 @@
+title: "Handlers : agir seulement quand ça change"
+number: 4
+duration_minutes: 40
+objectives:
+  - Configurer nginx avec un template et remplacer le site par défaut
+  - Recharger un service seulement quand sa configuration change, avec un handler
+  - Vérifier une configuration avant de recharger le service
+  - Constater qu'un handler ne tourne pas quand rien n'a changé

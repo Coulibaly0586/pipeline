@@ -1,0 +1,8 @@
+title: "Variables, faits et templates"
+number: 3
+duration_minutes: 40
+objectives:
+  - Ranger les variables par groupe et par serveur (group_vars, host_vars)
+  - Comprendre l'ordre de priorité des variables
+  - Utiliser les faits collectés par Ansible
+  - Générer un fichier différent par serveur avec un template Jinja2

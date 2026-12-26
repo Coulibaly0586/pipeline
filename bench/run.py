@@ -39,7 +39,7 @@ from extract import extract  # noqa: E402
 from pipeline import run_check  # noqa: E402
 
 SCENARIOS = REPO / "bench" / "scenarios"
-WORKDIRS = {"docker-dca": "~/nourri", "linux-essentiels": "~/serveur", "devsecops": "~/vigie", "cicd-github-actions": "~/memo-ci", "kubernetes-cka": "~/memo-k8s", "terraform-iac": "~/memo-infra", "git": "~/memo-git"}
+WORKDIRS = {"docker-dca": "~/nourri", "linux-essentiels": "~/serveur", "devsecops": "~/vigie", "cicd-github-actions": "~/memo-ci", "kubernetes-cka": "~/memo-k8s", "terraform-iac": "~/memo-infra", "git": "~/memo-git", "ansible": "~/memo-ansible"}
 
 
 def run_scenario(scenarios: Path, name: str, workdir: Path, env: dict) -> tuple[bool, str]:
