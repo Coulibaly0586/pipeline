@@ -19,7 +19,19 @@ type Props = { params: Promise<{ courseId: string; chapterId: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { courseId, chapterId } = await params;
   const chapter = await getChapter(courseId, chapterId);
-  return { title: chapter?.title ?? "Chapitre introuvable" };
+  if (!chapter) return { title: "Chapitre introuvable" };
+  const title = `${chapter.title} · ${chapter.course_title}`;
+  const description =
+    chapter.objectives.length > 0
+      ? `Chapitre ${chapter.number} : ${chapter.objectives.join(" ; ")}`.slice(0, 300)
+      : `Chapitre ${chapter.number} du cours ${chapter.course_title}, en pratique.`;
+  const path = `/cours/${courseId}/${chapterId}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { type: "article", title, description, url: path },
+  };
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
