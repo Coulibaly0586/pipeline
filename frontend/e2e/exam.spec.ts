@@ -36,7 +36,10 @@ test("examen blanc : score par module, corrections, puis révision des erreurs",
   await expect(page.getByRole("heading", { name: "Tes derniers examens" })).toBeVisible();
   await expect(page.getByText("Examens restants sur 24 h")).toContainText("1/2");
 
-  await page.goto("/revision");
+  // L'en-tête signale les questions à revoir aujourd'hui
+  await expect(page.locator(".main-nav .nav-count")).toHaveText(/^\d+$/);
+  await page.locator(".main-nav").getByRole("link", { name: /Révision/ }).click();
+  await expect(page).toHaveURL(/\/revision$/);
   const card = page.locator(".revision-card").first();
   await expect(card).toBeVisible();
   await card.locator("input").first().check();

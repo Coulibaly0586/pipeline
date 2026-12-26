@@ -216,6 +216,41 @@ code {
   color: var(--text);
 }
 
+.main-nav a,
+.header-cta {
+  white-space: nowrap;
+}
+
+/* Un pseudo GitHub long ne pousse plus le reste de l'en-tête */
+.user-login {
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1120px) {
+  .user-login {
+    display: none;
+  }
+}
+
+/* Questions de révision à revoir aujourd'hui */
+.nav-count {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- Boutons « pilule » ---------- */
 .pill {
   display: inline-block;
@@ -1765,7 +1800,7 @@ main:focus {
   background: var(--accent);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 920px) {
   .desktop-only,
   .main-nav {
     display: none !important;
@@ -2183,7 +2218,7 @@ kbd {
   text-align: left;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .search-trigger {
     min-width: 0;
     width: 36px;

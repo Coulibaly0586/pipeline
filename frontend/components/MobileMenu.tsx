@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
 
-type Props = { user: { login: string } | null };
+type Props = { user: { login: string; due: number } | null };
 
 export function MobileMenu({ user }: Props) {
   const pathname = usePathname();
@@ -39,7 +39,7 @@ export function MobileMenu({ user }: Props) {
           <Link href="/informations">Informations</Link>
           <Link href="/#methode">La méthode</Link>
           <Link href="/a-propos">À propos</Link>
-          {user && <Link href="/revision">Révision</Link>}
+          {user && <Link href="/revision">Révision{user.due > 0 ? ` (${user.due} aujourd'hui)` : ""}</Link>}
           {user ? <Link href="/profil">Mon profil ({user.login})</Link> : <Link href="/connexion">Se connecter</Link>}
           <Link href="/commencer" className="pill">
             Commencer
