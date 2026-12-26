@@ -53,10 +53,10 @@ kubectl apply -f argocd/memo-staging.yaml
 kubectl -n argocd get application memo-staging     # OutOfSync : rien n'est encore déployé
 ```
 
-Argo CD a lu le dépôt et voit l'écart. Synchronise : bouton **Sync** dans l'interface, ou en demandant une opération à l'Application :
+Argo CD a lu le dépôt et voit l'écart. Synchronise : bouton **Sync** dans l'interface, ou en demandant une opération à l'Application. Une opération lancée ainsi ne reprend pas les options de l'Application : on y redonne `CreateNamespace=true`, sinon le namespace `memo-staging` manque.
 
 ```bash
-kubectl -n argocd patch application memo-staging --type merge -p '{"operation": {"initiatedBy": {"username": "eleve"}, "sync": {"revision": "main"}}}'
+kubectl -n argocd patch application memo-staging --type merge -p '{"operation": {"initiatedBy": {"username": "eleve"}, "sync": {"revision": "main", "syncOptions": ["CreateNamespace=true"]}}}'
 kubectl -n argocd get application memo-staging -w     # jusqu'à Synced et Healthy (Ctrl+C)
 curl -s http://127.0.0.1:8091/sante
 ```

@@ -18,7 +18,7 @@ mkdir -p argocd
 block $step yaml 0 > argocd/memo-staging.yaml
 kubectl apply -f argocd/memo-staging.yaml
 attendre_egal "OutOfSync Missing" 180 etat_app memo-staging
-kubectl -n argocd patch application memo-staging --type merge -p '{"operation": {"initiatedBy": {"username": "eleve"}, "sync": {"revision": "main"}}}'
+kubectl -n argocd patch application memo-staging --type merge -p '{"operation": {"initiatedBy": {"username": "eleve"}, "sync": {"revision": "main", "syncOptions": ["CreateNamespace=true"]}}}'
 attendre_egal "Synced Healthy" 300 etat_app memo-staging
 attendre http://127.0.0.1:8091/sante '"ok"'
 git add argocd && git commit -qm "Argo CD : l'Application de staging" && git push -q
