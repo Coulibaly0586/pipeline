@@ -4512,3 +4512,57 @@ a.admin-tile:hover {
   padding: 2px 0;
   color: var(--tone-shield);
 }
+
+/* ------------------------------------------------------------- Indices progressifs */
+
+.hint {
+  padding: 10px 14px;
+  border-left: 3px solid var(--tone-flow);
+  border-radius: 0 8px 8px 0;
+  background: var(--tone-flow-soft);
+}
+.hint:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.hint p {
+  margin: 4px 0 0;
+}
+.hint-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tone-flow);
+}
+.hint-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  padding: 7px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hint-button:hover {
+  border-color: var(--tone-flow);
+  color: var(--tone-flow);
+}
+.hint-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.hint-advice {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.blocker-hints {
+  color: var(--tone-flow);
+}

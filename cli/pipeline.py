@@ -33,7 +33,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 CONFIG_FILE = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "pipeline" / "config.json"
 DEFAULT_SITE = "http://localhost:3000"
 CHECK_TIMEOUT = 120  # secondes par commande (un docker build peut être long)
@@ -158,8 +158,10 @@ def check_step(config: dict, chapter: dict, step: dict, workdir: Path) -> dict:
         mark = green("✔") if check["passed"] else red("✘")
         print(f"  {mark} {check['name']}")
     if not verdict["passed"] and verdict["hints"]:
-        hint = verdict["hints"][0].replace("**", "").replace("`", "")  # Markdown → texte brut
-        print(dim(f"  → indice : {hint}"))
+        # Les indices se demandent un par un : chercher d'abord, puis un coup de pouce si besoin
+        count = len(verdict["hints"])
+        command = f"pipeline hint {chapter['course_id']} {chapter['number']} {step['index']}"
+        print(dim(f"  → bloqué ? {command}  ({count} indice{'s' if count > 1 else ''}, un à la fois)"))
     return verdict
 
 
@@ -319,6 +321,21 @@ def cmd_hint(args: argparse.Namespace) -> int:
     shown = len(hints) if args.all else min(seen.get(key, 0) + 1, len(hints))
     seen[key] = max(seen.get(key, 0), shown)
     save_config(config)
+    try:  # pour l'équipe pédagogique : repérer les consignes qui demandent des indices
+        api(
+            config,
+            "POST",
+            "/api/me/progress/hints",
+            {
+                "course_id": chapter["course_id"],
+                "chapter_id": chapter["chapter_id"],
+                "step_id": step["id"],
+                "level": shown,
+                "source": "cli",
+            },
+        )
+    except ApiError:
+        pass  # l'indice s'affiche quand même
 
     print(bold(f"Chapitre {chapter['number']:02d}, étape {step['index']} · {step['title']}"))
     for i, hint in enumerate(hints[:shown], start=1):

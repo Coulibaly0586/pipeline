@@ -10,6 +10,7 @@ import { FeedbackWidget } from "@/components/FeedbackWidget";
 import { getChapter, getGlossary, getMe } from "@/lib/api";
 import { chapterSourceUrl } from "@/lib/site";
 import { FocusMode } from "@/components/FocusMode";
+import { ProgressiveHints } from "@/components/ProgressiveHints";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { RememberChapter } from "@/components/ResumeBanner";
 
@@ -111,14 +112,14 @@ export default async function ChapterPage({ params }: Props) {
                 </div>
 
                 {step.hints.length > 0 && (
-                  <div className="hints">
-                    {step.hints.map((hint, i) => (
-                      <details key={hint}>
-                        <summary>Indice {i + 1}</summary>
-                        <Markdown>{hint}</Markdown>
-                      </details>
+                  <ProgressiveHints
+                    courseId={courseId}
+                    chapterId={chapterId}
+                    stepId={step.id}
+                    hints={step.hints.map((hint) => (
+                      <Markdown key={hint}>{hint}</Markdown>
                     ))}
-                  </div>
+                  />
                 )}
 
                 <div className="checks">

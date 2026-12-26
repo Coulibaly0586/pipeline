@@ -89,3 +89,32 @@ def test_cours_inconnu_et_periode(client: TestClient, monkeypatch):
     assert client.get("/api/admin/analytics", params={"course_id": "nexiste-pas"}, headers=admin).status_code == 404
     assert client.get("/api/admin/analytics", params={"course_id": COURSE, "days": 0}, headers=admin).status_code == 422
     assert client.get("/api/admin/analytics", params={"course_id": COURSE, "days": 30}, headers=admin).json()["days"] == 30
+
+
+def test_indices_reveles_un_par_un_et_mesures(client: TestClient, monkeypatch):
+    from app.analytics import HintReveal
+
+    course = get_catalog()["kubernetes-cka"]
+    chapter = course.chapters[1]
+    step = next(s for s in chapter.steps if len(s.hints) >= 2)
+    body = {"course_id": course.id, "chapter_id": chapter.id, "step_id": step.id}
+
+    assert client.post("/api/me/progress/hints", json=body | {"level": 1}).status_code == 401
+    eleve = login(client, "indices-eleve")
+    # Révéler l'indice 2 enregistre aussi le 1 ; recommencer ne crée pas de doublon
+    assert client.post("/api/me/progress/hints", json=body | {"level": 2, "source": "cli"}, headers=eleve).status_code == 204
+    assert client.post("/api/me/progress/hints", json=body | {"level": 1}, headers=eleve).status_code == 204
+    assert client.post("/api/me/progress/hints", json=body | {"level": len(step.hints) + 1}, headers=eleve).status_code == 404
+    with _sessionmaker()() as session:
+        levels = sorted(
+            session.scalars(select(HintReveal.level).where(HintReveal.user_id == _uid(session, "indices-eleve")))
+        )
+    assert levels == [1, 2]
+
+    # Deux indices en moyenne, sans passage de pipeline check : l'étape est signalée
+    monkeypatch.setattr(get_settings(), "admin_logins", "chef-analyse")
+    admin = login(client, "chef-analyse")
+    data = client.get("/api/admin/analytics", params={"course_id": course.id}, headers=admin).json()
+    blocker = next(b for b in data["blockers"] if b["step_id"] == step.id)
+    assert blocker["hint_learners"] == 1 and blocker["avg_hints"] == 2.0 and blocker["hint_count"] == len(step.hints)
+    assert blocker["attempts"] == 0

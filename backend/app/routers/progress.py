@@ -4,10 +4,11 @@ from datetime import timedelta
 from fastapi import APIRouter, HTTPException, Response, status
 from sqlalchemy import delete, func, select
 
+from app.analytics import HintReveal
 from app.attempts import QuizAttempt
 from app.auth import CurrentUser, SessionDep
 from app.content.loader import get_catalog
-from app.schemas import ChapterProgressOut, ProgressImport, StepUpdate
+from app.schemas import ChapterProgressOut, HintRevealIn, ProgressImport, StepUpdate
 from app.timeutil import utcnow
 from app.users import StepProgress
 
@@ -102,5 +103,40 @@ def import_progress(payload: ProgressImport, user: CurrentUser, session: Session
                         step_id=step_id,
                     )
                 )
+    session.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post("/hints", status_code=status.HTTP_204_NO_CONTENT)
+def reveal_hint(reveal: HintRevealIn, user: CurrentUser, session: SessionDep) -> Response:
+    """Enregistre un indice révélé (site ou CLI), pour repérer les consignes à clarifier."""
+    course = get_catalog().get(reveal.course_id)
+    chapter = course.chapter(reveal.chapter_id) if course else None
+    step = next((s for s in chapter.steps if s.id == reveal.step_id), None) if chapter else None
+    if step is None or not 1 <= reveal.level <= len(step.hints):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Indice introuvable")
+    # Révéler l'indice 3, c'est avoir vu les indices 1 et 2 : on enregistre chaque niveau une fois
+    known = set(
+        session.scalars(
+            select(HintReveal.level).where(
+                HintReveal.user_id == user.id,
+                HintReveal.course_id == reveal.course_id,
+                HintReveal.chapter_id == chapter.id,
+                HintReveal.step_id == step.id,
+            )
+        )
+    )
+    for level in range(1, reveal.level + 1):
+        if level not in known:
+            session.add(
+                HintReveal(
+                    user_id=user.id,
+                    course_id=reveal.course_id,
+                    chapter_id=chapter.id,
+                    step_id=step.id,
+                    level=level,
+                    source=reveal.source,
+                )
+            )
     session.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)

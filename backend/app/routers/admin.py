@@ -16,7 +16,7 @@ from pydantic import BaseModel
 from sqlalchemy import delete, func, or_, select
 from sqlalchemy.orm import Session
 
-from app.analytics import CheckAttempt
+from app.analytics import CheckAttempt, HintReveal
 from app.attempts import QuizAttempt
 from app.auth import SessionDep
 from app.backoffice import AdminUser, AuditEntry, ContentProposal, Role, audit, role_of
@@ -261,7 +261,7 @@ def delete_user(user_id: int, admin: AdminUser, session: SessionDep) -> Response
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Ce compte ne peut pas être supprimé d'ici")
     audit(session, admin, "user.delete", user.login, github_id=user.github_id)
     # Suppression explicite (SQLite des tests n'applique pas toujours ON DELETE CASCADE)
-    for model in (StepProgress, QuizAttempt, Certificate, AuthSession, CheckAttempt, QuestionOutcome, ExamAttempt):
+    for model in (StepProgress, QuizAttempt, Certificate, AuthSession, CheckAttempt, HintReveal, QuestionOutcome, ExamAttempt):
         session.execute(delete(model).where(model.user_id == user.id))
     session.delete(user)
     session.commit()
