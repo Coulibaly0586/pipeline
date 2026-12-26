@@ -1,0 +1,8 @@
+title: "Dépanner le cluster"
+number: 11
+duration_minutes: 45
+objectives:
+  - Diagnostiquer un nœud NotReady (conditions du nœud, kubelet, journal systemd)
+  - Reconnaître un plan de contrôle en panne à ses symptômes (pods Pending sans événement)
+  - Réparer un composant statique en corrigeant son manifeste
+  - Garder une trace du diagnostic

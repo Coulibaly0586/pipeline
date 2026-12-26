@@ -21,3 +21,18 @@
   checks: [07-rbac-networkpolicies:02-networkpolicy]
 - scenario: "08"
   checks: [08-depanner]
+- scenario: "09"
+  checks: [09-ordonnancement]
+- scenario: "10"
+  checks: [10-etcd]
+- scenario: 11-noeud
+  checks: [11-depanner-cluster:01-noeud]
+# Contre-test : scheduler cassé, pod sonde Pending : l'étape doit être refusée
+- scenario: 11-panne
+  checks: [11-depanner-cluster:02-scheduler]
+  expect: fail
+- scenario: "11"
+  checks: [11-depanner-cluster]
+# Toutes les étapes, revérifiées à la fin (après la restauration d'etcd et les pannes)
+- scenario: fin
+  checks: [01-architecture-cluster, 02-pods-deployments, 03-services-gateway, 04-configmaps-secrets, 05-volumes-persistants, 06-mises-a-jour-rollback, 07-rbac-networkpolicies, 08-depanner, 09-ordonnancement, 10-etcd, 11-depanner-cluster]

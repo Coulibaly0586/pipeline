@@ -1,0 +1,55 @@
+questions:
+  - id: notready
+    type: single
+    points: 4
+    question: "Un nœud est NotReady. Quelle pièce vérifier en premier, sur le nœud ?"
+    choices:
+      - "Le kubelet : systemctl status kubelet et journalctl -u kubelet"
+      - "Le serveur d'API"
+      - "Les Services du namespace default"
+    answer: [0]
+    explanation: "C'est le kubelet qui donne des nouvelles du nœud au serveur d'API."
+
+  - id: pending-sans-evenement
+    type: single
+    points: 4
+    question: "Un pod reste Pending, et describe pod affiche « Events: <none> ». Que soupçonner ?"
+    choices:
+      - "Le kube-scheduler ne tourne pas : personne n'a essayé de placer le pod"
+      - "L'image n'existe pas"
+      - "Le pod n'a pas assez de mémoire"
+    answer: [0]
+    explanation: "Un manque de ressources donnerait un événement FailedScheduling explicite."
+
+  - id: statique
+    type: single
+    points: 4
+    question: "Comment réparer un composant du plan de contrôle cassé par une faute de frappe ?"
+    choices:
+      - "Corriger son manifeste dans /etc/kubernetes/manifests : le kubelet recrée le pod"
+      - "kubectl edit pod sur le pod du composant"
+      - "kubectl delete pod, il reviendra corrigé"
+    answer: [0]
+    explanation: "Le pod visible dans l'API n'est qu'un miroir : la source est le fichier sur le nœud."
+
+  - id: eviction
+    type: single
+    points: 4
+    question: "Que deviennent les pods d'un nœud resté NotReady plus de 5 minutes ?"
+    choices:
+      - "Ils sont évincés, et leurs contrôleurs les recréent sur d'autres nœuds"
+      - "Ils sont supprimés définitivement"
+      - "Rien, ils attendent indéfiniment"
+    answer: [0]
+    explanation: "C'est la toleration node.kubernetes.io/unreachable de 300 secondes, ajoutée d'office."
+
+  - id: kind-noeud
+    type: single
+    points: 4
+    question: "Avec kind, que remplace docker exec memo-worker2 … ?"
+    choices:
+      - "Une connexion SSH au nœud"
+      - "kubectl exec dans un pod"
+      - "Un redémarrage du nœud"
+    answer: [0]
+    explanation: "Chaque nœud kind est un conteneur qui fait tourner systemd, le kubelet et containerd."

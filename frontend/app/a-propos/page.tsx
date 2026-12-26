@@ -51,6 +51,7 @@ const ROADMAP: { done: boolean; title: string; text: string }[] = [
   { done: true, title: "Cours Ansible", text: "7 chapitres : inventaire, playbooks, templates, handlers, rôles, Vault, lint et déploiement progressif." },
   { done: true, title: "Cours Observabilité", text: "6 chapitres : Prometheus et PromQL, Grafana en code, Loki, alertes, SLO et budget d'erreur." },
   { done: true, title: "Cours GitOps", text: "5 chapitres : chart Helm, valeurs et retour arrière, Argo CD, autoréparation, promotion entre environnements." },
+  { done: true, title: "Kubernetes : le module « Le cluster »", text: "3 chapitres pour la CKA : ordonnancement et maintenance des nœuds, sauvegarde et restauration d'etcd, dépannage du plan de contrôle." },
   { done: true, title: "Cours Sécurité de Kubernetes", text: "5 chapitres : Pod Security Admission, comptes de service et secrets, Kyverno, images, audit CIS." },
 ];
 

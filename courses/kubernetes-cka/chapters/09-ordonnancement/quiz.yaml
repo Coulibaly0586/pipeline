@@ -1,0 +1,55 @@
+questions:
+  - id: nodeselector
+    type: single
+    points: 4
+    question: "Que fait nodeSelector: {disque: ssd} dans un pod ?"
+    choices:
+      - "Le pod ne peut aller que sur un nœud portant le label disque=ssd"
+      - "Le nœud reçoit le label disque=ssd"
+      - "Le pod préfère ces nœuds, mais peut aller ailleurs"
+    answer: [0]
+    explanation: "C'est une contrainte stricte ; les préférences passent par nodeAffinity (preferred…)."
+
+  - id: taint
+    type: single
+    points: 4
+    question: "Pourquoi tes applications ne tournent-elles jamais sur le plan de contrôle ?"
+    choices:
+      - "Il porte le taint node-role.kubernetes.io/control-plane:NoSchedule, qu'elles ne tolèrent pas"
+      - "Il n'a pas de container runtime"
+      - "Le scheduler ne connaît pas ce nœud"
+    answer: [0]
+    explanation: "Un pod qui tolère ce taint (et le vise) peut y aller, comme l'agent."
+
+  - id: toleration
+    type: single
+    points: 4
+    question: "Une toleration oblige-t-elle le pod à aller sur le nœud marqué ?"
+    choices:
+      - "Non : elle l'y autorise seulement ; pour l'y envoyer, on ajoute un nodeSelector ou une affinité"
+      - "Oui, toujours"
+      - "Oui, si le taint est NoExecute"
+    answer: [0]
+    explanation: "Taint et toleration excluent ; label et nodeSelector attirent."
+
+  - id: drain
+    type: single
+    points: 4
+    question: "Quelle différence entre cordon et drain ?"
+    choices:
+      - "cordon bloque les nouveaux pods ; drain fait cordon puis évince les pods présents"
+      - "drain supprime le nœud du cluster"
+      - "cordon évince les pods, drain non"
+    answer: [0]
+    explanation: "Après la maintenance, uncordon rend le nœud au scheduler."
+
+  - id: pdb
+    type: single
+    points: 4
+    question: "À quoi sert un PodDisruptionBudget pendant un drain ?"
+    choices:
+      - "Garantir qu'un nombre minimal de pods de l'application reste disponible pendant les évictions"
+      - "Limiter le CPU des pods"
+      - "Empêcher toute maintenance"
+    answer: [0]
+    explanation: "drain passe par l'API d'éviction, qui respecte les PodDisruptionBudgets."

@@ -51,7 +51,7 @@ uvicorn app.main:app --reload
 | 6 | [Terraform](courses/terraform-iac) (6 chapitres) | L'infrastructure de Mémo en code, provider Docker |
 | 7 | [Ansible](courses/ansible) (7 chapitres) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
 | 8 | [Observabilité](courses/observabilite) (6 chapitres) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO |
-| 9 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (8 chapitres) | Mémo sur un cluster kind, Gateway API |
+| 9 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (11 chapitres) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
 | 10 | [GitOps - Helm et Argo CD](courses/gitops) (5 chapitres) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
 | 11 | [Sécurité de Kubernetes](courses/securite-k8s) (5 chapitres) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
 

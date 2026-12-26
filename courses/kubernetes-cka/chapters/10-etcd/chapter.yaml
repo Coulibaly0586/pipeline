@@ -1,0 +1,8 @@
+title: "Sauvegarder et restaurer etcd"
+number: 10
+duration_minutes: 45
+objectives:
+  - Savoir ce que contient etcd, et pourquoi sa sauvegarde est la sauvegarde du cluster
+  - "Prendre un instantané avec etcdctl, avec les certificats du cluster"
+  - "Restaurer l'instantané avec etcdutl et faire redémarrer etcd dessus"
+  - Constater ce que la restauration ramène, et ce qu'elle efface
