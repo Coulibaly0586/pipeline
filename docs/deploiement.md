@@ -106,6 +106,21 @@ docker compose -f docker-compose.prod.yml exec -T db \
 
 À automatiser (cron + copie hors du serveur) avant d'avoir de vrais élèves.
 
+## Protections HTTP
+
+**Content-Security-Policy** : posée par le site lui-même (`frontend/proxy.ts`), car elle contient un *nonce* qui change à chaque page. Seuls les scripts portant ce nonce s'exécutent ; un script injecté par une faille XSS est refusé par le navigateur. Le test E2E `securite.spec.ts` parcourt les pages principales et échoue à la moindre violation : une nouvelle ressource externe (image, script) doit être ajoutée à la politique dans `proxy.ts`.
+
+**Limitation de débit** (Traefik, par adresse IP, réponse `429 Too Many Requests` au-delà) :
+
+| Chemin | Limite | Pourquoi |
+|---|---|---|
+| `/_next/static/` | aucune | fichiers immuables, une trentaine par page |
+| `/auth/` | 30 par minute | chaque connexion appelle l'API GitHub |
+| `/api/cli/` | 120 par minute (rafale de 60) | une requête par étape vérifiée par `pipeline check` |
+| tout le reste | 50 par seconde (rafale de 200) | pages et actions du site |
+
+Les limites sont généreuses : une classe entière peut sortir par **une seule adresse IP** (NAT d'un lycée, d'une entreprise). Si des élèves reçoivent des 429, les relever dans les labels `ratelimit` de `docker-compose.prod.yml` (les 429 apparaissent dans les logs d'accès de Traefik). Derrière un CDN ou un autre proxy, il faudrait aussi régler `sourceCriterion.ipStrategy.depth`, sinon tous les visiteurs partagent l'adresse du proxy.
+
 ## Et ensuite (phase 3)
 
 Ce déploiement « un serveur + Compose » est volontairement simple. La suite de la feuille de route le remplacera brique par brique, et chaque brique deviendra un cours : **Terraform** pour créer le serveur, **Ansible** à la place de `setup-server.sh`, **K3s + Helm + ArgoCD** à la place de Compose, **Prometheus / Grafana / Loki** pour la supervision.

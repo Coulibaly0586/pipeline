@@ -135,14 +135,48 @@ services:
       - traefik.http.routers.pipeline.rule=Host(`${DOMAIN}`)
       - traefik.http.routers.pipeline.entrypoints=websecure
       - traefik.http.routers.pipeline.tls.certresolver=le
-      - traefik.http.routers.pipeline.middlewares=security-headers
+      - traefik.http.routers.pipeline.middlewares=security-headers,rate-limit
       - traefik.http.services.pipeline.loadbalancer.server.port=3000
+      # Limitation de débit par adresse IP (au-delà : 429 Too Many Requests), un budget par usage.
+      # Généreuse : une classe entière peut sortir par une seule adresse IP (NAT). Voir docs/deploiement.md
+      - traefik.http.middlewares.rate-limit.ratelimit.average=50
+      - traefik.http.middlewares.rate-limit.ratelimit.period=1s
+      - traefik.http.middlewares.rate-limit.ratelimit.burst=200
+      # Fichiers statiques de Next.js (immuables, une trentaine par page) : pas de limite
+      - traefik.http.routers.pipeline-static.rule=Host(`${DOMAIN}`) && PathPrefix(`/_next/static/`)
+      - traefik.http.routers.pipeline-static.priority=100
+      - traefik.http.routers.pipeline-static.entrypoints=websecure
+      - traefik.http.routers.pipeline-static.tls.certresolver=le
+      - traefik.http.routers.pipeline-static.middlewares=security-headers
+      - traefik.http.routers.pipeline-static.service=pipeline
+      # Connexion GitHub (chaque passage appelle l'API GitHub) : 30 par minute
+      - traefik.http.routers.pipeline-auth.rule=Host(`${DOMAIN}`) && PathPrefix(`/auth/`)
+      - traefik.http.routers.pipeline-auth.priority=100
+      - traefik.http.routers.pipeline-auth.entrypoints=websecure
+      - traefik.http.routers.pipeline-auth.tls.certresolver=le
+      - traefik.http.routers.pipeline-auth.middlewares=security-headers,rate-limit-auth
+      - traefik.http.routers.pipeline-auth.service=pipeline
+      - traefik.http.middlewares.rate-limit-auth.ratelimit.average=30
+      - traefik.http.middlewares.rate-limit-auth.ratelimit.period=1m
+      - traefik.http.middlewares.rate-limit-auth.ratelimit.burst=30
+      # CLI `pipeline` (une requête par étape vérifiée, plus une par chapitre) : 120 par minute
+      - traefik.http.routers.pipeline-cli.rule=Host(`${DOMAIN}`) && PathPrefix(`/api/cli/`)
+      - traefik.http.routers.pipeline-cli.priority=100
+      - traefik.http.routers.pipeline-cli.entrypoints=websecure
+      - traefik.http.routers.pipeline-cli.tls.certresolver=le
+      - traefik.http.routers.pipeline-cli.middlewares=security-headers,rate-limit-cli
+      - traefik.http.routers.pipeline-cli.service=pipeline
+      - traefik.http.middlewares.rate-limit-cli.ratelimit.average=120
+      - traefik.http.middlewares.rate-limit-cli.ratelimit.period=1m
+      - traefik.http.middlewares.rate-limit-cli.ratelimit.burst=60
       # En-têtes de sécurité HTTP
       - traefik.http.middlewares.security-headers.headers.stsSeconds=31536000
       - traefik.http.middlewares.security-headers.headers.stsIncludeSubdomains=true
       - traefik.http.middlewares.security-headers.headers.contentTypeNosniff=true
       - traefik.http.middlewares.security-headers.headers.frameDeny=true
       - traefik.http.middlewares.security-headers.headers.referrerPolicy=strict-origin-when-cross-origin
+      # La Content-Security-Policy est posée par le site (frontend/proxy.ts) : elle change à chaque page (nonce)
+      - traefik.http.middlewares.security-headers.headers.permissionsPolicy=camera=(), microphone=(), geolocation=(), payment=()
     networks: [proxy, app]
     restart: unless-stopped
     logging: *logging
