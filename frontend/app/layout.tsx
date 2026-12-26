@@ -6,7 +6,7 @@ import { ProgressSync } from "@/components/progress/ProgressSync";
 import { SearchDialog } from "@/components/SearchDialog";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
-import { getMe, getProgressStore } from "@/lib/api";
+import { getMe, getProgressStore, getRevisionSummary } from "@/lib/api";
 import type { ProgressStore } from "@/lib/progress";
 import "./globals.css";
 
@@ -32,7 +32,10 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const me = await getMe();
-  const server: ProgressStore | null = me ? await getProgressStore() : null;
+  const [server, revision]: [ProgressStore | null, Awaited<ReturnType<typeof getRevisionSummary>>] = me
+    ? await Promise.all([getProgressStore(), getRevisionSummary().catch(() => null)])
+    : [null, null];
+  const due = revision?.due ?? 0; // questions à revoir aujourd'hui (révision espacée)
 
   return (
     // suppressHydrationWarning : data-theme est posé par le script avant React
@@ -58,6 +61,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/informations">Informations</Link>
               <Link href="/#methode">La méthode</Link>
               <Link href="/a-propos">À propos</Link>
+              {me && (
+                <Link href="/revision">
+                  Révision
+                  {due > 0 && (
+                    <span className="nav-count" aria-label={`${due} à revoir aujourd'hui`}>
+                      {due}
+                    </span>
+                  )}
+                </Link>
+              )}
             </nav>
             <SearchDialog />
             <ThemeToggle />
@@ -81,7 +94,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/commencer" className="pill header-cta desktop-only">
               Commencer
             </Link>
-            <MobileMenu user={me ? { login: me.user.login } : null} />
+            <MobileMenu user={me ? { login: me.user.login, due } : null} />
           </div>
         </header>
 

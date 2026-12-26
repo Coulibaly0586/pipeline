@@ -214,7 +214,8 @@ class RevisionItem(BaseModel):
     chapter_number: int
     chapter_title: str
     question: QuizQuestionPublic
-    answered_at: datetime  # date de la dernière réponse (fausse)
+    answered_at: datetime  # date de la dernière réponse
+    streak: int = 0  # bonnes réponses espacées depuis la dernière erreur (0 : vient d'être ratée)
 
 
 class RevisionAnswer(BaseModel):
@@ -228,6 +229,16 @@ class RevisionFeedback(BaseModel):
     correct: bool
     expected: list[int]
     explanation: str
+    streak: int = 0
+    next_review_at: datetime | None = None  # prochaine révision ; None si maîtrisée
+    mastered: bool = False
+
+
+class RevisionSummary(BaseModel):
+    due: int  # à revoir maintenant
+    scheduled: int  # programmées plus tard
+    mastered: int  # retrouvées à 1, 3, 7 et 21 jours d'intervalle
+    next_due_at: datetime | None
 
 
 # ---------------------------------------------------------------- Comptes

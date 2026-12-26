@@ -41,6 +41,7 @@ import type {
   QuizStart,
   RevisionFeedback,
   RevisionItem,
+  RevisionSummary,
   GlossaryTerm,
   SearchHit,
   Stats,
@@ -136,6 +137,8 @@ export const forfeitExamAttempt = (attemptId: string, reason: ExamForfeitReason)
   apiRequest<ExamResult>("POST", `/api/exam-attempts/${enc(attemptId)}/forfeit`, { reason });
 
 export const getRevision = async () => (await get<RevisionItem[]>("/api/me/revision", { auth: true })) ?? [];
+
+export const getRevisionSummary = () => get<RevisionSummary>("/api/me/revision/summary", { auth: true });
 
 export const answerRevision = (courseId: string, chapterId: string, questionId: string, answer: number[]) =>
   apiRequest<RevisionFeedback>("POST", "/api/me/revision/answer", {

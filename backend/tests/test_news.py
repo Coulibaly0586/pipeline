@@ -1,3 +1,4 @@
+import time
 from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -162,3 +163,13 @@ def test_generic_sources_need_a_devops_technology(clean_news) -> None:
                ("Vulnérabilité dans le noyau Linux", "https://cert.fr/2", "1"))
     with _feeds({cert.url: httpx.Response(200, content=feed)}) as client:
         assert fetch_all(clean_news, client)[cert.id] == 1  # « sécurité » seule ne suffit pas
+
+
+def test_healthcheck_du_planificateur(tmp_path, monkeypatch) -> None:
+    import app.news as news
+
+    monkeypatch.setattr(news, "HEARTBEAT", tmp_path / "battement")
+    assert not news.healthy()  # jamais tourné
+    news.beat()
+    assert news.healthy()
+    assert not news.healthy(now=time.time() + news.HEARTBEAT_MAX_AGE + 1)  # planificateur figé

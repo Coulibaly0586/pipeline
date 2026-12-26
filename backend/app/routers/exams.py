@@ -5,13 +5,15 @@ chacune, avec une limite de temps décidée par le SERVEUR (le navigateur
 n'affiche qu'un compte à rebours). Mêmes règles que les quiz : quitter
 l'écran annule la tentative, et rien n'est révélé.
 
-Révision : les questions dont la dernière réponse était fausse. On ne peut
+Révision : les questions ratées, puis revues de plus en plus tard (révision
+espacée, voir app/spaced.py). On ne peut
 réviser qu'une question déjà rencontrée : la révision ne révèle jamais les
 réponses d'un quiz que l'élève n'a pas encore passé.
 """
 
 import random
 import uuid
+from collections import defaultdict
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
@@ -25,6 +27,7 @@ from app.content.loader import get_catalog
 from app.content.models import Chapter, Course, QuizQuestion
 from app.exams import ExamAttempt, QuestionOutcome
 from app.grading import UnknownQuestionError, grade_quiz
+from app.spaced import Schedule, schedule
 from app.schemas import (
     ExamForfeitRequest,
     ExamFormat,
@@ -41,6 +44,7 @@ from app.schemas import (
     RevisionAnswer,
     RevisionFeedback,
     RevisionItem,
+    RevisionSummary,
 )
 from app.timeutil import utcnow
 from app.users import User
@@ -275,32 +279,62 @@ def forfeit_exam(
 # ---------------------------------------------------------------- révision
 
 
-def _latest_outcomes(session: Session, user: User) -> dict[tuple[str, str, str], QuestionOutcome]:
-    latest: dict[tuple[str, str, str], QuestionOutcome] = {}
-    rows = session.scalars(
-        select(QuestionOutcome)
-        .where(QuestionOutcome.user_id == user.id)
-        .order_by(QuestionOutcome.answered_at, QuestionOutcome.id)
+def _schedules(
+    session: Session, user: User, only: tuple[str, str, str] | None = None
+) -> dict[tuple[str, str, str], Schedule]:
+    """Calendrier de révision de chaque question déjà ratée au moins une fois (ou d'une seule : only)."""
+    keys = (QuestionOutcome.course_id, QuestionOutcome.chapter_id, QuestionOutcome.question_id)
+    query = select(*keys, QuestionOutcome.answered_at, QuestionOutcome.correct).where(
+        QuestionOutcome.user_id == user.id
     )
-    for row in rows:
-        latest[(row.course_id, row.chapter_id, row.question_id)] = row
-    return latest
+    if only is not None:
+        query = query.where(*(column == value for column, value in zip(keys, only)))
+    else:
+        # Seulement l'historique des questions ratées au moins une fois : la page est
+        # chargée souvent (pastille de l'en-tête), les réponses justes du premier coup sont la majorité
+        missed = (
+            select(*keys)
+            .where(QuestionOutcome.user_id == user.id, QuestionOutcome.correct.is_(False))
+            .distinct()
+            .subquery()
+        )
+        query = query.join(
+            missed,
+            (QuestionOutcome.course_id == missed.c.course_id)
+            & (QuestionOutcome.chapter_id == missed.c.chapter_id)
+            & (QuestionOutcome.question_id == missed.c.question_id),
+        )
+    answers: dict[tuple[str, str, str], list[tuple[datetime, bool]]] = defaultdict(list)
+    rows = session.execute(query.order_by(QuestionOutcome.answered_at, QuestionOutcome.id))
+    for course_id, chapter_id, question_id, answered_at, correct in rows:
+        answers[(course_id, chapter_id, question_id)].append((answered_at, correct))
+    result = {}
+    for key, history in answers.items():
+        plan = schedule(history)
+        if plan is not None:
+            result[key] = plan
+    return result
+
+
+def _find_question(course_id: str, chapter_id: str, question_id: str) -> tuple[Chapter, int, QuizQuestion] | None:
+    course = get_catalog().get(course_id)
+    chapter = course.chapter(chapter_id) if course else None
+    if chapter is None:
+        return None
+    position = next((i for i, q in enumerate(chapter.quiz) if q.id == question_id), None)
+    return None if position is None else (chapter, position, chapter.quiz[position])
 
 
 @router.get("/api/me/revision")
 def revision_list(user: CurrentUser, session: SessionDep) -> list[RevisionItem]:
-    """Les questions dont la dernière réponse était fausse, dans l'ordre du cours."""
-    catalog = get_catalog()
+    """Les questions à revoir aujourd'hui (ratées, ou arrivées à échéance), dans l'ordre du cours."""
+    now = utcnow()
     items: list[tuple[int, int, RevisionItem]] = []
-    for (course_id, chapter_id, question_id), outcome in _latest_outcomes(session, user).items():
-        if outcome.correct:
+    for (course_id, chapter_id, question_id), plan in _schedules(session, user).items():
+        found = _find_question(course_id, chapter_id, question_id)
+        if found is None or not plan.is_due(now):  # question retirée du cours, ou pas encore à revoir
             continue
-        course = catalog.get(course_id)
-        chapter = course.chapter(chapter_id) if course else None
-        question = next((q for q in chapter.quiz if q.id == question_id), None) if chapter else None
-        if question is None:  # question retirée du cours depuis
-            continue
-        position = next(i for i, q in enumerate(chapter.quiz) if q.id == question_id)
+        chapter, position, question = found
         items.append(
             (
                 chapter.number,
@@ -317,11 +351,28 @@ def revision_list(user: CurrentUser, session: SessionDep) -> list[RevisionItem]:
                         choices=question.choices,
                         points=question.points,
                     ),
-                    answered_at=_utc(outcome.answered_at),
+                    answered_at=_utc(plan.last_answered_at),
+                    streak=plan.streak,
                 ),
             )
         )
     return [item for _, _, item in sorted(items, key=lambda t: (t[2].course_id, t[0], t[1]))]
+
+
+@router.get("/api/me/revision/summary")
+def revision_summary(user: CurrentUser, session: SessionDep) -> RevisionSummary:
+    """Où en est la révision : à revoir maintenant, programmées plus tard, maîtrisées."""
+    now = utcnow()
+    plans = [
+        plan for key, plan in _schedules(session, user).items() if _find_question(*key) is not None
+    ]
+    upcoming = sorted(p.due_at for p in plans if p.due_at is not None and p.due_at > now)
+    return RevisionSummary(
+        due=sum(p.is_due(now) for p in plans),
+        scheduled=len(upcoming),
+        mastered=sum(p.mastered for p in plans),
+        next_due_at=_utc(upcoming[0]) if upcoming else None,
+    )
 
 
 @router.post("/api/me/revision/answer")
@@ -334,13 +385,21 @@ def revision_answer(answer: RevisionAnswer, user: CurrentUser, session: SessionD
             QuestionOutcome.question_id == answer.question_id,
         )
     )
-    course = get_catalog().get(answer.course_id)
-    chapter = course.chapter(answer.chapter_id) if course else None
-    question = next((q for q in chapter.quiz if q.id == answer.question_id), None) if chapter else None
+    found = _find_question(answer.course_id, answer.chapter_id, answer.question_id)
     # Jamais rencontrée = introuvable : la révision ne sert pas à lire les réponses d'avance
-    if seen is None or question is None:
+    if seen is None or found is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Question introuvable dans ta révision")
+    question = found[2]
     [result] = grade_quiz([question], {question.id: answer.answer})
     record_outcomes(session, user, answer.course_id, [(answer.chapter_id, result)], "revision")
     session.commit()
-    return RevisionFeedback(correct=result.correct, expected=question.answer, explanation=question.explanation)
+    key = (answer.course_id, answer.chapter_id, answer.question_id)
+    plan = _schedules(session, user, only=key).get(key)
+    return RevisionFeedback(
+        correct=result.correct,
+        expected=question.answer,
+        explanation=question.explanation,
+        streak=plan.streak if plan else 0,
+        next_review_at=_utc(plan.due_at) if plan and plan.due_at else None,
+        mastered=bool(plan and plan.mastered),
+    )

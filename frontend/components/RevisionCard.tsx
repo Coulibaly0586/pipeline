@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { answerRevisionAction } from "@/app/actions";
+import { REVIEW_STEPS, untilReview } from "@/lib/revision";
 import { needsMultipleHint, type RevisionFeedback, type RevisionItem } from "@/lib/types";
 
 /** Une question ratée, à retenter sans pression : correction immédiate, aucune limite. */
@@ -39,6 +40,11 @@ export function RevisionCard({ item }: { item: RevisionItem }) {
         <legend>
           {question.question}
           {needsMultipleHint(question) && <span className="muted"> · plusieurs réponses</span>}
+          {item.streak > 0 && (
+            <span className="revision-streak" title="Question déjà retrouvée : on vérifie que tu t'en souviens encore">
+              Rappel {item.streak}/{REVIEW_STEPS.length}
+            </span>
+          )}
         </legend>
         {question.choices.map((choice, index) => {
           const expected = feedback && !feedback.correct && feedback.expected.includes(index);
@@ -58,7 +64,13 @@ export function RevisionCard({ item }: { item: RevisionItem }) {
 
       {feedback ? (
         <div className="revision-feedback" role="status">
-          <strong>{feedback.correct ? "✔ Juste ! Cette question sort de ta liste." : "✘ Pas encore."}</strong>{" "}
+          <strong>
+            {!feedback.correct
+              ? "✘ Pas encore."
+              : feedback.mastered
+                ? "✔ Maîtrisée ! Retrouvée 4 fois à intervalles croissants : elle sort de ta révision."
+                : `✔ Juste ! Elle reviendra ${feedback.next_review_at ? untilReview(feedback.next_review_at) : "plus tard"} pour vérifier que tu t'en souviens (étape ${feedback.streak} sur ${REVIEW_STEPS.length + 1}).`}
+          </strong>{" "}
           {feedback.explanation}
           {!feedback.correct && (
             <p className="muted">La bonne réponse est surlignée. Relis le chapitre, puis retente.</p>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RevisionCard } from "@/components/RevisionCard";
-import { getMe, getRevision } from "@/lib/api";
+import { getMe, getRevision, getRevisionSummary } from "@/lib/api";
+import { REVIEW_STEPS, untilReview } from "@/lib/revision";
 import type { RevisionItem } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Révision" };
@@ -20,7 +21,7 @@ export default async function RevisionPage() {
     );
   }
 
-  const items = await getRevision();
+  const [items, summary] = await Promise.all([getRevision(), getRevisionSummary()]);
   const byChapter = new Map<string, RevisionItem[]>();
   for (const item of items) {
     const key = `${item.course_id}/${item.chapter_id}`;
@@ -31,14 +32,40 @@ export default async function RevisionPage() {
     <div className="container narrow revision-page">
       <h1>Révision</h1>
       <p className="lead">
-        Les questions dont ta dernière réponse était fausse, aux quiz comme aux examens blancs. Retente-les ici sans
-        limite : une bonne réponse les fait sortir de la liste.
+        Les questions ratées aux quiz et aux examens blancs reviennent ici, de plus en plus espacées : après une bonne
+        réponse, une question revient dans {REVIEW_STEPS.join(", ").replace(/, (?=[^,]*$)/, " puis ")}. Retrouvée à
+        chaque fois, elle est maîtrisée : c&apos;est en se souvenant de plus en plus tard qu&apos;on retient.
       </p>
+
+      {summary && summary.due + summary.scheduled + summary.mastered > 0 && (
+        <ul className="revision-summary" aria-label="Où en est ta révision">
+          <li>
+            <strong>{summary.due}</strong> à revoir maintenant
+          </li>
+          <li>
+            <strong>{summary.scheduled}</strong> programmée{summary.scheduled > 1 ? "s" : ""}
+            {summary.next_due_at && <span className="muted"> · la prochaine {untilReview(summary.next_due_at)}</span>}
+          </li>
+          <li>
+            <strong>{summary.mastered}</strong> maîtrisée{summary.mastered > 1 ? "s" : ""}
+          </li>
+        </ul>
+      )}
 
       {items.length === 0 ? (
         <p className="callout">
-          ✔ Rien à revoir pour l&apos;instant. Passe des quiz ou un{" "}
-          <Link href="/cours/docker-dca/examen">examen blanc</Link> : tes erreurs arriveront ici.
+          {summary && summary.scheduled > 0 ? (
+            <>
+              ✔ Rien à revoir aujourd&apos;hui. Reviens{" "}
+              {summary.next_due_at ? untilReview(summary.next_due_at) : "plus tard"} : {summary.scheduled} question
+              {summary.scheduled > 1 ? "s t'attendent" : " t'attend"} pour un rappel.
+            </>
+          ) : (
+            <>
+              ✔ Rien à revoir pour l&apos;instant. Passe des quiz ou un{" "}
+              <Link href="/cours/docker-dca/examen">examen blanc</Link> : tes erreurs arriveront ici.
+            </>
+          )}
         </p>
       ) : (
         <>

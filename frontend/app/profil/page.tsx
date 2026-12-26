@@ -5,7 +5,7 @@ import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 import { CertificateButton } from "@/components/CertificateButton";
 import { CliToken } from "@/components/CliToken";
 import { SkillBadge } from "@/components/SkillBadge";
-import { getActivity, getCourse, getCourses, getMe, getMyCertificates, getProgress, getRevision } from "@/lib/api";
+import { getActivity, getCourse, getCourses, getMe, getMyCertificates, getProgress, getRevisionSummary } from "@/lib/api";
 import { byPath } from "@/lib/path";
 import { publicUrl } from "@/lib/session";
 import { isChapter } from "@/lib/types";
@@ -20,7 +20,7 @@ export default async function ProfilePage() {
 
   const [progress, revision, activity, certificates] = await Promise.all([
     getProgress(),
-    getRevision(),
+    getRevisionSummary(),
     getActivity(),
     getMyCertificates(),
   ]);
@@ -169,9 +169,11 @@ export default async function ProfilePage() {
         <Link href="/revision" className="card shortcut">
           <strong>Révision</strong>
           <span className="muted">
-            {revision.length === 0
-              ? "Aucune question ratée à revoir"
-              : `${revision.length} question${revision.length > 1 ? "s" : ""} ratée${revision.length > 1 ? "s" : ""} à revoir`}
+            {!revision || revision.due + revision.scheduled === 0
+              ? "Aucune question à revoir"
+              : revision.due > 0
+                ? `${revision.due} question${revision.due > 1 ? "s" : ""} à revoir aujourd'hui`
+                : `Rien aujourd'hui · ${revision.scheduled} programmée${revision.scheduled > 1 ? "s" : ""}`}
           </span>
         </Link>
         {(me.is_admin || me.role === "editeur") && (
