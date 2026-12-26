@@ -37,7 +37,7 @@ export function ogCard({ eyebrow, title, subtitle, tone = "container", footer }:
           <svg width="56" height="56" viewBox="0 0 32 32">
             <rect width="32" height="32" rx="8" fill="#1d1233" />
             <path d="M10 25V7h7a5.5 5.5 0 0 1 0 11h-7" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M17 21.5 23.5 25 17 28.5Z" fill="#22d38f" />
+            <path d="M17 21.5 23.5 25 17 28.5Z" fill="#34b585" />
           </svg>
           PIPELINE
         </div>
@@ -46,7 +46,7 @@ export function ogCard({ eyebrow, title, subtitle, tone = "container", footer }:
           <div style={{ fontSize: title.length > 40 ? 60 : 72, lineHeight: 1.1 }}>{title}</div>
           {subtitle && <div style={{ fontSize: 30, color: "#a4abb8", lineHeight: 1.35 }}>{subtitle}</div>}
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#22d38f" }}>
+        <div style={{ display: "flex", fontSize: 26, color: "#34b585" }}>
           {footer ?? "Apprends le DevOps en pratiquant · 10 % théorie, 90 % pratique"}
         </div>
       </div>

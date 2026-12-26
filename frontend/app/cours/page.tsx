@@ -1,0 +1,117 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CourseCard, formatDuration } from "@/components/CourseCard";
+import { CourseIcon } from "@/components/CourseIcon";
+import { Icon } from "@/components/Icon";
+import { ResumeBanner } from "@/components/ResumeBanner";
+import { getCourses, type CourseSummary } from "@/lib/api";
+import { byPath, LEARNING_PATH } from "@/lib/path";
+
+export const metadata: Metadata = {
+  title: "Cours",
+  description: "Tous les cours DevOps de Pipeline : Linux, Docker, CI/CD, DevSecOps, Terraform et Kubernetes.",
+  alternates: { canonical: "/cours" },
+};
+
+const LEVELS: { id: CourseSummary["level"]; title: string; text: string }[] = [
+  { id: "débutant", title: "Débutant", text: "Le terminal, Linux et Git : les fondations avant tout le reste." },
+  { id: "intermédiaire", title: "Intermédiaire", text: "Conteneurs, CI/CD et infrastructure as code sur des projets réels." },
+  { id: "avancé", title: "Avancé", text: "Kubernetes, sécurité et observabilité, niveau certification." },
+];
+
+type Props = { searchParams: Promise<{ niveau?: string }> };
+
+export default async function CoursesPage({ searchParams }: Props) {
+  const { niveau } = await searchParams;
+  const courses = byPath(await getCourses());
+  const level = LEVELS.find((l) => l.id === niveau);
+  const shown = level ? courses.filter((c) => c.level === level.id) : courses;
+  const path = LEARNING_PATH.map((p) => ({ ...p, course: courses.find((c) => c.id === p.id) })).filter(
+    (p): p is typeof p & { course: CourseSummary } => p.course?.status === "available",
+  );
+
+  return (
+    <div className="container home courses-page">
+      <header className="page-head">
+        <span className="page-icon" aria-hidden>
+          <Icon name="layers" size={26} />
+        </span>
+        <span className="tag">Apprendre</span>
+        <h1>Les cours</h1>
+        <p className="lead">
+          {courses.length} cours écrits, chacun avec son projet fil rouge, ses vérifications automatiques et son quiz.
+          Suis le parcours conseillé, ou pioche le sujet qui t&apos;intéresse.
+        </p>
+      </header>
+
+      {/* Reprendre là où l'élève s'était arrêté : juste au-dessus des cours */}
+      <ResumeBanner />
+
+        {path.length > 1 && (
+          <section id="parcours" className="courses-section" aria-labelledby="parcours-titre">
+            <div className="section-label">
+              <h2 id="parcours-titre">
+                <Icon name="route" size={18} /> Le parcours conseillé
+              </h2>
+              <p>
+                {path.length} cours dans l&apos;ordre, du terminal au cluster Kubernetes :{" "}
+                {formatDuration(path.reduce((total, p) => total + p.course.duration_minutes, 0))} de pratique.
+              </p>
+            </div>
+            <ol className="path">
+              {path.map((p, i) => (
+                <li key={p.id} className="path-step">
+                  <Link href={`/cours/${p.id}`} className="path-link">
+                    <span className={`path-icon tone-${p.course.icon}`} aria-hidden>
+                      <CourseIcon name={p.course.icon} size={26} />
+                    </span>
+                    <span className="path-num">Étape {i + 1}</span>
+                    <strong>{p.course.title.split(" - ")[0]}</strong>
+                    <span className="path-why">{p.why}</span>
+                    <span className="path-foot">
+                      <span className="course-meta">
+                        {p.course.chapter_count} chapitres · {formatDuration(p.course.duration_minutes)}
+                      </span>
+                      <span className="path-go">
+                        Voir le parcours <Icon name="chevron" size={14} />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        <section id="cours" className="courses-section" aria-labelledby="cours-titre">
+          <div className="section-label">
+            <h2 id="cours-titre">
+              <Icon name="layers" size={18} /> {level ? `Cours · ${level.title}` : "Tous les cours"}
+            </h2>
+            <p>Chaque cours se suit seul : choisis ton niveau, ou pioche le sujet qui t&apos;intéresse.</p>
+          </div>
+          <div className="level-chips" role="group" aria-label="Filtrer par niveau">
+            <Link href="/cours#cours" className={`chip ${level ? "" : "is-active"}`} aria-current={level ? undefined : "page"}>
+              Tous
+            </Link>
+            {LEVELS.map((l) => (
+              <Link
+                key={l.id}
+                href={niveau === l.id ? "/cours#cours" : `/cours?niveau=${encodeURIComponent(l.id)}#cours`}
+                className={`chip ${niveau === l.id ? "is-active" : ""}`}
+                title={l.text}
+                aria-current={niveau === l.id ? "page" : undefined}
+              >
+                {l.title} · {courses.filter((c) => c.level === l.id).length}
+              </Link>
+            ))}
+          </div>
+          <div className="grid grid-courses">
+            {shown.map((course) => (
+              <CourseCard key={course.id} course={course} />
+            ))}
+          </div>
+        </section>
+    </div>
+  );
+}

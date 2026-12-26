@@ -65,7 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="header-inner">
             <Logo />
             <nav className="main-nav">
-              <Link href="/#cours">Cours</Link>
+              <Link href="/cours">Cours</Link>
               <Link href="/informations">Informations</Link>
               <Link href="/#methode">La méthode</Link>
               <Link href="/a-propos">À propos</Link>
