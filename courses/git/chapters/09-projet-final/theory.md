@@ -1,18 +1,18 @@
 ## La demande
 
-La version 1.1.0 de Mémo doit sortir avec une nouvelle commande : **`rechercher`**, qui affiche les notes contenant un mot. Pendant que tu la développes, Camille travaille sur une autre fonction, dans le même fichier. À toi de livrer la version proprement.
+La version 1.1.0 de Mémo doit sortir avec une nouvelle commande : **`modifier`**, qui remplace le texte d'une note. Pendant que tu la développes, Camille travaille sur une autre fonction, dans le même fichier. À toi de livrer la version proprement.
 
 Tu travailles dans `~/memo-git`, avec le dépôt distant `~/depots/memo.git` et le clone de Camille `~/collegue/memo` (chapitre 7).
 
 ## Ce que fait Camille
 
-Pendant ton travail (au moment que tu veux, mais **avant** d'intégrer ta branche), joue le rôle de Camille avec ce script : il ajoute sa fonction `exporter` dans `memo.py` et la publie.
+Pendant ton travail (au moment que tu veux, mais **avant** d'intégrer ta branche), joue le rôle de Camille avec ce script : il ajoute sa fonction `derniere` (la dernière note) dans `memo.py` et la publie.
 
 ```bash
 cd ~/collegue/memo
 git pull -q
-sed -i 's/^if __name__ == "__main__":/def exporter():\n    return "\\n".join(lister())\n\n\nif __name__ == "__main__":/' memo.py
-git -c user.name="Camille" -c user.email="camille@example.com" commit -qam "Ajouter la fonction exporter"
+sed -i 's/^if __name__ == "__main__":/def derniere():\n    notes = lister()\n    return notes[-1] if notes else None\n\n\nif __name__ == "__main__":/' memo.py
+git -c user.name="Camille" -c user.email="camille@example.com" commit -qam "Ajouter la fonction derniere"
 git push -q
 cd ~/memo-git
 ```

@@ -7,8 +7,8 @@ sed -i 's/^__version__ = ".*"$/__version__ = "1.1.0"/' memo.py
   echo
   echo "## 1.1.0"
   echo
-  echo "- Nouvelle commande rechercher : les notes qui contiennent un mot."
-  echo "- Nouvelle fonction exporter (Camille)."
+  echo "- Nouvelle commande modifier : remplacer le texte d'une note."
+  echo "- Nouvelle fonction derniere (Camille)."
   echo
   echo "## 1.0.1"
   echo
@@ -16,5 +16,5 @@ sed -i 's/^__version__ = ".*"$/__version__ = "1.1.0"/' memo.py
 } > CHANGELOG.md
 git add CHANGELOG.md memo.py
 git commit -qm "Version 1.1.0"
-git tag -a v1.1.0 -m "Mémo 1.1.0 : la recherche"
+git tag -a v1.1.0 -m "Mémo 1.1.0 : modifier une note"
 git push -q && git push -q origin v1.1.0
