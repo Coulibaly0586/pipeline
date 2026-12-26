@@ -79,3 +79,8 @@ modules:
       - 34-depends-on-healthchecks
       - 35-variables-env
       - 36-commandes-compose
+
+  - title: Projet final
+    description: Héberger une application inconnue sur la plateforme Nourri, à partir d'un cahier des charges.
+    chapters:
+      - 37-projet-final

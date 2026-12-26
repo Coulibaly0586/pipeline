@@ -20,8 +20,8 @@ def test_list_courses_available_first(client: TestClient) -> None:
 
 def test_course_detail_has_modules_in_program_order(client: TestClient) -> None:
     course = client.get("/api/courses/docker-dca").json()
-    assert course["module_count"] == 7
-    assert course["chapter_count"] == 37
+    assert course["module_count"] == 8  # 7 modules + le projet final
+    assert course["chapter_count"] == 38
     images = course["modules"][2]
     assert images["title"] == "Images et Dockerfile"
     titles = [e.get("id") or e["title"] for e in images["entries"]]
@@ -61,7 +61,7 @@ def test_chapter_navigation_follows_program_order(client: TestClient) -> None:
     assert middle["next"] == {"id": "14-dockerfile-strapi", "number": 14, "title": middle["next"]["title"]}
     end_of_module = client.get("/api/courses/docker-dca/chapters/15-arg-env-inspection").json()
     assert end_of_module["next"]["id"] == "16-registre-prive"  # module 2 -> module 3
-    last = client.get("/api/courses/docker-dca/chapters/36-commandes-compose").json()
+    last = client.get("/api/courses/docker-dca/chapters/37-projet-final").json()
     assert last["next"] is None
 
 
@@ -69,3 +69,13 @@ def test_chapter_summary_has_step_count(client: TestClient) -> None:
     course = client.get("/api/courses/docker-dca").json()
     entries = [e for m in course["modules"] for e in m["entries"] if "id" in e]
     assert {e["id"]: e["step_count"] for e in entries}["13-multi-stage-build"] == 5
+
+
+def test_projet_final_is_flagged_in_summary_and_chapter(client: TestClient) -> None:
+    course = client.get("/api/courses/kubernetes-cka").json()
+    entries = {e["id"]: e for m in course["modules"] for e in m["entries"] if "id" in e}
+    assert entries["12-projet-final"]["projet"] is True
+    assert entries["01-architecture-cluster"]["projet"] is False
+    chapter = client.get("/api/courses/kubernetes-cka/chapters/12-projet-final").json()
+    assert chapter["projet"] is True
+    assert chapter["quiz"] is None  # un projet est noté par ses vérifications, sans quiz

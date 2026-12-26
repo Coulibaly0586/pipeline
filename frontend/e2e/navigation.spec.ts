@@ -14,13 +14,15 @@ test("l'accueil mène à la page des cours, puis au cours Docker", async ({ page
   await expect(page.locator("h1")).toContainText("Docker");
 });
 
-test("la page du cours liste les 7 modules et les 37 chapitres", async ({ page }) => {
+test("la page du cours liste les 8 modules et les 38 chapitres, projet final compris", async ({ page }) => {
   await page.goto("/cours/docker-dca");
   await expect(page.getByText("Docker Compose", { exact: false }).first()).toBeVisible();
   const chapters = page.locator('a[href^="/cours/docker-dca/"]');
   const hrefs = new Set(await chapters.evaluateAll((links) => links.map((a) => a.getAttribute("href")?.split("#")[0])));
-  expect(hrefs.size).toBeGreaterThanOrEqual(37);
+  expect(hrefs.size).toBeGreaterThanOrEqual(38);
   expect(hrefs).toContain("/cours/docker-dca/36-commandes-compose");
+  expect(hrefs).toContain("/cours/docker-dca/37-projet-final");
+  await expect(page.getByText("Projet final", { exact: true }).first()).toBeVisible();
 });
 
 test("un chapitre affiche la théorie, les étapes et le quiz", async ({ page }) => {

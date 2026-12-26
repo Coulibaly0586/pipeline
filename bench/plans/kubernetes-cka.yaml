@@ -33,8 +33,17 @@
   expect: fail
 - scenario: "11"
   checks: [11-depanner-cluster]
+# Projet final : le banc applique sa solution de référence (parties 1 et 2, puis 3)
+- scenario: 12-partiel
+  checks: ["12-projet-final:01-deployer", "12-projet-final:02-publier"]
+# Contre-test : sans PodDisruptionBudget ni NetworkPolicy, la partie 3 doit être refusée
+- scenario: 12-partiel
+  checks: ["12-projet-final:03-production"]
+  expect: fail
+- scenario: "12"
+  checks: [12-projet-final]
 # Revérification à la fin (après la restauration d'etcd et les pannes). Sauf deux étapes que le
 # cours fait évoluer exprès : 02-deployment et 03:01-service attendent 2 réplicas (le chapitre 5
 # passe à 1, volume oblige) et un pod du namespace memo qui joint Mémo (le chapitre 7 l'interdit).
 - scenario: fin
-  checks: [01-architecture-cluster, "02-pods-deployments:01-image", "03-services-gateway:02-gateway", 04-configmaps-secrets, 05-volumes-persistants, 06-mises-a-jour-rollback, 07-rbac-networkpolicies, 08-depanner, 09-ordonnancement, 10-etcd, 11-depanner-cluster]
+  checks: [01-architecture-cluster, "02-pods-deployments:01-image", "03-services-gateway:02-gateway", 04-configmaps-secrets, 05-volumes-persistants, 06-mises-a-jour-rollback, 07-rbac-networkpolicies, 08-depanner, 09-ordonnancement, 10-etcd, 11-depanner-cluster, 12-projet-final]

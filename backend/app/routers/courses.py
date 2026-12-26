@@ -57,6 +57,7 @@ def _chapter_summary(chapter: Chapter) -> ChapterSummary:
         max_score=chapter.practice_points + chapter.quiz_points,
         step_count=len(chapter.steps),
         quiz_points=chapter.quiz_points,
+        projet=chapter.projet,
     )
 
 
@@ -114,6 +115,7 @@ def get_chapter(course_id: str, chapter_id: str) -> ChapterPublic:
         title=chapter.title,
         duration_minutes=chapter.duration_minutes,
         objectives=chapter.objectives,
+        projet=chapter.projet,
         theory=chapter.theory,
         steps=[
             StepPublic(

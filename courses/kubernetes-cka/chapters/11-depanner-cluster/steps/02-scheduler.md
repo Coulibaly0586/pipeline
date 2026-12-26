@@ -49,4 +49,4 @@ kubectl -n kube-system wait --for=condition=Ready pod -l component=kube-schedule
 kubectl -n planif wait --for=condition=Ready pod/sonde --timeout=2m
 ```
 
-✔️ **Fin du cours Kubernetes.** Mémo tourne sur un cluster à trois nœuds : déployé avec sondes et limites, publié par la Gateway API, configuré, persistant, mis à jour, isolé par RBAC et NetworkPolicy. Et tu sais aussi tenir le cluster : placer les pods, entretenir un nœud, sauvegarder et restaurer etcd, réparer un nœud ou le plan de contrôle. Suite logique : le cours **Sécurité de Kubernetes**. Quand tu as fini : `kind delete cluster --name memo`.
+✔️ **Fin du cours Kubernetes.** Mémo tourne sur un cluster à trois nœuds : déployé avec sondes et limites, publié par la Gateway API, configuré, persistant, mis à jour, isolé par RBAC et NetworkPolicy. Et tu sais aussi tenir le cluster : placer les pods, entretenir un nœud, sauvegarder et restaurer etcd, réparer un nœud ou le plan de contrôle. Reste le **projet final** : livrer seul une seconde instance de Mémo, aux règles d'une vraie production.

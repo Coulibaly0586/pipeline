@@ -200,7 +200,7 @@ export default async function CoursePage({ params }: Props) {
                   <h2>{module.title}</h2>
                   <p className="muted">{module.description}</p>
                   <span className="course-meta">
-                    {module.entries.length} chapitres
+                    {module.entries.length} chapitre{module.entries.length > 1 ? "s" : ""}
                     {ready > 0 ? ` · ${ready} disponible${ready > 1 ? "s" : ""}` : " · bientôt"}
                   </span>
                   <Icon name="chevron" size={18} className="module-chevron" />
@@ -211,7 +211,10 @@ export default async function CoursePage({ params }: Props) {
                       <li key={entry.id}>
                         <Link href={`/cours/${course.id}/${entry.id}`} className="lesson is-ready">
                           <span className="lesson-num">{pad(entry.number)}</span>
-                          <span className="lesson-title">{entry.title}</span>
+                          <span className="lesson-title">
+                            {entry.title}
+                            {entry.projet && <span className="project-badge is-small">Projet final</span>}
+                          </span>
                           <ChapterBadge
                             courseId={course.id}
                             chapterId={entry.id}

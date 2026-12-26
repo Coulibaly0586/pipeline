@@ -1,0 +1,9 @@
+title: "Projet final : Mémo en production"
+number: 12
+duration_minutes: 90
+projet: true
+objectives:
+  - "tourner dans un namespace qui impose le niveau restricted, en 3 réplicas répartis sur les nœuds de travail"
+  - "être configurée par une ConfigMap et publiée sur http://projet.localhost:8088 par la Gateway"
+  - "se mettre à jour sans coupure et résister à la maintenance d'un nœud"
+  - "n'accepter que le trafic venant de la Gateway"

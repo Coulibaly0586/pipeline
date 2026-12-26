@@ -32,3 +32,16 @@
   checks: [36-commandes-compose:01-piloter]
 - scenario: 36-scale
   checks: [36-commandes-compose:02-scale]
+# Le registre des chapitres 17 et 21 (le banc ne rejoue pas les chapitres 16 à 26), monté avec
+# les blocs du cours : le projet final le réutilise
+- scenario: 37-registre
+  checks: [21-registre-tls]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/docker-dca/projet/)
+- scenario: 37-image
+  checks: ["37-projet-final:01-image", "37-projet-final:02-registre"]
+# Contre-test : l'image est publiée mais la stack n'existe pas encore, la partie 3 doit être refusée
+- scenario: 37-image
+  checks: ["37-projet-final:03-stack"]
+  expect: fail
+- scenario: "37"
+  checks: [37-projet-final]

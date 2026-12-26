@@ -1,0 +1,27 @@
+# Solution de référence du projet final, partie 3 : PodDisruptionBudget et NetworkPolicy
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: memo
+  namespace: projet
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: memo
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: memo-isolement
+  namespace: projet
+spec:
+  podSelector:
+    matchLabels:
+      app: memo
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: traefik

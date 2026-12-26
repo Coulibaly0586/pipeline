@@ -45,13 +45,13 @@ uvicorn app.main:app --reload
 |---|---|---|
 | 1 | [Linux pour le DevOps](courses/linux-essentiels) (10 chapitres) | Mémo sur un serveur : systemd, SSH, pare-feu, nginx |
 | 2 | [Git - versionner et collaborer](courses/git) (8 chapitres) | L'historique de Mémo : branches, conflits, rebase, dépôt distant, versions |
-| 3 | [Docker - préparation DCA](courses/docker-dca) (37 chapitres) | Nourri : Next.js, Strapi, PostgreSQL, MinIO, Traefik |
+| 3 | [Docker - préparation DCA](courses/docker-dca) (38 chapitres, dont un projet final) | Nourri : Next.js, Strapi, PostgreSQL, MinIO, Traefik |
 | 4 | [CI/CD avec GitHub Actions](courses/cicd-github-actions) (6 chapitres) | Mémo testé, construit et publié sur GHCR |
 | 5 | [DevSecOps](courses/devsecops) (8 chapitres) | Vigie, une API volontairement vulnérable à sécuriser |
 | 6 | [Terraform](courses/terraform-iac) (6 chapitres) | L'infrastructure de Mémo en code, provider Docker |
 | 7 | [Ansible](courses/ansible) (7 chapitres) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
 | 8 | [Observabilité](courses/observabilite) (6 chapitres) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO |
-| 9 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (11 chapitres) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
+| 9 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
 | 10 | [GitOps - Helm et Argo CD](courses/gitops) (5 chapitres) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
 | 11 | [Sécurité de Kubernetes](courses/securite-k8s) (5 chapitres) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
 

@@ -111,6 +111,8 @@ class ChapterMeta(_Strict):
     number: int = Field(ge=0)
     duration_minutes: int = Field(gt=0)
     objectives: list[str] = []
+    # Projet final : un cahier des charges sans pas à pas, noté par les vérifications
+    projet: bool = False
 
 
 class Chapter(ChapterMeta):

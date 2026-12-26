@@ -8,15 +8,16 @@ type Props = {
   chapterId: string;
   steps: { id: string; title: string }[];
   quizPoints: number | null;
+  projet?: boolean;
 };
 
 // Sommaire « Sur cette page » : suit le défilement et montre la progression.
-export function ChapterToc({ courseId, chapterId, steps, quizPoints }: Props) {
+export function ChapterToc({ courseId, chapterId, steps, quizPoints, projet = false }: Props) {
   const progress = chapterProgress(useProgress(), courseId, chapterId);
   const [active, setActive] = useState<string | null>(null);
 
   const sections = [
-    { id: "essentiel", label: "L'essentiel" },
+    { id: "essentiel", label: projet ? "Le contexte" : "L'essentiel" },
     ...steps.map((step, i) => ({ id: `step-${step.id}`, label: `${i + 1}. ${step.title}` })),
     ...(quizPoints !== null ? [{ id: "quiz", label: "Quiz" }] : []),
   ];

@@ -5013,3 +5013,50 @@ a.admin-tile:hover {
     transform: rotate(-90deg);
   }
 }
+
+/* ---------- Projet final ---------- */
+.project-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border: 1px solid var(--brand);
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--text);   /* contraste suffisant dans les deux thèmes (axe) ; la bordure garde la couleur */
+  font: 650 0.78rem/1.6 var(--sans);
+}
+
+.project-badge svg {
+  color: var(--brand);
+}
+
+.project-badge.is-small {
+  margin-left: 8px;
+  padding: 0 8px;
+  font-size: 0.72rem;
+  vertical-align: 2px;
+}
+
+.project-intro {
+  display: flex;
+  gap: 14px;
+  margin: 18px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--brand-soft);
+  border-left: 4px solid var(--brand);
+  border-radius: 12px;
+  background: var(--brand-soft);
+}
+
+.project-intro-icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--brand);
+}
+
+.project-intro p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
