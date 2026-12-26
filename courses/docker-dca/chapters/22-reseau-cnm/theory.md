@@ -11,7 +11,7 @@
  │   eth0 ● endpoint  │      │ eth0 ● endpoint  eth1 ● ep. │      │      ● endpoint     │
  └────────┼───────────┘      └──────┼─────────────────┼────┘      └──────┼──────────────┘
           │                         │                 │                  │
-   ═══════╧═════════ réseau web ════╧═══      ════════╧═══ réseau internal ═╧═══════
+   ═══════╧═════════ réseau web ════╧═══      ════════╧═ réseau internal ╧═══════
 ```
 
 Un conteneur peut avoir **plusieurs endpoints**, donc être sur **plusieurs réseaux** : c'est le cas de Strapi ci-dessus.
