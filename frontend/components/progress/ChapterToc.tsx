@@ -44,7 +44,14 @@ export function ChapterToc({ courseId, chapterId, steps, quizPoints }: Props) {
   return (
     <nav className="toc" aria-label="Sur cette page">
       <p className="toc-title">Sur cette page</p>
-      <div className="progress" aria-label={`${done} étapes sur ${steps.length}`}>
+      <div
+        className="progress"
+        role="progressbar"
+        aria-label={`${done} étapes sur ${steps.length}`}
+        aria-valuemin={0}
+        aria-valuemax={steps.length}
+        aria-valuenow={done}
+      >
         <div className="progress-bar" style={{ width: `${percent}%` }} />
       </div>
       <p className="toc-meta">

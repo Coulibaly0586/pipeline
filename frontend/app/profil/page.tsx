@@ -143,7 +143,7 @@ export default async function ProfilePage() {
                     {state.validated}/{state.total} chapitres validés
                   </span>
                   {!state.certificate_id && (
-                    <div className="progress">
+                    <div className="progress" aria-hidden>
                       <div className="progress-bar" style={{ width: `${percent}%` }} />
                     </div>
                   )}
@@ -248,9 +248,8 @@ export default async function ProfilePage() {
           <details key={course.id} className="card profile-course" open={started(course.id)}>
             <summary className="profile-course-head">
               <div>
-                <h2>
-                  <Link href={`/cours/${course.id}`}>{course.title}</Link>
-                </h2>
+                {/* Pas de lien dans <summary> : il est déjà cliquable (ouvre / ferme) */}
+                <h2>{course.title}</h2>
                 <p className="muted">
                   {doneSteps}/{totalSteps} étapes · {percent} %
                 </p>
@@ -260,9 +259,12 @@ export default async function ProfilePage() {
                 <small>/{max}</small>
               </span>
             </summary>
-            <div className="progress">
+            <div className="progress" aria-hidden>
               <div className="progress-bar" style={{ width: `${percent}%` }} />
             </div>
+            <p className="profile-course-link">
+              <Link href={`/cours/${course.id}`}>Ouvrir le cours →</Link>
+            </p>
             <table className="profile-table">
               <thead>
                 <tr>

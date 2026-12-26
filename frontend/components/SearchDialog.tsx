@@ -90,10 +90,11 @@ export function SearchDialog() {
 
   return (
     <>
-      <button type="button" className="search-trigger" onClick={open} aria-label="Rechercher dans les cours">
+      {/* Le nom accessible reprend le texte visible (commande vocale « cliquer sur Rechercher ») */}
+      <button type="button" className="search-trigger" onClick={open} title="Rechercher dans les cours (Ctrl K)">
         <Icon name="search" size={16} />
         <span className="search-trigger-label">Rechercher…</span>
-        <kbd>Ctrl K</kbd>
+        <kbd aria-hidden>Ctrl K</kbd>
       </button>
 
       <dialog

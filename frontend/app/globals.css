@@ -62,8 +62,8 @@
   --text: #19162b;
   --muted: #5c5970;
   --border: #e2dfee;
-  --accent: #0c9b63;
-  --accent-hover: #087d50;
+  --accent: #077148;
+  --accent-hover: #055c3a;
   --accent-soft: #dff5ea;
   --on-accent: #ffffff;
   --brand: #6b4fc4;
@@ -2281,9 +2281,17 @@ kbd {
     background: transparent;
   }
 
-  .search-trigger-label,
   .search-trigger kbd {
     display: none;
+  }
+
+  .search-trigger-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 

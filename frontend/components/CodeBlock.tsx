@@ -57,7 +57,10 @@ export function CodeBlock({ children }: { children: React.ReactNode }) {
           <span aria-live="polite">{copied ? "Copié" : "Copier"}</span>
         </button>
       </figcaption>
-      <pre ref={ref}>{children}</pre>
+      {/* tabIndex : un bloc qui défile horizontalement doit être atteignable au clavier */}
+      <pre ref={ref} tabIndex={0}>
+        {children}
+      </pre>
     </figure>
   );
 }
