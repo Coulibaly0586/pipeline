@@ -1,0 +1,30 @@
+title: "GitOps - Helm et Argo CD"
+description: >-
+  Fais de Git la seule source de vérité de ce qui tourne dans Kubernetes :
+  empaquette Mémo dans un chart Helm, déploie-le avec Argo CD, laisse-le
+  corriger toute dérive, puis promeus une version de staging à la production
+  et reviens en arrière avec un simple git revert.
+level: avancé
+status: available
+icon: sync
+fil_rouge: "Mémo en GitOps : du chart Helm à la promotion entre environnements"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-gitops"
+
+modules:
+  - title: Helm
+    description: Empaqueter une application Kubernetes, la configurer par environnement, la mettre à jour.
+    chapters:
+      - 01-chart-helm
+      - 02-valeurs-mises-a-jour
+
+  - title: Argo CD
+    description: Git comme source de vérité, une synchronisation automatique qui corrige toute dérive.
+    chapters:
+      - 03-argocd
+      - 04-synchronisation
+
+  - title: En équipe
+    description: Plusieurs environnements, une promotion par commit, un retour arrière par git revert.
+    chapters:
+      - 05-environnements

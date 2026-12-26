@@ -11,6 +11,7 @@ const TONES: Record<IconName, [string, string]> = {
   branch: ["#4d7a12", "#a8c070"],
   gear: ["#a3306f", "#d98cb4"],
   chart: ["#9a5b00", "#e0b45c"],
+  sync: ["#0d7377", "#6cc4c8"],
 };
 
 type Props = {

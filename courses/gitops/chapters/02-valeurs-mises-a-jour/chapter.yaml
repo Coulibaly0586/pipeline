@@ -1,0 +1,8 @@
+title: "Valeurs par environnement, mises à jour et retour arrière"
+number: 2
+duration_minutes: 40
+objectives:
+  - Surcharger les valeurs d'un chart par environnement (fichiers values-*.yaml)
+  - Mettre à jour une release avec helm upgrade, et lire son historique
+  - Constater l'échec d'une mise à jour cassée, grâce à --wait
+  - Revenir à la révision précédente avec helm rollback

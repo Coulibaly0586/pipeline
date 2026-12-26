@@ -1,0 +1,8 @@
+title: "Argo CD : Git devient la source de vérité"
+number: 3
+duration_minutes: 55
+objectives:
+  - Comprendre le principe de GitOps (déclaratif, versionné, tiré, réconcilié)
+  - Héberger le dépôt de Mémo sur un serveur Git en SSH, comme GitHub
+  - Installer Argo CD et lui donner accès au dépôt
+  - Déployer Mémo en staging avec une Application Argo CD

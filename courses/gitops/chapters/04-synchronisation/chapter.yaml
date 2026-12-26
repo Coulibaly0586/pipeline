@@ -1,0 +1,8 @@
+title: "Synchronisation automatique et autoréparation"
+number: 4
+duration_minutes: 45
+objectives:
+  - Activer la synchronisation automatique d'une Application
+  - Déployer un changement par un simple commit
+  - Voir Argo CD annuler une modification faite à la main dans le cluster (selfHeal)
+  - Supprimer du cluster ce qui a disparu de Git (prune)

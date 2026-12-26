@@ -52,6 +52,7 @@ uvicorn app.main:app --reload
 | 7 | [Ansible](courses/ansible) (7 chapitres) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
 | 8 | [Observabilité](courses/observabilite) (6 chapitres) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO |
 | 9 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (8 chapitres) | Mémo sur un cluster kind, Gateway API |
+| 10 | [GitOps - Helm et Argo CD](courses/gitops) (5 chapitres) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
 
 Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
 
@@ -114,4 +115,5 @@ pipeline/
 | 6 | Cours Git (8 chapitres) | ✅ |
 | 7 | Cours Ansible (7 chapitres) | ✅ |
 | 8 | Cours Observabilité (6 chapitres) | ✅ |
-| 9 | Cours suivants : GitOps, sécurité de Kubernetes | |
+| 9 | Cours GitOps (5 chapitres) | ✅ |
+| 10 | Cours suivant : sécurité de Kubernetes | |
