@@ -14,3 +14,10 @@ kubectl -n projet rollout restart deployment/memo
 kubectl -n projet rollout status deployment/memo --timeout=3m
 kubectl -n memo rollout status deployment/memo --timeout=3m
 kubectl -n planif rollout status deployment/rapide --timeout=3m
+# Le drain a pu déplacer Traefik (la Gateway) : attendre qu'il serve de nouveau la route du projet
+kubectl -n traefik rollout status deployment/traefik --timeout=3m
+for _ in $(seq 1 40); do
+  curl -sf -H 'Host: projet.localhost' http://127.0.0.1:8088/sante > /dev/null && break
+  sleep 3
+done
+attendre_memo
