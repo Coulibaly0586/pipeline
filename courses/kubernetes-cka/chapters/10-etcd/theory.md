@@ -22,7 +22,8 @@ Un instantané est un fichier unique, à copier **hors du nœud** (et régulièr
 
 1. `etcdutl snapshot restore sauvegarde.db --data-dir <nouveau dossier>` crée un dossier de données neuf à partir de l'instantané ;
 2. on fait pointer etcd vers ce dossier, dans son manifeste statique ;
-3. le kubelet voit le manifeste modifié et redémarre etcd ; le serveur d'API se reconnecte.
+3. le kubelet voit le manifeste modifié et redémarre etcd ; le serveur d'API se reconnecte ;
+4. on redémarre les composants qui gardaient l'ancien état en mémoire : scheduler, controller-manager, kubelets.
 
 Le cluster revient **exactement** à l'état de l'instantané : ce qui a été supprimé depuis revient, ce qui a été créé depuis disparaît.
 
