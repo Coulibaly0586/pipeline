@@ -42,3 +42,8 @@ modules:
       - 09-ordonnancement
       - 10-etcd
       - 11-depanner-cluster
+
+  - title: Projet final
+    description: Livrer seul Mémo en production, à partir d'un cahier des charges.
+    chapters:
+      - 12-projet-final

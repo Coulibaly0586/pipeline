@@ -24,6 +24,7 @@ export type ChapterSummary = {
   max_score: number;
   step_count: number;
   quiz_points: number;
+  projet: boolean; // projet final : cahier des charges, sans pas à pas
 };
 
 export type ChapterLink = { id: string; number: number; title: string };
@@ -65,6 +66,7 @@ export type Chapter = {
   title: string;
   duration_minutes: number;
   objectives: string[];
+  projet: boolean;
   theory: string;
   steps: Step[];
   quiz: { question_count: number; points: number } | null;

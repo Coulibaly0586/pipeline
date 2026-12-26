@@ -69,3 +69,13 @@ def test_chapter_summary_has_step_count(client: TestClient) -> None:
     course = client.get("/api/courses/docker-dca").json()
     entries = [e for m in course["modules"] for e in m["entries"] if "id" in e]
     assert {e["id"]: e["step_count"] for e in entries}["13-multi-stage-build"] == 5
+
+
+def test_projet_final_is_flagged_in_summary_and_chapter(client: TestClient) -> None:
+    course = client.get("/api/courses/kubernetes-cka").json()
+    entries = {e["id"]: e for m in course["modules"] for e in m["entries"] if "id" in e}
+    assert entries["12-projet-final"]["projet"] is True
+    assert entries["01-architecture-cluster"]["projet"] is False
+    chapter = client.get("/api/courses/kubernetes-cka/chapters/12-projet-final").json()
+    assert chapter["projet"] is True
+    assert chapter["quiz"] is None  # un projet est noté par ses vérifications, sans quiz

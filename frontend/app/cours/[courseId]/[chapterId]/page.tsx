@@ -71,14 +71,33 @@ export default async function ChapterPage({ params }: Props) {
                 <Icon name="clock" size={15} /> {chapter.duration_minutes} min
               </span>
               {chapter.steps.length > 0 && <span>pratique {chapter.practice_points} pts</span>}
-              <span>quiz {chapter.quiz_points} pts</span>
+              {chapter.quiz_points > 0 && <span>quiz {chapter.quiz_points} pts</span>}
+              {chapter.projet && (
+                <span className="project-badge">
+                  <Icon name="award" size={14} /> Projet final
+                </span>
+              )}
             </p>
           </div>
         </header>
 
+        {chapter.projet && (
+          <aside className="project-intro">
+            <Icon name="award" size={22} className="project-intro-icon" />
+            <div>
+              <strong>Projet final : à toi de jouer, sans pas à pas.</strong>
+              <p>
+                Tu as un cahier des charges, pas de commandes à recopier : tout ce qu&apos;il faut a été vu dans le
+                cours. Les vérifications notent le résultat, quelle que soit la façon d&apos;y arriver. Les indices
+                restent là si tu bloques, et le projet terminé se montre dans un portfolio.
+              </p>
+            </div>
+          </aside>
+        )}
+
         {chapter.objectives.length > 0 && (
           <div className="callout">
-            <strong>À la fin de ce chapitre, tu sauras :</strong>
+            <strong>{chapter.projet ? "Ta solution doit :" : "À la fin de ce chapitre, tu sauras :"}</strong>
             <ul>
               {chapter.objectives.map((objective) => (
                 <li key={objective}>{objective}</li>
@@ -92,7 +111,7 @@ export default async function ChapterPage({ params }: Props) {
             <span className="section-icon">
               <Icon name="book" />
             </span>
-            L&apos;essentiel <span className="ratio">10 %</span>
+            {chapter.projet ? "Le contexte" : <>L&apos;essentiel <span className="ratio">10 %</span></>}
           </h2>
           <div className="card prose">
             <Markdown glossary={glossary} seen={seen}>
@@ -107,7 +126,7 @@ export default async function ChapterPage({ params }: Props) {
             <span className="section-icon">
               <Icon name="terminal" />
             </span>
-            Pratique <span className="ratio">90 %</span>
+            {chapter.projet ? "Le cahier des charges" : <>Pratique <span className="ratio">90 %</span></>}
           </h2>
           <ol className="steps">
             {chapter.steps.map((step, index) => (
@@ -222,6 +241,7 @@ export default async function ChapterPage({ params }: Props) {
           chapterId={chapter.id}
           steps={chapter.steps.map((s) => ({ id: s.id, title: s.title }))}
           quizPoints={chapter.quiz ? chapter.quiz.points : null}
+          projet={chapter.projet}
         />
       </aside>
     </div>

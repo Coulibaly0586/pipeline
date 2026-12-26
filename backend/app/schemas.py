@@ -18,6 +18,7 @@ class ChapterSummary(BaseModel):
     max_score: int
     step_count: int
     quiz_points: int  # 0 si le chapitre n'a pas de quiz
+    projet: bool  # projet final : cahier des charges, sans pas à pas
 
 
 class ChapterLink(BaseModel):
@@ -89,6 +90,7 @@ class ChapterPublic(BaseModel):
     title: str
     duration_minutes: int
     objectives: list[str]
+    projet: bool
     theory: str
     steps: list[StepPublic]
     quiz: QuizSummary | None
