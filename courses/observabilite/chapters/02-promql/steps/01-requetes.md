@@ -2,9 +2,9 @@
 title: Les requêtes essentielles
 points: 30
 checks:
-  - name: "Mémo a reçu du trafic sur /notes (taux > 0 dans les 7 derniers jours)"
+  - name: "Mémo a reçu du trafic sur /notes ces 7 derniers jours"
     run: |-
-      curl -sG http://127.0.0.1:9090/api/v1/query --data-urlencode 'query=max_over_time(sum(rate(memo_http_requests_total{route="/notes"}[1m]))[7d:5m])' | python3 -c "import json,sys; r=json.load(sys.stdin)['data']['result']; print(r[0]['value'][1] if r else 0)"
+      curl -sG http://127.0.0.1:9090/api/v1/query --data-urlencode 'query=sum(increase(memo_http_requests_total{route="/notes"}[7d]))' | python3 -c "import json,sys; r=json.load(sys.stdin)['data']['result']; print(r[0]['value'][1] if r else 0)"
     expect:
       gt: 0
   - name: "Le fichier requetes.promql garde tes trois requêtes"

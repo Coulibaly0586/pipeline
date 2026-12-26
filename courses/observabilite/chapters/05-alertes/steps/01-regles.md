@@ -7,7 +7,7 @@ checks:
       docker compose exec -T prometheus promtool check rules /etc/prometheus/alertes.yml
   - name: "Prometheus a chargé les deux alertes de Mémo"
     run: |-
-      curl -s http://127.0.0.1:9090/api/v1/rules?type=alert | grep -o '"name":"Memo[A-Za-z]*"' | sort -u | wc -l
+      curl -s http://127.0.0.1:9090/api/v1/rules?type=alert | grep -oE '"name":"(MemoInjoignable|MemoTropDErreurs)"' | sort -u | wc -l
     expect:
       equals: "2"
   - name: "Prometheus est relié à Alertmanager"

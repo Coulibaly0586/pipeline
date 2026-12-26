@@ -14,7 +14,7 @@ checks:
       matches: "\"value\":\\[[0-9.]+,\"1\"\\]"
   - name: "Prometheus a enregistré des requêtes de Mémo"
     run: |-
-      curl -sG http://127.0.0.1:9090/api/v1/query --data-urlencode 'query=max_over_time(sum(memo_http_requests_total)[7d:5m])' | python3 -c "import json,sys; r=json.load(sys.stdin)['data']['result']; print(r[0]['value'][1] if r else 0)"
+      curl -sG http://127.0.0.1:9090/api/v1/query --data-urlencode 'query=sum(max_over_time(memo_http_requests_total[7d]))' | python3 -c "import json,sys; r=json.load(sys.stdin)['data']['result']; print(r[0]['value'][1] if r else 0)"
     expect:
       gt: 0
 hints:

@@ -7,7 +7,7 @@ checks:
       docker compose exec -T prometheus promtool check rules /etc/prometheus/regles.yml
   - name: "Prometheus a chargé les trois règles"
     run: |-
-      curl -s http://127.0.0.1:9090/api/v1/rules | grep -o '"name":"memo:[a-z0-9_:]*"' | sort -u | wc -l
+      curl -s http://127.0.0.1:9090/api/v1/rules | grep -oE '"name":"memo:(requetes:taux5m|erreurs:ratio5m|latence:p95_5m)"' | sort -u | wc -l
     expect:
       equals: "3"
   - name: "La règle du trafic produit des valeurs"
