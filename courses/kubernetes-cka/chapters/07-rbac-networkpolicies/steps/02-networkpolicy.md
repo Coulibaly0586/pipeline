@@ -14,7 +14,7 @@ checks:
       contains: '"statut": "ok"'
   - name: "Un pod d'un autre namespace ne le joint plus"
     run: |-
-      kubectl run intrus -n default --rm -i --restart=Never --image=busybox:1.37 --quiet -- sh -c 'wget -qO- -T 4 http://memo.memo.svc.cluster.local/sante > /dev/null 2>&1 && echo joignable || echo bloque'
+      kubectl run intrus -n default --rm -i --restart=Never --pod-running-timeout=3m --image=busybox:1.37 --quiet -- sh -c 'wget -qO- -T 4 http://memo.memo.svc.cluster.local/sante > /dev/null 2>&1 && echo joignable || echo bloque'
     expect:
       equals: "bloque"
 hints:
@@ -45,9 +45,9 @@ spec:
 
 ```bash
 cd ~/memo-k8s
-kubectl run intrus -n default --rm -i --restart=Never --image=busybox:1.37 -- wget -qO- -T 4 http://memo.memo.svc.cluster.local/sante   # joignable, avant
+kubectl run intrus -n default --rm -i --restart=Never --pod-running-timeout=3m --image=busybox:1.37 -- wget -qO- -T 4 http://memo.memo.svc.cluster.local/sante   # joignable, avant
 nano manifests/networkpolicy.yaml
 kubectl apply -f manifests/networkpolicy.yaml
-kubectl run intrus -n default --rm -i --restart=Never --image=busybox:1.37 -- wget -qO- -T 4 http://memo.memo.svc.cluster.local/sante   # bloqué
+kubectl run intrus -n default --rm -i --restart=Never --pod-running-timeout=3m --image=busybox:1.37 -- wget -qO- -T 4 http://memo.memo.svc.cluster.local/sante   # bloqué
 curl -s -H 'Host: memo.localhost' http://127.0.0.1:8088/sante; echo                                       # par Traefik : toujours ok
 ```

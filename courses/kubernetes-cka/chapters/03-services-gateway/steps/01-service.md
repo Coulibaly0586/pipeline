@@ -9,7 +9,7 @@ checks:
       equals: "2"
   - name: "Il répond depuis l'intérieur du cluster, par son nom DNS"
     run: |-
-      kubectl -n memo run test-dns --rm -i --restart=Never --image=busybox:1.37 --quiet -- wget -qO- -T 5 http://memo.memo.svc.cluster.local/sante
+      kubectl -n memo run test-dns --rm -i --restart=Never --pod-running-timeout=3m --image=busybox:1.37 --quiet -- wget -qO- -T 5 http://memo.memo.svc.cluster.local/sante
     expect:
       contains: '"statut": "ok"'
 hints:
@@ -37,5 +37,5 @@ cd ~/memo-k8s
 nano manifests/service.yaml
 kubectl apply -f manifests/service.yaml
 kubectl -n memo get service,endpointslices
-kubectl -n memo run test-dns --rm -i --restart=Never --image=busybox:1.37 -- wget -qO- http://memo/sante
+kubectl -n memo run test-dns --rm -i --restart=Never --pod-running-timeout=3m --image=busybox:1.37 -- wget -qO- http://memo/sante
 ```
