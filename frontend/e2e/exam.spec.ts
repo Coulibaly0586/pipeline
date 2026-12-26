@@ -40,6 +40,8 @@ test("examen blanc : score par module, corrections, puis révision des erreurs",
   await expect(page.locator(".main-nav .nav-count")).toHaveText(/^\d+$/);
   await page.locator(".main-nav").getByRole("link", { name: /Révision/ }).click();
   await expect(page).toHaveURL(/\/revision$/);
+  // Les intervalles viennent de l'API (app/spaced.py) : une seule source de vérité
+  await expect(page.locator(".lead")).toContainText("1 jour, 3 jours, 7 jours puis 21 jours");
   const card = page.locator(".revision-card").first();
   await expect(card).toBeVisible();
   await card.locator("input").first().check();

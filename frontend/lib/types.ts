@@ -211,6 +211,7 @@ export type RevisionSummary = {
   scheduled: number;
   mastered: number;
   next_due_at: string | null;
+  intervals_days: number[]; // intervalles de la révision espacée, définis par l'API
 };
 
 /** « plusieurs réponses » à afficher, sauf si l'énoncé le dit déjà. */

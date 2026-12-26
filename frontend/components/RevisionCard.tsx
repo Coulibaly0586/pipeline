@@ -2,11 +2,14 @@
 
 import { useState, useTransition } from "react";
 import { answerRevisionAction } from "@/app/actions";
-import { REVIEW_STEPS, untilReview } from "@/lib/revision";
+import { untilReview } from "@/lib/revision";
 import { needsMultipleHint, type RevisionFeedback, type RevisionItem } from "@/lib/types";
 
-/** Une question ratée, à retenter sans pression : correction immédiate, aucune limite. */
-export function RevisionCard({ item }: { item: RevisionItem }) {
+/**
+ * Une question ratée, à retenter sans pression : correction immédiate, aucune limite.
+ * `steps` : nombre de rappels espacés avant qu'elle soit maîtrisée (null si l'API ne l'a pas donné).
+ */
+export function RevisionCard({ item, steps }: { item: RevisionItem; steps: number | null }) {
   const { question } = item;
   const [answer, setAnswer] = useState<number[]>([]);
   const [feedback, setFeedback] = useState<RevisionFeedback | null>(null);
@@ -42,7 +45,8 @@ export function RevisionCard({ item }: { item: RevisionItem }) {
           {needsMultipleHint(question) && <span className="muted"> · plusieurs réponses</span>}
           {item.streak > 0 && (
             <span className="revision-streak" title="Question déjà retrouvée : on vérifie que tu t'en souviens encore">
-              Rappel {item.streak}/{REVIEW_STEPS.length}
+              Rappel {item.streak}
+              {steps ? `/${steps}` : ""}
             </span>
           )}
         </legend>
@@ -68,8 +72,8 @@ export function RevisionCard({ item }: { item: RevisionItem }) {
             {!feedback.correct
               ? "✘ Pas encore."
               : feedback.mastered
-                ? "✔ Maîtrisée ! Retrouvée 4 fois à intervalles croissants : elle sort de ta révision."
-                : `✔ Juste ! Elle reviendra ${feedback.next_review_at ? untilReview(feedback.next_review_at) : "plus tard"} pour vérifier que tu t'en souviens (étape ${feedback.streak} sur ${REVIEW_STEPS.length + 1}).`}
+                ? "✔ Maîtrisée ! Retrouvée à intervalles croissants : elle sort de ta révision."
+                : `✔ Juste ! Elle reviendra ${feedback.next_review_at ? untilReview(feedback.next_review_at) : "plus tard"} pour vérifier que tu t'en souviens${steps ? ` (étape ${feedback.streak} sur ${steps + 1})` : ""}.`}
           </strong>{" "}
           {feedback.explanation}
           {!feedback.correct && (

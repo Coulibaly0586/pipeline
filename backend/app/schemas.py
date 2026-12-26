@@ -237,8 +237,10 @@ class RevisionFeedback(BaseModel):
 class RevisionSummary(BaseModel):
     due: int  # à revoir maintenant
     scheduled: int  # programmées plus tard
-    mastered: int  # retrouvées à 1, 3, 7 et 21 jours d'intervalle
+    mastered: int  # retrouvées à chacun des intervalles
     next_due_at: datetime | None
+    # Intervalles de la révision espacée (app/spaced.py), pour que le site les affiche sans les recopier
+    intervals_days: list[int]
 
 
 # ---------------------------------------------------------------- Comptes

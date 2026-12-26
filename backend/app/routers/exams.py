@@ -27,7 +27,7 @@ from app.content.loader import get_catalog
 from app.content.models import Chapter, Course, QuizQuestion
 from app.exams import ExamAttempt, QuestionOutcome
 from app.grading import UnknownQuestionError, grade_quiz
-from app.spaced import Schedule, schedule
+from app.spaced import INTERVALS, Schedule, schedule
 from app.schemas import (
     ExamForfeitRequest,
     ExamFormat,
@@ -372,6 +372,7 @@ def revision_summary(user: CurrentUser, session: SessionDep) -> RevisionSummary:
         scheduled=len(upcoming),
         mastered=sum(p.mastered for p in plans),
         next_due_at=_utc(upcoming[0]) if upcoming else None,
+        intervals_days=[interval.days for interval in INTERVALS],
     )
 
 
