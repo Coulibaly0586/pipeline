@@ -1,0 +1,52 @@
+questions:
+  - id: ordre-values
+    type: single
+    points: 4
+    question: "helm upgrade -f values-prod.yaml --set replicaCount=3 : combien de réplicas si values-prod.yaml en demande 2 ?"
+    choices: ["3", "2", "1, la valeur de values.yaml"]
+    answer: [0]
+    explanation: "Les fichiers s'empilent dans l'ordre, et --set l'emporte sur tous."
+
+  - id: wait
+    type: single
+    points: 4
+    question: "Que change --wait sur helm upgrade ?"
+    choices:
+      - "Helm attend que les ressources soient prêtes, et marque la révision failed sinon"
+      - "Helm attend une confirmation manuelle"
+      - "Rien, c'est le comportement par défaut"
+    answer: [0]
+    explanation: "Sans --wait, Helm rend la main dès l'envoi des manifestes, même si les pods ne démarrent jamais."
+
+  - id: rollback
+    type: single
+    points: 4
+    question: "Que fait helm rollback memo 2 ?"
+    choices:
+      - "Crée une nouvelle révision avec la configuration de la révision 2"
+      - "Supprime les révisions après la 2"
+      - "Réinstalle le chart depuis zéro"
+    answer: [0]
+    explanation: "L'historique est conservé : on voit la révision « Rollback to 2 »."
+
+  - id: rolling
+    type: single
+    points: 4
+    question: "Pendant la mise à jour cassée, pourquoi Mémo répondait-il encore ?"
+    choices:
+      - "RollingUpdate garde les anciens pods tant que les nouveaux ne sont pas prêts"
+      - "Helm a annulé la mise à jour tout seul"
+      - "Kubernetes met les requêtes en attente"
+    answer: [0]
+    explanation: "C'est pourquoi les sondes de disponibilité (readinessProbe) sont indispensables."
+
+  - id: gitops-manuel
+    type: single
+    points: 4
+    question: "Quel est le défaut d'un helm upgrade lancé à la main ?"
+    choices:
+      - "Rien dans Git ne dit ce qui tourne ni qui l'a changé"
+      - "Il est plus lent qu'Argo CD"
+      - "Il ne fonctionne pas avec kind"
+    answer: [0]
+    explanation: "GitOps fait de Git la seule source de vérité : chaque changement est un commit, relu et réversible."

@@ -1,0 +1,55 @@
+questions:
+  - id: chart-release
+    type: single
+    points: 4
+    question: "Quelle différence entre un chart et une release Helm ?"
+    choices:
+      - "Le chart est le paquet ; la release est une installation de ce chart dans un cluster"
+      - "Ce sont deux noms pour la même chose"
+      - "La release est la version du chart"
+    answer: [0]
+    explanation: "Un même chart peut être installé plusieurs fois, sous plusieurs noms de release."
+
+  - id: template
+    type: single
+    points: 4
+    question: "Que fait helm template ?"
+    choices:
+      - "Affiche les manifestes générés, sans rien installer"
+      - "Crée un nouveau chart"
+      - "Installe le chart en mode test"
+    answer: [0]
+    explanation: "Le meilleur outil pour comprendre ce que le chart va réellement envoyer au cluster."
+
+  - id: version
+    type: single
+    points: 4
+    question: "Dans Chart.yaml, quelle différence entre version et appVersion ?"
+    choices:
+      - "version est celle du chart ; appVersion celle de l'application qu'il déploie"
+      - "Elles doivent toujours être égales"
+      - "appVersion est ignorée par Helm"
+    answer: [0]
+    explanation: "On change version à chaque modification du chart, appVersion à chaque nouvelle version de l'application."
+
+  - id: kind-load
+    type: single
+    points: 4
+    question: "Pourquoi kind load docker-image ?"
+    choices:
+      - "Les nœuds de kind sont des conteneurs : ils ne voient pas les images locales de la VM"
+      - "Pour publier l'image sur Docker Hub"
+      - "Pour construire l'image dans le cluster"
+    answer: [0]
+    explanation: "Avec imagePullPolicy: IfNotPresent, Kubernetes utilise alors l'image copiée."
+
+  - id: nindent
+    type: single
+    points: 4
+    question: "À quoi sert {{- toYaml .Values.resources | nindent 12 }} ?"
+    choices:
+      - "Insérer le bloc resources des valeurs, converti en YAML et indenté de 12 espaces"
+      - "Limiter les ressources à 12"
+      - "Commenter le bloc resources"
+    answer: [0]
+    explanation: "Le tiret de {{- supprime les espaces avant, nindent ajoute un saut de ligne puis indente."

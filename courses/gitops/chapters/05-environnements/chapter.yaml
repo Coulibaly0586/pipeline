@@ -1,0 +1,8 @@
+title: "Plusieurs environnements, promotion et retour arrière"
+number: 5
+duration_minutes: 50
+objectives:
+  - Déployer le même chart en staging et en production, avec des valeurs différentes
+  - Promouvoir une version de la staging à la production par des commits
+  - Revenir en arrière en production avec un simple git revert
+  - Comprendre comment une équipe protège la production dans un flux GitOps

@@ -50,7 +50,8 @@ const ROADMAP: { done: boolean; title: string; text: string }[] = [
   { done: true, title: "Cours Git", text: "8 chapitres : commits, historique, annulations, branches, conflits, rebase, dépôt distant, versions." },
   { done: true, title: "Cours Ansible", text: "7 chapitres : inventaire, playbooks, templates, handlers, rôles, Vault, lint et déploiement progressif." },
   { done: true, title: "Cours Observabilité", text: "6 chapitres : Prometheus et PromQL, Grafana en code, Loki, alertes, SLO et budget d'erreur." },
-  { done: false, title: "Nouveaux cours", text: "GitOps et sécurité de Kubernetes : les prochains au programme." },
+  { done: true, title: "Cours GitOps", text: "5 chapitres : chart Helm, valeurs et retour arrière, Argo CD, autoréparation, promotion entre environnements." },
+  { done: false, title: "Nouveaux cours", text: "Sécurité de Kubernetes : le prochain au programme." },
 ];
 
 const STACK = [

@@ -518,3 +518,17 @@ entries:
       Vitesse de consommation du budget d'erreur : 1 l'épuise en toute la période
       du SLO, 14,4 en deux jours sur 30. On alerte sur lui plutôt que sur un seuil fixe.
     see: observabilite/06-slo
+
+  - id: gitops
+    term: GitOps
+    definition: >-
+      Pratique où Git décrit l'état voulu d'un système, et où un agent dans le
+      cluster (Argo CD, Flux) l'applique et corrige en continu tout écart.
+    see: gitops/03-argocd
+
+  - id: argo-cd
+    term: Argo CD
+    definition: >-
+      Outil GitOps pour Kubernetes : il lit des manifestes ou des charts dans Git,
+      les applique au cluster et signale ou corrige toute dérive.
+    see: gitops/03-argocd
