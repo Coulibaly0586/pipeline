@@ -5,20 +5,24 @@ Docker Compose pilote des conteneurs **sur une machine**. Kubernetes pilote des 
 ## L'architecture
 
 ```
-            Plan de contrôle (control-plane)
-   ┌────────────────────────────────────────────────┐
-   │ kube-apiserver   ← kubectl parle uniquement à lui
-   │ etcd             la base clé-valeur : tout l'état du cluster
-   │ kube-scheduler   choisit le nœud de chaque nouveau pod
-   │ kube-controller-manager  boucles qui rapprochent l'état réel de l'état désiré
-   └────────────────────────────────────────────────┘
-        │                    │                    │
-   ┌─────────┐          ┌─────────┐          ┌─────────┐
-   │ nœud    │          │ nœud    │          │ nœud    │
-   │ kubelet │ lance et surveille les pods du nœud
-   │ kube-proxy │ règles réseau des Services
-   │ containerd │ le moteur de conteneurs
-   └─────────┘          └─────────┘          └─────────┘
+                     Plan de contrôle (control-plane)
+┌────────────────────────────────────────────────────────────────────────┐
+│ kube-apiserver           ← kubectl parle uniquement à lui              │
+│ etcd                     la base clé-valeur : tout l'état du cluster   │
+│ kube-scheduler           choisit le nœud de chaque nouveau pod         │
+│ kube-controller-manager  rapproche l'état réel de l'état désiré        │
+└─────────────┬─────────────────────┬─────────────────────┬──────────────┘
+              │                     │                     │
+       ┌──────┴──────┐       ┌──────┴──────┐       ┌──────┴──────┐
+       │     nœud    │       │     nœud    │       │     nœud    │
+       │ kubelet     │       │ kubelet     │       │ kubelet     │
+       │ kube-proxy  │       │ kube-proxy  │       │ kube-proxy  │
+       │ containerd  │       │ containerd  │       │ containerd  │
+       └─────────────┘       └─────────────┘       └─────────────┘
+
+ kubelet     lance et surveille les pods du nœud
+ kube-proxy  règles réseau des Services
+ containerd  le moteur de conteneurs
 ```
 
 Tout passe par l'**API** : on **déclare** ce qu'on veut (un fichier YAML), les contrôleurs font le reste. C'est le modèle **déclaratif**.
