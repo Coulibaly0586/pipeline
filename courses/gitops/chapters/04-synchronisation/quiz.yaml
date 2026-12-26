@@ -1,0 +1,55 @@
+questions:
+  - id: selfheal
+    type: single
+    points: 4
+    question: "Que fait selfHeal: true ?"
+    choices:
+      - "Argo CD annule toute modification du cluster qui ne vient pas de Git"
+      - "Argo CD redémarre les pods en erreur"
+      - "Argo CD corrige les erreurs dans le dépôt"
+    answer: [0]
+    explanation: "La seule façon de changer ce qui tourne devient un commit."
+
+  - id: prune
+    type: single
+    points: 4
+    question: "Une ressource est retirée du chart dans Git. Que se passe-t-il sans prune: true ?"
+    choices:
+      - "Elle reste dans le cluster, orpheline, et l'Application est OutOfSync"
+      - "Elle est supprimée quand même"
+      - "Argo CD refuse le commit"
+    answer: [0]
+    explanation: "prune: true la supprime du cluster."
+
+  - id: polling
+    type: single
+    points: 4
+    question: "Comment Argo CD apprend-il qu'un commit a été poussé ?"
+    choices:
+      - "Il interroge le dépôt toutes les 3 minutes, ou un webhook le prévient tout de suite"
+      - "La CI lui envoie les manifestes"
+      - "Il le sait instantanément, toujours"
+    answer: [0]
+    explanation: "En production, on configure un webhook depuis GitHub ou GitLab."
+
+  - id: derive
+    type: single
+    points: 4
+    question: "Qu'est-ce que la dérive (drift) ?"
+    choices:
+      - "L'écart entre l'état décrit dans Git et l'état réel du cluster"
+      - "Le retard d'un pod au démarrage"
+      - "Une branche Git qui n'est plus à jour"
+    answer: [0]
+    explanation: "Un kubectl scale de dépannage oublié en est l'exemple typique."
+
+  - id: incident
+    type: single
+    points: 4
+    question: "En plein incident, ton correctif manuel est annulé par Argo CD. Que faire ?"
+    choices:
+      - "Corriger par un commit, ou suspendre la synchronisation automatique en le notant"
+      - "Supprimer Argo CD"
+      - "Relancer kubectl en boucle"
+    answer: [0]
+    explanation: "selfHeal fait respecter Git : le correctif doit y être, ou la synchronisation être suspendue explicitement."

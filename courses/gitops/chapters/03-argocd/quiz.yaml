@@ -1,0 +1,55 @@
+questions:
+  - id: tire
+    type: single
+    points: 4
+    question: "Dans le modèle GitOps « tiré », qui applique les changements au cluster ?"
+    choices:
+      - "Un agent dans le cluster (Argo CD), qui lit Git"
+      - "La CI, avec des identifiants du cluster"
+      - "Le développeur, avec kubectl apply"
+    answer: [0]
+    explanation: "La CI n'a plus besoin d'accès au cluster : elle modifie Git, Argo CD fait le reste."
+
+  - id: synced
+    type: single
+    points: 4
+    question: "Que signifie OutOfSync pour une Application Argo CD ?"
+    choices:
+      - "Ce qui tourne dans le cluster ne correspond pas à ce que décrit Git"
+      - "Les pods sont en erreur"
+      - "Argo CD n'arrive pas à joindre le cluster"
+    answer: [0]
+    explanation: "La santé (Healthy, Degraded…) est un autre état : celui des ressources elles-mêmes."
+
+  - id: helm-list
+    type: single
+    points: 4
+    question: "Argo CD déploie un chart Helm. Pourquoi helm list ne montre-t-il pas la release ?"
+    choices:
+      - "Argo CD rend le chart (comme helm template) puis applique les manifestes lui-même"
+      - "La release est dans un autre cluster"
+      - "Il faut helm list --argocd"
+    answer: [0]
+    explanation: "Helm sert de moteur de templates ; l'historique est dans Git et dans Argo CD."
+
+  - id: deploy-key
+    type: single
+    points: 4
+    question: "De quel accès au dépôt Argo CD a-t-il besoin ?"
+    choices:
+      - "La lecture seule (une deploy key en lecture, sur GitHub)"
+      - "L'écriture, pour enregistrer l'état du cluster"
+      - "Les droits d'administrateur du dépôt"
+    answer: [0]
+    explanation: "Moindre privilège : Argo CD lit l'état voulu, il n'écrit jamais dans Git."
+
+  - id: declaratif
+    type: single
+    points: 4
+    question: "Pourquoi versionner aussi l'Application Argo CD (argocd/memo-staging.yaml) ?"
+    choices:
+      - "Elle fait partie de l'état voulu : on peut tout recréer depuis Git"
+      - "Argo CD l'exige"
+      - "Pour qu'elle se synchronise plus vite"
+    answer: [0]
+    explanation: "Un cluster perdu se reconstruit en réappliquant ce que contient le dépôt."

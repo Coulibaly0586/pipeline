@@ -69,6 +69,15 @@ const PATHS: Record<IconName, React.ReactNode> = {
       <path d="m7.5 14.5 3.5-4 3 2.5 4.5-6" />
     </>
   ),
+  // GitOps : la réconciliation continue entre Git et le cluster
+  sync: (
+    <>
+      <path d="M19.5 9A8 8 0 0 0 5.2 7.2L4 8.5" />
+      <path d="M4 4.5v4h4" />
+      <path d="M4.5 15a8 8 0 0 0 14.3 1.8l1.2-1.3" />
+      <path d="M20 19.5v-4h-4" />
+    </>
+  ),
 };
 
 export function CourseIcon({ name, size = 28 }: { name: IconName; size?: number }) {

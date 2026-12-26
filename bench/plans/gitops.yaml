@@ -1,0 +1,25 @@
+# Le cours GitOps : un cluster kind (ports 8090-8092), un serveur Git en SSH (2222) et Argo CD.
+# Les contre-tests (expect: fail) vérifient qu'une étape mal faite est bien refusée.
+- scenario: "01"
+  checks: [01-chart-helm]
+- scenario: "02"
+  checks: [02-valeurs-mises-a-jour]
+- scenario: "03"
+  checks: [03-argocd]
+- scenario: 03-cle-versionnee
+  checks: [03-argocd:01-depot]
+  expect: fail
+- scenario: 03-retour
+  checks: [03-argocd]
+- scenario: "04"
+  checks: [04-synchronisation]
+- scenario: 04-sans-selfheal
+  checks: [04-synchronisation:02-derive]
+  expect: fail
+- scenario: 04-retour
+  checks: [04-synchronisation]
+- scenario: "05"
+  checks: [05-environnements]
+# Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
+- scenario: fin
+  checks: [01-chart-helm, 02-valeurs-mises-a-jour, 03-argocd, 04-synchronisation, 05-environnements]

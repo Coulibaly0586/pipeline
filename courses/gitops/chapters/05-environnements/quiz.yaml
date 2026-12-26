@@ -1,0 +1,55 @@
+questions:
+  - id: promotion
+    type: single
+    points: 4
+    question: "En GitOps, comment promeut-on une version de la staging à la production ?"
+    choices:
+      - "Par un commit dans les valeurs de la production, idéalement relu en pull request"
+      - "En copiant les pods de la staging vers la production"
+      - "Avec helm upgrade sur le cluster de production"
+    answer: [0]
+    explanation: "Chaque promotion est tracée : qui, quoi, quand, pourquoi."
+
+  - id: revert
+    type: single
+    points: 4
+    question: "La production régresse après une promotion. Que fais-tu ?"
+    choices:
+      - "git revert du commit de promotion, puis git push : Argo CD redéploie l'état précédent"
+      - "kubectl rollout undo en production"
+      - "Supprimer l'Application memo-prod"
+    answer: [0]
+    explanation: "Un retour arrière manuel serait annulé par selfHeal, et ne laisserait aucune trace."
+
+  - id: applicationset
+    type: single
+    points: 4
+    question: "À quoi sert un ApplicationSet ?"
+    choices:
+      - "Générer de nombreuses Applications à partir d'une liste ou des dossiers d'un dépôt"
+      - "Regrouper plusieurs clusters en un seul"
+      - "Sauvegarder les Applications"
+    answer: [0]
+    explanation: "Utile dès qu'on a beaucoup d'environnements, de clusters ou de services."
+
+  - id: appproject
+    type: single
+    points: 4
+    question: "À quoi servent les AppProjects d'Argo CD ?"
+    choices:
+      - "Limiter ce qu'une équipe peut déployer : quels dépôts, vers quels namespaces et clusters"
+      - "Créer des projets GitHub"
+      - "Accélérer la synchronisation"
+    answer: [0]
+    explanation: "Le projet default autorise tout : à restreindre dès qu'il y a plusieurs équipes."
+
+  - id: secrets
+    type: single
+    points: 4
+    question: "Comment gérer les secrets dans un dépôt GitOps ?"
+    choices:
+      - "Hors de Git, ou chiffrés (Sealed Secrets, SOPS, External Secrets)"
+      - "En clair dans values-prod.yaml"
+      - "Encodés en base64 dans un Secret versionné"
+    answer: [0]
+    explanation: "Le base64 n'est pas un chiffrement : un Secret versionné en clair est compromis."

@@ -13,6 +13,7 @@ const TONES: Record<string, string> = {
   branch: "#a8c070",
   gear: "#d98cb4",
   chart: "#e0b45c",
+  sync: "#6cc4c8",
 };
 
 type Card = { eyebrow: string; title: string; subtitle?: string; tone?: string; footer?: string };

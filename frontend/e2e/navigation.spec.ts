@@ -38,9 +38,12 @@ test("un chapitre inconnu renvoie une page 404", async ({ page }) => {
 
 test("la recherche (Ctrl+K) trouve un chapitre", async ({ page }) => {
   await page.goto("/");
-  await page.keyboard.press("Control+k");
   const dialog = page.locator("dialog.search-dialog");
-  await expect(dialog).toBeVisible();
+  // Le raccourci n'écoute qu'une fois la page hydratée : on réessaie jusque-là
+  await expect(async () => {
+    await page.keyboard.press("Control+k");
+    await expect(dialog).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
   await dialog.locator('input[type="search"]').fill("healthcheck");
   // Le premier résultat (sélectionné) est le chapitre 34 ; Entrée l'ouvre
   const first = dialog.getByRole("option").first();

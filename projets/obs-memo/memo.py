@@ -15,7 +15,8 @@ La même API de notes que dans le cours Linux, plus trois choses :
     GET  /chaos     -> l'état du mode chaos
     POST /chaos     -> {"taux_erreur": 0.3, "latence_ms": 800} ; {} pour revenir à la normale
 
-Variables d'environnement : MEMO_HOST (défaut 0.0.0.0), MEMO_PORT (8080), MEMO_DATA_DIR (./data).
+Variables d'environnement : MEMO_HOST (défaut 0.0.0.0), MEMO_PORT (8080), MEMO_DATA_DIR (./data),
+MEMO_VERSION (2.0.0, la version affichée).
 """
 
 import json
@@ -29,7 +30,8 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "2.0.0"
+# La version affichée (/sante, memo_build_info) : MEMO_VERSION la fixe au déploiement (cours GitOps)
+VERSION = os.environ.get("MEMO_VERSION", "2.0.0")
 HOST = os.environ.get("MEMO_HOST", "0.0.0.0")
 PORT = int(os.environ.get("MEMO_PORT", "8080"))
 DATA_DIR = Path(os.environ.get("MEMO_DATA_DIR", "data"))
