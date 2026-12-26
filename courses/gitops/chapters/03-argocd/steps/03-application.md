@@ -56,7 +56,7 @@ kubectl -n argocd get application memo-staging     # OutOfSync : rien n'est enco
 Argo CD a lu le dépôt et voit l'écart. Synchronise : bouton **Sync** dans l'interface, ou en demandant une opération à l'Application :
 
 ```bash
-kubectl -n argocd patch application memo-staging --type merge   -p '{"operation": {"initiatedBy": {"username": "eleve"}, "sync": {"revision": "main"}}}'
+kubectl -n argocd patch application memo-staging --type merge -p '{"operation": {"initiatedBy": {"username": "eleve"}, "sync": {"revision": "main"}}}'
 kubectl -n argocd get application memo-staging -w     # jusqu'à Synced et Healthy (Ctrl+C)
 curl -s http://127.0.0.1:8091/sante
 ```
