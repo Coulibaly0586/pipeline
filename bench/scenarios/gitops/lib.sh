@@ -2,14 +2,17 @@
 # Dossier courant : ~/memo-gitops. Le contenu des fichiers vient des blocs du cours.
 set -euo pipefail
 diagnostic() {
-  echo "--- diagnostic du cluster ---" >&2
-  kubectl get pods -A -o wide >&2 2> /dev/null || true
+  echo "--- diagnostic ---" >&2
+  kubectl get pods -A --no-headers 2> /dev/null | grep -v " Running " >&2 || true
+  kubectl -n argocd get applications -o jsonpath='{range .items[*]}{.metadata.name}: {.status.sync.status} {.status.health.status} {.status.conditions}{"
+"}{end}' >&2 2> /dev/null || true
+  kubectl -n argocd logs deploy/argocd-repo-server --tail=8 >&2 2> /dev/null || true
   for ns in memo memo-staging memo-prod; do
-    kubectl -n "$ns" describe pods 2> /dev/null | tail -n 40 >&2 || true
-    kubectl -n "$ns" logs -l app.kubernetes.io/name=memo --tail=20 >&2 2> /dev/null || true
+    kubectl -n "$ns" get events --field-selector type=Warning --no-headers 2> /dev/null | tail -n 5 >&2 || true
   done
 }
-trap 'echo "échec : ${BASH_SOURCE[0]##*/} ligne $LINENO : $BASH_COMMAND" >&2; diagnostic' ERR
+# La ligne d'échec en dernier : le banc n'affiche que la fin de la sortie
+trap 'diagnostic; echo "échec : ${BASH_SOURCE[0]##*/} ligne $LINENO : $BASH_COMMAND" >&2' ERR
 block() { python3 "$BENCH_REPO/bench/block.py" gitops "$@"; }
 run_block() { local body; body=$(block "$@"); bash -euo pipefail -c "$body"; }
 git config --global user.name > /dev/null 2>&1 || git config --global user.name "Banc d'essai"
