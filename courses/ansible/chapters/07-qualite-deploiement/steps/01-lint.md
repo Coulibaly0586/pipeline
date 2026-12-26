@@ -20,7 +20,7 @@ hints:
 Installe ansible-lint, lui aussi en version fixe :
 
 ```bash
-pipx install ansible-lint==26.11.1
+pipx install --force ansible-lint==26.11.1
 ansible-lint --version
 ```
 
