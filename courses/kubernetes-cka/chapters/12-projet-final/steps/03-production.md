@@ -36,6 +36,8 @@ hints:
 
 Pour le prouver à toi-même : `kubectl drain memo-worker2 --ignore-daemonsets --delete-emptydir-data`, observe `kubectl -n projet get pods -o wide -w` dans un autre terminal, puis `kubectl uncordon memo-worker2`.
 
+`drain` refuse de vider un nœud qui porte un **pod sans contrôleur** (comme le pod `sonde` du chapitre 11, lancé avec `kubectl run`) : personne ne le recréerait ailleurs. Choisis l'autre nœud de travail, ou supprime ce pod de test.
+
 ⚠️ Après `uncordon`, les pods ne reviennent **pas** d'eux-mêmes sur le nœud : Kubernetes ne déplace jamais un pod qui tourne. Pour retrouver la répartition, recrée-les progressivement : `kubectl -n projet rollout restart deployment/memo` (sans coupure, grâce à ta stratégie de mise à jour).
 
 ✔️ **Projet terminé.** Tu as livré, seul, une application conforme aux règles d'une vraie plateforme : sécurité imposée, haute disponibilité, mises à jour sans coupure et réseau fermé. Quand tu as fini : `kind delete cluster --name memo`.
