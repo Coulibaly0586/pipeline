@@ -60,6 +60,14 @@ jobs:
       - name: Prometheus (promtool)
         run: |
           docker run --rm -v "$PWD/observability:/o:ro" --entrypoint promtool             prom/prometheus:v3.16.0 check config /o/prometheus.yml
+      - name: Alertes (tests unitaires des règles avec promtool)
+        run: |
+          docker run --rm -v "$PWD/observability:/o:ro" -w /o --entrypoint promtool             prom/prometheus:v3.16.0 test rules /o/alerts.test.yml
+      - name: Alertmanager (configuration produite, sans et avec e-mail)
+        run: |
+          run() { docker run --rm "$@" -v "$PWD/observability/alertmanager:/am:ro" --entrypoint sh               prom/alertmanager:v0.29.0 /am/entrypoint.sh check; }
+          run
+          run -e ALERT_EMAIL_TO=moi@exemple.fr -e SMTP_SMARTHOST=smtp.exemple.fr:587 -e SMTP_FROM=a@exemple.fr               -e SMTP_USERNAME=u -e "SMTP_PASSWORD=it's&a|pass/word"
       - name: Le tableau de bord Grafana correspond à son générateur
         run: |
           python3 observability/grafana/build_dashboard.py
@@ -71,6 +79,16 @@ jobs:
           export GHCR_OWNER=x DOMAIN=exemple.fr ACME_EMAIL=a@exemple.fr POSTGRES_USER=p                  POSTGRES_PASSWORD=p POSTGRES_DB=p GITHUB_CLIENT_ID=i GITHUB_CLIENT_SECRET=s
           docker compose -f deploy/docker-compose.prod.yml --env-file /dev/null config -q
           COMPOSE_PROFILES=observabilite docker compose -f deploy/docker-compose.prod.yml --env-file /dev/null config -q
+          COMPOSE_PROFILES=observabilite,sauvegarde-distante docker compose -f deploy/docker-compose.prod.yml --env-file /dev/null config -q
+
+  backups:
+    name: Sauvegardes (sauvegarde, restauration, rotation)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Une vraie base, une sauvegarde, une restauration
+        run: bash deploy/backup/test.sh
 
   e2e:
     name: Tests de bout en bout (Playwright)
@@ -110,7 +128,7 @@ jobs:
   images:
     name: Images Docker, scan Trivy, publication GHCR
     runs-on: ubuntu-latest
-    needs: [backend, frontend, e2e, observabilite]
+    needs: [backend, frontend, e2e, observabilite, backups]
     permissions:
       contents: read
       packages: write # publier sur ghcr.io
@@ -188,6 +206,8 @@ jobs:
           scp deploy/docker-compose.prod.yml "deploy@${DEPLOY_HOST}:/opt/pipeline/docker-compose.prod.yml"
           # Configuration Prometheus / Grafana (utilisée si COMPOSE_PROFILES=observabilite dans .env)
           scp -r observability "deploy@${DEPLOY_HOST}:/opt/pipeline/"
+          # Scripts de sauvegarde (service backup, toujours actif)
+          scp -r deploy/backup "deploy@${DEPLOY_HOST}:/opt/pipeline/"
           ssh "deploy@${DEPLOY_HOST}" bash -s <<EOF
             set -euo pipefail
             cd /opt/pipeline

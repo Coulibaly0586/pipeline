@@ -1,14 +1,29 @@
-# Prometheus : collecte les métriques de l'API toutes les 15 s.
-# L'API est jointe sur le réseau Docker interne (jamais exposée sur Internet).
+# Prometheus : collecte les métriques toutes les 15 s et évalue les règles d'alerte.
+# Tout passe par le réseau Docker interne (rien n'est exposé sur Internet).
 global:
   scrape_interval: 15s
   evaluation_interval: 15s
+
+# Règles d'alerte (testées par promtool : alerts.test.yml)
+rule_files:
+  - alerts.yml
+
+# Alertmanager envoie les alertes par e-mail (ALERT_EMAIL_TO dans .env)
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
 
 scrape_configs:
   - job_name: pipeline-api
     metrics_path: /metrics
     static_configs:
       - targets: ["backend:8000"]
+
+  # Le serveur lui-même (disque, mémoire) et l'âge des sauvegardes (fichiers .prom du service backup)
+  - job_name: serveur
+    static_configs:
+      - targets: ["node-exporter:9100"]
 
   - job_name: prometheus
     static_configs:
