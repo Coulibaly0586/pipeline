@@ -1,0 +1,9 @@
+[Unit]
+Description=Sauvegarde des données du Mémo de l'équipe
+
+[Service]
+Type=oneshot
+User=equipe
+Group=equipe
+Environment=MEMO_DATA_DIR=/srv/equipe/data MEMO_BACKUP_DIR=/srv/equipe/sauvegardes
+ExecStart=/usr/local/bin/memo-sauvegarde

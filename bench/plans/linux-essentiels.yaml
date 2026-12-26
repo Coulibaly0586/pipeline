@@ -20,3 +20,12 @@
   checks: [09-nginx-diagnostic-reseau]
 - scenario: "10"
   checks: [10-scripts-sauvegardes]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/linux-essentiels/projet/)
+- scenario: 11-service
+  checks: ["11-projet-final:01-service", "11-projet-final:02-publication"]
+# Contre-test : sans timer de sauvegarde, la partie 3 doit être refusée
+- scenario: 11-service
+  checks: ["11-projet-final:03-sauvegardes"]
+  expect: fail
+- scenario: "11"
+  checks: [11-projet-final]

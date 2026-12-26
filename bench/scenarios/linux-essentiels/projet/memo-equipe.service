@@ -1,0 +1,21 @@
+# Solution de référence du projet final Linux (le cours n'en donne pas : le banc en a une)
+[Unit]
+Description=Mémo de l'équipe pédagogique
+After=network.target
+
+[Service]
+User=equipe
+Group=equipe
+WorkingDirectory=/srv/memo/app
+Environment=MEMO_PORT=8081 MEMO_DATA_DIR=/srv/equipe/data
+ExecStart=/usr/bin/python3 /srv/memo/app/memo.py
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/equipe/data
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

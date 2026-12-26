@@ -30,6 +30,17 @@
   expect: fail
 - scenario: "08"
   checks: [08-equipe]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/git/projet/)
+- scenario: 09-branche
+  checks: ["09-projet-final:01-fonctionnalite"]
+# Contre-test : Camille n'a rien publié et la branche n'est pas fusionnée, la partie 2 doit être refusée
+- scenario: 09-attente
+  checks: ["09-projet-final:02-integration"]
+  expect: fail
+- scenario: 09-integration
+  checks: ["09-projet-final:01-fonctionnalite", "09-projet-final:02-integration"]
+- scenario: 09-version
+  checks: [09-projet-final]
 # Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
 - scenario: fin
-  checks: [01-premier-depot, 02-historique, 03-annuler, 04-branches, 05-conflits, 06-rebase, 07-depot-distant, 08-equipe]
+  checks: [01-premier-depot, 02-historique, 03-annuler, 04-branches, 05-conflits, 06-rebase, 07-depot-distant, 08-equipe, 09-projet-final]

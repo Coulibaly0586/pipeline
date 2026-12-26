@@ -31,3 +31,8 @@ modules:
     chapters:
       - 05-versions-release
       - 06-reutilisable
+
+  - title: Projet final
+    description: Écrire seul le pipeline complet d'un service livré sans CI/CD.
+    chapters:
+      - 07-projet-final

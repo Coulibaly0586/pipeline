@@ -1,0 +1,9 @@
+title: "Projet final : une seconde application sur le serveur"
+number: 11
+duration_minutes: 90
+projet: true
+objectives:
+  - "tourner sous son propre utilisateur système, sans shell, avec ses données protégées"
+  - "être un service systemd durci, lancé au démarrage, qui n'écoute que sur la boucle locale"
+  - "être publiée par nginx sur son propre nom, avec son propre journal, sans gêner Mémo"
+  - "être sauvegardée chaque nuit par un timer systemd, en réutilisant le script existant"
