@@ -42,6 +42,23 @@ test("examen blanc : score par module, corrections, puis révision des erreurs",
   await card.locator("input").first().check();
   await card.getByRole("button", { name: "Vérifier" }).click();
   await expect(card.getByRole("status")).toContainText(/Juste|Pas encore/);
+
+  // Révision espacée : après la correction, la bonne réponse programme un rappel pour demain
+  if ((await card.getByRole("status").innerText()).includes("Pas encore")) {
+    // Les choix surlignés disparaissent dès qu'on change de réponse : les relever d'abord
+    const labels = card.locator("label.choice");
+    const expected = await labels.evaluateAll((all) =>
+      all.flatMap((label, i) => (label.classList.contains("is-expected") ? [i] : [])),
+    );
+    for (let i = 0; i < (await labels.count()); i++) {
+      const input = labels.nth(i).locator("input");
+      if ((await input.isChecked()) !== expected.includes(i)) await input.click();
+    }
+    await card.getByRole("button", { name: "Vérifier" }).click();
+  }
+  await expect(card.getByRole("status")).toContainText("Elle reviendra demain");
+  await page.reload();
+  await expect(page.locator(".revision-summary")).toContainText("1 programmée");
 });
 
 test("examen blanc : quitter la fenêtre annule l'examen", async ({ page }) => {
