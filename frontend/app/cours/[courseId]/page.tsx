@@ -74,7 +74,7 @@ export default async function CoursePage({ params }: Props) {
       <section className={`course-hero tone-${course.icon}`}>
         <div className="course-hero-inner">
           <nav className="breadcrumb">
-            <Link href="/">Accueil</Link> / <Link href="/#cours">Cours</Link>
+            <Link href="/">Accueil</Link> / <Link href="/cours">Cours</Link>
           </nav>
           <div className="course-hero-title">
             <span className="course-hero-icon">

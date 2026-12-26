@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test("l'accueil propose de reprendre le dernier chapitre ouvert", async ({ page }) => {
-  await page.goto("/");
+test("la page des cours propose de reprendre le dernier chapitre ouvert", async ({ page }) => {
+  await page.goto("/cours");
   await expect(page.locator(".resume-banner")).toHaveCount(0); // premier passage : rien à reprendre
 
   await page.goto("/cours/linux-essentiels/03-pipes-filtres");
   await expect(page.locator("h1")).toBeVisible();
-  await page.goto("/");
+  await page.goto("/cours");
   const banner = page.locator(".resume-banner");
   await expect(banner).toContainText("Reprendre là où tu t'es arrêté");
   await expect(banner).toContainText("03 ·");

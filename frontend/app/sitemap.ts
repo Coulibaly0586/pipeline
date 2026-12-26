@@ -5,11 +5,12 @@ import { isChapter } from "@/lib/types";
 
 export const dynamic = "force-dynamic"; // l'API n'existe pas pendant `docker build`
 
-/** Toutes les pages publiques : accueil, cours disponibles, chapitres et examens blancs. */
+/** Toutes les pages publiques : accueil, liste des cours, cours disponibles, chapitres et examens blancs. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
   const pages: MetadataRoute.Sitemap = [
     { url: base, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/cours`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/commencer`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/informations`, changeFrequency: "daily", priority: 0.6 },
     { url: `${base}/glossaire`, changeFrequency: "monthly", priority: 0.5 },

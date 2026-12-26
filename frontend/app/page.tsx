@@ -1,16 +1,8 @@
 import Link from "next/link";
-import { CourseCard, formatDuration } from "@/components/CourseCard";
-import { CourseIcon } from "@/components/CourseIcon";
+import { redirect } from "next/navigation";
 import { Icon, type IconName } from "@/components/Icon";
-import { ResumeBanner } from "@/components/ResumeBanner";
 import { getCourses, getNews, getStats, type CourseSummary } from "@/lib/api";
 import { byPath, LEARNING_PATH } from "@/lib/path";
-
-const LEVELS: { id: CourseSummary["level"]; title: string; text: string }[] = [
-  { id: "débutant", title: "Débutant", text: "Le terminal, Linux et Git : les fondations avant tout le reste." },
-  { id: "intermédiaire", title: "Intermédiaire", text: "Conteneurs, CI/CD et infrastructure as code sur des projets réels." },
-  { id: "avancé", title: "Avancé", text: "Kubernetes, sécurité et observabilité, niveau certification." },
-];
 
 const FAQ: { q: string; a: React.ReactNode }[] = [
   {
@@ -22,7 +14,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         Par Linux si le terminal est encore nouveau pour toi, puis Docker. Le{" "}
-        <a href="#parcours">parcours conseillé</a> donne l&apos;ordre : chaque cours s&apos;appuie sur les
+        <Link href="/cours#parcours">parcours conseillé</Link> donne l&apos;ordre : chaque cours s&apos;appuie sur les
         précédents et réutilise le même projet.
       </>
     ),
@@ -51,10 +43,10 @@ type Props = { searchParams: Promise<{ niveau?: string }> };
 
 export default async function HomePage({ searchParams }: Props) {
   const { niveau } = await searchParams;
+  // Anciens liens « /?niveau=… » : les cours ont maintenant leur page
+  if (niveau) redirect(`/cours?niveau=${encodeURIComponent(niveau)}`);
   const [unsorted, stats, news] = await Promise.all([getCourses(), getStats(), getNews({})]);
   const courses = byPath(unsorted);
-  const level = LEVELS.find((l) => l.id === niveau);
-  const shown = level ? courses.filter((c) => c.level === level.id) : courses;
   const path = LEARNING_PATH.map((p) => ({ ...p, course: courses.find((c) => c.id === p.id) })).filter(
     (p): p is typeof p & { course: CourseSummary } => p.course?.status === "available",
   );
@@ -109,8 +101,8 @@ export default async function HomePage({ searchParams }: Props) {
             <Link href={`/cours/${first?.id ?? "docker-dca"}`} className="pill pill-lg">
               Commencer par {first ? first.title.split(" pour ")[0].split(" - ")[0] : "Docker"} →
             </Link>
-            <Link href={path.length > 1 ? "#parcours" : "#cours"} className="pill pill-lg pill-ghost">
-              {path.length > 1 ? "Voir le parcours" : "Voir les cours"}
+            <Link href="/cours" className="pill pill-lg pill-ghost">
+              Voir les cours
             </Link>
           </div>
           {stats && (
@@ -157,8 +149,6 @@ export default async function HomePage({ searchParams }: Props) {
       </section>
 
       <div className="container home">
-        <ResumeBanner />
-
         <section className="home-section" aria-labelledby="problemes-titre">
           <div className="section-intro">
             <h2 id="problemes-titre">Les problèmes habituels quand on apprend le DevOps</h2>
@@ -235,69 +225,18 @@ export default async function HomePage({ searchParams }: Props) {
           </ol>
         </section>
 
-        {path.length > 1 && (
-          <section id="parcours" className="home-section" aria-labelledby="parcours-titre">
-            <div className="section-label">
-              <h2 id="parcours-titre">
-                <Icon name="route" size={18} /> Le parcours conseillé
-              </h2>
-              <p>
-                {path.length} cours dans l&apos;ordre, du terminal au cluster Kubernetes :{" "}
-                {formatDuration(path.reduce((total, p) => total + p.course.duration_minutes, 0))} de pratique.
-              </p>
-            </div>
-            <ol className="path">
-              {path.map((p, i) => (
-                <li key={p.id} className="path-step">
-                  <Link href={`/cours/${p.id}`} className="path-link">
-                    <span className={`path-icon tone-${p.course.icon}`} aria-hidden>
-                      <CourseIcon name={p.course.icon} size={26} />
-                    </span>
-                    <span className="path-num">Étape {i + 1}</span>
-                    <strong>{p.course.title.split(" - ")[0]}</strong>
-                    <span className="path-why">{p.why}</span>
-                    <span className="path-foot">
-                      <span className="course-meta">
-                        {p.course.chapter_count} chapitres · {formatDuration(p.course.duration_minutes)}
-                      </span>
-                      <span className="path-go">
-                        Voir le parcours <Icon name="chevron" size={14} />
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-
-        <section id="cours" className="home-section" aria-labelledby="cours-titre">
-          <div className="section-label">
+        <section className="home-section courses-teaser" aria-labelledby="cours-titre">
+          <div className="section-intro">
             <h2 id="cours-titre">
-              <Icon name="layers" size={18} /> {level ? `Cours · ${level.title}` : "Tous les cours"}
+              {courses.length} cours, du <span className="hl">terminal</span> au cluster
             </h2>
-            <p>Chaque cours se suit seul : choisis ton niveau, ou pioche le sujet qui t&apos;intéresse.</p>
-          </div>
-          <div className="level-chips" role="group" aria-label="Filtrer par niveau">
-            <Link href="/#cours" className={`chip ${level ? "" : "is-active"}`} aria-current={level ? undefined : "page"}>
-              Tous
+            <p>
+              Linux, Docker, CI/CD, DevSecOps, Terraform et Kubernetes : chaque cours s&apos;appuie sur les
+              précédents et fait avancer un vrai projet.
+            </p>
+            <Link href="/cours" className="pill pill-lg">
+              Voir les cours →
             </Link>
-            {LEVELS.map((l) => (
-              <Link
-                key={l.id}
-                href={niveau === l.id ? "/#cours" : `/?niveau=${encodeURIComponent(l.id)}#cours`}
-                className={`chip ${niveau === l.id ? "is-active" : ""}`}
-                title={l.text}
-                aria-current={niveau === l.id ? "page" : undefined}
-              >
-                {l.title} · {courses.filter((c) => c.level === l.id).length}
-              </Link>
-            ))}
-          </div>
-          <div className="grid grid-courses">
-            {shown.map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
           </div>
         </section>
 

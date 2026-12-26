@@ -1,8 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-test("l'accueil mène au cours Docker", async ({ page }) => {
+test("l'accueil mène à la page des cours, puis au cours Docker", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toBeVisible();
+  // Les cours ne sont plus listés sur l'accueil : ils ont leur page
+  await expect(page.locator('main a[href="/cours/docker-dca"]')).toHaveCount(0);
+  await page.locator("header").getByRole("link", { name: "Cours", exact: true }).click();
+  await expect(page).toHaveURL(/\/cours$/);
+  await expect(page.locator("h1")).toHaveText("Les cours");
   await page.locator('a[href="/cours/docker-dca"]').first().click();
   // Rendu serveur de la page du cours : plus lent quand toute la suite tourne en parallèle
   await expect(page).toHaveURL(/\/cours\/docker-dca$/, { timeout: 15_000 });
@@ -88,4 +93,10 @@ test("« Ouvrir dans Codespaces » seulement sur les cours qui y fonctionnent", 
     await expect(page.locator("h1")).toBeVisible();
     await expect(page.getByRole("link", { name: "Ouvrir dans Codespaces" })).toHaveCount(0);
   }
+});
+
+test("les anciens liens « /?niveau=… » mènent à la page des cours filtrée", async ({ page }) => {
+  await page.goto("/?niveau=avanc%C3%A9");
+  await expect(page).toHaveURL(/\/cours\?niveau=/);
+  await expect(page.locator(".level-chips .chip.is-active")).toContainText("Avancé");
 });

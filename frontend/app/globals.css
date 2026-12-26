@@ -11,38 +11,38 @@
   --text: #f3f4f7;
   --muted: #a4abb8;
   --border: #323946;
-  --accent: #22d38f;
-  --accent-hover: #4be3a8;
-  --accent-soft: rgb(34 211 143 / 0.14);
-  --on-accent: #062a1b;
-  --brand: #a970ff;
-  --brand-strong: #8b3dff;
-  --brand-soft: rgb(169 112 255 / 0.16);
-  --highlight: linear-gradient(90deg, #f472b6, #c084fc 55%, #a78bfa);
-  --glow: rgb(124 58 237 / 0.32);
+  --accent: #34b585;
+  --accent-hover: #42c393;
+  --accent-soft: rgb(52 181 133 / 0.12);
+  --on-accent: #05190f;
+  --brand: #9d86d9;
+  --brand-strong: #7458c4;
+  --brand-soft: rgb(157 134 217 / 0.13);
+  --highlight: linear-gradient(90deg, #d98cb4, #b49be0 55%, #a495db);
+  --glow: rgb(110 76 190 / 0.17);
   --code-bg: #12141a;
   --code-border: #2a2f3a;
   --code-text: #e6e6e3;
-  --ok: #4fdc8b;
+  --ok: #5cc48a;
   --ok-soft: #12321f;
-  --ko: #ff8a80;
+  --ko: #e8908a;
   --ko-soft: #3a1815;
-  --warn: #ffc857;
+  --warn: #e2b866;
   --warn-soft: #362a10;
   --info: #93b4ff;
   --info-soft: #1a2540;
   /* Teinte de chaque cours (bandeau de carte) */
-  --tone-container: #4fd1b6;
+  --tone-container: #5fb8a5;
   --tone-container-soft: #15352f;
-  --tone-terminal: #f0b257;
+  --tone-terminal: #d6a560;
   --tone-terminal-soft: #3a2a12;
-  --tone-cluster: #93a3f5;
+  --tone-cluster: #8f9bd8;
   --tone-cluster-soft: #1f2547;
-  --tone-infra: #c79bef;
+  --tone-infra: #b598d4;
   --tone-infra-soft: #2f1f3f;
-  --tone-shield: #f2878c;
+  --tone-shield: #d68a8e;
   --tone-shield-soft: #3d1d20;
-  --tone-flow: #7cc7ea;
+  --tone-flow: #80b6cf;
   --tone-flow-soft: #15303d;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -16px rgb(0 0 0 / 0.7);
   --grid-line: rgb(255 255 255 / 0.035);
@@ -66,10 +66,10 @@
   --accent-hover: #087d50;
   --accent-soft: #dff5ea;
   --on-accent: #ffffff;
-  --brand: #7c3aed;
-  --brand-strong: #6d28d9;
+  --brand: #6b4fc4;
+  --brand-strong: #5a3fae;
   --brand-soft: #efe7fe;
-  --highlight: linear-gradient(90deg, #db2777, #9333ea 55%, #7c3aed);
+  --highlight: linear-gradient(90deg, #b8467f, #7f4fc4 55%, #6c4bc0);
   --glow: rgb(124 58 237 / 0.14);
   --code-bg: #14161a;
   --code-border: #14161a;
@@ -191,7 +191,7 @@ code {
 .logo-mark {
   flex-shrink: 0;
   border-radius: 8px;
-  box-shadow: 0 0 0 1px rgb(169 112 255 / 0.35), 0 4px 14px -4px var(--glow);
+  box-shadow: 0 0 0 1px rgb(157 134 217 / 0.25);
 }
 
 .logo-word {
@@ -201,7 +201,7 @@ code {
 
 /* Les deux « I » de PIPELINE : des tuyaux en dégradé */
 .logo-pipe {
-  background: linear-gradient(180deg, #22d38f, #a970ff);
+  background: linear-gradient(180deg, #34b585, #9d86d9);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -271,7 +271,7 @@ code {
   background: var(--accent);
   padding: 8px 16px;
   border-radius: 8px;
-  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18), 0 6px 18px -8px var(--accent);
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18);
   text-decoration: none;
   white-space: nowrap;
   transition:
