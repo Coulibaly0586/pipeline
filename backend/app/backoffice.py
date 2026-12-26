@@ -4,8 +4,8 @@ Rôles :
   - eleve   : aucun accès au backoffice ;
   - editeur : contenu des cours et glossaire (propositions de modification) ;
   - admin   : tout (utilisateurs, rôles, certificats, actualités, avis, journal).
-Les logins de ADMIN_LOGINS sont toujours admin : impossible de perdre le
-dernier accès d'administration depuis le backoffice.
+Les comptes de ADMIN_GITHUB_IDS et ADMIN_LOGINS sont toujours admin : impossible
+de perdre le dernier accès d'administration depuis le backoffice.
 
 Pour un compte sans droit, les routes répondent 404 : on ne révèle pas
 qu'une zone d'administration existe.
@@ -30,7 +30,7 @@ ROLES: tuple[Role, ...] = ("eleve", "editeur", "admin")
 
 
 def role_of(user: User) -> Role:
-    if get_settings().is_admin(user.login):
+    if get_settings().is_admin(user.github_id, user.login):
         return "admin"
     return user.role if user.role in ROLES else "eleve"  # type: ignore[return-value]
 

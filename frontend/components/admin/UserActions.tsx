@@ -33,7 +33,7 @@ export function UserActions({ user, self }: { user: AdminUserRow; self: boolean 
         <p className="muted">
           {self
             ? "C'est ton compte : ton rôle et ta suspension se gèrent par un autre admin."
-            : "Compte listé dans ADMIN_LOGINS : toujours admin, jamais suspendu."}
+            : "Compte déclaré admin dans la configuration du serveur (ADMIN_GITHUB_IDS ou ADMIN_LOGINS) : toujours admin, jamais suspendu."}
         </p>
       )}
 

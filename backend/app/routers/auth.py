@@ -1,4 +1,5 @@
 import hashlib
+import logging
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
@@ -21,6 +22,7 @@ from app.schemas import AuthResult, DevLogin, GitHubCallback, Me, UserPublic
 from app.users import User
 
 router = APIRouter(tags=["comptes"])
+log = logging.getLogger("pipeline")
 GitHubDep = Annotated[GitHubClient, Depends(get_github)]
 
 
@@ -52,6 +54,13 @@ def github_login(payload: GitHubCallback, session: SessionDep, github: GitHubDep
     user = upsert_user(session, profile.id, profile.login, profile.name, profile.avatar_url)
     if user.suspended:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Compte suspendu")
+    settings = get_settings()
+    if settings.admin_by_login(user.github_id, user.login) and not settings.admin_by_id(user.github_id):
+        # Le pseudo peut changer de propriétaire : on donne l'identifiant à déclarer à la place
+        log.warning(
+            "admin déclaré par son pseudo : préférer ADMIN_GITHUB_IDS",
+            extra={"fields": {"login": user.login, "admin_github_ids": str(user.github_id)}},
+        )
     LOGINS.labels("github").inc()
     return AuthResult(token=create_session(session, user), user=_public(user))
 

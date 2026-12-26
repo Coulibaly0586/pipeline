@@ -61,14 +61,14 @@ La CI vérifie que le JSON correspond bien au script, et valide la configuration
 
 ## Les avis des élèves (`/admin/avis`)
 
-Les réponses à « Ce chapitre t'a aidé ? », les chapitres les moins utiles en tête, avec les commentaires. Réservé aux logins listés dans `ADMIN_LOGINS` (séparés par des virgules) ; pour tout autre compte, la page répond 404.
+Les réponses à « Ce chapitre t'a aidé ? », les chapitres les moins utiles en tête, avec les commentaires. Réservé aux admins (voir [le backoffice](backoffice.md) : `ADMIN_GITHUB_IDS` ou `ADMIN_LOGINS`) ; pour tout autre compte, la page répond 404.
 
 ## En production
 
 Dans `/opt/pipeline/.env` :
 
 ```bash
-ADMIN_LOGINS=ton-login-github
+ADMIN_GITHUB_IDS=12345678         # ton identifiant : gh api users/<login> --jq .id
 COMPOSE_PROFILES=observabilite
 GRAFANA_ADMIN_PASSWORD=...        # openssl rand -base64 24
 ```
