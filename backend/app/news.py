@@ -20,10 +20,12 @@ import argparse
 import html
 import logging
 import re
+import tempfile
 import time
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
+from pathlib import Path
 from xml.etree.ElementTree import Element
 from zoneinfo import ZoneInfo
 
@@ -311,6 +313,24 @@ def next_run(now: datetime, at: str, tz: ZoneInfo) -> datetime:
     return target
 
 
+HEARTBEAT = Path(tempfile.gettempdir()) / "pipeline-news-heartbeat"
+HEARTBEAT_MAX_AGE = 26 * 3600  # une collecte par jour, plus une marge
+
+
+def beat() -> None:
+    """Le planificateur est vivant : date de dernière activité, lue par le healthcheck."""
+    HEARTBEAT.write_text(datetime.now(UTC).isoformat(), encoding="utf-8")
+
+
+def healthy(now: float | None = None) -> bool:
+    """Vrai si le planificateur a tourné récemment (healthcheck du conteneur news)."""
+    try:
+        age = (now if now is not None else time.time()) - HEARTBEAT.stat().st_mtime
+    except OSError:
+        return False
+    return age < HEARTBEAT_MAX_AGE
+
+
 def _run_once() -> None:
     from app.db import _sessionmaker
 
@@ -327,17 +347,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m app.news", description="Actualités DevOps et DevSecOps")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("fetch", help="collecter maintenant")
+    sub.add_parser("health", help="code 0 si le planificateur a tourné depuis moins de 26 h")
     schedule = sub.add_parser("schedule", help="collecter chaque jour à heure fixe")
     schedule.add_argument("--at", default="06:00", help="heure locale HH:MM (défaut 06:00)")
     schedule.add_argument("--tz", default="Europe/Paris")
     args = parser.parse_args()
 
+    if args.command == "health":
+        raise SystemExit(0 if healthy() else 1)
     if args.command == "fetch":
         _run_once()
         return
     tz = ZoneInfo(args.tz)
-    _run_once()  # au démarrage : la page n'est jamais vide
+    try:
+        _run_once()  # au démarrage : la page n'est jamais vide
+    except Exception:  # pas de réseau au démarrage : on réessaiera à l'heure prévue
+        log.exception("collecte en échec")
     while True:
+        beat()
         target = next_run(datetime.now(UTC), args.at, tz)
         log.info("prochaine collecte", extra={"fields": {"a": target.isoformat()}})
         time.sleep(max(1.0, (target - datetime.now(UTC)).total_seconds()))
