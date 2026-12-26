@@ -1,0 +1,10 @@
+
+  ▸ pipeline - lab Codespaces
+    1. Connecte la CLI : pipeline login <jeton> --site <adresse du site>
+       (commande complète sur ta page « Mon profil »)
+    2. Suis le cours, puis : pipeline check <cours> <chapitre>
+    Où j'en suis ? pipeline status · Et après ? pipeline next
+
+  Ton dossier de travail est dans ton répertoire personnel (cd ~).
+  Pense à arrêter le codespace quand tu as fini : le quota gratuit est compté en heures.
+

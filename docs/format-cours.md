@@ -31,6 +31,8 @@ icon: container               # container | terminal | cluster | infra | shield 
 fil_rouge: "Nourri - …"
 workdir: "~/nourri"           # dossier où les vérifications s'exécutent
 first_module: 0               # facultatif : numéro du premier module (1 par défaut)
+codespaces: true              # facultatif : se suit dans GitHub Codespaces (voir plus bas)
+codespaces_note: "…"          # facultatif : limite à connaître, affichée sous le bouton
 modules:                      # dans l'ordre du programme
   - title: Images et Dockerfile
     description: "…"
@@ -40,6 +42,8 @@ modules:                      # dans l'ordre du programme
 ```
 
 Un cours `available` doit avoir au moins un chapitre rédigé. Un chapitre ne peut apparaître que dans un seul module.
+
+`codespaces: true` affiche le bouton « Ouvrir dans Codespaces » sur la page du cours : l'élève obtient en un clic un terminal dans le navigateur, avec Docker et la CLI `pipeline` (configuration : `.devcontainer/lab/devcontainer.json`). Ne le mettre que si **tout** le cours y fonctionne : Codespaces n'a pas systemd et Docker y tourne dans un conteneur, donc ni les services (`systemctl`), ni la configuration du démon Docker (`/etc/docker/daemon.json`) ne sont possibles. Le test `test_cours_compatibles_codespaces` liste les cours concernés.
 
 ## `chapter.yaml`
 

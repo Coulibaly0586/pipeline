@@ -37,7 +37,12 @@ export type Module = {
   entries: (ChapterSummary | SoonEntry)[];
 };
 
-export type CourseDetail = CourseSummary & { workdir: string; modules: Module[] };
+export type CourseDetail = CourseSummary & {
+  workdir: string;
+  codespaces: boolean; // le cours se suit dans GitHub Codespaces (.devcontainer/lab)
+  codespaces_note: string | null;
+  modules: Module[];
+};
 
 export const isChapter = (entry: ChapterSummary | SoonEntry): entry is ChapterSummary =>
   "id" in entry;

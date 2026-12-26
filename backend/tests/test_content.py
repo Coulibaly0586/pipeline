@@ -114,3 +114,22 @@ def test_theory_only_chapter_needs_a_quiz(course_dir: Path) -> None:
     )
     loaded = load_course(course_dir).chapters[0]
     assert loaded.steps == [] and loaded.practice_points == 0
+
+
+def test_codespaces_est_facultatif_et_sa_note_demande_le_drapeau(course_dir: Path) -> None:
+    assert load_course(course_dir).codespaces is False
+    yaml = _course_yaml("[01-intro]").replace("modules:", "codespaces_note: Lent\nmodules:")
+    _write(course_dir / "course.yaml", yaml)
+    with pytest.raises(ContentError, match="codespaces_note sans codespaces"):
+        load_course(course_dir)
+    _write(course_dir / "course.yaml", yaml.replace("modules:", "codespaces: true\nmodules:"))
+    course = load_course(course_dir)
+    assert course.codespaces and course.codespaces_note == "Lent"
+
+
+def test_cours_compatibles_codespaces() -> None:
+    # Docker (configuration du démon) et Linux (systemd) demandent une vraie VM
+    catalog = load_catalog(get_settings().courses_dir)
+    assert {c.id for c in catalog.values() if c.codespaces} == {
+        "kubernetes-cka", "terraform-iac", "devsecops", "cicd-github-actions",
+    }

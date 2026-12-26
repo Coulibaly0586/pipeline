@@ -9,6 +9,9 @@ icon: flow
 fil_rouge: "Mémo - le pipeline complet, du premier test à la release"
 # Dossier de travail de l'élève : les vérifications y sont exécutées.
 workdir: "~/memo-ci"
+# Se suit aussi dans GitHub Codespaces (Docker fourni, pas de systemd)
+codespaces: true
+codespaces_note: "Connecte gh à ton compte avec gh auth login : le jeton fourni par Codespaces ne vaut que pour le dépôt de la plateforme, pas pour le tien."
 
 modules:
   - title: Intégration continue

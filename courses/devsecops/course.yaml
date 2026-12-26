@@ -9,6 +9,8 @@ icon: shield
 fil_rouge: "Vigie - sécuriser une API volontairement vulnérable, faille par faille"
 # Dossier de travail de l'élève : les vérifications y sont exécutées.
 workdir: "~/vigie"
+# Se suit aussi dans GitHub Codespaces (Docker fourni, pas de systemd)
+codespaces: true
 
 modules:
   - title: Les fondations

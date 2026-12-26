@@ -79,6 +79,8 @@ def get_course(course_id: str) -> CourseDetail:
     return CourseDetail(
         **_summary(course),
         workdir=course.workdir,
+        codespaces=course.codespaces,
+        codespaces_note=course.codespaces_note,
         modules=[
             ModulePublic(
                 number=module.number,

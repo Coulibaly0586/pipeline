@@ -153,6 +153,10 @@ class CourseMeta(_Strict):
     workdir: str
     # Numéro du premier module (le cours Docker commence par un « module 0 : les bases »)
     first_module: int = Field(default=1, ge=0)
+    # Le cours se suit dans GitHub Codespaces (.devcontainer/lab) : Docker y est
+    # fourni, mais pas systemd. Le site affiche alors « Ouvrir dans Codespaces ».
+    codespaces: bool = False
+    codespaces_note: str | None = None  # limite à connaître, affichée sous le bouton
     modules: list[ModuleMeta] = Field(min_length=1)
 
     @model_validator(mode="after")
@@ -162,6 +166,8 @@ class CourseMeta(_Strict):
             raise ValueError("un chapitre apparaît dans plusieurs modules")
         if self.status == "available" and not ids:
             raise ValueError("un cours 'available' doit avoir au moins un chapitre rédigé")
+        if self.codespaces_note and not self.codespaces:
+            raise ValueError("codespaces_note sans codespaces: true")
         return self
 
 
@@ -186,6 +192,8 @@ class Course(BaseModel):
     icon: str
     fil_rouge: str
     workdir: str
+    codespaces: bool = False
+    codespaces_note: str | None = None
     modules: list[Module]
 
     @property

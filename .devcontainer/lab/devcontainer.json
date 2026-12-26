@@ -1,0 +1,21 @@
+// Lab Pipeline dans GitHub Codespaces : un terminal prêt, sans rien installer.
+// Ouvert par le bouton « Ouvrir dans Codespaces » des cours marqués `codespaces: true`.
+// Pas de systemd (Docker tourne dans le conteneur) : les cours Linux et Docker
+// (service, daemon.json) se font sur la VM du lab (lab/README.md).
+{
+  "name": "Lab Pipeline",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  // 2 cœurs : 60 h par mois avec le quota gratuit de GitHub (120 heures-cœur)
+  "hostRequirements": { "cpus": 2, "memory": "8gb", "storage": "32gb" },
+  "remoteUser": "vscode",
+  // Python 3 et la CLI pipeline, tree, et le mode d'emploi à l'ouverture de chaque terminal
+  "postCreateCommand": "bash .devcontainer/lab/post-create.sh",
+  "customizations": {
+    "codespaces": { "openFiles": [".devcontainer/lab/BIENVENUE.md"] },
+    "vscode": { "settings": { "terminal.integrated.cwd": "/home/vscode" } }
+  }
+}
