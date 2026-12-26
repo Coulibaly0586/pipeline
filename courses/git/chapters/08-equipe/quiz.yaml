@@ -1,0 +1,52 @@
+questions:
+  - id: pr
+    type: single
+    points: 4
+    question: "Dans le GitHub flow, comment un changement arrive-t-il dans main ?"
+    choices:
+      - "Par une pull request, relue et testée par la CI, puis fusionnée"
+      - "Par un push direct sur main"
+      - "En envoyant un patch par e-mail"
+    answer: [0]
+    explanation: "main est protégée : relecture et CI verte obligatoires."
+
+  - id: tag-annote
+    type: single
+    points: 4
+    question: "Quelle différence entre un tag léger et un tag annoté ?"
+    choices:
+      - "Le tag annoté a un auteur, une date et un message"
+      - "Le tag léger ne peut pas être poussé"
+      - "Le tag annoté peut être déplacé sur un autre commit"
+    answer: [0]
+    explanation: "Pour une version, on utilise un tag annoté : git tag -a v1.0.0 -m \"…\"."
+
+  - id: push-tag
+    type: single
+    points: 4
+    question: "Tu as créé le tag v1.0.0 puis lancé git push. Le tag est-il sur le dépôt distant ?"
+    choices:
+      - "Non : il faut git push origin v1.0.0"
+      - "Oui, git push envoie tout"
+      - "Oui, si le tag est annoté"
+    answer: [0]
+    explanation: "Les tags s'envoient explicitement (ou avec --follow-tags)."
+
+  - id: semver
+    type: single
+    points: 4
+    question: "Mémo est en 1.4.2. Tu ajoutes une commande, sans rien casser. Nouvelle version ?"
+    choices: ["1.5.0", "1.4.3", "2.0.0"]
+    answer: [0]
+    explanation: "Fonctionnalité compatible : MINEURE + 1, et le CORRECTIF repart à 0."
+
+  - id: stash
+    type: single
+    points: 4
+    question: "À quoi sert git stash ?"
+    choices:
+      - "Mettre de côté des modifications non commitées et retrouver un dossier propre"
+      - "Supprimer définitivement les modifications non commitées"
+      - "Envoyer un commit sur une autre branche"
+    answer: [0]
+    explanation: "git stash pop les ressort, sur la même branche ou une autre."

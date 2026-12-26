@@ -1,0 +1,8 @@
+title: "Travailler en équipe et publier une version"
+number: 8
+duration_minutes: 45
+objectives:
+  - Suivre le flux d'une pull request, de la branche à la fusion
+  - Publier une version avec un tag annoté et le versionnage sémantique
+  - Mettre un travail de côté pour une urgence avec git stash
+  - Connaître les règles d'une équipe qui travaille sur le même dépôt

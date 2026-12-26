@@ -1,0 +1,8 @@
+title: "Les branches"
+number: 4
+duration_minutes: 40
+objectives:
+  - Comprendre ce qu'est une branche (un simple pointeur) et HEAD
+  - Créer une branche, y travailler, revenir sur main
+  - Fusionner en avance rapide (fast-forward)
+  - Abandonner une branche d'essai, et la retrouver dans le reflog

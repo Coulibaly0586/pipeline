@@ -1,0 +1,8 @@
+title: "Rebase : un historique linéaire"
+number: 6
+duration_minutes: 45
+objectives:
+  - Comprendre la différence entre fusionner et rebaser
+  - Rejouer une branche au-dessus de main avec git rebase
+  - Nettoyer ses commits avant de les partager (fixup et autosquash)
+  - "Connaître la règle : on ne rebase pas un historique partagé"

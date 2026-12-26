@@ -1,0 +1,55 @@
+questions:
+  - id: branche
+    type: single
+    points: 4
+    question: "Qu'est-ce qu'une branche Git ?"
+    choices:
+      - "Un pointeur vers un commit, qui avance à chaque nouveau commit"
+      - "Une copie complète des fichiers du projet"
+      - "Un dossier séparé dans .git pour chaque fonctionnalité"
+    answer: [0]
+    explanation: "C'est pourquoi créer une branche est instantané, même sur un gros projet."
+
+  - id: fast-forward
+    type: single
+    points: 4
+    question: "Quand une fusion se fait-elle en avance rapide (fast-forward) ?"
+    choices:
+      - "Quand la branche qui reçoit n'a pas bougé depuis la création de l'autre"
+      - "Quand les deux branches modifient des fichiers différents"
+      - "Toujours, sauf en cas de conflit"
+    answer: [0]
+    explanation: "Il suffit alors d'avancer l'étiquette : aucun commit de fusion."
+
+  - id: merge-sens
+    type: single
+    points: 4
+    question: "Tu veux amener le travail de la branche recherche dans main. Que lances-tu ?"
+    choices:
+      - "git switch main, puis git merge recherche"
+      - "git switch recherche, puis git merge main"
+      - "git merge main recherche, depuis n'importe où"
+    answer: [0]
+    explanation: "git merge fusionne la branche indiquée DANS la branche actuelle."
+
+  - id: delete
+    type: single
+    points: 4
+    question: "git branch -d brouillon refuse de supprimer la branche. Pourquoi ?"
+    choices:
+      - "Ses commits ne sont fusionnés nulle part : ils seraient perdus"
+      - "On ne peut pas supprimer une branche locale"
+      - "Il faut d'abord la pousser"
+    answer: [0]
+    explanation: "-d protège le travail non fusionné ; -D force la suppression."
+
+  - id: head
+    type: single
+    points: 4
+    question: "Que désigne HEAD ?"
+    choices:
+      - "La branche (et donc le commit) sur laquelle tu travailles"
+      - "Toujours le dernier commit de main"
+      - "Le premier commit du dépôt"
+    answer: [0]
+    explanation: "git switch déplace HEAD d'une branche à l'autre."

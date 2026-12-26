@@ -1,0 +1,34 @@
+title: "Git - versionner et collaborer"
+description: >-
+  Garde l'historique complet d'un vrai projet et travaille à plusieurs sans
+  rien perdre : commits, historique, annulations, branches, conflits, rebase,
+  dépôt distant, tags et flux d'équipe. Le socle de tous les autres cours.
+level: débutant
+status: available
+icon: branch
+fil_rouge: "Mémo - l'historique d'un vrai projet, du premier commit à la version 1.0.0"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-git"
+# Se suit aussi dans GitHub Codespaces : Git seul, rien d'autre à installer
+codespaces: true
+
+modules:
+  - title: Les bases
+    description: Un dépôt, des commits propres, un historique lisible, et savoir revenir en arrière.
+    chapters:
+      - 01-premier-depot
+      - 02-historique
+      - 03-annuler
+
+  - title: Les branches
+    description: Travailler sur plusieurs idées à la fois, fusionner, résoudre les conflits, garder un historique propre.
+    chapters:
+      - 04-branches
+      - 05-conflits
+      - 06-rebase
+
+  - title: Collaborer
+    description: Un dépôt distant partagé, un collègue, des versions publiées.
+    chapters:
+      - 07-depot-distant
+      - 08-equipe

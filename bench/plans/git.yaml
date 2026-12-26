@@ -1,0 +1,35 @@
+# Le cours Git : tout se joue en local (le dépôt distant est un dépôt nu dans ~/depots).
+# Les contre-tests (expect: fail) vérifient qu'une étape mal faite est bien refusée.
+- scenario: "01"
+  checks: [01-premier-depot]
+- scenario: "02"
+  checks: [02-historique]
+- scenario: 03-avant-revert
+  checks: [03-annuler:01-restore, 03-annuler:02-amend]
+- scenario: 03-sans-revert
+  checks: [03-annuler:03-revert]
+  expect: fail
+- scenario: "03"
+  checks: [03-annuler]
+- scenario: "04"
+  checks: [04-branches]
+- scenario: 05-marqueurs
+  checks: [05-conflits:02-resoudre]
+  expect: fail
+- scenario: "05"
+  checks: [05-conflits]
+- scenario: 06-fixup-reste
+  checks: [06-rebase:02-autosquash]
+  expect: fail
+- scenario: "06"
+  checks: [06-rebase]
+- scenario: "07"
+  checks: [07-depot-distant]
+- scenario: 08-tag-leger
+  checks: [08-equipe:02-tag]
+  expect: fail
+- scenario: "08"
+  checks: [08-equipe]
+# Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
+- scenario: fin
+  checks: [01-premier-depot, 02-historique, 03-annuler, 04-branches, 05-conflits, 06-rebase, 07-depot-distant, 08-equipe]
