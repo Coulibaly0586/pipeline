@@ -1,6 +1,6 @@
 "use client";
 
-import { isValidElement, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Icon } from "./Icon";
 
 const LABELS: Record<string, string> = {
@@ -19,18 +19,13 @@ const LABELS: Record<string, string> = {
   ini: "Config",
 };
 
-/** Langage du bloc, lu sur l'élément <code class="language-xxx"> produit par le Markdown. */
-function languageOf(children: React.ReactNode): string | null {
-  if (!isValidElement<{ className?: string }>(children)) return null;
-  const match = /language-([\w-]+)/.exec(children.props.className ?? "");
-  return match ? match[1] : null;
-}
-
 // 90 % pratique = beaucoup de commandes à taper : un bouton « Copier » sur chaque bloc.
-export function CodeBlock({ children }: { children: React.ReactNode }) {
+// Le langage arrive en texte, déterminé côté serveur (Markdown) : le lire ici sur les enfants
+// donnait un résultat différent au rendu serveur et dans le navigateur (erreur d'hydratation,
+// qui reconstruisait toute la page et lui faisait perdre le thème clair).
+export function CodeBlock({ children, language = null }: { children: React.ReactNode; language?: string | null }) {
   const ref = useRef<HTMLPreElement>(null);
   const [copied, setCopied] = useState(false);
-  const language = languageOf(children);
   const label = language ? (LABELS[language] ?? language) : null;
 
   async function copy() {

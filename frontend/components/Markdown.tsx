@@ -6,9 +6,11 @@ import rehypeHighlight from "rehype-highlight";
 import remarkGfm from "remark-gfm";
 import { rehypeCodeTabs, rehypeGlossary } from "@/lib/rehype";
 import type { GlossaryTerm } from "@/lib/types";
+import { isDiagram, parseFlow, parseTree } from "@/lib/schema";
 import { CodeBlock } from "./CodeBlock";
 import { CodeTabs } from "./CodeTabs";
 import { Icon } from "./Icon";
+import { Diagram, FileTree, FlowDiagram } from "./Schema";
 
 // Coloration syntaxique au rendu serveur : aucun JavaScript envoyé au navigateur pour ça.
 const highlight: [typeof rehypeHighlight, Parameters<typeof rehypeHighlight>[0]] = [
@@ -45,6 +47,25 @@ function stripWarning(node: React.ReactNode): [React.ReactNode, boolean] {
   return [node, false];
 }
 
+/**
+ * Un bloc de code sans langage peut être une arborescence ou un schéma en texte : on l'affiche
+ * comme tel (plus lisible qu'en code). Sinon, bloc de code normal, avec son bouton « Copier ».
+ */
+function Pre({ children }: { children: React.ReactNode }) {
+  const code = Children.toArray(children)[0];
+  const className = isValidElement<{ className?: string }>(code) ? (code.props.className ?? "") : "";
+  const language = /language-([\w-]+)/.exec(className)?.[1] ?? null;
+  if (!language) {
+    const text = textOf(children);
+    const tree = parseTree(text);
+    if (tree) return <FileTree nodes={tree} />;
+    const flow = parseFlow(text);
+    if (flow) return <FlowDiagram flow={flow} />;
+    if (isDiagram(text)) return <Diagram source={text} />;
+  }
+  return <CodeBlock language={language}>{children}</CodeBlock>;
+}
+
 /** Une citation Markdown qui commence par ⚠️ devient un encadré « attention », sinon une note. */
 function Callout({ children }: { children: React.ReactNode }) {
   const warning = WARNING.test(textOf(Children.toArray(children)));
@@ -76,7 +97,7 @@ export function Markdown({ children, glossary, seen }: Props) {
       remarkPlugins={[remarkGfm]}
       rehypePlugins={rehypePlugins}
       components={{
-        pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
+        pre: ({ children }) => <Pre>{children}</Pre>,
         blockquote: ({ children }) => <Callout>{children}</Callout>,
         div: ({ node, children, ...props }) => {
           const labels = node?.properties?.dataLabels;
