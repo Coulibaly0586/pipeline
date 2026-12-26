@@ -49,7 +49,8 @@ const ROADMAP: { done: boolean; title: string; text: string }[] = [
   { done: false, title: "Plateforme sur Kubernetes", text: "Ansible, K3s, ArgoCD et supervision pour Pipeline elle-même." },
   { done: true, title: "Cours Git", text: "8 chapitres : commits, historique, annulations, branches, conflits, rebase, dépôt distant, versions." },
   { done: true, title: "Cours Ansible", text: "7 chapitres : inventaire, playbooks, templates, handlers, rôles, Vault, lint et déploiement progressif." },
-  { done: false, title: "Nouveaux cours", text: "Observabilité, GitOps et sécurité de Kubernetes : les prochains au programme." },
+  { done: true, title: "Cours Observabilité", text: "6 chapitres : Prometheus et PromQL, Grafana en code, Loki, alertes, SLO et budget d'erreur." },
+  { done: false, title: "Nouveaux cours", text: "GitOps et sécurité de Kubernetes : les prochains au programme." },
 ];
 
 const STACK = [

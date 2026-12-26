@@ -231,7 +231,7 @@ export default async function HomePage({ searchParams }: Props) {
               {courses.length} cours, du <span className="hl">terminal</span> au cluster
             </h2>
             <p>
-              Linux, Git, Docker, CI/CD, DevSecOps, Terraform, Ansible et Kubernetes : chaque cours s&apos;appuie sur les
+              Linux, Git, Docker, CI/CD, DevSecOps, Terraform, Ansible, l&apos;observabilité et Kubernetes : chaque cours s&apos;appuie sur les
               précédents et fait avancer un vrai projet.
             </p>
             <Link href="/cours" className="pill pill-lg">

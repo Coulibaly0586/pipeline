@@ -1,0 +1,8 @@
+title: "SLO et budget d'erreur"
+number: 6
+duration_minutes: 50
+objectives:
+  - Définir un indicateur (SLI) et un objectif (SLO) de disponibilité
+  - Calculer le budget d'erreur restant avec des règles d'enregistrement
+  - Alerter sur la vitesse de consommation du budget (burn rate), sur deux fenêtres
+  - Tester des règles d'alerte avec promtool test rules

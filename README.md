@@ -50,7 +50,8 @@ uvicorn app.main:app --reload
 | 5 | [DevSecOps](courses/devsecops) (8 chapitres) | Vigie, une API volontairement vulnérable à sécuriser |
 | 6 | [Terraform](courses/terraform-iac) (6 chapitres) | L'infrastructure de Mémo en code, provider Docker |
 | 7 | [Ansible](courses/ansible) (7 chapitres) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
-| 8 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (8 chapitres) | Mémo sur un cluster kind, Gateway API |
+| 8 | [Observabilité](courses/observabilite) (6 chapitres) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO |
+| 9 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (8 chapitres) | Mémo sur un cluster kind, Gateway API |
 
 Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
 
@@ -68,7 +69,7 @@ La page `/informations` rassemble chaque matin (6 h, heure de Paris) les actuali
 - **Mode focus** : sur un chapitre, masque l'en-tête et le sommaire pour pratiquer sans distraction (Échap pour sortir).
 - **Examen blanc et révision** : examen chronométré sur tout le cours (55 questions en 90 min), score par module ; la page Révision reprend les questions ratées en répétition espacée (rappels à 1, 3, 7 et 21 jours, jusqu'à les maîtriser).
 - **Référencement et partage** : `sitemap.xml` et `robots.txt` générés depuis le catalogue, image de partage par cours (LinkedIn, Slack…), données structurées schema.org `Course` ; l'adresse vient de `PUBLIC_URL`.
-- **Lab** ([lab/](lab/)) : une VM Multipass prête pour le chapitre 01, en une commande. Sans rien installer : les cours marqués `codespaces: true` (Git, Kubernetes, Terraform, DevSecOps, CI/CD) ont un bouton « Ouvrir dans Codespaces », un terminal dans le navigateur avec Docker et la CLI ([.devcontainer/lab](.devcontainer/lab/BIENVENUE.md)). Linux et Docker restent sur la VM : ils ont besoin de systemd.
+- **Lab** ([lab/](lab/)) : une VM Multipass prête pour le chapitre 01, en une commande. Sans rien installer : les cours marqués `codespaces: true` (Git, Kubernetes, Terraform, DevSecOps, CI/CD, Observabilité) ont un bouton « Ouvrir dans Codespaces », un terminal dans le navigateur avec Docker et la CLI ([.devcontainer/lab](.devcontainer/lab/BIENVENUE.md)). Linux et Docker restent sur la VM : ils ont besoin de systemd.
 
 ## Qualité et observabilité
 
@@ -112,4 +113,5 @@ pipeline/
 | 5 bis | Partie « Informations » : actualités DevOps et DevSecOps chaque matin | ✅ |
 | 6 | Cours Git (8 chapitres) | ✅ |
 | 7 | Cours Ansible (7 chapitres) | ✅ |
-| 8 | Cours suivants : observabilité, GitOps, sécurité de Kubernetes | |
+| 8 | Cours Observabilité (6 chapitres) | ✅ |
+| 9 | Cours suivants : GitOps, sécurité de Kubernetes | |
