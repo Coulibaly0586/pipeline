@@ -67,7 +67,7 @@ def test_parcours_revision_espacee(client: TestClient, auth: dict):
     client.post(f"/api/quiz-attempts/{start['attempt_id']}/submit", json={"answers": answers}, headers=auth)
 
     summary = client.get("/api/me/revision/summary", headers=auth).json()
-    assert summary == {"due": 1, "scheduled": 0, "mastered": 0, "next_due_at": None}
+    assert summary == {"due": 1, "scheduled": 0, "mastered": 0, "next_due_at": None, "intervals_days": [1, 3, 7, 21]}
     [item] = client.get("/api/me/revision", headers=auth).json()
     assert item["question"]["id"] == question.id and item["streak"] == 0
 

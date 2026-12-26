@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { RevisionCard } from "@/components/RevisionCard";
 import { getMe, getRevision, getRevisionSummary } from "@/lib/api";
-import { REVIEW_STEPS, untilReview } from "@/lib/revision";
+import { formatIntervals, untilReview } from "@/lib/revision";
 import type { RevisionItem } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Révision" };
@@ -22,6 +22,7 @@ export default async function RevisionPage() {
   }
 
   const [items, summary] = await Promise.all([getRevision(), getRevisionSummary()]);
+  const intervals = summary?.intervals_days.length ? formatIntervals(summary.intervals_days) : null;
   const byChapter = new Map<string, RevisionItem[]>();
   for (const item of items) {
     const key = `${item.course_id}/${item.chapter_id}`;
@@ -32,9 +33,9 @@ export default async function RevisionPage() {
     <div className="container narrow revision-page">
       <h1>Révision</h1>
       <p className="lead">
-        Les questions ratées aux quiz et aux examens blancs reviennent ici, de plus en plus espacées : après une bonne
-        réponse, une question revient dans {REVIEW_STEPS.join(", ").replace(/, (?=[^,]*$)/, " puis ")}. Retrouvée à
-        chaque fois, elle est maîtrisée : c&apos;est en se souvenant de plus en plus tard qu&apos;on retient.
+        Les questions ratées aux quiz et aux examens blancs reviennent ici, de plus en plus espacées
+        {intervals && ` : après une bonne réponse, une question revient dans ${intervals}`}. Retrouvée à chaque fois,
+        elle est maîtrisée : c&apos;est en se souvenant de plus en plus tard qu&apos;on retient.
       </p>
 
       {summary && summary.due + summary.scheduled + summary.mastered > 0 && (
@@ -82,7 +83,7 @@ export default async function RevisionPage() {
               </h2>
               <ul className="revision-list">
                 {chapterItems.map((item) => (
-                  <RevisionCard key={`${key}/${item.question.id}`} item={item} />
+                  <RevisionCard key={`${key}/${item.question.id}`} item={item} steps={summary?.intervals_days.length ?? null} />
                 ))}
               </ul>
             </section>

@@ -1,5 +1,8 @@
-/** Intervalles de la révision espacée, comme côté API (app/spaced.py). */
-export const REVIEW_STEPS = ["1 jour", "3 jours", "7 jours", "21 jours"] as const;
+/** « 1 jour, 3 jours, 7 jours puis 21 jours » : les intervalles envoyés par l'API (app/spaced.py). */
+export function formatIntervals(days: number[]): string {
+  const labels = days.map((d) => `${d} jour${d > 1 ? "s" : ""}`);
+  return labels.length > 1 ? `${labels.slice(0, -1).join(", ")} puis ${labels.at(-1)}` : (labels[0] ?? "");
+}
 
 const relative = new Intl.RelativeTimeFormat("fr-FR", { numeric: "auto" });
 
