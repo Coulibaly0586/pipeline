@@ -279,15 +279,33 @@ def forfeit_exam(
 # ---------------------------------------------------------------- révision
 
 
-def _schedules(session: Session, user: User) -> dict[tuple[str, str, str], Schedule]:
-    """Calendrier de révision de chaque question déjà ratée au moins une fois."""
-    answers: dict[tuple[str, str, str], list[tuple[datetime, bool]]] = defaultdict(list)
-    rows = session.execute(
-        select(QuestionOutcome.course_id, QuestionOutcome.chapter_id, QuestionOutcome.question_id,
-               QuestionOutcome.answered_at, QuestionOutcome.correct)
-        .where(QuestionOutcome.user_id == user.id)
-        .order_by(QuestionOutcome.answered_at, QuestionOutcome.id)
+def _schedules(
+    session: Session, user: User, only: tuple[str, str, str] | None = None
+) -> dict[tuple[str, str, str], Schedule]:
+    """Calendrier de révision de chaque question déjà ratée au moins une fois (ou d'une seule : only)."""
+    keys = (QuestionOutcome.course_id, QuestionOutcome.chapter_id, QuestionOutcome.question_id)
+    query = select(*keys, QuestionOutcome.answered_at, QuestionOutcome.correct).where(
+        QuestionOutcome.user_id == user.id
     )
+    if only is not None:
+        query = query.where(*(column == value for column, value in zip(keys, only)))
+    else:
+        # Seulement l'historique des questions ratées au moins une fois : la page est
+        # chargée souvent (pastille de l'en-tête), les réponses justes du premier coup sont la majorité
+        missed = (
+            select(*keys)
+            .where(QuestionOutcome.user_id == user.id, QuestionOutcome.correct.is_(False))
+            .distinct()
+            .subquery()
+        )
+        query = query.join(
+            missed,
+            (QuestionOutcome.course_id == missed.c.course_id)
+            & (QuestionOutcome.chapter_id == missed.c.chapter_id)
+            & (QuestionOutcome.question_id == missed.c.question_id),
+        )
+    answers: dict[tuple[str, str, str], list[tuple[datetime, bool]]] = defaultdict(list)
+    rows = session.execute(query.order_by(QuestionOutcome.answered_at, QuestionOutcome.id))
     for course_id, chapter_id, question_id, answered_at, correct in rows:
         answers[(course_id, chapter_id, question_id)].append((answered_at, correct))
     result = {}
@@ -354,7 +372,6 @@ def revision_summary(user: CurrentUser, session: SessionDep) -> RevisionSummary:
         scheduled=len(upcoming),
         mastered=sum(p.mastered for p in plans),
         next_due_at=_utc(upcoming[0]) if upcoming else None,
-        due_tomorrow=sum(d <= now + timedelta(days=1) for d in upcoming),
     )
 
 
@@ -376,7 +393,8 @@ def revision_answer(answer: RevisionAnswer, user: CurrentUser, session: SessionD
     [result] = grade_quiz([question], {question.id: answer.answer})
     record_outcomes(session, user, answer.course_id, [(answer.chapter_id, result)], "revision")
     session.commit()
-    plan = _schedules(session, user).get((answer.course_id, answer.chapter_id, answer.question_id))
+    key = (answer.course_id, answer.chapter_id, answer.question_id)
+    plan = _schedules(session, user, only=key).get(key)
     return RevisionFeedback(
         correct=result.correct,
         expected=question.answer,

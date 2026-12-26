@@ -239,7 +239,6 @@ class RevisionSummary(BaseModel):
     scheduled: int  # programmées plus tard
     mastered: int  # retrouvées à 1, 3, 7 et 21 jours d'intervalle
     next_due_at: datetime | None
-    due_tomorrow: int  # programmées dans les prochaines 24 h
 
 
 # ---------------------------------------------------------------- Comptes

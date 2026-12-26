@@ -211,7 +211,6 @@ export type RevisionSummary = {
   scheduled: number;
   mastered: number;
   next_due_at: string | null;
-  due_tomorrow: number;
 };
 
 /** « plusieurs réponses » à afficher, sauf si l'énoncé le dit déjà. */

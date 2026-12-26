@@ -67,7 +67,7 @@ def test_parcours_revision_espacee(client: TestClient, auth: dict):
     client.post(f"/api/quiz-attempts/{start['attempt_id']}/submit", json={"answers": answers}, headers=auth)
 
     summary = client.get("/api/me/revision/summary", headers=auth).json()
-    assert summary == {"due": 1, "scheduled": 0, "mastered": 0, "next_due_at": None, "due_tomorrow": 0}
+    assert summary == {"due": 1, "scheduled": 0, "mastered": 0, "next_due_at": None}
     [item] = client.get("/api/me/revision", headers=auth).json()
     assert item["question"]["id"] == question.id and item["streak"] == 0
 
@@ -81,7 +81,6 @@ def test_parcours_revision_espacee(client: TestClient, auth: dict):
         assert client.get("/api/me/revision", headers=auth).json() == []
         summary = client.get("/api/me/revision/summary", headers=auth).json()
         assert summary["due"] == 0 and summary["scheduled"] == 1
-        assert summary["due_tomorrow"] == (1 if interval <= DAY else 0)
         _age(auth, client, interval.days)
         assert len(client.get("/api/me/revision", headers=auth).json()) == 1
 
