@@ -1,0 +1,29 @@
+# Solution de référence du projet final Docker : une stack à part, branchée sur le Traefik de Nourri
+name: memo
+
+services:
+  memo:
+    image: registry.nourri.local:5000/memo:1.0.0
+    restart: unless-stopped
+    volumes:
+      - notes:/app/data
+    networks:
+      - web
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.memo.rule=Host(`memo.nourri.localhost`)
+      - traefik.http.routers.memo.entrypoints=websecure
+      - traefik.http.routers.memo.tls=true
+      - traefik.http.services.memo.loadbalancer.server.port=8080
+
+networks:
+  web:
+    name: nourri_web
+    external: true
+
+volumes:
+  notes:

@@ -110,7 +110,7 @@ def test_status_requires_login_and_known_course(client: TestClient, auth: dict) 
 
 def test_status_of_a_new_student_points_to_the_first_practical_step(client: TestClient, auth: dict) -> None:
     status = client.get("/api/cli/status/docker-dca", headers=auth).json()
-    assert len(status["chapters"]) == 37
+    assert len(status["chapters"]) == 38
     assert not any(s["verified"] for c in status["chapters"] for s in c["steps"])
     # Le chapitre 00 n'a que de la théorie : la première étape est au chapitre 01
     assert status["chapters"][0]["steps"] == []

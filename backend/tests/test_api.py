@@ -20,8 +20,8 @@ def test_list_courses_available_first(client: TestClient) -> None:
 
 def test_course_detail_has_modules_in_program_order(client: TestClient) -> None:
     course = client.get("/api/courses/docker-dca").json()
-    assert course["module_count"] == 7
-    assert course["chapter_count"] == 37
+    assert course["module_count"] == 8  # 7 modules + le projet final
+    assert course["chapter_count"] == 38
     images = course["modules"][2]
     assert images["title"] == "Images et Dockerfile"
     titles = [e.get("id") or e["title"] for e in images["entries"]]
@@ -61,7 +61,7 @@ def test_chapter_navigation_follows_program_order(client: TestClient) -> None:
     assert middle["next"] == {"id": "14-dockerfile-strapi", "number": 14, "title": middle["next"]["title"]}
     end_of_module = client.get("/api/courses/docker-dca/chapters/15-arg-env-inspection").json()
     assert end_of_module["next"]["id"] == "16-registre-prive"  # module 2 -> module 3
-    last = client.get("/api/courses/docker-dca/chapters/36-commandes-compose").json()
+    last = client.get("/api/courses/docker-dca/chapters/37-projet-final").json()
     assert last["next"] is None
 
 
