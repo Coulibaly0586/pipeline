@@ -1,7 +1,15 @@
 # Fonctions communes aux scénarios du cours GitOps (machine jetable avec Docker et kind).
 # Dossier courant : ~/memo-gitops. Le contenu des fichiers vient des blocs du cours.
 set -euo pipefail
-trap 'echo "échec : ${BASH_SOURCE[0]##*/} ligne $LINENO : $BASH_COMMAND" >&2' ERR
+diagnostic() {
+  echo "--- diagnostic du cluster ---" >&2
+  kubectl get pods -A -o wide >&2 2> /dev/null || true
+  for ns in memo memo-staging memo-prod; do
+    kubectl -n "$ns" describe pods 2> /dev/null | tail -n 40 >&2 || true
+    kubectl -n "$ns" logs -l app.kubernetes.io/name=memo --tail=20 >&2 2> /dev/null || true
+  done
+}
+trap 'echo "échec : ${BASH_SOURCE[0]##*/} ligne $LINENO : $BASH_COMMAND" >&2; diagnostic' ERR
 block() { python3 "$BENCH_REPO/bench/block.py" gitops "$@"; }
 run_block() { local body; body=$(block "$@"); bash -euo pipefail -c "$body"; }
 git config --global user.name > /dev/null 2>&1 || git config --global user.name "Banc d'essai"
