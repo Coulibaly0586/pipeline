@@ -131,5 +131,5 @@ def test_cours_compatibles_codespaces() -> None:
     # Docker (configuration du démon) et Linux (systemd) demandent une vraie VM
     catalog = load_catalog(get_settings().courses_dir)
     assert {c.id for c in catalog.values() if c.codespaces} == {
-        "kubernetes-cka", "terraform-iac", "devsecops", "cicd-github-actions", "git",
+        "kubernetes-cka", "terraform-iac", "devsecops", "cicd-github-actions", "git", "observabilite",
     }

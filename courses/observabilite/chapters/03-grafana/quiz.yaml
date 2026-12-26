@@ -1,0 +1,52 @@
+questions:
+  - id: provisioning
+    type: single
+    points: 4
+    question: "Pourquoi déclarer sources de données et tableaux de bord par fichiers (provisioning) ?"
+    choices:
+      - "Ils sont versionnés, relus, et recréés à l'identique avec Grafana"
+      - "Grafana est plus rapide"
+      - "C'est le seul moyen d'afficher des courbes"
+    answer: [0]
+    explanation: "Un tableau de bord fait à la souris disparaît avec le conteneur, sans trace de qui l'a modifié."
+
+  - id: uid
+    type: single
+    points: 4
+    question: "À quoi sert l'uid fixe de la source de données (prometheus) ?"
+    choices:
+      - "Les panneaux la référencent par cet uid : rien ne casse quand Grafana est recréé"
+      - "À protéger la source par mot de passe"
+      - "À choisir le port de Prometheus"
+    answer: [0]
+    explanation: "Sans uid fixe, Grafana en génère un nouveau, et les tableaux de bord perdent leur source."
+
+  - id: signaux
+    type: multiple
+    points: 4
+    question: "Quels sont les quatre signaux dorés ? (plusieurs réponses)"
+    choices: ["Trafic", "Erreurs", "Latence", "Saturation", "Nombre de commits"]
+    answer: [0, 1, 2, 3]
+    explanation: "Ils suffisent à savoir si un service va bien, vu de ses utilisateurs."
+
+  - id: mot-de-passe
+    type: single
+    points: 4
+    question: "Où mettre le mot de passe administrateur de Grafana ?"
+    choices:
+      - "Dans un .env non versionné, en 600, lu par Compose"
+      - "Dans compose.yaml"
+      - "Nulle part : admin / admin suffit pour un lab"
+    answer: [0]
+    explanation: "${GRAFANA_ADMIN_PASSWORD:?…} refuse même de démarrer s'il manque."
+
+  - id: export
+    type: single
+    points: 4
+    question: "Tu as amélioré le tableau de bord dans l'interface. Comment le garder ?"
+    choices:
+      - "Exporter son JSON, remplacer le fichier du dépôt, commiter"
+      - "Rien à faire, Grafana le garde"
+      - "Faire une capture d'écran"
+    answer: [0]
+    explanation: "Avec allowUiUpdates: false, les modifications faites à la souris ne survivent pas au redémarrage."

@@ -1,0 +1,52 @@
+questions:
+  - id: rate
+    type: single
+    points: 4
+    question: "Pourquoi applique-t-on rate() à un compteur ?"
+    choices:
+      - "Pour obtenir un nombre par seconde ; la valeur brute ne fait que monter depuis le démarrage"
+      - "Pour convertir le compteur en jauge permanente"
+      - "Pour supprimer les labels"
+    answer: [0]
+    explanation: "rate() gère aussi les remises à zéro du compteur au redémarrage."
+
+  - id: sum-by
+    type: single
+    points: 4
+    question: "Que fait sum by (route) (rate(memo_http_requests_total[5m])) ?"
+    choices:
+      - "Le trafic par route, en additionnant méthodes et codes HTTP"
+      - "Le total des requêtes depuis 5 minutes"
+      - "Seulement les requêtes de la route /"
+    answer: [0]
+    explanation: "by (route) garde le label route et additionne tout le reste."
+
+  - id: p95
+    type: single
+    points: 4
+    question: "Le p95 de latence vaut 0,4 s. Que signifie-t-il ?"
+    choices:
+      - "95 % des requêtes durent moins de 0,4 s"
+      - "La latence moyenne est de 0,4 s"
+      - "95 requêtes ont duré 0,4 s"
+    answer: [0]
+    explanation: "Les 5 % restants sont plus lents : un percentile montre ce que la moyenne cache."
+
+  - id: regex
+    type: single
+    points: 4
+    question: "Comment sélectionner toutes les réponses 5xx ?"
+    choices: ["code=~\"5..\"", "code=\"5xx\"", "code>500"]
+    answer: [0]
+    explanation: "=~ applique une expression régulière à la valeur du label."
+
+  - id: recording
+    type: single
+    points: 4
+    question: "À quoi sert une règle d'enregistrement ?"
+    choices:
+      - "Calculer une requête une fois par évaluation et l'enregistrer comme nouvelle série"
+      - "Enregistrer les logs de Prometheus"
+      - "Déclencher une alerte"
+    answer: [0]
+    explanation: "Tableaux de bord et alertes réutilisent la série précalculée : plus rapide et plus lisible."

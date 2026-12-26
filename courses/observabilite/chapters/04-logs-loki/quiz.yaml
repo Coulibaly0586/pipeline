@@ -1,0 +1,55 @@
+questions:
+  - id: loki-index
+    type: single
+    points: 4
+    question: "Qu'est-ce que Loki indexe ?"
+    choices:
+      - "Seulement les labels des flux de logs, pas leur contenu"
+      - "Chaque mot de chaque ligne"
+      - "Rien : il stocke tout dans un fichier unique"
+    answer: [0]
+    explanation: "C'est ce qui le rend économique ; le contenu se filtre à la lecture (|=, | json)."
+
+  - id: json
+    type: single
+    points: 4
+    question: "Pourquoi écrire des logs en JSON ?"
+    choices:
+      - "Chaque champ devient filtrable (| json | code >= 500)"
+      - "Ils prennent moins de place"
+      - "Docker l'exige"
+    answer: [0]
+    explanation: "Un log en texte libre ne se filtre que par recherche de texte."
+
+  - id: label-loki
+    type: single
+    points: 4
+    question: "Faut-il mettre l'identifiant de chaque requête en label Loki ?"
+    choices:
+      - "Non : une valeur infinie de labels crée une infinité de flux ; il reste dans la ligne"
+      - "Oui, pour retrouver chaque requête plus vite"
+      - "Oui, Loki l'impose"
+    answer: [0]
+    explanation: "Même règle que pour Prometheus : labels en nombre fini."
+
+  - id: socket
+    type: single
+    points: 4
+    question: "Pourquoi monter le socket Docker en lecture seule dans Alloy ?"
+    choices:
+      - "Le socket donne le contrôle de la machine ; l'agent n'a besoin que de lire"
+      - "Pour qu'Alloy démarre plus vite"
+      - "Docker refuse le montage en écriture"
+    answer: [0]
+    explanation: "Moindre privilège : un agent compromis ne doit pas pouvoir lancer de conteneurs."
+
+  - id: logql-metrique
+    type: single
+    points: 4
+    question: "Que renvoie sum(count_over_time({service=\"memo\"} |= \"erreur\" [5m])) ?"
+    choices:
+      - "Un nombre : les lignes contenant « erreur » sur 5 minutes"
+      - "Les lignes elles-mêmes"
+      - "La taille des logs en octets"
+    answer: [0]
+    explanation: "count_over_time transforme des logs en métrique : on peut en faire une courbe, ou une alerte."
