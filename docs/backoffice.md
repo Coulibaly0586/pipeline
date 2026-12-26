@@ -11,7 +11,9 @@ Le backoffice (`/admin`) permet de gérer la plateforme sans toucher au serveur 
 | **Admin** | tout : vue d'ensemble, utilisateurs et rôles, certificats, actualités, avis, journal d'audit, contenu |
 
 - Les rôles sont stockés en base et se changent depuis **Utilisateurs et rôles**.
-- Les logins listés dans `ADMIN_LOGINS` sont **toujours admin** : on ne peut ni les rétrograder, ni les suspendre, ni les supprimer depuis le backoffice. C'est la garantie de ne jamais perdre l'accès. Le premier admin se déclare donc par cette variable.
+- Les comptes déclarés dans la configuration du serveur sont **toujours admin** : on ne peut ni les rétrograder, ni les suspendre, ni les supprimer depuis le backoffice. C'est la garantie de ne jamais perdre l'accès. Le premier admin se déclare donc ainsi, de préférence par son identifiant GitHub :
+  - `ADMIN_GITHUB_IDS` (recommandé) : identifiants numériques GitHub, séparés par des virgules. Ils ne changent jamais, alors qu'un pseudo libéré par un renommage peut être repris par quelqu'un d'autre, qui deviendrait admin. Trouver le sien : `gh api users/<login> --jq .id`, ou `https://api.github.com/users/<login>`. Une valeur non numérique empêche l'API de démarrer.
+  - `ADMIN_LOGINS` : pseudos. À chaque connexion d'un admin déclaré ainsi, l'API écrit dans ses logs l'identifiant à mettre dans `ADMIN_GITHUB_IDS`. Les comptes de développement (`AUTH_DEV_LOGIN`) n'y comptent que tant que la connexion de développement est active : en production, une ancienne session de développement n'a aucun droit.
 - Un admin ne peut pas modifier son propre rôle ni se suspendre.
 - Côté API, toutes les routes vérifient le rôle à chaque appel et répondent **404** à un compte sans droit (on ne révèle pas qu'une zone d'administration existe).
 

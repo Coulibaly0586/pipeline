@@ -21,7 +21,7 @@ class User(Base):
     avatar_url: Mapped[str | None] = mapped_column(String(500))
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     # Rôle dans le backoffice : eleve, editeur (contenu) ou admin (tout).
-    # Les logins de ADMIN_LOGINS sont toujours admin, quoi que dise cette colonne.
+    # Les comptes de ADMIN_GITHUB_IDS et ADMIN_LOGINS sont toujours admin, quoi que dise cette colonne.
     role: Mapped[str] = mapped_column(String(20), default="eleve", server_default="eleve")
     # Compte suspendu : plus de connexion, sessions refusées
     suspended: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())

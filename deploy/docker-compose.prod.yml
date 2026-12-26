@@ -83,7 +83,8 @@ services:
       AUTH_DEV_LOGIN: "false" # jamais de connexion sans GitHub en production
       CORS_ORIGINS: '["https://${DOMAIN}"]'
       LOG_FORMAT: json # une ligne JSON par requête, avec son X-Request-ID
-      ADMIN_LOGINS: ${ADMIN_LOGINS:-} # logins GitHub toujours admin du backoffice
+      ADMIN_GITHUB_IDS: ${ADMIN_GITHUB_IDS:-} # identifiants GitHub toujours admin du backoffice (recommandé)
+      ADMIN_LOGINS: ${ADMIN_LOGINS:-} # ou par pseudo (un pseudo peut changer de propriétaire)
       GITHUB_CONTENT_TOKEN: ${GITHUB_CONTENT_TOKEN:-} # propositions de contenu en pull requests
       GITHUB_CONTENT_REPO: ${GITHUB_CONTENT_REPO:-Coulibaly0586/pipeline}
     depends_on:

@@ -124,7 +124,7 @@ class AdminUserRow(BaseModel):
     name: str | None
     avatar_url: str | None
     role: str
-    role_locked: bool  # admin par ADMIN_LOGINS : rôle non modifiable ici
+    role_locked: bool  # admin par ADMIN_GITHUB_IDS ou ADMIN_LOGINS : rôle non modifiable ici
     suspended: bool
     dev_account: bool
     created_at: datetime
@@ -176,7 +176,7 @@ def _rows(session: Session, users: list[User]) -> list[AdminUserRow]:
                 name=u.name,
                 avatar_url=u.avatar_url,
                 role=role_of(u),
-                role_locked=settings.is_admin(u.login),
+                role_locked=settings.is_admin(u.github_id, u.login),
                 suspended=u.suspended,
                 dev_account=u.github_id < 0,
                 created_at=u.created_at.replace(tzinfo=UTC),
@@ -204,7 +204,7 @@ def list_users(
         query = query.where(or_(func.lower(User.login).like(like), func.lower(User.name).like(like)))
     users = list(session.scalars(query))
     if role:
-        users = [u for u in users if role_of(u) == role]  # ADMIN_LOGINS compte comme admin
+        users = [u for u in users if role_of(u) == role]  # ADMIN_GITHUB_IDS et ADMIN_LOGINS comptent comme admin
     total = len(users)
     pages = max(1, -(-total // PAGE_SIZE))
     chunk = users[(page - 1) * PAGE_SIZE : page * PAGE_SIZE]
@@ -228,8 +228,8 @@ def update_user(user_id: int, update: UserUpdate, admin: AdminUser, session: Ses
     user = _get_user(session, user_id)
     if user.id == admin.id:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Tu ne peux pas modifier ton propre rôle ni te suspendre")
-    if get_settings().is_admin(user.login) and (update.role not in (None, "admin") or update.suspended):
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Compte listé dans ADMIN_LOGINS : toujours admin, jamais suspendu")
+    if get_settings().is_admin(user.github_id, user.login) and (update.role not in (None, "admin") or update.suspended):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Compte déclaré admin par la configuration du serveur : toujours admin, jamais suspendu")
     if update.role is not None and update.role != user.role:
         audit(session, admin, "user.role", user.login, before=role_of(user), after=update.role)
         user.role = update.role
@@ -257,7 +257,7 @@ def reset_progress(user_id: int, admin: AdminUser, session: SessionDep) -> Respo
 def delete_user(user_id: int, admin: AdminUser, session: SessionDep) -> Response:
     """Supprime le compte et toutes ses données (progression, quiz, certificats, sessions)."""
     user = _get_user(session, user_id)
-    if user.id == admin.id or get_settings().is_admin(user.login):
+    if user.id == admin.id or get_settings().is_admin(user.github_id, user.login):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Ce compte ne peut pas être supprimé d'ici")
     audit(session, admin, "user.delete", user.login, github_id=user.github_id)
     # Suppression explicite (SQLite des tests n'applique pas toujours ON DELETE CASCADE)

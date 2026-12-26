@@ -57,6 +57,7 @@ services:
       # Logs lisibles en dev ; JSON en production (une ligne par requête)
       LOG_FORMAT: text
       # Logins GitHub qui peuvent lire les avis des élèves (page /admin/avis)
+      ADMIN_GITHUB_IDS: ${ADMIN_GITHUB_IDS:-}
       ADMIN_LOGINS: ${ADMIN_LOGINS:-}
       GITHUB_CONTENT_TOKEN: ${GITHUB_CONTENT_TOKEN:-}
       GITHUB_CONTENT_REPO: ${GITHUB_CONTENT_REPO:-Coulibaly0586/pipeline}

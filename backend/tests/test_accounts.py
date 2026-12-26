@@ -109,3 +109,53 @@ def test_import_merges_only_valid_steps(client: TestClient, auth: dict) -> None:
 
 def test_auth_config(client: TestClient) -> None:
     assert client.get("/api/auth/config").json() == {"github": False, "dev": True}
+
+
+def test_admin_par_identifiant_github_meme_apres_un_renommage(client: TestClient, monkeypatch) -> None:
+    from app.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "admin_github_ids", "424242")
+    app.dependency_overrides[get_github] = FakeGitHub
+    try:
+        token = client.post("/api/auth/github", json={"code": "bon-code", "redirect_uri": "http://x"}).json()["token"]
+        assert client.get("/api/me", headers={"Authorization": f"Bearer {token}"}).json()["role"] == "admin"
+    finally:
+        app.dependency_overrides.clear()
+    # Un compte de développement ne peut pas se faire passer pour cet identifiant
+    assert client.get("/api/me", headers=login(client, "424242")).json()["role"] == "eleve"
+
+
+def test_admin_par_pseudo_previent_dans_les_logs(client: TestClient, monkeypatch, caplog) -> None:
+    from app.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "admin_logins", "octo-eleve")
+    app.dependency_overrides[get_github] = FakeGitHub
+    try:
+        with caplog.at_level("WARNING", logger="pipeline"):
+            client.post("/api/auth/github", json={"code": "bon-code", "redirect_uri": "http://x"})
+    finally:
+        app.dependency_overrides.clear()
+    record = next(r for r in caplog.records if "ADMIN_GITHUB_IDS" in r.getMessage())
+    assert record.fields["admin_github_ids"] == "424242"
+
+
+def test_compte_de_dev_sans_droits_quand_la_connexion_dev_est_coupee(client: TestClient, monkeypatch) -> None:
+    from app.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "admin_logins", "ancien-admin")
+    headers = login(client, "ancien-admin")  # session ouverte pendant que la connexion dev était active
+    assert client.get("/api/me", headers=headers).json()["role"] == "admin"
+    monkeypatch.setattr(get_settings(), "auth_dev_login", False)
+    assert client.get("/api/me", headers=headers).json()["role"] == "eleve"
+    assert client.get("/api/admin/users", headers=headers).status_code == 404
+
+
+def test_identifiants_admin_invalides_refuses_au_demarrage() -> None:
+    import pytest
+    from pydantic import ValidationError
+
+    from app.config import Settings
+
+    with pytest.raises(ValidationError, match="ADMIN_GITHUB_IDS"):
+        Settings(admin_github_ids="12, octocat")
+    assert Settings(admin_github_ids=" 12 ,34,").admin_by_id(34)
