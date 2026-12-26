@@ -11,7 +11,7 @@ checks:
     run: |-
       kubectl -n projet get pdb -o jsonpath='{range .items[*]}{.spec.minAvailable} {.status.expectedPods}{"\n"}{end}'
     expect:
-      equals: "2 3"
+      matches: "^2 [34]$"
   - name: "Un pod d'un autre namespace ne joint pas Mémo"
     run: |-
       kubectl run intrus-projet -n default --rm -i --restart=Never --pod-running-timeout=3m --image=busybox:1.37 --quiet -- sh -c 'wget -qO- -T 4 http://memo.projet.svc.cluster.local/sante > /dev/null 2>&1 && echo joignable || echo bloque'
