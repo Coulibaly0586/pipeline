@@ -12,11 +12,11 @@ checks:
       helm template memo charts/memo | grep -cE "^kind: (Deployment|Service)$|path: /sante"
     expect:
       equals: "4"
-  - name: "Le conteneur ne tourne pas en root"
+  - name: "Le conteneur ne tourne pas en root, sans variables de Service injectées"
     run: |-
-      helm template memo charts/memo | grep -c "runAsNonRoot: true"
+      helm template memo charts/memo | grep -cE "runAsNonRoot: true|enableServiceLinks: false"
     expect:
-      equals: "1"
+      equals: "2"
 hints:
   - "helm template affiche les manifestes générés : lis-les avant d'installer."
   - "nindent N ajoute un saut de ligne puis indente de N espaces : indispensable pour insérer un bloc YAML."
@@ -79,6 +79,8 @@ spec:
         app.kubernetes.io/name: memo
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      # Sans ça, Kubernetes injecte MEMO_PORT=tcp://… (le Service « memo ») et écrase le port de Mémo
+      enableServiceLinks: false
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
@@ -122,6 +124,8 @@ spec:
       targetPort: http
       nodePort: {{ .Values.service.nodePort }}
 ```
+
+> ⚠️ **Le piège des variables de Service.** Pour chaque Service, Kubernetes injecte dans les pods du namespace des variables comme `MEMO_SERVICE_HOST` et `MEMO_PORT=tcp://10.96.x.x:80`. Or Mémo lit justement `MEMO_PORT` pour savoir sur quel port écouter : sans `enableServiceLinks: false`, il plante au démarrage (`invalid literal for int()`), en boucle. Ces variables datent d'avant le DNS de Kubernetes ; on les désactive dès qu'elles ne servent pas.
 
 ```bash
 mkdir -p charts/memo/templates

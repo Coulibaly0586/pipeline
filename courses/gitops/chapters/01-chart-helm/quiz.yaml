@@ -12,7 +12,7 @@ questions:
 
   - id: template
     type: single
-    points: 4
+    points: 4    points: 3
     question: "Que fait helm template ?"
     choices:
       - "Affiche les manifestes générés, sans rien installer"
@@ -23,7 +23,7 @@ questions:
 
   - id: version
     type: single
-    points: 4
+    points: 3
     question: "Dans Chart.yaml, quelle différence entre version et appVersion ?"
     choices:
       - "version est celle du chart ; appVersion celle de l'application qu'il déploie"
@@ -34,7 +34,7 @@ questions:
 
   - id: kind-load
     type: single
-    points: 4
+    points: 3
     question: "Pourquoi kind load docker-image ?"
     choices:
       - "Les nœuds de kind sont des conteneurs : ils ne voient pas les images locales de la VM"
@@ -43,9 +43,20 @@ questions:
     answer: [0]
     explanation: "Avec imagePullPolicy: IfNotPresent, Kubernetes utilise alors l'image copiée."
 
+  - id: service-links
+    type: single
+    points: 3
+    question: "Un pod plante : MEMO_PORT vaut « tcp://10.96.12.5:80 » au lieu de 8080. Pourquoi ?"
+    choices:
+      - "Kubernetes injecte des variables pour chaque Service (ici « memo ») ; enableServiceLinks: false les supprime"
+      - "Le port 8080 est déjà pris sur le nœud"
+      - "Helm a mal remplacé la valeur"
+    answer: [0]
+    explanation: "Un piège réel : ces variables datent d'avant le DNS de Kubernetes et peuvent écraser celles de l'application."
+
   - id: nindent
     type: single
-    points: 4
+    points: 3
     question: "À quoi sert {{- toYaml .Values.resources | nindent 12 }} ?"
     choices:
       - "Insérer le bloc resources des valeurs, converti en YAML et indenté de 12 espaces"
