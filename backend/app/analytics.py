@@ -13,6 +13,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 
 from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, UniqueConstraint, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from app.attempts import QuizAttempt
@@ -82,16 +83,22 @@ def record_hint_reveal(
         )
     )
     for missing in sorted(set(range(1, level + 1)) - known):
-        session.add(
-            HintReveal(
-                user_id=user_id,
-                course_id=course_id,
-                chapter_id=chapter.id,
-                step_id=step.id,
-                level=missing,
-                source=source,
-            )
-        )
+        # Deux révélations simultanées (double clic, site et CLI en même temps) peuvent
+        # insérer le même niveau : la contrainte d'unicité tranche, sans perdre les autres
+        try:
+            with session.begin_nested():
+                session.add(
+                    HintReveal(
+                        user_id=user_id,
+                        course_id=course_id,
+                        chapter_id=chapter.id,
+                        step_id=step.id,
+                        level=missing,
+                        source=source,
+                    )
+                )
+        except IntegrityError:
+            pass  # déjà enregistré par l'autre requête
     session.commit()
     return True
 

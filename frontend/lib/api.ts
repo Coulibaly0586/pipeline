@@ -161,7 +161,6 @@ export const revealHint = (courseId: string, chapterId: string, stepId: string, 
     chapter_id: chapterId,
     step_id: stepId,
     level,
-    source: "site",
   });
 
 // ------------------------------------------------------------- Activité et certificats

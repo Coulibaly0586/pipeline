@@ -274,8 +274,7 @@ class HintRevealIn(BaseModel):
     course_id: str = Field(max_length=100)
     chapter_id: str = Field(max_length=100)
     step_id: str = Field(max_length=100)
-    level: int = Field(ge=1, le=20)
-    source: Literal["site", "cli"] = "site"
+    level: int = Field(ge=1, le=20)  # la source (site ou cli) vient de la route, pas du client
 
 
 class StepUpdate(BaseModel):

@@ -102,7 +102,7 @@ def test_indices_reveles_un_par_un_et_mesures(client: TestClient, monkeypatch):
     assert client.post("/api/me/progress/hints", json=body | {"level": 1}).status_code == 401
     eleve = login(client, "indices-eleve")
     # Révéler l'indice 2 enregistre aussi le 1 ; recommencer ne crée pas de doublon
-    assert client.post("/api/me/progress/hints", json=body | {"level": 2, "source": "cli"}, headers=eleve).status_code == 204
+    assert client.post("/api/me/progress/hints", json=body | {"level": 2}, headers=eleve).status_code == 204
     assert client.post("/api/me/progress/hints", json=body | {"level": 1}, headers=eleve).status_code == 204
     assert client.post("/api/me/progress/hints", json=body | {"level": len(step.hints) + 1}, headers=eleve).status_code == 404
     with _sessionmaker()() as session:
@@ -118,3 +118,32 @@ def test_indices_reveles_un_par_un_et_mesures(client: TestClient, monkeypatch):
     blocker = next(b for b in data["blockers"] if b["step_id"] == step.id)
     assert blocker["hint_learners"] == 1 and blocker["avg_hints"] == 2.0 and blocker["hint_count"] == len(step.hints)
     assert blocker["attempts"] == 0
+
+
+def test_indice_deja_enregistre_par_une_requete_concurrente():
+    """Le niveau 1 a été inséré entre la lecture et l'écriture : le niveau 2 est quand même gardé."""
+    from app.analytics import HintReveal, record_hint_reveal
+
+    course = get_catalog()["kubernetes-cka"]
+    chapter = course.chapters[1]
+    step = next(s for s in chapter.steps if len(s.hints) >= 2)
+    with _sessionmaker()() as session:
+        from app.users import User
+
+        user = User(github_id=-987654321, login="indices-concurrence")
+        session.add(user)
+        session.commit()
+        original = session.scalars
+
+        def stale(statement, *args, **kwargs):  # simule une lecture faite avant l'insertion concurrente
+            if "hint_reveals" in str(statement):
+                return iter(())
+            return original(statement, *args, **kwargs)
+
+        session.add(HintReveal(user_id=user.id, course_id=course.id, chapter_id=chapter.id, step_id=step.id, level=1, source="cli"))
+        session.commit()
+        session.scalars = stale
+        assert record_hint_reveal(session, user.id, course.id, chapter.id, step.id, 2, "site")
+        session.scalars = original
+        rows = sorted(session.execute(select(HintReveal.level, HintReveal.source).where(HintReveal.user_id == user.id)).all())
+    assert [tuple(r) for r in rows] == [(1, "cli"), (2, "site")]

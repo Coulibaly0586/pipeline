@@ -111,7 +111,7 @@ def import_progress(payload: ProgressImport, user: CurrentUser, session: Session
 def reveal_hint(reveal: HintRevealIn, user: CurrentUser, session: SessionDep) -> Response:
     """Enregistre un indice révélé sur le site, pour repérer les consignes à clarifier."""
     if not record_hint_reveal(
-        session, user.id, reveal.course_id, reveal.chapter_id, reveal.step_id, reveal.level, reveal.source
+        session, user.id, reveal.course_id, reveal.chapter_id, reveal.step_id, reveal.level, "site"
     ):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Indice introuvable")
     return Response(status_code=status.HTTP_204_NO_CONTENT)
