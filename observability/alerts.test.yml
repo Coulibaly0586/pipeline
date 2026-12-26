@@ -1,0 +1,104 @@
+# Tests unitaires des alertes : promtool test rules observability/alerts.test.yml
+rule_files:
+  - alerts.yml
+
+evaluation_interval: 1m
+
+tests:
+  - name: l'API tombe
+    interval: 1m
+    input_series:
+      - series: 'up{job="pipeline-api"}'
+        values: "1 1 0 0 0 0"
+    alert_rule_test:
+      - eval_time: 3m # en panne depuis 1 min : pas encore
+        alertname: ApiInjoignable
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: ApiInjoignable
+        exp_alerts:
+          - exp_labels: { severity: critique, job: pipeline-api }
+            exp_annotations:
+              summary: "L'API ne répond plus"
+              description: "Prometheus n'arrive plus à lire /metrics depuis 2 minutes : le site ne peut plus enregistrer ni afficher la progression."
+
+  - name: 10 % d'erreurs 5xx déclenchent l'alerte
+    interval: 1m
+    input_series:
+      # 60 requêtes par minute, dont 6 en erreur
+      - series: 'pipeline_http_requests_total{method="GET",route="/api/courses",status="200"}'
+        values: "0+54x15"
+      - series: 'pipeline_http_requests_total{method="GET",route="/api/courses",status="500"}'
+        values: "0+6x15"
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: ErreursServeur
+        exp_alerts:
+          - exp_labels: { severity: critique }
+            exp_annotations:
+              summary: "Trop d'erreurs serveur (5xx)"
+              description: "10% des requêtes échouent depuis 5 minutes. Voir les logs : docker compose logs backend."
+
+  - name: un trafic quasi nul ne déclenche pas d'alerte d'erreurs
+    interval: 1m
+    input_series:
+      # 1 requête toutes les 10 minutes, en erreur : 100 %, mais pas significatif
+      - series: 'pipeline_http_requests_total{method="GET",route="/",status="500"}'
+        values: "0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 2"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: ErreursServeur
+        exp_alerts: []
+
+  - name: disque à 5 % de place libre
+    interval: 1m
+    input_series:
+      - series: 'node_filesystem_avail_bytes{mountpoint="/",fstype="ext4"}'
+        values: "5e9x15"
+      - series: 'node_filesystem_size_bytes{mountpoint="/",fstype="ext4"}'
+        values: "100e9x15"
+      # Petit système de fichiers presque plein (/boot de 500 Mo) : ignoré
+      - series: 'node_filesystem_avail_bytes{mountpoint="/boot",fstype="ext4"}'
+        values: "1e7x15"
+      - series: 'node_filesystem_size_bytes{mountpoint="/boot",fstype="ext4"}'
+        values: "5e8x15"
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: DisquePresquePlein
+        exp_alerts:
+          - exp_labels: { severity: critique, mountpoint: "/", fstype: ext4 }
+            exp_annotations:
+              summary: "Disque presque plein"
+              description: "Il reste 5% d'espace libre sur /. Un disque plein arrête la base de données. Pistes : docker system prune, logs, anciennes sauvegardes."
+
+  - name: sauvegarde vieille de 30 h
+    interval: 1m
+    input_series:
+      # Dernière réussite à t = 0 ; on évalue 30 h plus tard (108 000 s)
+      - series: "pipeline_backup_last_success_timestamp_seconds"
+        values: "0x1810"
+    alert_rule_test:
+      - eval_time: 25h # moins de 26 h : normal
+        alertname: SauvegardeEnRetard
+        exp_alerts: []
+      - eval_time: 30h
+        alertname: SauvegardeEnRetard
+        exp_alerts:
+          - exp_labels: { severity: critique }
+            exp_annotations:
+              summary: "Pas de sauvegarde de la base depuis plus d'un jour"
+              description: "Dernière sauvegarde réussie il y a 1d 6h 0m 0s. Voir : docker compose logs backup."
+
+  - name: aucune sauvegarde alors que le serveur est surveillé
+    interval: 1m
+    input_series:
+      - series: 'up{job="serveur"}'
+        values: "1x90"
+    alert_rule_test:
+      - eval_time: 70m
+        alertname: SauvegardeJamaisFaite
+        exp_alerts:
+          - exp_labels: { severity: critique }
+            exp_annotations:
+              summary: "Aucune sauvegarde de la base n'a jamais réussi"
+              description: "Le service backup ne tourne pas, ou toutes ses sauvegardes échouent. Voir : docker compose logs backup."

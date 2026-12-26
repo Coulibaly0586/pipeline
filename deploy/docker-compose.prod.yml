@@ -122,6 +122,69 @@ services:
       resources:
         limits: { memory: 256m }
 
+  # Sauvegarde de la base chaque nuit (BACKUP_AT, UTC) dans /opt/pipeline/backups :
+  # 7 quotidiennes et 4 hebdomadaires gardées. Restaurer : voir docs/deploiement.md
+  backup:
+    image: postgres:18-alpine # même version majeure que la base : pg_dump compatible
+    entrypoint: ["sh", "/backup.sh", "schedule"]
+    init: true # sh n'est pas le PID 1 : docker compose stop l'arrête tout de suite, sans attendre 10 s
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      BACKUP_AT: ${BACKUP_AT:-03:00}
+      KEEP_DAILY: ${BACKUP_KEEP_DAILY:-7}
+      KEEP_WEEKLY: ${BACKUP_KEEP_WEEKLY:-4}
+      METRICS_DIR: /metrics # âge de la dernière sauvegarde, lu par node-exporter (alerte)
+    volumes:
+      - ./backup/backup.sh:/backup.sh:ro
+      - ./backups:/backups
+      - backup_metrics:/metrics
+    healthcheck:
+      test: ["CMD", "sh", "/backup.sh", "health"] # dernière sauvegarde réussie il y a moins de 26 h
+      interval: 5m
+      timeout: 10s
+      start_period: 10m
+      retries: 2
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [data]
+    restart: unless-stopped
+    logging: *logging
+    deploy:
+      resources:
+        limits: { memory: 256m }
+
+  # Copie des sauvegardes hors du serveur (optionnelle) : COMPOSE_PROFILES=sauvegarde-distante
+  # Stockage compatible S3 (Backblaze B2, Scaleway, OVH, R2…). Voir docs/deploiement.md
+  backup-distant:
+    image: rclone/rclone:1.71.2
+    profiles: [sauvegarde-distante]
+    entrypoint: ["sh", "/offsite.sh"]
+    init: true
+    environment:
+      RCLONE_CONFIG_DISTANT_TYPE: s3
+      RCLONE_CONFIG_DISTANT_PROVIDER: ${BACKUP_S3_PROVIDER:-Other}
+      RCLONE_CONFIG_DISTANT_ENDPOINT: ${BACKUP_S3_ENDPOINT:-}
+      RCLONE_CONFIG_DISTANT_REGION: ${BACKUP_S3_REGION:-}
+      RCLONE_CONFIG_DISTANT_ACCESS_KEY_ID: ${BACKUP_S3_ACCESS_KEY_ID:-}
+      RCLONE_CONFIG_DISTANT_SECRET_ACCESS_KEY: ${BACKUP_S3_SECRET_ACCESS_KEY:-}
+      BACKUP_REMOTE_PATH: ${BACKUP_REMOTE_PATH:-}
+      BACKUP_REMOTE_KEEP_DAYS: ${BACKUP_REMOTE_KEEP_DAYS:-60}
+      METRICS_DIR: /metrics
+    volumes:
+      - ./backup/offsite.sh:/offsite.sh:ro
+      - ./backups:/backups:ro # lecture seule : la copie ne peut rien effacer sur le serveur
+      - backup_metrics:/metrics
+    networks: [egress]
+    restart: unless-stopped
+    logging: *logging
+    deploy:
+      resources:
+        limits: { memory: 256m }
+
   frontend:
     image: ghcr.io/${GHCR_OWNER}/pipeline-frontend:${TAG:-latest}
     environment:
@@ -198,6 +261,7 @@ services:
       - --storage.tsdb.retention.time=30d
     volumes:
       - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/alerts.yml:/etc/prometheus/alerts.yml:ro
       - prometheus_data:/prometheus
     networks: [app]
     restart: unless-stopped
@@ -205,6 +269,45 @@ services:
     deploy:
       resources:
         limits: { memory: 512m }
+
+  # Envoie les alertes de Prometheus par e-mail (ALERT_EMAIL_TO, SMTP_* dans .env)
+  alertmanager:
+    image: prom/alertmanager:v0.29.0
+    profiles: [observabilite]
+    entrypoint: ["sh", "/am/entrypoint.sh"] # écrit la configuration depuis le .env
+    environment:
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-}
+      SMTP_SMARTHOST: ${SMTP_SMARTHOST:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_REQUIRE_TLS: ${SMTP_REQUIRE_TLS:-true}
+    volumes:
+      - ./observability/alertmanager:/am:ro
+      - alertmanager_data:/alertmanager
+    networks: [app, egress] # egress : envoi des e-mails
+    restart: unless-stopped
+    logging: *logging
+    deploy:
+      resources:
+        limits: { memory: 128m }
+
+  # Métriques du serveur (disque, mémoire) et âge des sauvegardes (fichiers .prom)
+  node-exporter:
+    image: prom/node-exporter:v1.10.2
+    profiles: [observabilite]
+    command:
+      - --path.rootfs=/host
+      - --collector.textfile.directory=/metrics
+    volumes:
+      - /:/host:ro,rslave
+      - backup_metrics:/metrics:ro
+    networks: [app]
+    restart: unless-stopped
+    logging: *logging
+    deploy:
+      resources:
+        limits: { memory: 64m }
 
   grafana:
     image: grafana/grafana:13.3.2
@@ -252,3 +355,5 @@ volumes:
   letsencrypt:
   prometheus_data:
   grafana_data:
+  alertmanager_data:
+  backup_metrics:

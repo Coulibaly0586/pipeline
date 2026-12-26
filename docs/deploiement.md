@@ -95,16 +95,49 @@ sed -i 's/^TAG=.*/TAG=sha-1234567/' .env
 docker compose -f docker-compose.prod.yml up -d
 ```
 
-(Une migration de base déjà appliquée ne se défait pas toute seule : `docker compose -f docker-compose.prod.yml run --rm migrate alembic downgrade -1` si nécessaire, **après** une sauvegarde.)
+(Une migration de base déjà appliquée ne se défait pas toute seule : `docker compose -f docker-compose.prod.yml run --rm migrate alembic downgrade -1` si nécessaire, **après** une sauvegarde, voir plus bas.)
 
-**Sauvegarde de la base** :
+## Sauvegardes
+
+Le service `backup` (toujours actif) sauvegarde la base **chaque nuit à 3 h UTC** dans `/opt/pipeline/backups` :
+
+- `quotidiennes/` : les 7 dernières ; `hebdomadaires/` : celle du dimanche, sur 4 semaines (`BACKUP_KEEP_DAILY`, `BACKUP_KEEP_WEEKLY`) ;
+- format `pg_dump --format=custom` (compressé), **vérifié** avec `pg_restore --list` avant de remplacer quoi que ce soit : une sauvegarde ratée ne laisse aucun fichier et n'efface pas les précédentes ;
+- au premier démarrage, ou après un arrêt de plus d'un jour, une sauvegarde part tout de suite ;
+- le conteneur est *unhealthy* si la dernière réussite date de plus de 26 h, et une alerte part (profil `observabilite`).
 
 ```bash
-docker compose -f docker-compose.prod.yml exec -T db \
-  pg_dump -U pipeline -d pipeline --format=custom > ~/pipeline-$(date +%F).dump
+ls -lh /opt/pipeline/backups/quotidiennes
+docker compose -f docker-compose.prod.yml exec backup sh /backup.sh once   # une sauvegarde tout de suite
+docker compose -f docker-compose.prod.yml logs backup
 ```
 
-À automatiser (cron + copie hors du serveur) avant d'avoir de vrais élèves.
+**Restaurer** (remplace toutes les données actuelles) :
+
+```bash
+cd /opt/pipeline
+docker compose -f docker-compose.prod.yml stop backend news           # plus d'écriture pendant la restauration
+docker compose -f docker-compose.prod.yml exec backup sh /backup.sh once   # filet : l'état actuel, au cas où
+docker compose -f docker-compose.prod.yml exec backup   sh /backup.sh restore /backups/quotidiennes/pipeline-AAAA-MM-JJ_HHMM.dump
+docker compose -f docker-compose.prod.yml start backend news
+```
+
+La CI rejoue ce scénario à chaque push (`deploy/backup/test.sh`) : vraie base, sauvegarde, données effacées, restauration, rotation, healthcheck, base injoignable.
+
+**Copie hors du serveur** : une panne de disque ou un serveur compromis emporte aussi `/opt/pipeline/backups`. Le profil `sauvegarde-distante` copie les sauvegardes toutes les heures vers un stockage compatible S3 (Backblaze B2, Scaleway, OVH, Cloudflare R2, AWS) :
+
+```bash
+COMPOSE_PROFILES=observabilite,sauvegarde-distante
+BACKUP_S3_PROVIDER=Other
+BACKUP_S3_ENDPOINT=s3.eu-central-003.backblazeb2.com
+BACKUP_S3_ACCESS_KEY_ID=...
+BACKUP_S3_SECRET_ACCESS_KEY=...
+BACKUP_REMOTE_PATH=mon-bucket/pipeline
+```
+
+- `rclone copy`, jamais `sync` : effacer les sauvegardes du serveur n'efface pas les copies distantes ; celles de plus de 60 jours sont supprimées (`BACKUP_REMOTE_KEEP_DAYS`).
+- Le conteneur ne monte les sauvegardes qu'en lecture seule.
+- Donne à la clé d'accès les seuls droits sur ce bucket.
 
 ## Protections HTTP
 

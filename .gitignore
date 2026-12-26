@@ -21,3 +21,6 @@ next-env.d.ts
 .idea/
 .DS_Store
 Thumbs.db
+
+# Sauvegardes créées par un lancement local de docker-compose.prod.yml
+deploy/backups/

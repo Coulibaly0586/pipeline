@@ -1,0 +1,102 @@
+# Règles d'alerte de Prometheus. Alertmanager les envoie par e-mail (voir docs/observabilite.md).
+# Testées par promtool : observability/alerts.test.yml (lancé par la CI).
+groups:
+  - name: pipeline-api
+    rules:
+      - alert: ApiInjoignable
+        expr: up{job="pipeline-api"} == 0
+        for: 2m
+        labels:
+          severity: critique
+        annotations:
+          summary: "L'API ne répond plus"
+          description: "Prometheus n'arrive plus à lire /metrics depuis 2 minutes : le site ne peut plus enregistrer ni afficher la progression."
+
+      - alert: ErreursServeur
+        # Plus de 5 % de réponses 5xx, sur un trafic suffisant pour que ce soit significatif
+        expr: |
+          sum(rate(pipeline_http_requests_total{status=~"5.."}[5m]))
+            / sum(rate(pipeline_http_requests_total[5m])) > 0.05
+          and sum(rate(pipeline_http_requests_total[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: critique
+        annotations:
+          summary: "Trop d'erreurs serveur (5xx)"
+          description: "{{ $value | humanizePercentage }} des requêtes échouent depuis 5 minutes. Voir les logs : docker compose logs backend."
+
+      - alert: ApiLente
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(pipeline_http_request_duration_seconds_bucket[5m]))) > 1
+          and sum(rate(pipeline_http_requests_total[5m])) > 0.05
+        for: 10m
+        labels:
+          severity: attention
+        annotations:
+          summary: "L'API est lente"
+          description: "95 % des requêtes prennent moins de {{ $value | humanizeDuration }}, au-delà de la seconde depuis 10 minutes."
+
+  - name: serveur
+    rules:
+      - alert: DisquePresquePlein
+        # Tous les vrais systèmes de fichiers de plus de 1 Go : / et, surtout, /var/lib (Docker)
+        expr: |
+          node_filesystem_avail_bytes{fstype=~"ext4|xfs|btrfs"}
+            / node_filesystem_size_bytes{fstype=~"ext4|xfs|btrfs"} < 0.10
+          and node_filesystem_size_bytes{fstype=~"ext4|xfs|btrfs"} > 1e9
+        for: 10m
+        labels:
+          severity: critique
+        annotations:
+          summary: "Disque presque plein"
+          description: "Il reste {{ $value | humanizePercentage }} d'espace libre sur {{ $labels.mountpoint }}. Un disque plein arrête la base de données. Pistes : docker system prune, logs, anciennes sauvegardes."
+
+      - alert: MemoireFaible
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.10
+        for: 10m
+        labels:
+          severity: attention
+        annotations:
+          summary: "Mémoire presque épuisée"
+          description: "Il reste {{ $value | humanizePercentage }} de mémoire disponible depuis 10 minutes."
+
+      - alert: ExportateurServeurAbsent
+        expr: up{job="serveur"} == 0
+        for: 5m
+        labels:
+          severity: attention
+        annotations:
+          summary: "node-exporter ne répond plus"
+          description: "Sans lui, plus d'alerte sur le disque, la mémoire ni les sauvegardes."
+
+  - name: sauvegardes
+    rules:
+      - alert: SauvegardeEnRetard
+        # Une sauvegarde par jour : plus de 26 h sans réussite, c'est qu'elle échoue
+        expr: time() - pipeline_backup_last_success_timestamp_seconds > 26 * 3600
+        for: 10m
+        labels:
+          severity: critique
+        annotations:
+          summary: "Pas de sauvegarde de la base depuis plus d'un jour"
+          description: "Dernière sauvegarde réussie il y a {{ $value | humanizeDuration }}. Voir : docker compose logs backup."
+
+      - alert: SauvegardeJamaisFaite
+        # La métrique n'existe pas : le service backup ne tourne pas, ou n'a jamais réussi
+        expr: absent(pipeline_backup_last_success_timestamp_seconds) and on() up{job="serveur"} == 1
+        for: 1h
+        labels:
+          severity: critique
+        annotations:
+          summary: "Aucune sauvegarde de la base n'a jamais réussi"
+          description: "Le service backup ne tourne pas, ou toutes ses sauvegardes échouent. Voir : docker compose logs backup."
+
+      - alert: CopieDistanteEnRetard
+        # Seulement si la copie hors du serveur est activée (profil sauvegarde-distante)
+        expr: time() - pipeline_backup_offsite_last_success_timestamp_seconds > 3 * 3600
+        for: 10m
+        labels:
+          severity: attention
+        annotations:
+          summary: "La copie des sauvegardes hors du serveur est en retard"
+          description: "Dernière copie réussie il y a {{ $value | humanizeDuration }}. Voir : docker compose logs backup-distant."
