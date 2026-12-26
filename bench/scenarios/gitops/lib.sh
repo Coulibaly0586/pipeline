@@ -2,13 +2,12 @@
 # Dossier courant : ~/memo-gitops. Le contenu des fichiers vient des blocs du cours.
 set -euo pipefail
 diagnostic() {
+  # Court et dans cet ordre : le banc n'affiche que les 3000 derniers caractères
   echo "--- diagnostic ---" >&2
-  kubectl get pods -A --no-headers 2> /dev/null | grep -v " Running " >&2 || true
-  kubectl -n argocd get applications -o wide >&2 2> /dev/null || true
-  kubectl -n argocd get applications -o yaml 2> /dev/null | grep -A4 -E "^    (conditions|operationState):|^      phase:|message:" | head -n 25 >&2 || true
-  kubectl -n argocd logs deploy/argocd-repo-server --tail=8 >&2 2> /dev/null || true
-  for ns in memo memo-staging memo-prod; do
-    kubectl -n "$ns" get events --field-selector type=Warning --no-headers 2> /dev/null | tail -n 5 >&2 || true
+  kubectl get pods -A --no-headers 2> /dev/null | grep -v -e " Running " -e " Completed " | head -n 8 >&2 || true
+  for app in memo-staging memo-prod; do
+    kubectl -n argocd get application "$app" -o jsonpath="{.metadata.name}: sync={.status.sync.status} santé={.status.health.status} opération={.status.operationState.phase} {.status.operationState.message} conditions={.status.conditions}" 2> /dev/null | cut -c1-700 >&2 || true
+    echo >&2
   done
 }
 # La ligne d'échec en dernier : le banc n'affiche que la fin de la sortie
