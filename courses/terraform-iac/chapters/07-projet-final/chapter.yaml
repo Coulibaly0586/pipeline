@@ -1,0 +1,9 @@
+title: "Projet final : l'environnement de recette"
+number: 7
+duration_minutes: 100
+projet: true
+objectives:
+  - "décrire un second environnement dans son propre dossier, avec son propre state distant"
+  - "réutiliser le module du cours, une instance par équipe, avec for_each"
+  - "générer la configuration de nginx à partir de la liste des équipes"
+  - "passer TFLint et le format, et ne laisser aucun écart entre le code et la réalité"

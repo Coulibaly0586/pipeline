@@ -1,0 +1,10 @@
+server {
+    listen 80;
+%{ for e in equipes ~}
+    location /${e}/ {
+        proxy_pass http://memo-recette-${e}:8080/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+%{ endfor ~}
+}

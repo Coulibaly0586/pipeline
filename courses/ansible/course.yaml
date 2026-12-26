@@ -30,3 +30,8 @@ modules:
     chapters:
       - 06-vault
       - 07-qualite-deploiement
+
+  - title: Projet final
+    description: Ajouter un serveur et durcir SSH, uniquement par le code.
+    chapters:
+      - 08-projet-final

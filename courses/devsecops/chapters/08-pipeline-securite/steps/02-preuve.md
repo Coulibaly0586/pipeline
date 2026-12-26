@@ -38,4 +38,4 @@ git checkout -- app.py
 ./securite.sh                                 # de nouveau tout vert
 ```
 
-✔️ **Fin du cours DevSecOps.** Vigie est passée de « secret dans l'historique, dépendance critique, trois injections, image root à 18 000 failles » à sept barrières vertes, une image durcie, un SBOM signé et un pipeline qui bloque toute régression. Prochaine étape : le faire tourner à chaque pull request avec le cours **CI/CD GitHub Actions**.
+✔️ **Fin des chapitres.** Vigie est passée de « secret dans l'historique, dépendance critique, trois injections, image root à 18 000 failles » à sept barrières vertes, une image durcie, un SBOM signé et un pipeline qui bloque toute régression. Reste le **projet final** : auditer seul un service que tu ne connais pas.

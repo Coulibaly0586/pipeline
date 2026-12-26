@@ -29,6 +29,15 @@
   expect: fail
 - scenario: 07-retour
   checks: [07-qualite-deploiement]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/ansible/projet/)
+- scenario: 08-troisieme
+  checks: ["08-projet-final:01-troisieme"]
+# Contre-test : web3 est configuré, mais pas de rôle de durcissement, la partie 2 doit être refusée
+- scenario: 08-attente
+  checks: ["08-projet-final:02-durcissement"]
+  expect: fail
+- scenario: "08"
+  checks: [08-projet-final]
 # Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
 - scenario: fin
-  checks: [01-premiers-pas, 02-playbook, 03-variables-templates, 04-handlers, 05-roles, 06-vault, 07-qualite-deploiement]
+  checks: [01-premiers-pas, 02-playbook, 03-variables-templates, 04-handlers, 05-roles, 06-vault, 07-qualite-deploiement, 08-projet-final]

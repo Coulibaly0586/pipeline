@@ -11,12 +11,12 @@ checks:
     run: |-
       ansible all -m ping -o 2> /dev/null | grep -c "SUCCESS"
     expect:
-      equals: "2"
+      gt: 1
   - name: "Il peut devenir root (sudo) sur les deux"
     run: |-
       ansible all -b -m command -a "whoami" -o 2> /dev/null | grep -c "root"
     expect:
-      equals: "2"
+      gt: 1
 hints:
   - "ansible-inventory --graph montre les groupes vus par Ansible."
   - "ansible.cfg doit être dans le dossier où tu lances ansible."

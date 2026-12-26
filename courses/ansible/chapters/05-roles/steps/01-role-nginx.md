@@ -12,9 +12,9 @@ checks:
       gt: 0
   - name: "Le résultat est le même : rien ne change sur les serveurs"
     run: |-
-      ansible-playbook site.yml --check 2> /dev/null | grep -cE "changed=0 .*failed=0"
+      out=$(ansible-playbook site.yml --check 2> /dev/null); t=$(grep -cE '^\S+\s+: ok=' <<< "$out"); p=$(grep -cE '^\S+\s+: ok=.*changed=0 .*failed=0' <<< "$out"); echo "$p/$t"
     expect:
-      equals: "2"
+      matches: "^([2-9])/\\1$"
 hints:
   - "Les tâches d'un rôle sont une simple liste : pas de hosts ni de tasks: dans tasks/main.yml."
   - "Un template de rôle se cite sans chemin : src: index.html.j2 suffit."

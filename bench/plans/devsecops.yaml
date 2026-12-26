@@ -20,3 +20,14 @@
 - scenario: 08-sans-correction
   checks: [08-pipeline-securite:01-script]
   expect: fail
+# Projet final : le banc applique sa solution de référence (bench/scenarios/devsecops/projet/)
+- scenario: 09-audit
+  checks: ["09-projet-final:01-audit"]
+# Contre-test : l'audit est fait mais rien n'est corrigé, la partie 2 doit être refusée
+- scenario: 09-attente
+  checks: ["09-projet-final:02-corriger"]
+  expect: fail
+- scenario: 09-corriger
+  checks: ["09-projet-final:01-audit", "09-projet-final:02-corriger"]
+- scenario: "09"
+  checks: [09-projet-final]

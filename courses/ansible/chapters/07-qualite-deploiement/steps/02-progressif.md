@@ -19,9 +19,9 @@ checks:
       matches: "memo.*nginx|nginx.*memo"
   - name: "Le playbook complet reste idempotent, et propre pour ansible-lint"
     run: |-
-      ansible-playbook site.yml --check 2> /dev/null | grep -cE "changed=0 .*failed=0" && ansible-lint --offline -q > /dev/null 2>&1 && echo lint-ok
+      out=$(ansible-playbook site.yml --check 2> /dev/null); t=$(grep -cE '^\S+\s+: ok=' <<< "$out"); p=$(grep -cE '^\S+\s+: ok=.*changed=0 .*failed=0' <<< "$out"); echo "$p/$t" && ansible-lint --offline -q > /dev/null 2>&1 && echo lint-ok
     expect:
-      matches: "^2\\s+lint-ok$"
+      matches: "^([2-9])/\\1\\s+lint-ok$"
 hints:
   - "serial et max_fail_percentage se placent au niveau du play, comme hosts."
   - "post_tasks s'exécutent après les rôles, à la fin du play de chaque serveur."
@@ -61,4 +61,4 @@ ansible-playbook site.yml --tags memo      # seulement le rôle memo (et la vér
 ansible-lint
 ```
 
-Mémo est déployé, configuré et vérifié sur deux serveurs par du code versionné, relu par un linter, et mis à jour sans coupure. C'est le quotidien d'une équipe d'exploitation.
+Mémo est déployé, configuré et vérifié sur deux serveurs par du code versionné, relu par un linter, et mis à jour sans coupure. C'est le quotidien d'une équipe d'exploitation. Reste le **projet final** : un troisième serveur, et des serveurs durcis.

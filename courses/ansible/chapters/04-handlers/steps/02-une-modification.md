@@ -9,9 +9,9 @@ checks:
       matches: "(?i)^server: nginx$"
   - name: "Relancé, le playbook ne change rien et ne recharge pas nginx"
     run: |-
-      out=$(ansible-playbook site.yml --check 2> /dev/null); echo "$out" | grep -cE "changed=0 .*failed=0"; echo "$out" | grep -c "RUNNING HANDLER"
+      out=$(ansible-playbook site.yml --check 2> /dev/null); t=$(grep -cE '^\S+\s+: ok=' <<< "$out"); p=$(grep -cE '^\S+\s+: ok=.*changed=0 .*failed=0' <<< "$out"); echo "$p/$t $(grep -c 'RUNNING HANDLER' <<< "$out")"
     expect:
-      matches: "^2\\s+0$"
+      matches: "^([2-9])/\\1 0$"
 hints:
   - "server_tokens se place dans le bloc server { … } du template."
 ---

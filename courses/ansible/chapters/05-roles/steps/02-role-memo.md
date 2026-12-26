@@ -19,9 +19,9 @@ checks:
       equals: "memo"
   - name: "Le playbook complet reste idempotent"
     run: |-
-      ansible-playbook site.yml --check 2> /dev/null | grep -cE "changed=0 .*failed=0"
+      out=$(ansible-playbook site.yml --check 2> /dev/null); t=$(grep -cE '^\S+\s+: ok=' <<< "$out"); p=$(grep -cE '^\S+\s+: ok=.*changed=0 .*failed=0' <<< "$out"); echo "$p/$t"
     expect:
-      equals: "2"
+      matches: "^([2-9])/\\1$"
 hints:
   - "systemctl status memo et journalctl -u memo, dans le serveur : docker exec -it web1 bash"
   - "daemon_reload: true fait relire les unités systemd après la copie de memo.service."

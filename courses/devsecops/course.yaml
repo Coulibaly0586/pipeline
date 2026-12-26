@@ -36,3 +36,8 @@ modules:
     chapters:
       - 07-sbom-signature
       - 08-pipeline-securite
+
+  - title: Projet final
+    description: Auditer et durcir seul un service vulnérable que tu ne connais pas.
+    chapters:
+      - 09-projet-final
