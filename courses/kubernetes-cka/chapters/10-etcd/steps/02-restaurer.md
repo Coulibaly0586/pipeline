@@ -20,6 +20,7 @@ checks:
 hints:
   - "Pendant le redémarrage d'etcd, kubectl répond « connection refused » : c'est normal, patiente une à deux minutes."
   - "Le dossier restauré doit être sous /var/lib/etcd : c'est le seul dossier du nœud monté dans le pod etcd."
+  - "Après la restauration, un nœud qui tombe n'est plus signalé ? Le controller-manager garde l'ancien état en mémoire : redémarre-le (dernier bloc)."
 ---
 
 Un accident : le témoin est supprimé, et un objet est créé après la sauvegarde.
@@ -49,6 +50,15 @@ Le kubelet redémarre etcd ; le serveur d'API perd sa base quelques instants, pu
 until kubectl -n memo get configmap temoin-avant 2> /dev/null; do sleep 5; done
 kubectl -n memo get configmaps            # temoin-avant est revenu, temoin-apres a disparu
 kubectl get nodes
+```
+
+Dernier geste, recommandé par la documentation de Kubernetes : redémarrer les composants qui gardent **en mémoire** l'état d'avant la restauration (le scheduler, le controller-manager et les kubelets). Sans ça, ils peuvent ignorer des changements, comme un nœud qui tombe ou un pod à recréer.
+
+```bash
+docker exec memo-control-plane sh -c 'crictl stop $(crictl ps -q --name "kube-controller-manager|kube-scheduler")'
+for noeud in memo-control-plane memo-worker memo-worker2; do docker exec $noeud systemctl restart kubelet; done
+kubectl -n kube-system wait --for=condition=Ready pod -l tier=control-plane --timeout=3m
+kubectl wait --for=condition=Ready nodes --all --timeout=3m
 ```
 
 > 💡 Sur un vrai cluster, on copie le fichier de sauvegarde sur le nœud (il ne s'y trouve plus forcément), et on arrête le serveur d'API pendant la restauration, en déplaçant son manifeste hors de `/etc/kubernetes/manifests`.
