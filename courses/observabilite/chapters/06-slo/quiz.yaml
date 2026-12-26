@@ -1,0 +1,52 @@
+questions:
+  - id: slo
+    type: single
+    points: 4
+    question: "Quelle phrase est un SLO ?"
+    choices:
+      - "99 % des requêtes réussies sur 30 jours"
+      - "La part des requêtes réussies"
+      - "Un remboursement si la disponibilité passe sous 99 %"
+    answer: [0]
+    explanation: "La part des requêtes réussies est le SLI ; le remboursement relève d'un SLA."
+
+  - id: budget
+    type: single
+    points: 4
+    question: "SLO de 99,9 %, 2 millions de requêtes ce mois-ci. Combien peuvent échouer ?"
+    choices: ["2 000", "20 000", "200"]
+    answer: [0]
+    explanation: "Le budget d'erreur est 0,1 % : 2 000 000 × 0,001."
+
+  - id: budget-epuise
+    type: single
+    points: 4
+    question: "Le budget d'erreur du mois est épuisé. Que décide l'équipe ?"
+    choices:
+      - "Priorité à la fiabilité : on gèle les changements risqués"
+      - "On relève le SLO à 100 %"
+      - "Rien : le budget ne sert qu'aux tableaux de bord"
+    answer: [0]
+    explanation: "Le budget transforme le débat « livrer ou fiabiliser » en décision chiffrée."
+
+  - id: burn-rate
+    type: single
+    points: 4
+    question: "Que signifie un burn rate de 14,4 sur un SLO à 30 jours ?"
+    choices:
+      - "À ce rythme, le budget est épuisé en environ 2 jours"
+      - "14,4 % des requêtes échouent"
+      - "L'alerte s'est déclenchée 14 fois"
+    answer: [0]
+    explanation: "30 jours / 14,4 ≈ 2 jours."
+
+  - id: deux-fenetres
+    type: single
+    points: 4
+    question: "Pourquoi exiger le seuil sur deux fenêtres (5 min ET 1 h) ?"
+    choices:
+      - "La longue confirme un vrai problème ; la courte fait cesser l'alerte vite une fois réglé"
+      - "Pour envoyer deux e-mails"
+      - "Prometheus ne sait pas calculer une seule fenêtre"
+    answer: [0]
+    explanation: "C'est la méthode multi-fenêtres du SRE Workbook : peu de fausses alertes, et une résolution rapide."

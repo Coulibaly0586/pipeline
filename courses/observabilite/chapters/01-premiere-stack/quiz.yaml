@@ -1,0 +1,49 @@
+questions:
+  - id: piliers
+    type: single
+    points: 4
+    question: "Une requête précise a échoué à 14 h 03. Où trouver le détail de l'erreur ?"
+    choices: ["Dans les logs", "Dans les métriques", "Dans la configuration de Prometheus"]
+    answer: [0]
+    explanation: "Les métriques disent « combien » et « depuis quand » ; les logs disent « quoi » et « pourquoi »."
+
+  - id: counter
+    type: single
+    points: 4
+    question: "Quel type de métrique pour le nombre de requêtes reçues depuis le démarrage ?"
+    choices: ["counter", "gauge", "histogram"]
+    answer: [0]
+    explanation: "Un compteur ne fait que monter (il repart à 0 au redémarrage) ; on en calcule le taux."
+
+  - id: pull
+    type: single
+    points: 4
+    question: "Comment Prometheus obtient-il les métriques de Mémo ?"
+    choices:
+      - "Il va les chercher sur /metrics à intervalle régulier (pull)"
+      - "Mémo les lui envoie à chaque requête (push)"
+      - "Il lit les logs de Mémo"
+    answer: [0]
+    explanation: "C'est le modèle pull ; une cible injoignable se voit tout de suite avec up = 0."
+
+  - id: cardinalite
+    type: single
+    points: 4
+    question: "Pourquoi ne pas mettre l'identifiant de l'utilisateur en label d'une métrique ?"
+    choices:
+      - "Chaque valeur crée une nouvelle série : leur nombre et la mémoire de Prometheus explosent"
+      - "Prometheus refuse les labels numériques"
+      - "Les labels sont publics"
+    answer: [0]
+    explanation: "On garde des labels en nombre fini : la route, le code HTTP, l'environnement."
+
+  - id: histogramme
+    type: single
+    points: 4
+    question: "À quoi sert un histogramme comme memo_http_request_duration_seconds ?"
+    choices:
+      - "Calculer des percentiles de latence (p95, p99) à partir de seaux"
+      - "Compter les erreurs"
+      - "Mesurer l'espace disque"
+    answer: [0]
+    explanation: "Chaque seau compte les requêtes plus rapides que sa limite (le)."

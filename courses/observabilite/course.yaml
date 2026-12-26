@@ -1,0 +1,34 @@
+title: "Observabilité - métriques, logs et alertes"
+description: >-
+  Sache à tout moment si ton application va bien, et pourquoi elle va mal :
+  métriques Prometheus et PromQL, tableaux de bord Grafana en code, logs
+  centralisés avec Loki, alertes par e-mail, puis des objectifs de service
+  (SLO) et leur budget d'erreur. Toute la stack tourne avec Docker Compose.
+level: intermédiaire
+status: available
+icon: chart
+fil_rouge: "Mémo observable : du premier /metrics aux alertes sur un objectif de disponibilité"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-obs"
+# Se suit aussi dans GitHub Codespaces (Docker fourni, pas de systemd)
+codespaces: true
+codespaces_note: "Les interfaces web (Prometheus, Grafana) s'ouvrent depuis l'onglet « Ports » de Codespaces."
+
+modules:
+  - title: Les métriques
+    description: Exposer des métriques, les collecter avec Prometheus, les interroger en PromQL.
+    chapters:
+      - 01-premiere-stack
+      - 02-promql
+
+  - title: Voir et comprendre
+    description: Des tableaux de bord versionnés, et les logs de tous les conteneurs au même endroit.
+    chapters:
+      - 03-grafana
+      - 04-logs-loki
+
+  - title: Réagir
+    description: Être prévenu avant les utilisateurs, et mesurer la fiabilité qu'on promet.
+    chapters:
+      - 05-alertes
+      - 06-slo

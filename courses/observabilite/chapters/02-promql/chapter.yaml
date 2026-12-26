@@ -1,0 +1,8 @@
+title: "PromQL : interroger les métriques"
+number: 2
+duration_minutes: 45
+objectives:
+  - Sélectionner des séries par leurs labels
+  - Calculer un taux avec rate() et agréger avec sum by
+  - Calculer un ratio d'erreurs et un percentile de latence
+  - Précalculer les requêtes importantes avec des règles d'enregistrement

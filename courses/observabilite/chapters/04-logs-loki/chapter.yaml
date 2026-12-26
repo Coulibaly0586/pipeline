@@ -1,0 +1,8 @@
+title: "Les logs : Loki et Alloy"
+number: 4
+duration_minutes: 45
+objectives:
+  - Comprendre l'intérêt de logs centralisés et structurés (JSON)
+  - Collecter les logs de tous les conteneurs avec Grafana Alloy
+  - Les stocker dans Loki et les interroger en LogQL
+  - Passer d'une courbe d'erreurs aux logs qui l'expliquent, dans Grafana

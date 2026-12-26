@@ -1,0 +1,8 @@
+title: "Alerter : prévenu avant les utilisateurs"
+number: 5
+duration_minutes: 50
+objectives:
+  - Écrire des règles d'alerte utiles (symptômes, pas causes) avec un délai for
+  - Router les alertes avec Alertmanager et les recevoir par e-mail
+  - Déclencher une vraie alerte, puis recevoir sa résolution
+  - "Éviter le bruit : regroupement, délais, répétition"

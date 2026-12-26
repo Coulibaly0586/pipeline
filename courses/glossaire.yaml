@@ -496,3 +496,25 @@ entries:
       Outil d'Ansible qui chiffre des fichiers de variables (AES-256) : les secrets
       se versionnent chiffrés et sont déchiffrés à la volée au lancement.
     see: ansible/06-vault
+
+  - id: promql
+    term: PromQL
+    definition: >-
+      Langage de requête de Prometheus : sélectionner des séries par leurs labels,
+      calculer des taux (rate), agréger (sum by) et des percentiles.
+    see: observabilite/02-promql
+
+  - id: slo
+    term: SLO
+    aliases: [SLOs]
+    definition: >-
+      Objectif de fiabilité chiffré sur une période, par exemple 99 % de requêtes
+      réussies sur 30 jours. Ce qui reste permis (1 %) est le budget d'erreur.
+    see: observabilite/06-slo
+
+  - id: burn-rate
+    term: burn rate
+    definition: >-
+      Vitesse de consommation du budget d'erreur : 1 l'épuise en toute la période
+      du SLO, 14,4 en deux jours sur 30. On alerte sur lui plutôt que sur un seuil fixe.
+    see: observabilite/06-slo

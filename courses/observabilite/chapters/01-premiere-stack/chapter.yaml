@@ -1,0 +1,8 @@
+title: "Des métriques, et Prometheus pour les collecter"
+number: 1
+duration_minutes: 45
+objectives:
+  - Distinguer métriques, logs et traces, et ce que chacun permet de comprendre
+  - Lire le format des métriques Prometheus (compteur, jauge, histogramme)
+  - Démarrer Mémo et Prometheus avec Docker Compose
+  - Faire collecter les métriques de Mémo et vérifier la cible dans Prometheus

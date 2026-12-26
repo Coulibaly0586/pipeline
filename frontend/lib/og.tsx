@@ -12,6 +12,7 @@ const TONES: Record<string, string> = {
   flow: "#7cc7ea",
   branch: "#a8c070",
   gear: "#d98cb4",
+  chart: "#e0b45c",
 };
 
 type Card = { eyebrow: string; title: string; subtitle?: string; tone?: string; footer?: string };

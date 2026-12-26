@@ -1,0 +1,55 @@
+questions:
+  - id: for
+    type: single
+    points: 4
+    question: "À quoi sert for: 5m dans une règle d'alerte ?"
+    choices:
+      - "La condition doit rester vraie 5 minutes avant que l'alerte parte (firing)"
+      - "L'alerte est envoyée toutes les 5 minutes"
+      - "L'alerte s'arrête au bout de 5 minutes"
+    answer: [0]
+    explanation: "Un pic d'une seconde ne réveille personne ; avant ce délai, l'alerte est pending."
+
+  - id: symptomes
+    type: single
+    points: 4
+    question: "Quelle alerte est la plus utile ?"
+    choices:
+      - "« Plus de 5 % des requêtes échouent depuis 5 minutes »"
+      - "« Le CPU dépasse 70 % »"
+      - "« Un conteneur a redémarré une fois »"
+    answer: [0]
+    explanation: "On alerte sur ce que vivent les utilisateurs ; les causes se cherchent ensuite, dans les tableaux de bord et les logs."
+
+  - id: role-am
+    type: single
+    points: 4
+    question: "Quel est le rôle d'Alertmanager ?"
+    choices:
+      - "Regrouper, dédupliquer et router les alertes vers les bons destinataires"
+      - "Évaluer les requêtes PromQL des alertes"
+      - "Collecter les métriques"
+    answer: [0]
+    explanation: "C'est Prometheus qui évalue ; Alertmanager décide qui reçoit quoi, et quand."
+
+  - id: repeat
+    type: single
+    points: 4
+    question: "Une alerte dure toute la nuit. Que règle repeat_interval: 4h ?"
+    choices:
+      - "Elle est rappelée toutes les 4 heures, pas à chaque évaluation"
+      - "Elle est supprimée au bout de 4 heures"
+      - "Elle attend 4 heures avant le premier envoi"
+    answer: [0]
+    explanation: "Assez pour ne pas l'oublier, sans noyer l'équipe."
+
+  - id: bruit
+    type: single
+    points: 4
+    question: "Une alerte se déclenche tous les jours sans que personne n'agisse. Que faire ?"
+    choices:
+      - "La corriger ou la supprimer : une alerte sans action est du bruit"
+      - "La laisser, au cas où"
+      - "Augmenter repeat_interval à 1 minute"
+    answer: [0]
+    explanation: "Le bruit fait ignorer les alertes, y compris la vraie panne."

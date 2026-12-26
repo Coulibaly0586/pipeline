@@ -1,0 +1,8 @@
+title: "Grafana : des tableaux de bord en code"
+number: 3
+duration_minutes: 45
+objectives:
+  - Démarrer Grafana avec un mot de passe administrateur hors du code
+  - Déclarer la source de données Prometheus par fichier (provisioning)
+  - Versionner un tableau de bord en JSON, chargé au démarrage
+  - Construire des panneaux utiles à partir des règles d'enregistrement

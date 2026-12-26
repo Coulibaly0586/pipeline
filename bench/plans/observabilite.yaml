@@ -1,0 +1,27 @@
+# Le cours Observabilité : Mémo, Prometheus, Grafana, Loki, Alloy, Alertmanager et Mailpit avec Compose.
+# Le chapitre 5 attend un vrai e-mail d'alerte puis de résolution (une dizaine de minutes).
+- scenario: "01"
+  checks: [01-premiere-stack]
+- scenario: "02"
+  checks: [02-promql]
+- scenario: "03"
+  checks: [03-grafana]
+- scenario: "04"
+  checks: [04-logs-loki]
+- scenario: 04-socket-rw
+  checks: [04-logs-loki:01-loki-alloy]
+  expect: fail
+- scenario: 04-retour
+  checks: [04-logs-loki]
+- scenario: "05"
+  checks: [05-alertes]
+- scenario: "06"
+  checks: [06-slo]
+- scenario: 06-test-faux
+  checks: [06-slo:02-burn-rate]
+  expect: fail
+- scenario: 06-retour
+  checks: [06-slo]
+# Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
+- scenario: fin
+  checks: [01-premiere-stack, 02-promql, 03-grafana, 04-logs-loki, 05-alertes, 06-slo]

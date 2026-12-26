@@ -8,6 +8,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "devsecops", why: "Secrets, dépendances, code et images : la sécurité dans le pipeline." },
   { id: "terraform-iac", why: "Décrire l'infrastructure en code, avec un state partagé et des modules." },
   { id: "ansible", why: "Configurer et déployer sur plusieurs serveurs avec des playbooks idempotents." },
+  { id: "observabilite", why: "Métriques, logs, tableaux de bord et alertes : savoir ce qui se passe en production." },
   { id: "kubernetes-cka", why: "Déployer, exposer, sécuriser et dépanner sur un cluster." },
 ];
 

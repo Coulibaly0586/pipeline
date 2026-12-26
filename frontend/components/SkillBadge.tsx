@@ -10,6 +10,7 @@ const TONES: Record<IconName, [string, string]> = {
   flow: ["#0b6e99", "#7cc7ea"],
   branch: ["#4d7a12", "#a8c070"],
   gear: ["#a3306f", "#d98cb4"],
+  chart: ["#9a5b00", "#e0b45c"],
 };
 
 type Props = {
