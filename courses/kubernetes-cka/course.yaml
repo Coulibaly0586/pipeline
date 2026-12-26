@@ -2,7 +2,9 @@ title: "Kubernetes - préparation CKA"
 description: >-
   Déploie, expose, configure, persiste, met à jour, sécurise et dépanne une
   vraie application sur un cluster Kubernetes local à trois nœuds, avec la
-  Gateway API, le successeur d'Ingress.
+  Gateway API, le successeur d'Ingress. Puis tiens le cluster lui-même :
+  ordonnancement, maintenance des nœuds, sauvegarde d'etcd et dépannage du
+  plan de contrôle.
 level: avancé
 status: available
 icon: cluster
@@ -33,3 +35,10 @@ modules:
       - 06-mises-a-jour-rollback
       - 07-rbac-networkpolicies
       - 08-depanner
+
+  - title: Le cluster
+    description: Placer les pods, entretenir les nœuds, sauvegarder etcd, réparer le plan de contrôle.
+    chapters:
+      - 09-ordonnancement
+      - 10-etcd
+      - 11-depanner-cluster

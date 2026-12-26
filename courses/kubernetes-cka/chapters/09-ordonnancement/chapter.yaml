@@ -1,0 +1,8 @@
+title: "Ordonnancement et maintenance des nœuds"
+number: 9
+duration_minutes: 50
+objectives:
+  - "Choisir le nœud d'un pod : labels et nodeSelector"
+  - Comprendre les taints et les tolerations, et pourquoi rien ne tourne sur le plan de contrôle
+  - "Mettre un nœud en maintenance : cordon, drain, uncordon"
+  - Mesurer l'effet d'une maintenance sur une application à volume local

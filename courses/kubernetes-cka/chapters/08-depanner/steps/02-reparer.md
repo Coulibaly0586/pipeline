@@ -26,4 +26,4 @@ kubectl -n memo rollout status deployment/memo-casse
 kubectl -n memo get pods -l app=memo-casse          # 1/1 READY
 ```
 
-✔️ **Fin du cours Kubernetes.** Mémo tourne sur un cluster à trois nœuds : déployé avec sondes et limites, publié par la Gateway API, configuré par ConfigMap et Secret, persistant, mis à jour et restauré en une commande, isolé par RBAC et NetworkPolicy. Et tu sais diagnostiquer quand ça casse. Quand tu as fini : `kind delete cluster --name memo`.
+➡️ L'application sait maintenant être dépannée. Reste le cluster lui-même : où vont les pods, comment entretenir un nœud, sauvegarder etcd et réparer le plan de contrôle. C'est le module suivant.

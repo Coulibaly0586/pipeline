@@ -3,7 +3,8 @@
 source "$(dirname "$0")/lib.sh"
 run_block 03-kyverno/steps/01-enforce.md bash 0
 block 03-kyverno/steps/01-enforce.md yaml 0 > politiques.yaml
-kubectl apply -f politiques.yaml
+for _ in $(seq 1 24); do kubectl apply -f politiques.yaml && break; sleep 5; done   # comme la consigne : le webhook démarre
+politique_prete interdire-latest > /dev/null
 attendre_egal true 180 politique_prete interdire-latest
 attendre_egal true 180 politique_prete exiger-limites
 

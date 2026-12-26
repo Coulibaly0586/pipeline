@@ -1,0 +1,55 @@
+questions:
+  - id: contenu
+    type: single
+    points: 4
+    question: "Que contient etcd ?"
+    choices:
+      - "Tous les objets de l'API : Deployments, Services, Secrets, ConfigMaps, rôles…"
+      - "Les données des volumes persistants"
+      - "Les images des conteneurs"
+    answer: [0]
+    explanation: "Les volumes se sauvegardent à part : etcd ne contient que la description du cluster."
+
+  - id: statique
+    type: single
+    points: 4
+    question: "Qui fait tourner etcd sur un cluster kubeadm ?"
+    choices:
+      - "Le kubelet du nœud, à partir d'un manifeste statique dans /etc/kubernetes/manifests"
+      - "Un Deployment dans kube-system"
+      - "Le serveur d'API"
+    answer: [0]
+    explanation: "Modifier ce fichier suffit : le kubelet recrée le pod."
+
+  - id: certificats
+    type: single
+    points: 4
+    question: "Pourquoi etcdctl a-t-il besoin de --cacert, --cert et --key ?"
+    choices:
+      - "etcd n'accepte que des clients authentifiés par un certificat signé par sa CA"
+      - "Pour chiffrer l'instantané"
+      - "Ils sont facultatifs"
+    answer: [0]
+    explanation: "Sans eux, la connexion est refusée : etcd contient tous les Secrets du cluster."
+
+  - id: restauration
+    type: single
+    points: 4
+    question: "Après la restauration, qu'est devenu un objet créé après l'instantané ?"
+    choices:
+      - "Il a disparu : le cluster revient exactement à l'état de l'instantané"
+      - "Il est conservé"
+      - "Il est fusionné avec l'ancienne version"
+    answer: [0]
+    explanation: "D'où des instantanés fréquents, et l'importance de Git pour recréer les objets (GitOps)."
+
+  - id: hors-noeud
+    type: single
+    points: 4
+    question: "Pourquoi copier l'instantané hors du nœud ?"
+    choices:
+      - "Si le nœud ou son disque est perdu, la sauvegarde l'est aussi"
+      - "Il est trop gros pour le nœud"
+      - "etcd le supprime après une heure"
+    answer: [0]
+    explanation: "Une sauvegarde stockée au même endroit que les données ne protège pas d'une panne de disque."

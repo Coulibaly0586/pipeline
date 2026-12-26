@@ -24,6 +24,7 @@ checks:
       contains: "limites de ressources"
 hints:
   - "kubectl create (et non apply) : les définitions de ressources de Kyverno sont trop grosses pour apply côté client."
+  - "« failed calling webhook … connection refused » : Kyverno démarre encore, réessaie dans quelques secondes."
   - "Politique pas prête : kubectl describe validatingpolicy … donne la raison (souvent une erreur dans l'expression CEL)."
 ---
 
@@ -86,7 +87,8 @@ spec:
 ```
 
 ```bash
-kubectl apply -f politiques.yaml
+# Juste après l'installation, le webhook de Kyverno peut refuser la connexion quelques secondes : on réessaie
+until kubectl apply -f politiques.yaml; do sleep 5; done
 kubectl get validatingpolicy                                                   # READY : true
 kubectl -n memo create deployment essai --image=memo:latest --dry-run=server   # refusé : tag latest
 kubectl -n memo create deployment essai --image=memo:2.0.0 --dry-run=server    # refusé : pas de limites
