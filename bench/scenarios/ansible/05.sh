@@ -24,5 +24,7 @@ assert "  roles:\n    - nginx\n" in text
 open("site.yml", "w", encoding="utf-8").write(text.replace("  roles:\n    - nginx\n", os.environ["roles"] + "\n"))
 PY
 ansible-playbook site.yml
+# Mémo vient d'être redémarré par le handler : quelques secondes pour écouter
+for _ in $(seq 1 30); do curl -sf http://127.0.0.1:8081/sante | grep -q '"ok"' && break; sleep 1; done
 curl -sf http://127.0.0.1:8081/sante | grep -q '"ok"'
 idempotent
