@@ -43,10 +43,10 @@ uvicorn app.main:app --reload
 
 | Ordre conseillé | Cours | Projet fil rouge |
 |---|---|---|
-| 1 | [Linux pour le DevOps](courses/linux-essentiels) (10 chapitres) | Mémo sur un serveur : systemd, SSH, pare-feu, nginx |
-| 2 | [Git - versionner et collaborer](courses/git) (8 chapitres) | L'historique de Mémo : branches, conflits, rebase, dépôt distant, versions |
+| 1 | [Linux pour le DevOps](courses/linux-essentiels) (11 chapitres, dont un projet final) | Mémo sur un serveur : systemd, SSH, pare-feu, nginx |
+| 2 | [Git - versionner et collaborer](courses/git) (9 chapitres, dont un projet final) | L'historique de Mémo : branches, conflits, rebase, dépôt distant, versions |
 | 3 | [Docker - préparation DCA](courses/docker-dca) (38 chapitres, dont un projet final) | Nourri : Next.js, Strapi, PostgreSQL, MinIO, Traefik |
-| 4 | [CI/CD avec GitHub Actions](courses/cicd-github-actions) (6 chapitres) | Mémo testé, construit et publié sur GHCR |
+| 4 | [CI/CD avec GitHub Actions](courses/cicd-github-actions) (7 chapitres, dont un projet final) | Mémo testé, construit et publié sur GHCR |
 | 5 | [DevSecOps](courses/devsecops) (8 chapitres) | Vigie, une API volontairement vulnérable à sécuriser |
 | 6 | [Terraform](courses/terraform-iac) (6 chapitres) | L'infrastructure de Mémo en code, provider Docker |
 | 7 | [Ansible](courses/ansible) (7 chapitres) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |

@@ -20,4 +20,4 @@ gh run watch
 
 Dans l'onglet Actions, les jobs de tests apparaissent sous la forme `tests (3.12) / unittest` : le workflow réutilisable tourne une fois par version de la matrice.
 
-✔️ **Fin du cours CI/CD.** Mémo a un pipeline complet : lint et tests sur deux versions, image construite, analysée puis publiée sur GHCR, actions épinglées et surveillées par Dependabot, releases protégées par une approbation, et des briques réutilisables. Pour aller plus loin : déployer automatiquement sur Kubernetes ou avec Terraform.
+✔️ **Fin des chapitres.** Mémo a un pipeline complet : lint et tests sur deux versions, image construite, analysée puis publiée sur GHCR, actions épinglées et surveillées par Dependabot, releases protégées par une approbation, et des briques réutilisables. Reste le **projet final** : écrire seul le pipeline d'un nouveau service.

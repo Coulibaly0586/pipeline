@@ -29,4 +29,4 @@ sudo chown -R "$(id -un)": rapports/restauration
 cat rapports/restauration/data/notes.json
 ```
 
-✔️ **Fin du cours Linux.** Ton serveur a un utilisateur de service, des droits stricts, un service systemd durci et supervisé, nginx en façade, SSH par clé, un pare-feu, des mises à jour de sécurité automatiques et des sauvegardes testées. Prochaine étape : conteneuriser une application entière avec le [cours Docker](/cours/docker-dca).
+✔️ **Fin des chapitres.** Ton serveur a un utilisateur de service, des droits stricts, un service systemd durci et supervisé, nginx en façade, SSH par clé, un pare-feu, des mises à jour de sécurité automatiques et des sauvegardes testées. Reste le **projet final** : héberger seul une seconde application sur ce serveur.

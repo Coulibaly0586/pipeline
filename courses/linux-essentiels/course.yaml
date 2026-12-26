@@ -36,3 +36,8 @@ modules:
     description: Des scripts fiables et des tâches planifiées.
     chapters:
       - 10-scripts-sauvegardes
+
+  - title: Projet final
+    description: Installer, durcir, publier et sauvegarder seul une seconde application.
+    chapters:
+      - 11-projet-final

@@ -1,0 +1,8 @@
+title: "Projet final : le pipeline d'un nouveau service"
+number: 7
+duration_minutes: 90
+projet: true
+objectives:
+  - "vérifier chaque push et chaque pull request : lint et test de démarrage, avec annulation des runs dépassés"
+  - "respecter les règles de sécurité de l'équipe : actions épinglées, droits minimaux, Dependabot, scan bloquant"
+  - "construire et publier l'image sur GHCR depuis main et les tags, jamais depuis une pull request"

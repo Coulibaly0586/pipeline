@@ -32,3 +32,8 @@ modules:
     chapters:
       - 07-depot-distant
       - 08-equipe
+
+  - title: Projet final
+    description: Livrer seul une version, de la branche au tag, malgré un conflit.
+    chapters:
+      - 09-projet-final

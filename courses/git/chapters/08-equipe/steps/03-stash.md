@@ -62,4 +62,4 @@ git push
 git lg
 ```
 
-Mémo a un historique complet, des branches, une contributrice et deux versions publiées. Bravo : c'est exactement le quotidien d'une équipe.
+Mémo a un historique complet, des branches, une contributrice et deux versions publiées. Bravo : c'est exactement le quotidien d'une équipe. Reste le **projet final** : livrer seul la version 1.1.0.

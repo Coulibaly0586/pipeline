@@ -1,0 +1,8 @@
+title: "Projet final : la version 1.1.0 en équipe"
+number: 9
+duration_minutes: 75
+projet: true
+objectives:
+  - "développer une fonctionnalité sur sa propre branche, publiée sur le dépôt distant"
+  - "l'intégrer à main par une fusion, en résolvant le conflit avec le travail d'une collègue"
+  - "publier la version 1.1.0 : numéro dans le code, CHANGELOG, tag annoté poussé"

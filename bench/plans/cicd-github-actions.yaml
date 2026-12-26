@@ -17,3 +17,12 @@
   checks: [05-versions-release:01-workflow]
 - scenario: "06"
   checks: [06-reutilisable:01-refactoriser]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/cicd-github-actions/projet/)
+- scenario: 07-integration
+  checks: ["07-projet-final:01-integration"]
+# Contre-test : sans Dependabot ni commit du pipeline, les parties 2 et 3 doivent être refusées
+- scenario: 07-attente
+  checks: ["07-projet-final:02-securite", "07-projet-final:03-livraison"]
+  expect: fail
+- scenario: "07"
+  checks: [07-projet-final]

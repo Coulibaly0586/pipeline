@@ -54,12 +54,12 @@ def test_certificat_delivre_pour_un_cours_valide_puis_verifiable(client: TestCli
 
     _complete(name)
     state = _status(client, headers)
-    assert state["eligible"] is True and state["validated"] == state["total"] == 6
+    assert state["eligible"] is True and state["validated"] == state["total"] == 7  # 6 chapitres + le projet final
 
     issued = client.post(f"/api/me/certificates/{COURSE}", headers=headers)
     assert issued.status_code == 201
     cert = issued.json()
-    assert cert["holder_login"] == name and cert["chapters"] == 6 and cert["quiz_percent"] == 100
+    assert cert["holder_login"] == name and cert["chapters"] == 7 and cert["quiz_percent"] == 100
 
     # Une seule fois : le même certificat est renvoyé
     again = client.post(f"/api/me/certificates/{COURSE}", headers=headers).json()
@@ -80,13 +80,14 @@ def test_pas_de_certificat_sans_pipeline_check_ni_70_pourcent(client: TestClient
     faible = "certifie-faible"
     headers = login(client, faible)
     _complete(faible, quiz_ratio=0.5)  # quiz sous les 70 %
-    assert _status(client, headers)["validated"] == 0
+    # Seul le projet final (sans quiz, validé par ses vérifications) passe
+    assert _status(client, headers)["validated"] == 1
 
     partiel = "certifie-partiel"
     headers = login(client, partiel)
     _complete(partiel, skip_last=True)
     state = _status(client, headers)
-    assert state["validated"] == 5 and state["eligible"] is False
+    assert state["validated"] == 6 and state["eligible"] is False  # tout sauf le projet final
     assert client.post(f"/api/me/certificates/{COURSE}", headers=headers).status_code == 409
 
 
