@@ -7,9 +7,9 @@ checks:
       python3 -c "import json; r=json.load(open('rapport-trivy.json')); print(r['ArtifactName'], len(r.get('Results', [])) > 0)"
     expect:
       equals: "memo:2.0.0 True"
-  - name: "Le résumé des failles graves est noté dans trivy-resume.txt"
+  - name: "Le résumé des failles graves de memo:2.0.0 est noté dans trivy-resume.txt"
     run: |-
-      grep -cE "Total: [0-9]+" trivy-resume.txt
+      grep -c "memo:2.0.0" trivy-resume.txt
     expect:
       gt: 0
 hints:
@@ -32,4 +32,4 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/roo
   aquasec/trivy:0.77.0 image --severity HIGH,CRITICAL --ignore-unfixed memo:2.0.0 | tee trivy-resume.txt
 ```
 
-Lis le résumé : quel paquet, quelle version corrige, quelle gravité. En CI, la même commande avec `--exit-code 1 --severity CRITICAL` bloquerait la publication d'une image vulnérable.
+Lis le résumé : le tableau *Report Summary* donne le nombre de failles par cible ; s'il y en a, le détail suit (quel paquet, quelle version corrige, quelle gravité). Un `0` signifie qu'aucune faille grave n'a de correctif disponible aujourd'hui : relance le scan dans quelques semaines, le résultat changera. En CI, la même commande avec `--exit-code 1 --severity CRITICAL` bloquerait la publication d'une image vulnérable.
