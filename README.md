@@ -65,6 +65,7 @@ La page `/informations` rassemble chaque matin (6 h, heure de Paris) les actuali
 - **Backoffice** (`/admin`) : rôles élève, éditeur et admin. Les admins gèrent utilisateurs, rôles, certificats, actualités et avis, avec un journal d'audit ; éditeurs et admins modifient le contenu des cours, validé en direct puis envoyé en pull request (GitOps). Voir [docs/backoffice.md](docs/backoffice.md).
 - **Mode focus** : sur un chapitre, masque l'en-tête et le sommaire pour pratiquer sans distraction (Échap pour sortir).
 - **Examen blanc et révision** : examen chronométré sur tout le cours (55 questions en 90 min), score par module ; la page Révision reprend les questions ratées en répétition espacée (rappels à 1, 3, 7 et 21 jours, jusqu'à les maîtriser).
+- **Référencement et partage** : `sitemap.xml` et `robots.txt` générés depuis le catalogue, image de partage par cours (LinkedIn, Slack…), données structurées schema.org `Course` ; l'adresse vient de `PUBLIC_URL`.
 - **Lab** ([lab/](lab/)) : une VM Multipass prête pour le chapitre 01, en une commande.
 
 ## Qualité et observabilité

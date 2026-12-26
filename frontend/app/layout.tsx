@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
 import { getMe, getProgressStore, getRevisionSummary } from "@/lib/api";
 import type { ProgressStore } from "@/lib/progress";
+import { OG_BASE, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // Les pages lisent l'API à chaque requête (pas de pré-rendu au build,
@@ -25,10 +26,19 @@ export const viewport: Viewport = {
   ],
 };
 
-export const metadata: Metadata = {
-  title: { default: "Pipeline", template: "%s · Pipeline" },
-  description: "Apprends le DevOps en pratiquant : 10 % théorie, 90 % pratique, un score à la fin.",
-};
+const description = "Apprends le DevOps en pratiquant : 10 % théorie, 90 % pratique, un score à la fin.";
+
+// generateMetadata : PUBLIC_URL est lu au démarrage du serveur (image Docker unique pour tous les domaines)
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    metadataBase: new URL(siteUrl()),
+    title: { default: "Pipeline", template: "%s · Pipeline" },
+    description,
+    applicationName: "Pipeline",
+    openGraph: { ...OG_BASE, type: "website", title: "Pipeline", description },
+    twitter: { card: "summary_large_image" },
+  };
+}
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const me = await getMe();

@@ -6,16 +6,57 @@ import { CourseIcon } from "@/components/CourseIcon";
 import { Icon } from "@/components/Icon";
 import { ChapterBadge, CourseProgress, CourseStart } from "@/components/progress/CourseProgress";
 import { getCourse } from "@/lib/api";
-import { isChapter } from "@/lib/types";
+import { OG_BASE, siteUrl } from "@/lib/site";
+import { isChapter, type ChapterSummary, type CourseDetail } from "@/lib/types";
 
 type Props = { params: Promise<{ courseId: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const course = await getCourse((await params).courseId);
-  return { title: course?.title ?? "Cours introuvable" };
+  if (!course) return { title: "Cours introuvable" };
+  const path = `/cours/${course.id}`;
+  return {
+    title: course.title,
+    description: course.description,
+    alternates: { canonical: path },
+    openGraph: { ...OG_BASE, type: "website", title: course.title, description: course.description, url: path },
+  };
+}
+
+/** Données structurées schema.org « Course » (résultats enrichis des moteurs de recherche). */
+function courseJsonLd(course: CourseDetail, chapters: ChapterSummary[]) {
+  const url = `${siteUrl()}/cours/${course.id}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: course.title,
+    description: course.description,
+    url,
+    inLanguage: "fr",
+    educationalLevel: course.level,
+    isAccessibleForFree: true,
+    provider: { "@type": "Organization", name: "Pipeline", sameAs: siteUrl() },
+    offers: [{ "@type": "Offer", category: "Gratuit", price: 0, priceCurrency: "EUR" }],
+    hasCourseInstance: [
+      {
+        "@type": "CourseInstance",
+        courseMode: "Online",
+        courseWorkload: `PT${Math.max(1, Math.round(course.duration_minutes / 60))}H`,
+      },
+    ],
+    syllabusSections: chapters.map((chapter) => ({
+      "@type": "Syllabus",
+      name: `${pad(chapter.number)} · ${chapter.title}`,
+      url: `${url}/${chapter.id}`,
+      timeRequired: `PT${chapter.duration_minutes}M`,
+    })),
+  };
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+// « < » échappé en unicode dans le JSON-LD : un texte de cours ne peut pas fermer la balise script
+const LT_ESCAPED = `${String.fromCharCode(92)}u003c`;
 
 export default async function CoursePage({ params }: Props) {
   const course = await getCourse((await params).courseId);
@@ -26,6 +67,10 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd(course, chapters)).replace(/</g, LT_ESCAPED) }}
+      />
       <section className={`course-hero tone-${course.icon}`}>
         <div className="course-hero-inner">
           <nav className="breadcrumb">
