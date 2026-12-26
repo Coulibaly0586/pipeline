@@ -1,0 +1,8 @@
+title: "Des secrets chiffrés avec Ansible Vault"
+number: 6
+duration_minutes: 40
+objectives:
+  - Chiffrer des variables sensibles avec ansible-vault
+  - Séparer variables publiques et secrètes (vars.yml et vault.yml)
+  - Fournir le mot de passe de Vault sans le versionner
+  - Déposer un secret sur les serveurs sans qu'il apparaisse dans les logs (no_log)

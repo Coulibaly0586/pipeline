@@ -7,6 +7,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "cicd-github-actions", why: "Tester, construire et publier automatiquement à chaque commit." },
   { id: "devsecops", why: "Secrets, dépendances, code et images : la sécurité dans le pipeline." },
   { id: "terraform-iac", why: "Décrire l'infrastructure en code, avec un state partagé et des modules." },
+  { id: "ansible", why: "Configurer et déployer sur plusieurs serveurs avec des playbooks idempotents." },
   { id: "kubernetes-cka", why: "Déployer, exposer, sécuriser et dépanner sur un cluster." },
 ];
 

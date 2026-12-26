@@ -1,0 +1,34 @@
+# Le cours Ansible : deux serveurs systemd dans des conteneurs (ports 2201-2202 et 8081-8082).
+# Les contre-tests (expect: fail) vérifient qu'une étape mal faite est bien refusée.
+- scenario: "01"
+  checks: [01-premiers-pas]
+- scenario: "02"
+  checks: [02-playbook]
+- scenario: 02-non-idempotent
+  checks: [02-playbook:02-idempotence]
+  expect: fail
+- scenario: 02-retour
+  checks: [02-playbook]
+- scenario: "03"
+  checks: [03-variables-templates]
+- scenario: "04"
+  checks: [04-handlers]
+- scenario: "05"
+  checks: [05-roles]
+- scenario: "06"
+  checks: [06-vault]
+- scenario: 06-en-clair
+  checks: [06-vault:01-chiffrer]
+  expect: fail
+- scenario: 06-retour
+  checks: [06-vault]
+- scenario: "07"
+  checks: [07-qualite-deploiement]
+- scenario: 07-lint-ko
+  checks: [07-qualite-deploiement:01-lint]
+  expect: fail
+- scenario: 07-retour
+  checks: [07-qualite-deploiement]
+# Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
+- scenario: fin
+  checks: [01-premiers-pas, 02-playbook, 03-variables-templates, 04-handlers, 05-roles, 06-vault, 07-qualite-deploiement]

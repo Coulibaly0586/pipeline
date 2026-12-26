@@ -1,0 +1,8 @@
+title: "Qualité et déploiement sans coupure"
+number: 7
+duration_minutes: 45
+objectives:
+  - Vérifier le code Ansible avec ansible-lint
+  - Déployer serveur par serveur avec serial, et s'arrêter à la première erreur
+  - Vérifier la santé de chaque serveur avant de passer au suivant
+  - Cibler une partie du playbook avec les tags
