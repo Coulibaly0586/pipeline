@@ -664,3 +664,121 @@ body {
 .course-hero-title h1 {
   font-size: clamp(1.9rem, 4.5vw, 2.9rem);
 }
+
+/* ---------- En-tête : logo et navigation à gauche, outils et compte à droite ---------- */
+.site-header .header-inner {
+  height: 68px;
+  padding-top: 0;
+  padding-bottom: 0;
+  gap: 32px;
+}
+
+.site-header .main-nav {
+  gap: 4px;
+  align-items: center;
+}
+
+.site-header .main-nav a {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  opacity: 0.8;
+  transition:
+    background 0.15s,
+    opacity 0.15s;
+}
+
+.site-header .main-nav a:hover {
+  opacity: 1;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Tous les éléments de droite à la même hauteur */
+.header-actions .search-trigger,
+.header-actions .icon-button,
+.header-actions .header-login,
+.header-actions .header-cta,
+.header-actions .user-chip {
+  height: 38px;
+}
+
+.header-actions .search-trigger {
+  min-width: 180px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.header-actions .icon-button {
+  width: 38px;
+}
+
+.header-sep {
+  width: 1px;
+  height: 24px;
+  margin: 0 6px;
+  background: var(--border);
+}
+
+.header-actions .header-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+}
+
+.header-actions .user-chip {
+  padding: 0 12px 0 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.header-actions .user-chip:hover {
+  background: var(--surface-2);
+}
+
+@media (max-width: 1200px) {
+  .site-header .header-inner {
+    gap: 20px;
+  }
+
+  .header-actions .search-trigger {
+    min-width: 0;
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .header-actions .search-trigger-label,
+  .header-actions .search-trigger kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 920px) {
+  .site-header .header-inner {
+    height: 60px;
+  }
+
+  .header-sep {
+    display: none;
+  }
+}
+
+/* Pseudo masqué sur écran moyen : l'avatar seul, dans un rond */
+@media (max-width: 1120px) {
+  .header-actions .user-chip {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+}

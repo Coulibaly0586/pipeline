@@ -80,29 +80,32 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 </Link>
               )}
             </nav>
-            <SearchDialog />
-            <ThemeToggle />
-            {me ? (
-              <Link href="/profil" className="user-chip desktop-only">
-                {me.user.avatar_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={me.user.avatar_url} alt="" width={28} height={28} />
-                ) : (
-                  <span className="avatar-fallback" aria-hidden>
-                    {me.user.login.slice(0, 1).toUpperCase()}
-                  </span>
-                )}
-                <span className="user-login">{me.user.login}</span>
+            <div className="header-actions">
+              <SearchDialog />
+              <ThemeToggle />
+              <span className="header-sep desktop-only" aria-hidden />
+              {me ? (
+                <Link href="/profil" className="user-chip desktop-only">
+                  {me.user.avatar_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={me.user.avatar_url} alt="" width={28} height={28} />
+                  ) : (
+                    <span className="avatar-fallback" aria-hidden>
+                      {me.user.login.slice(0, 1).toUpperCase()}
+                    </span>
+                  )}
+                  <span className="user-login">{me.user.login}</span>
+                </Link>
+              ) : (
+                <Link href="/connexion" className="header-login desktop-only">
+                  Se connecter
+                </Link>
+              )}
+              <Link href="/commencer" className="pill header-cta desktop-only">
+                Commencer
               </Link>
-            ) : (
-              <Link href="/connexion" className="header-login desktop-only">
-                Se connecter
-              </Link>
-            )}
-            <Link href="/commencer" className="pill header-cta desktop-only">
-              Commencer
-            </Link>
-            <MobileMenu user={me ? { login: me.user.login, due } : null} />
+              <MobileMenu user={me ? { login: me.user.login, due } : null} />
+            </div>
           </div>
         </header>
 

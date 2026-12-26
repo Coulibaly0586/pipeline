@@ -298,16 +298,6 @@ export async function searchCourses(query: string): Promise<SearchHit[]> {
 
 export const getStats = () => get<Stats>("/api/stats").catch(() => null);
 
-/** État réel de la plateforme (affiché dans le pied de page). */
-export async function getPlatformStatus(): Promise<"ok" | "degraded"> {
-  try {
-    const response = await fetch(apiUrl("/health/ready"), { cache: "no-store" });
-    return response.ok ? "ok" : "degraded";
-  } catch {
-    return "degraded";
-  }
-}
-
 export const getGlossary = async () => (await get<GlossaryTerm[]>("/api/glossary").catch(() => null)) ?? [];
 
 export const sendFeedback = (courseId: string, chapterId: string, helpful: boolean, comment: string | null) =>

@@ -98,7 +98,6 @@ export default async function HomePage({ searchParams }: Props) {
     <>
       <section className="hero-band">
         <div className="hero-inner">
-          <span className="tag">Cours DevOps en français · gratuits</span>
           <h1>
             Quand le DevOps devient <span className="hl">CONCRET</span> à apprendre avec Pipeline
           </h1>
