@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { MobileMenu } from "@/components/MobileMenu";
 import { ProgressSync } from "@/components/progress/ProgressSync";
@@ -41,6 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined; // posé par proxy.ts (CSP)
   const me = await getMe();
   const [server, revision]: [ProgressStore | null, Awaited<ReturnType<typeof getRevisionSummary>>] = me
     ? await Promise.all([getProgressStore(), getRevisionSummary().catch(() => null)])
@@ -51,7 +53,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     // suppressHydrationWarning : data-theme est posé par le script avant React
     <html lang="fr" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
         <a href="#contenu" className="skip-link">
