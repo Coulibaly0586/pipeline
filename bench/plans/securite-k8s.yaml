@@ -1,0 +1,25 @@
+# Le cours Sécurité de Kubernetes : un cluster kind (secu), Kyverno, Trivy et kube-bench.
+# Les contre-tests (expect: fail) vérifient qu'une étape mal faite est bien refusée.
+- scenario: "01"
+  checks: [01-pod-security]
+- scenario: 01-permissif
+  checks: [01-pod-security:01-namespace]
+  expect: fail
+- scenario: 01-retour
+  checks: [01-pod-security]
+- scenario: "02"
+  checks: [02-comptes-secrets]
+- scenario: "03"
+  checks: [03-kyverno]
+- scenario: "04"
+  checks: [04-images]
+- scenario: "05"
+  checks: [05-audit-cis]
+- scenario: 05-inventee
+  checks: [05-audit-cis:02-priorites]
+  expect: fail
+- scenario: 05-retour
+  checks: [05-audit-cis]
+# Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
+- scenario: fin
+  checks: [01-pod-security, 02-comptes-secrets, 03-kyverno, 04-images, 05-audit-cis]

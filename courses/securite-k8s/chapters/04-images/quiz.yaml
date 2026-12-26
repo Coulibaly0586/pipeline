@@ -1,0 +1,55 @@
+questions:
+  - id: vieillit
+    type: single
+    points: 4
+    question: "Une image n'a pas changé depuis trois mois. Peut-elle être devenue vulnérable ?"
+    choices:
+      - "Oui : de nouvelles failles sont publiées chaque jour pour les paquets qu'elle contient"
+      - "Non : une image est immuable, donc sûre"
+      - "Seulement si son tag a changé"
+    answer: [0]
+    explanation: "D'où les scans réguliers des images déployées, et les reconstructions fréquentes."
+
+  - id: ignore-unfixed
+    type: single
+    points: 4
+    question: "À quoi sert --ignore-unfixed avec Trivy ?"
+    choices:
+      - "Ne pas bloquer sur des failles qui n'ont encore aucun correctif disponible"
+      - "Ignorer toutes les failles"
+      - "Corriger automatiquement les failles"
+    answer: [0]
+    explanation: "On agit d'abord sur ce qu'une mise à jour peut corriger."
+
+  - id: registres
+    type: single
+    points: 4
+    question: "Pourquoi limiter les images aux registres de l'équipe ?"
+    choices:
+      - "Elles y ont été construites, scannées et signées par la CI ; une image publique peut être piégée"
+      - "Les registres publics sont plus lents"
+      - "Kubernetes l'exige"
+    answer: [0]
+    explanation: "Typosquattage (ngnix pour nginx) ou image modifiée sous le même tag : deux risques réels."
+
+  - id: digest
+    type: single
+    points: 4
+    question: "Quel avantage d'un digest (@sha256:…) sur un tag ?"
+    choices:
+      - "Il désigne exactement une image, qui ne peut pas changer"
+      - "Il est plus court"
+      - "Il rend l'image publique"
+    answer: [0]
+    explanation: "Un tag peut être déplacé vers une autre image ; un digest jamais."
+
+  - id: verify
+    type: single
+    points: 4
+    question: "Que garantit la vérification de signature (verifyImages) à l'admission ?"
+    choices:
+      - "L'image a bien été produite et signée par notre CI, sans modification depuis"
+      - "L'image n'a aucune faille"
+      - "L'image est légère"
+    answer: [0]
+    explanation: "Signature et scan se complètent : l'une prouve l'origine, l'autre mesure les failles."

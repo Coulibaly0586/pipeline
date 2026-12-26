@@ -1,0 +1,52 @@
+questions:
+  - id: niveaux
+    type: single
+    points: 4
+    question: "Quel niveau des Pod Security Standards viser pour une application en production ?"
+    choices: ["restricted", "baseline", "privileged"]
+    answer: [0]
+    explanation: "privileged est réservé aux composants système ; baseline est un minimum, restricted la cible."
+
+  - id: enforce
+    type: single
+    points: 4
+    question: "Où s'applique Pod Security Admission ?"
+    choices:
+      - "Par namespace, avec des labels pod-security.kubernetes.io/…"
+      - "Par pod, avec une annotation"
+      - "Sur tout le cluster, sans exception possible"
+    answer: [0]
+    explanation: "Chaque namespace a son niveau, avec les modes enforce, warn et audit."
+
+  - id: dry-run
+    type: single
+    points: 4
+    question: "Que fait kubectl apply --dry-run=server ?"
+    choices:
+      - "L'API valide le manifeste, admission comprise, sans rien créer"
+      - "kubectl vérifie seulement la syntaxe, sans contacter l'API"
+      - "Le pod est créé puis supprimé"
+    answer: [0]
+    explanation: "--dry-run=client ne contacte pas l'API : il ne verrait pas Pod Security."
+
+  - id: capabilities
+    type: single
+    points: 4
+    question: "Pourquoi capabilities: drop: [\"ALL\"] ?"
+    choices:
+      - "Retirer au processus tous les privilèges Linux particuliers dont il n'a pas besoin"
+      - "Supprimer toutes les variables d'environnement"
+      - "Bloquer tout le trafic réseau"
+    answer: [0]
+    explanation: "Une application web n'a besoin d'aucune capacité : chacune en moins est une possibilité d'attaque en moins."
+
+  - id: readonly
+    type: single
+    points: 4
+    question: "Avec readOnlyRootFilesystem: true, où l'application écrit-elle ?"
+    choices:
+      - "Seulement dans les volumes déclarés (emptyDir, volume persistant)"
+      - "Nulle part, elle plante"
+      - "Dans /tmp, toujours accessible"
+    answer: [0]
+    explanation: "Même /tmp est en lecture seule : on déclare un volume emptyDir si l'application en a besoin."

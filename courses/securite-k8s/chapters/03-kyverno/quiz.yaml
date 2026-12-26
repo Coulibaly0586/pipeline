@@ -1,0 +1,55 @@
+questions:
+  - id: admission
+    type: single
+    points: 4
+    question: "À quel moment Kyverno vérifie-t-il un manifeste ?"
+    choices:
+      - "À l'admission : avant que l'objet soit enregistré dans le cluster"
+      - "Une fois par jour, sur les objets existants seulement"
+      - "Quand le pod démarre sur le nœud"
+    answer: [0]
+    explanation: "Refusé à l'admission, l'objet n'existe jamais ; le mode background vérifie aussi l'existant pour les rapports."
+
+  - id: enforce-audit
+    type: single
+    points: 4
+    question: "Quelle différence entre failureAction: Enforce et Audit ?"
+    choices:
+      - "Enforce refuse l'objet ; Audit l'accepte et note l'écart dans un PolicyReport"
+      - "Audit refuse en silence"
+      - "Enforce ne s'applique qu'aux nouveaux namespaces"
+    answer: [0]
+    explanation: "On commence en Audit pour mesurer, on corrige, puis on passe en Enforce."
+
+  - id: autogen
+    type: single
+    points: 4
+    question: "Une règle vise les Pods. Que se passe-t-il pour un Deployment non conforme ?"
+    choices:
+      - "Kyverno refuse le Deployment lui-même, grâce aux règles générées automatiquement (autogen)"
+      - "Le Deployment est accepté, mais ses pods restent bloqués sans message clair"
+      - "La règle ne s'applique pas aux Deployments"
+    answer: [0]
+    explanation: "Sans autogen, l'erreur n'apparaîtrait que dans les événements du ReplicaSet."
+
+  - id: systeme
+    type: single
+    points: 4
+    question: "Pourquoi exclure les namespaces système des politiques en Enforce ?"
+    choices:
+      - "Une règle mal écrite pourrait bloquer les composants dont le cluster a besoin"
+      - "Kyverno ne peut pas les lire"
+      - "Ils sont déjà conformes par définition"
+    answer: [0]
+    explanation: "Ici, les politiques ne visent que le namespace memo."
+
+  - id: dry-run
+    type: single
+    points: 4
+    question: "Comment tester une nouvelle politique sans risque ?"
+    choices:
+      - "kubectl apply --dry-run=server d'un manifeste, et le mode Audit avant Enforce"
+      - "La déployer directement en Enforce sur la production"
+      - "kubectl apply --dry-run=client"
+    answer: [0]
+    explanation: "Le dry-run côté client ne passe pas par l'admission : il ne verrait pas Kyverno."

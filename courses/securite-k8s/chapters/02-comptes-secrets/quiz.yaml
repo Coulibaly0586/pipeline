@@ -1,0 +1,55 @@
+questions:
+  - id: jeton
+    type: single
+    points: 4
+    question: "Une faille permet d'exécuter du code dans le pod de Mémo. Que récupère l'attaquant par défaut ?"
+    choices:
+      - "Le jeton du compte de service, monté dans le pod, pour parler à l'API Kubernetes"
+      - "Le mot de passe de l'administrateur du cluster"
+      - "Rien : un pod est totalement isolé"
+    answer: [0]
+    explanation: "D'où automountServiceAccountToken: false pour les applications qui ne parlent pas à l'API."
+
+  - id: base64
+    type: single
+    points: 4
+    question: "Un Secret Kubernetes est-il chiffré ?"
+    choices:
+      - "Non : il est encodé en base64, lisible par quiconque a le droit get secrets"
+      - "Oui, en AES-256, toujours"
+      - "Oui, dès qu'il est créé avec kubectl"
+    answer: [0]
+    explanation: "Le chiffrement dans etcd se configure à part, sur le serveur d'API."
+
+  - id: list
+    type: single
+    points: 4
+    question: "Pourquoi le droit list sur les secrets est-il si dangereux ?"
+    choices:
+      - "Il renvoie le contenu de tous les Secrets du namespace d'un coup"
+      - "Il permet de supprimer les Secrets"
+      - "Il ne donne que les noms"
+    answer: [0]
+    explanation: "list renvoie les objets complets, données comprises."
+
+  - id: can-i-as
+    type: single
+    points: 4
+    question: "Que fait kubectl auth can-i get pods --as=system:serviceaccount:memo:memo ?"
+    choices:
+      - "Vérifie les droits de ce compte, sans avoir besoin de son jeton"
+      - "Donne ce droit au compte"
+      - "Se connecte avec le jeton du compte"
+    answer: [0]
+    explanation: "L'emprunt d'identité (--as) demande lui-même un droit : impersonate."
+
+  - id: git-secrets
+    type: single
+    points: 4
+    question: "Comment versionner un Secret dans un dépôt GitOps ?"
+    choices:
+      - "Chiffré (Sealed Secrets, SOPS) ou référencé (External Secrets), jamais en clair"
+      - "En base64, c'est suffisant"
+      - "Dans un dépôt privé, en clair"
+    answer: [0]
+    explanation: "Un dépôt privé fuit aussi (clones, sauvegardes, accès élargis)."

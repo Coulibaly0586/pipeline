@@ -1,0 +1,8 @@
+title: "Comptes de service et secrets"
+number: 2
+duration_minutes: 45
+objectives:
+  - Mesurer ce qu'un pod compromis peut faire avec le jeton de son compte de service
+  - Retirer le jeton des pods qui n'en ont pas besoin
+  - Comprendre qu'un Secret n'est qu'encodé en base64, et qui peut le lire
+  - Vérifier les droits avec kubectl auth can-i --as

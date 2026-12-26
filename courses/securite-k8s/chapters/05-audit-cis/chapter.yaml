@@ -1,0 +1,8 @@
+title: "L'audit CIS du cluster"
+number: 5
+duration_minutes: 40
+objectives:
+  - Savoir ce qu'est le benchmark CIS de Kubernetes et à quoi il sert
+  - Lancer kube-bench dans le cluster et lire son rapport
+  - Distinguer les résultats PASS, FAIL, WARN et INFO
+  - Prioriser les recommandations, et expliquer celles qui ne s'appliquent pas

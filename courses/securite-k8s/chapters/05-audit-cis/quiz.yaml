@@ -1,0 +1,55 @@
+questions:
+  - id: cis
+    type: single
+    points: 4
+    question: "Qu'est-ce que le benchmark CIS de Kubernetes ?"
+    choices:
+      - "Un référentiel de recommandations de durcissement, numérotées, qui sert de base aux audits"
+      - "Un test de performance du cluster"
+      - "Un outil de sauvegarde d'etcd"
+    answer: [0]
+    explanation: "kube-bench en automatise la vérification."
+
+  - id: warn
+    type: single
+    points: 4
+    question: "Que signifie un résultat WARN dans kube-bench ?"
+    choices:
+      - "La recommandation doit être vérifiée à la main"
+      - "Elle est respectée, avec une réserve"
+      - "Elle a échoué deux fois"
+    answer: [0]
+    explanation: "kube-bench ne peut pas tout trancher seul : WARN demande un regard humain."
+
+  - id: cent-pourcent
+    type: single
+    points: 4
+    question: "Faut-il viser 100 % de PASS ?"
+    choices:
+      - "Non : on corrige ce qui compte dans son contexte, et on documente ce qui ne s'applique pas"
+      - "Oui, toujours, quel que soit le contexte"
+      - "Non, le rapport n'a aucune valeur"
+    answer: [0]
+    explanation: "Un tri argumenté vaut mieux qu'une note cosmétique."
+
+  - id: manage
+    type: single
+    points: 4
+    question: "Sur un cluster managé (EKS, GKE, AKS), qu'audite-t-on ?"
+    choices:
+      - "Ce qu'on maîtrise : nœuds et politiques, avec la variante du benchmark propre au fournisseur"
+      - "Le plan de contrôle du fournisseur, en détail"
+      - "Rien : le fournisseur garantit tout"
+    answer: [0]
+    explanation: "C'est le modèle de responsabilité partagée."
+
+  - id: regulier
+    type: single
+    points: 4
+    question: "Comment garder un cluster sûr dans la durée ?"
+    choices:
+      - "Des contrôles réguliers : audit CIS planifié, rapports Kyverno, scan des images déployées"
+      - "Un audit unique à la mise en production"
+      - "Ne plus jamais mettre à jour le cluster"
+    answer: [0]
+    explanation: "Configurations, images et failles changent : la mesure doit être continue."

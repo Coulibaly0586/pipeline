@@ -532,3 +532,24 @@ entries:
       Outil GitOps pour Kubernetes : il lit des manifestes ou des charts dans Git,
       les applique au cluster et signale ou corrige toute dérive.
     see: gitops/03-argocd
+
+  - id: pod-security-admission
+    term: Pod Security Admission
+    definition: >-
+      Contrôle intégré à Kubernetes qui applique, par namespace, un des niveaux
+      des Pod Security Standards (privileged, baseline, restricted) aux pods créés.
+    see: securite-k8s/01-pod-security
+
+  - id: kyverno
+    term: Kyverno
+    definition: >-
+      Contrôleur d'admission de politiques pour Kubernetes : des règles écrites
+      en YAML refusent (Enforce) ou signalent (Audit) les objets non conformes.
+    see: securite-k8s/03-kyverno
+
+  - id: benchmark-cis
+    term: Benchmark CIS
+    definition: >-
+      Référentiel de recommandations de durcissement publié par le Center for
+      Internet Security ; kube-bench le vérifie sur un cluster Kubernetes.
+    see: securite-k8s/05-audit-cis

@@ -1,0 +1,30 @@
+title: "Sécurité de Kubernetes"
+description: >-
+  Durcis un cluster et ses applications comme le demandent les audits :
+  Pod Security Admission, conteneurs verrouillés, comptes de service sans
+  jeton inutile, politiques en code avec Kyverno, images scannées et registres
+  autorisés, puis l'audit CIS du cluster avec kube-bench.
+level: avancé
+status: available
+icon: lock
+fil_rouge: "Mémo durci : du pod refusé à l'audit CIS du cluster"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-secu"
+
+modules:
+  - title: Les pods
+    description: Ce qu'un conteneur a le droit de faire, et ce qu'un pod compromis peut atteindre.
+    chapters:
+      - 01-pod-security
+      - 02-comptes-secrets
+
+  - title: Les politiques
+    description: Des règles écrites en code, appliquées à chaque déploiement.
+    chapters:
+      - 03-kyverno
+      - 04-images
+
+  - title: L'audit
+    description: Mesurer le cluster lui-même par rapport au référentiel CIS.
+    chapters:
+      - 05-audit-cis
