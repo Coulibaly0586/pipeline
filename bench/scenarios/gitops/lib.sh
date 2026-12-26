@@ -4,7 +4,8 @@ set -euo pipefail
 diagnostic() {
   echo "--- diagnostic ---" >&2
   kubectl get pods -A --no-headers 2> /dev/null | grep -v " Running " >&2 || true
-  kubectl -n argocd get applications -o jsonpath='{range .items[*]}{.metadata.name}: {.status.sync.status} {.status.health.status} {.status.conditions}{"
+  kubectl -n argocd get applications -o wide >&2 2> /dev/null || true
+  kubectl -n argocd get applications -o yaml 2> /dev/null | grep -A4 -E "^    (conditions|operationState):|^      phase:|message:" | head -n 25 >&2 || true
 "}{end}' >&2 2> /dev/null || true
   kubectl -n argocd logs deploy/argocd-repo-server --tail=8 >&2 2> /dev/null || true
   for ns in memo memo-staging memo-prod; do
