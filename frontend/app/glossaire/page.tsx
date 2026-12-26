@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { getGlossary } from "@/lib/api";
 
 export const metadata: Metadata = {
@@ -16,7 +17,10 @@ export default async function GlossaryPage() {
 
   return (
     <div className="container narrow">
-      <header className="about-hero">
+      <header className="about-hero page-head tint-warm">
+        <span className="page-icon" aria-hidden>
+          <Icon name="book" size={26} />
+        </span>
         <span className="tag">Glossaire</span>
         <h1>Les mots du DevOps, simplement.</h1>
         <p className="lead">

@@ -4,16 +4,17 @@ import { ImageResponse } from "next/og";
 export const ogSize = { width: 1200, height: 630 };
 
 const TONES: Record<string, string> = {
-  container: "#0f7b6c",
-  terminal: "#a15c07",
-  cluster: "#3d4fb8",
-  infra: "#7a3fa8",
-  shield: "#b4232c",
-  flow: "#0b6e99",
+  container: "#4fd1b6",
+  terminal: "#f0b257",
+  cluster: "#93a3f5",
+  infra: "#c79bef",
+  shield: "#f2878c",
+  flow: "#7cc7ea",
 };
 
 type Card = { eyebrow: string; title: string; subtitle?: string; tone?: string; footer?: string };
 
+/** Mêmes couleurs que le site (thème sombre) et même icône que components/Logo.tsx. */
 export function ogCard({ eyebrow, title, subtitle, tone = "container", footer }: Card) {
   const color = TONES[tone] ?? TONES.container;
   return new ImageResponse(
@@ -26,27 +27,26 @@ export function ogCard({ eyebrow, title, subtitle, tone = "container", footer }:
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "#f7f7f4",
-          borderTop: `18px solid ${color}`,
-          color: "#1c1d1f",
+          backgroundColor: "#1b1f27",
+          backgroundImage: "radial-gradient(circle at 50% 0%, #4a2a8a 0%, #1b1f27 60%)",
+          color: "#f3f4f7",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 34 }}>
-          {/* Le ▸ du logo, dessiné : la police embarquée par next/og n'a pas ce glyphe */}
-          <svg width="22" height="26" viewBox="0 0 22 26">
-            <polygon points="0,0 22,13 0,26" fill="#0f7b6c" />
+        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 40, fontWeight: 700, letterSpacing: 2 }}>
+          <svg width="56" height="56" viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="8" fill="#1d1233" />
+            <path d="M10 25V7h7a5.5 5.5 0 0 1 0 11h-7" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M17 21.5 23.5 25 17 28.5Z" fill="#22d38f" />
           </svg>
-          pipeline
+          PIPELINE
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div style={{ fontSize: 28, color, textTransform: "uppercase", letterSpacing: 2 }}>
-            {eyebrow}
-          </div>
+          <div style={{ fontSize: 28, color, textTransform: "uppercase", letterSpacing: 2 }}>{eyebrow}</div>
           <div style={{ fontSize: title.length > 40 ? 60 : 72, lineHeight: 1.1 }}>{title}</div>
-          {subtitle && <div style={{ fontSize: 30, color: "#5e6167", lineHeight: 1.35 }}>{subtitle}</div>}
+          {subtitle && <div style={{ fontSize: 30, color: "#a4abb8", lineHeight: 1.35 }}>{subtitle}</div>}
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#5e6167" }}>
+        <div style={{ display: "flex", fontSize: 26, color: "#22d38f" }}>
           {footer ?? "Apprends le DevOps en pratiquant · 10 % théorie, 90 % pratique"}
         </div>
       </div>

@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import { MobileMenu } from "@/components/MobileMenu";
 import { ProgressSync } from "@/components/progress/ProgressSync";
 import { SearchDialog } from "@/components/SearchDialog";
@@ -11,6 +12,7 @@ import { getMe, getProgressStore, getRevisionSummary } from "@/lib/api";
 import type { ProgressStore } from "@/lib/progress";
 import { OG_BASE, siteUrl } from "@/lib/site";
 import "./globals.css";
+import "./refonte.css";
 
 // Les pages lisent l'API à chaque requête (pas de pré-rendu au build,
 // l'API n'existe pas pendant `docker build`).
@@ -19,12 +21,11 @@ export const dynamic = "force-dynamic";
 // Polices auto-hébergées par Next.js : pas de requête vers Google côté élève
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+// Titres : une grotesque très grasse
+const display = Archivo({ subsets: ["latin"], weight: ["700", "800", "900"], variable: "--font-display", display: "swap" });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f7f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#111214" },
-  ],
+  themeColor: "#1b1f27",
 };
 
 const description = "Apprends le DevOps en pratiquant : 10 % théorie, 90 % pratique, un score à la fin.";
@@ -51,7 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     // suppressHydrationWarning : data-theme est posé par le script avant React
-    <html lang="fr" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={`${sans.variable} ${mono.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
@@ -62,12 +63,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ProgressSync server={server} />
         <header className="site-header">
           <div className="header-inner">
-            <Link href="/" className="logo">
-              <span className="logo-mark" aria-hidden>
-                ▸
-              </span>
-              pipeline
-            </Link>
+            <Logo />
             <nav className="main-nav">
               <Link href="/#cours">Cours</Link>
               <Link href="/informations">Informations</Link>

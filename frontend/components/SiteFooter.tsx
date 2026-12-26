@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCourses, getPlatformStatus } from "@/lib/api";
 import { REPO_URL } from "@/lib/site";
 import { Icon } from "./Icon";
+import { Logo } from "./Logo";
 import { byPath } from "@/lib/path";
 
 /** Version déployée : le tag d'image (sha-xxxxxxx) injecté au build par la CI. */
@@ -15,12 +16,7 @@ export async function SiteFooter({ loggedIn }: { loggedIn: boolean }) {
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Link href="/" className="logo">
-            <span className="logo-mark" aria-hidden>
-              ▸
-            </span>
-            pipeline
-          </Link>
+          <Logo />
           <p className="muted">
             Des cours DevOps en français : 10 % de théorie, 90 % de pratique sur un vrai projet, et des
             vérifications automatiques à chaque étape.
