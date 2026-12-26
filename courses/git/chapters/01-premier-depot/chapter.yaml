@@ -1,0 +1,8 @@
+title: "Le premier dépôt"
+number: 1
+duration_minutes: 35
+objectives:
+  - Comprendre ce que Git enregistre et pourquoi tout projet en a besoin
+  - Configurer Git une fois pour toutes (nom, e-mail, branche par défaut)
+  - Créer un dépôt, préparer des fichiers et faire ses premiers commits
+  - Lire l'état d'un dépôt avec git status et git diff

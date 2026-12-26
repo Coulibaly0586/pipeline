@@ -13,7 +13,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     q: "Par quel cours commencer ?",
     a: (
       <>
-        Par Linux si le terminal est encore nouveau pour toi, puis Docker. Le{" "}
+        Par Linux si le terminal est encore nouveau pour toi, puis Git et Docker. Le{" "}
         <Link href="/cours#parcours">parcours conseillé</Link> donne l&apos;ordre : chaque cours s&apos;appuie sur les
         précédents et réutilise le même projet.
       </>
@@ -231,7 +231,7 @@ export default async function HomePage({ searchParams }: Props) {
               {courses.length} cours, du <span className="hl">terminal</span> au cluster
             </h2>
             <p>
-              Linux, Docker, CI/CD, DevSecOps, Terraform et Kubernetes : chaque cours s&apos;appuie sur les
+              Linux, Git, Docker, CI/CD, DevSecOps, Terraform et Kubernetes : chaque cours s&apos;appuie sur les
               précédents et fait avancer un vrai projet.
             </p>
             <Link href="/cours" className="pill pill-lg">

@@ -1,0 +1,55 @@
+questions:
+  - id: revert-partage
+    type: single
+    points: 4
+    question: "Un commit déjà poussé et récupéré par l'équipe est mauvais. Que fais-tu ?"
+    choices:
+      - "git revert : un nouveau commit qui l'annule"
+      - "git reset --hard puis git push --force"
+      - "git commit --amend"
+    answer: [0]
+    explanation: "On ne réécrit jamais un historique partagé ; revert ajoute un commit, il ne retire rien."
+
+  - id: reset-hard
+    type: single
+    points: 4
+    question: "Quelle commande peut détruire du travail non commité sans retour possible ?"
+    choices:
+      - "git reset --hard"
+      - "git reset --soft"
+      - "git revert"
+    answer: [0]
+    explanation: "--hard écrase les fichiers du dossier de travail ; le reflog ne garde que des commits."
+
+  - id: restore-staged
+    type: single
+    points: 4
+    question: "Tu as fait git add d'un fichier par erreur. Comment le retirer de l'index sans perdre ta modification ?"
+    choices:
+      - "git restore --staged fichier"
+      - "git restore fichier"
+      - "git rm fichier"
+    answer: [0]
+    explanation: "Sans --staged, git restore annulerait la modification dans le fichier."
+
+  - id: amend
+    type: single
+    points: 4
+    question: "Que fait git commit --amend ?"
+    choices:
+      - "Remplace le dernier commit par un nouveau, avec ce qui est préparé"
+      - "Ajoute un commit vide"
+      - "Modifie l'avant-dernier commit"
+    answer: [0]
+    explanation: "Le commit change d'identifiant : à réserver aux commits pas encore poussés."
+
+  - id: reflog
+    type: single
+    points: 4
+    question: "Après un reset raté, comment retrouver un commit « disparu » ?"
+    choices:
+      - "git reflog, puis repartir de son identifiant"
+      - "Il est définitivement perdu"
+      - "git status --all"
+    answer: [0]
+    explanation: "Le reflog garde chaque position de HEAD pendant 90 jours par défaut."

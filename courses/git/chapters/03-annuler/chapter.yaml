@@ -1,0 +1,8 @@
+title: "Revenir en arrière sans rien casser"
+number: 3
+duration_minutes: 40
+objectives:
+  - Annuler une modification locale ou une préparation avec git restore
+  - Compléter le dernier commit avec git commit --amend
+  - Annuler un commit déjà partagé avec git revert
+  - Savoir quand reset est dangereux, et rattraper une erreur avec le reflog

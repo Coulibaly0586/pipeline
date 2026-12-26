@@ -2,6 +2,7 @@
 // Partagé par l'accueil et le pied de page.
 export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "linux-essentiels", why: "Le terminal, les droits, systemd, SSH et nginx sur un vrai serveur." },
+  { id: "git", why: "Versionner, brancher, fusionner et collaborer : la base de tout le reste." },
   { id: "docker-dca", why: "Conteneuriser, composer et exploiter une application complète." },
   { id: "cicd-github-actions", why: "Tester, construire et publier automatiquement à chaque commit." },
   { id: "devsecops", why: "Secrets, dépendances, code et images : la sécurité dans le pipeline." },

@@ -8,6 +8,7 @@ const TONES: Record<IconName, [string, string]> = {
   infra: ["#7a3fa8", "#c79bef"],
   shield: ["#b4232c", "#f2878c"],
   flow: ["#0b6e99", "#7cc7ea"],
+  branch: ["#4d7a12", "#a8c070"],
 };
 
 type Props = {

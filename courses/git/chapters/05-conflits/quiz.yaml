@@ -1,0 +1,53 @@
+questions:
+  - id: conflit
+    type: single
+    points: 4
+    question: "Quand Git signale-t-il un conflit ?"
+    choices:
+      - "Quand les deux branches ont modifié les mêmes lignes"
+      - "Dès que les deux branches ont modifié le même fichier"
+      - "À chaque commit de fusion"
+    answer: [0]
+    explanation: "Des modifications du même fichier à des endroits différents se combinent toutes seules."
+
+  - id: merge-parents
+    type: single
+    points: 4
+    question: "Combien de parents a un commit de fusion ?"
+    choices: ["Deux", "Un", "Aucun"]
+    answer: [0]
+    explanation: "Le dernier commit de chaque branche fusionnée."
+
+  - id: resolution
+    type: multiple
+    points: 4
+    question: "Que faut-il faire pour résoudre un conflit ? (plusieurs réponses)"
+    choices:
+      - "Écrire la bonne version et supprimer les marqueurs <<<<<<<, ======= et >>>>>>>"
+      - "git add du fichier résolu"
+      - "git commit pour terminer la fusion"
+      - "git push --force"
+    answer: [0, 1, 2]
+    explanation: "git add marque le conflit comme résolu ; le commit termine la fusion."
+
+  - id: abort
+    type: single
+    points: 4
+    question: "Une fusion part en conflit et tu préfères tout annuler. Que lances-tu ?"
+    choices:
+      - "git merge --abort"
+      - "git reset --hard origin/main"
+      - "Supprimer le dossier .git"
+    answer: [0]
+    explanation: "Le dépôt revient exactement à l'état d'avant git merge."
+
+  - id: ours
+    type: single
+    points: 4
+    question: "Dans un conflit, quelle version se trouve entre <<<<<<< HEAD et ======= ?"
+    choices:
+      - "Celle de la branche actuelle (celle qui reçoit la fusion)"
+      - "Celle de la branche fusionnée"
+      - "La version d'origine, avant les deux modifications"
+    answer: [0]
+    explanation: "La version de la branche fusionnée est entre ======= et >>>>>>> nom-de-branche."

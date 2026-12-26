@@ -1,0 +1,8 @@
+title: "Le dépôt distant"
+number: 7
+duration_minutes: 45
+objectives:
+  - Comprendre ce qu'est un dépôt distant (GitHub, GitLab, un serveur)
+  - Publier son travail avec git push et une branche de suivi
+  - Récupérer le travail d'un collègue avec fetch et pull
+  - Savoir pourquoi un push est refusé et comment le résoudre

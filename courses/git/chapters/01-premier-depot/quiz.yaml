@@ -1,0 +1,55 @@
+questions:
+  - id: index
+    type: single
+    points: 4
+    question: "À quoi sert l'index (staging area) ?"
+    choices:
+      - "À choisir ce qui partira dans le prochain commit"
+      - "À stocker les fichiers supprimés"
+      - "À envoyer les commits sur GitHub"
+    answer: [0]
+    explanation: "On peut modifier dix fichiers et n'en commiter que trois : l'index sert à ce tri."
+
+  - id: commit
+    type: single
+    points: 4
+    question: "Que contient un commit ?"
+    choices:
+      - "Une photo complète du projet, avec auteur, date, message et le commit précédent"
+      - "Seulement la liste des fichiers modifiés"
+      - "Une copie compressée du dossier .git"
+    answer: [0]
+    explanation: "Chaque commit pointe vers son parent : c'est ce qui forme l'historique."
+
+  - id: diff-staged
+    type: single
+    points: 4
+    question: "Tu as fait git add README.md. Quelle commande montre encore la modification ?"
+    choices:
+      - "git diff --staged"
+      - "git diff"
+      - "git log"
+    answer: [0]
+    explanation: "git diff compare le dossier de travail à l'index ; après git add, il n'y a plus de différence entre les deux."
+
+  - id: config
+    type: single
+    points: 4
+    question: "Pourquoi configurer user.name et user.email ?"
+    choices:
+      - "Ils sont écrits dans chaque commit comme auteur"
+      - "Ils servent de mot de passe pour GitHub"
+      - "Git refuse de lire un dépôt sans eux"
+    answer: [0]
+    explanation: "Ce n'est pas une authentification : n'importe qui peut écrire n'importe quel nom. C'est pourquoi les commits peuvent être signés (cours CI/CD et DevSecOps)."
+
+  - id: dot-git
+    type: single
+    points: 4
+    question: "Que se passe-t-il si tu supprimes le dossier .git ?"
+    choices:
+      - "Tout l'historique est perdu, il ne reste que les fichiers actuels"
+      - "Git le recrée au prochain commit, avec l'historique"
+      - "Seule la configuration est perdue"
+    answer: [0]
+    explanation: "L'historique, les branches et la configuration du dépôt vivent dans .git."

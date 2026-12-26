@@ -1,0 +1,55 @@
+questions:
+  - id: rebase-effet
+    type: single
+    points: 4
+    question: "Que fait git rebase main depuis la branche export ?"
+    choices:
+      - "Rejoue les commits d'export au-dessus du dernier commit de main"
+      - "Fusionne main dans export avec un commit de fusion"
+      - "Supprime les commits de main qui ne sont pas dans export"
+    answer: [0]
+    explanation: "Les commits rejoués sont de nouveaux commits, avec de nouveaux identifiants."
+
+  - id: rebase-partage
+    type: single
+    points: 4
+    question: "Pourquoi ne pas rebaser une branche déjà poussée et récupérée par d'autres ?"
+    choices:
+      - "Ses commits changent d'identifiant : il faut forcer le push et l'historique des autres diverge"
+      - "Git l'interdit techniquement"
+      - "Le rebase supprime la branche distante"
+    answer: [0]
+    explanation: "Même règle que pour --amend et reset : on ne réécrit pas un historique partagé."
+
+  - id: fixup
+    type: single
+    points: 4
+    question: "À quoi sert git commit --fixup <commit> ?"
+    choices:
+      - "Créer une correction qui sera fondue dans <commit> par rebase --autosquash"
+      - "Corriger automatiquement les erreurs de syntaxe"
+      - "Annuler <commit> comme git revert"
+    answer: [0]
+    explanation: "L'historique final ne garde qu'un commit propre."
+
+  - id: rebase-conflit
+    type: single
+    points: 4
+    question: "Un conflit apparaît pendant un rebase. Une fois le fichier corrigé et ajouté, que lances-tu ?"
+    choices:
+      - "git rebase --continue"
+      - "git commit -m \"résolu\""
+      - "git merge --continue"
+    answer: [0]
+    explanation: "Le rebase reprend là où il s'était arrêté ; git rebase --abort annulerait tout."
+
+  - id: merge-vs-rebase
+    type: single
+    points: 4
+    question: "Quel est l'avantage principal d'un historique rebasé ?"
+    choices:
+      - "Une ligne droite, facile à lire et à parcourir (git bisect, git log)"
+      - "Il prend moins de place sur le disque"
+      - "Il évite tous les conflits"
+    answer: [0]
+    explanation: "Les conflits peuvent arriver aussi pendant un rebase : commit par commit."

@@ -195,8 +195,9 @@ entries:
     term: tag
     aliases: [tags]
     definition: >-
-      Étiquette lisible d'une image (1.0.0, latest). Elle est mobile : on peut la
-      déplacer sur une autre image. latest n'est que le tag par défaut.
+      Étiquette lisible posée sur une version. Sur une image Docker (1.0.0, latest),
+      elle est mobile : on peut la déplacer. Sur un commit Git (v1.0.0), elle marque
+      une version publiée et ne bouge plus.
     see: docker-dca/19-versionnage-images
 
   - id: digest
@@ -431,3 +432,35 @@ entries:
       Règle de pare-feu entre pods : dès qu'un pod est sélectionné, seul le trafic
       explicitement autorisé lui parvient.
     see: kubernetes-cka/07-rbac-networkpolicies
+
+  - id: commit
+    term: commit
+    aliases: [commits]
+    definition: >-
+      Photo complète d'un projet enregistrée par Git, avec un auteur, une date, un
+      message et un lien vers le commit précédent : c'est ce qui forme l'historique.
+    see: git/01-premier-depot
+
+  - id: fast-forward
+    term: fast-forward
+    aliases: [avance rapide]
+    definition: >-
+      Fusion sans commit de fusion : la branche qui reçoit n'avait pas bougé, Git
+      avance simplement son étiquette jusqu'au dernier commit de l'autre branche.
+    see: git/04-branches
+
+  - id: rebase
+    term: rebase
+    definition: >-
+      Rejoue les commits d'une branche au-dessus d'une autre, pour un historique
+      linéaire. Les commits rejoués sont nouveaux : on ne rebase pas ce qui est déjà
+      partagé.
+    see: git/06-rebase
+
+  - id: pull-request
+    term: pull request
+    aliases: [pull requests]
+    definition: >-
+      Demande de fusion d'une branche, sur GitHub ou GitLab : la CI lance les tests
+      et un collègue relit avant que le travail n'arrive dans main.
+    see: git/08-equipe

@@ -1,0 +1,8 @@
+title: "Un historique propre et lisible"
+number: 2
+duration_minutes: 40
+objectives:
+  - Écarter du dépôt les données et les fichiers générés avec .gitignore
+  - Faire des commits atomiques avec des messages utiles
+  - Explorer l'historique avec log, show, diff et blame
+  - Créer un alias pour un log lisible en graphe

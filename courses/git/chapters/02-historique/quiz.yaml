@@ -1,0 +1,55 @@
+questions:
+  - id: gitignore-suivi
+    type: single
+    points: 4
+    question: "notes.txt est déjà commité. Tu l'ajoutes au .gitignore. Que se passe-t-il ?"
+    choices:
+      - "Il reste suivi : il faut d'abord le retirer avec git rm --cached notes.txt"
+      - "Git l'efface du dépôt au prochain commit"
+      - "Git l'efface de ton disque"
+    answer: [0]
+    explanation: ".gitignore n'agit que sur les fichiers non suivis."
+
+  - id: secret
+    type: single
+    points: 4
+    question: "Un mot de passe a été poussé, puis supprimé dans le commit suivant. Est-il protégé ?"
+    choices:
+      - "Non : il reste dans l'historique, il faut le révoquer"
+      - "Oui : le commit suivant l'a effacé"
+      - "Oui, si le dépôt est privé"
+    answer: [0]
+    explanation: "Chaque commit est une photo complète : l'ancien reste lisible avec git show."
+
+  - id: atomique
+    type: single
+    points: 4
+    question: "Qu'est-ce qu'un commit atomique ?"
+    choices:
+      - "Un commit qui fait une seule chose, facile à relire et à annuler"
+      - "Un commit qui touche un seul fichier"
+      - "Un commit poussé immédiatement"
+    answer: [0]
+    explanation: "Une intention par commit, quel que soit le nombre de fichiers."
+
+  - id: head
+    type: single
+    points: 4
+    question: "Que désigne HEAD~1 ?"
+    choices:
+      - "Le parent du commit actuel"
+      - "Le premier commit du dépôt"
+      - "Le prochain commit"
+    answer: [0]
+    explanation: "HEAD est le commit actuel, HEAD~1 son parent, HEAD~2 le grand-parent."
+
+  - id: log-s
+    type: single
+    points: 4
+    question: "Quelle commande retrouve le commit qui a ajouté une fonction précise ?"
+    choices:
+      - "git log -S \"def ma_fonction\""
+      - "git status ma_fonction"
+      - "git diff --staged"
+    answer: [0]
+    explanation: "-S cherche les commits qui ont ajouté ou retiré ce texte ; git blame donne aussi le dernier commit de chaque ligne."

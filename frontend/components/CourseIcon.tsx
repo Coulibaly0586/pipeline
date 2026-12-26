@@ -45,6 +45,15 @@ const PATHS: Record<IconName, React.ReactNode> = {
       <path d="M7.7 7h3.3a3 3 0 0 1 3 3v0a2 2 0 0 0 2 2h.3M7.7 17h3.3a3 3 0 0 0 3-3" />
     </>
   ),
+  // Git : une branche qui part du tronc puis le rejoint
+  branch: (
+    <>
+      <circle cx="6.5" cy="5" r="2.2" />
+      <circle cx="6.5" cy="19" r="2.2" />
+      <circle cx="17.5" cy="9" r="2.2" />
+      <path d="M6.5 7.2v9.6M17.5 11.2c0 3.6-3 5-8.6 6.2" />
+    </>
+  ),
 };
 
 export function CourseIcon({ name, size = 28 }: { name: IconName; size?: number }) {

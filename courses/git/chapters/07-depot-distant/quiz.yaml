@@ -1,0 +1,55 @@
+questions:
+  - id: fetch-pull
+    type: single
+    points: 4
+    question: "Quelle différence entre git fetch et git pull ?"
+    choices:
+      - "fetch télécharge sans toucher à tes fichiers ; pull télécharge puis fusionne"
+      - "fetch envoie tes commits, pull les reçoit"
+      - "Aucune, ce sont des synonymes"
+    answer: [0]
+    explanation: "fetch permet de regarder ce qui arrive (git log main..origin/main) avant de fusionner."
+
+  - id: push-rejected
+    type: single
+    points: 4
+    question: "git push est refusé : « rejected (fetch first) ». Que fais-tu ?"
+    choices:
+      - "git pull, résoudre les conflits éventuels, puis git push"
+      - "git push --force"
+      - "Supprimer le dépôt distant et le recréer"
+    answer: [0]
+    explanation: "Quelqu'un a poussé avant toi ; --force écraserait son travail."
+
+  - id: origin-main
+    type: single
+    points: 4
+    question: "Que représente origin/main dans ton dépôt ?"
+    choices:
+      - "La dernière photo connue de main sur le dépôt distant, mise à jour par fetch"
+      - "Une copie de ta branche main"
+      - "La branche main du serveur, en temps réel"
+    answer: [0]
+    explanation: "Elle n'est mise à jour qu'à chaque fetch (ou pull, ou push)."
+
+  - id: upstream
+    type: single
+    points: 4
+    question: "À quoi sert le -u de git push -u origin main ?"
+    choices:
+      - "Retenir origin/main comme branche de suivi : ensuite, git push et git pull suffisent"
+      - "Forcer l'envoi"
+      - "Envoyer toutes les branches"
+    answer: [0]
+    explanation: "C'est aussi ce qui permet à git status de dire « 2 commits d'avance »."
+
+  - id: clone
+    type: single
+    points: 4
+    question: "Que contient un dépôt cloné ?"
+    choices:
+      - "Tout l'historique du projet, consultable hors ligne"
+      - "Seulement le dernier commit"
+      - "Seulement la branche main, sans historique"
+    answer: [0]
+    explanation: "Chaque clone est un dépôt complet : c'est ce qui rend Git distribué."
