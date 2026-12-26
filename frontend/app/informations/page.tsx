@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { getNews } from "@/lib/api";
 import type { NewsItem } from "@/lib/types";
 
@@ -45,7 +46,10 @@ export default async function InformationsPage({ searchParams }: Props) {
 
   return (
     <div className="container news-page">
-      <header className="news-head">
+      <header className="news-head page-head tint-blue">
+        <span className="page-icon" aria-hidden>
+          <Icon name="info" size={26} />
+        </span>
         <span className="tag">Veille</span>
         <h1>Informations</h1>
         <p className="lead">

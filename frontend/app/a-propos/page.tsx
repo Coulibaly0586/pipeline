@@ -66,7 +66,10 @@ export default async function AboutPage() {
 
   return (
     <div className="container about">
-      <header className="about-hero">
+      <header className="about-hero page-head">
+        <span className="page-icon" aria-hidden>
+          <Icon name="users" size={26} />
+        </span>
         <span className="tag">À propos</span>
         <h1>Apprendre le DevOps comme on le pratique.</h1>
         <p className="lead">

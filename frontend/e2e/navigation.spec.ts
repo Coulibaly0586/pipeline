@@ -54,7 +54,7 @@ test("le glossaire contient les termes du cours", async ({ page }) => {
 test("le thème se change et se retrouve après rechargement", async ({ page }) => {
   await page.goto("/");
   const toggle = page.getByRole("button", { name: /Thème :/ }).first();
-  await toggle.click(); // automatique -> clair
+  await toggle.click(); // sombre (par défaut) -> clair
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");

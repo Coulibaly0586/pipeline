@@ -4,41 +4,39 @@ import { useState } from "react";
 import { useBrowserValue } from "@/lib/useBrowserValue";
 import { Icon, type IconName } from "./Icon";
 
-type Theme = "system" | "light" | "dark";
+type Theme = "light" | "dark";
 
 export const THEME_KEY = "pipeline:theme";
-const NEXT: Record<Theme, Theme> = { system: "light", light: "dark", dark: "system" };
+const NEXT: Record<Theme, Theme> = { dark: "light", light: "dark" };
 const META: Record<Theme, { icon: IconName; label: string }> = {
-  system: { icon: "monitor", label: "Thème : automatique" },
-  light: { icon: "sun", label: "Thème : clair" },
   dark: { icon: "moon", label: "Thème : sombre" },
+  light: { icon: "sun", label: "Thème : clair" },
 };
 
 /**
  * Script exécuté AVANT l'affichage (dans le <head>) : applique le thème
  * choisi sans « flash » de la mauvaise couleur au chargement.
+ * Sombre par défaut ; seul le choix « clair » est retenu.
  */
-export const themeInitScript = `try{var t=localStorage.getItem("${THEME_KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+export const themeInitScript = `try{if(localStorage.getItem("${THEME_KEY}")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
 
 function apply(theme: Theme) {
-  if (theme === "system") delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = theme;
+  document.documentElement.dataset.theme = theme;
   try {
-    if (theme === "system") localStorage.removeItem(THEME_KEY);
-    else localStorage.setItem(THEME_KEY, theme);
+    if (theme === "light") localStorage.setItem(THEME_KEY, theme);
+    else localStorage.removeItem(THEME_KEY);
   } catch {
     // stockage indisponible : le choix vaut pour cette page seulement
   }
 }
 
 function readTheme(): Theme {
-  const current = document.documentElement.dataset.theme;
-  return current === "light" || current === "dark" ? current : "system";
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
 export function ThemeToggle() {
   // Le thème posé par themeInitScript avant l'affichage, tant qu'on n'a pas cliqué
-  const initial = useBrowserValue(readTheme, "system");
+  const initial = useBrowserValue(readTheme, "dark");
   const [chosen, setTheme] = useState<Theme | null>(null);
   const theme = chosen ?? initial;
 

@@ -19,6 +19,8 @@ test("sans compte, l'examen blanc invite à se connecter", async ({ page }) => {
 });
 
 test("examen blanc : score par module, corrections, puis révision des erreurs", async ({ page }) => {
+  // Le scénario le plus long de la suite (20 questions, puis la révision) : 30 s ne suffisent pas toujours en parallèle
+  test.slow();
   await loginDev(page, "/cours/docker-dca/examen");
   await startExam(page);
   await expect(page.locator(".exam-timer")).toContainText(/2\d:\d\d|30:00/);

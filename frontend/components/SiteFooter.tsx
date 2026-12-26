@@ -1,26 +1,22 @@
 import Link from "next/link";
-import { getCourses, getPlatformStatus } from "@/lib/api";
+import { getCourses } from "@/lib/api";
 import { REPO_URL } from "@/lib/site";
 import { Icon } from "./Icon";
+import { Logo } from "./Logo";
 import { byPath } from "@/lib/path";
 
 /** Version déployée : le tag d'image (sha-xxxxxxx) injecté au build par la CI. */
 const VERSION = process.env.APP_VERSION ?? "dev";
 
 export async function SiteFooter({ loggedIn }: { loggedIn: boolean }) {
-  const [courses, status] = await Promise.all([getCourses().catch(() => []), getPlatformStatus()]);
+  const courses = await getCourses().catch(() => []);
   const commit = VERSION.startsWith("sha-") ? VERSION.slice(4) : null;
 
   return (
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Link href="/" className="logo">
-            <span className="logo-mark" aria-hidden>
-              ▸
-            </span>
-            pipeline
-          </Link>
+          <Logo />
           <p className="muted">
             Des cours DevOps en français : 10 % de théorie, 90 % de pratique sur un vrai projet, et des
             vérifications automatiques à chaque étape.
@@ -66,18 +62,14 @@ export async function SiteFooter({ loggedIn }: { loggedIn: boolean }) {
 
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Pipeline · construit avec Docker, FastAPI et Next.js</span>
-        <span className="footer-status">
-          <span className={`status-dot ${status === "ok" ? "is-ok" : "is-ko"}`} aria-hidden />
-          {status === "ok" ? "Tous les services fonctionnent" : "Service perturbé"}
-          <span className="footer-version">
-            {commit ? (
-              <a href={`${REPO_URL}/commit/${commit}`} target="_blank" rel="noreferrer">
-                {VERSION}
-              </a>
-            ) : (
-              VERSION
-            )}
-          </span>
+        <span className="footer-version">
+          {commit ? (
+            <a href={`${REPO_URL}/commit/${commit}`} target="_blank" rel="noreferrer">
+              {VERSION}
+            </a>
+          ) : (
+            VERSION
+          )}
         </span>
       </div>
     </footer>

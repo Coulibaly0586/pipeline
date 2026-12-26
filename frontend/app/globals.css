@@ -1,106 +1,37 @@
-:root {
-  --bg: #f7f7f4;
-  --surface: #ffffff;
-  --surface-2: #f0f0eb;
-  --text: #1c1d1f;
-  --muted: #5e6167;
-  --border: #e2e2dc;
-  --accent: #0f7b6c;
-  --accent-soft: #e2f3ef;
-  --on-accent: #ffffff;
-  --code-bg: #14161a;
-  --code-border: #14161a;
-  --code-text: #e6e6e3;
-  --ok: #1f7a3d;
-  --ok-soft: #e5f4ea;
-  --ko: #b3261e;
-  --ko-soft: #fbe9e7;
-  --warn: #8a5a00;
-  --warn-soft: #fdf1d8;
-  --info: #2457c5;
-  --info-soft: #e8effc;
-  /* Teinte de chaque cours (bandeau de carte) */
-  --tone-container: #0f7b6c;
-  --tone-container-soft: #dff1ec;
-  --tone-terminal: #a15c07;
-  --tone-terminal-soft: #fbedd7;
-  --tone-cluster: #3d4fb8;
-  --tone-cluster-soft: #e3e7fa;
-  --tone-infra: #7a3fa8;
-  --tone-infra-soft: #efe4f8;
-  --tone-shield: #b4232c;
-  --tone-shield-soft: #fbe4e5;
-  --tone-flow: #0b6e99;
-  --tone-flow-soft: #def0f8;
-  --shadow: 0 1px 2px rgb(16 24 20 / 0.05), 0 8px 24px -12px rgb(16 24 20 / 0.18);
-  --grid-line: rgb(15 123 108 / 0.07);
-  --radius: 12px;
-  --sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: var(--font-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
-  color-scheme: light;
-}
-
-/* Sombre : préférence du système, sauf si l'élève a choisi « clair » */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1012;
-    --surface: #17191c;
-    --surface-2: #202227;
-    --text: #ececea;
-    --muted: #9a9da3;
-    --border: #2a2d32;
-    --accent: #3fc1a8;
-    --accent-soft: #143530;
-    --on-accent: #0b1f1b;
-    --code-bg: #0a0b0d;
-    --code-border: #24272c;
-    --ok: #5fcf85;
-    --ok-soft: #143221;
-    --ko: #f2867d;
-    --ko-soft: #3a1714;
-    --warn: #f0c060;
-    --warn-soft: #33270d;
-    --info: #8fb4ff;
-    --info-soft: #172338;
-    --tone-container: #4fd1b6;
-    --tone-container-soft: #15352f;
-    --tone-terminal: #f0b257;
-    --tone-terminal-soft: #3a2a12;
-    --tone-cluster: #93a3f5;
-    --tone-cluster-soft: #1f2547;
-    --tone-infra: #c79bef;
-    --tone-infra-soft: #2f1f3f;
-    --tone-shield: #f2878c;
-    --tone-shield-soft: #3d1d20;
-    --tone-flow: #7cc7ea;
-    --tone-flow-soft: #15303d;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
-    --grid-line: rgb(255 255 255 / 0.04);
-    color-scheme: dark;
-  }
-}
-
-/* Sombre : choisi à la main avec le bouton de thème */
+/*
+ * Thème sombre par défaut (bleu nuit, reflets violets, actions en vert),
+ * thème clair au choix avec le bouton de thème (data-theme="light").
+ */
+:root,
 :root[data-theme="dark"] {
-  --bg: #0f1012;
-  --surface: #17191c;
-  --surface-2: #202227;
-  --text: #ececea;
-  --muted: #9a9da3;
-  --border: #2a2d32;
-  --accent: #3fc1a8;
-  --accent-soft: #143530;
-  --on-accent: #0b1f1b;
-  --code-bg: #0a0b0d;
-  --code-border: #24272c;
-  --ok: #5fcf85;
-  --ok-soft: #143221;
-  --ko: #f2867d;
-  --ko-soft: #3a1714;
-  --warn: #f0c060;
-  --warn-soft: #33270d;
-  --info: #8fb4ff;
-  --info-soft: #172338;
+  --bg: #1b1f27;
+  --bg-deep: #15181f;
+  --surface: #222730;
+  --surface-2: #2b313c;
+  --text: #f3f4f7;
+  --muted: #a4abb8;
+  --border: #323946;
+  --accent: #22d38f;
+  --accent-hover: #4be3a8;
+  --accent-soft: rgb(34 211 143 / 0.14);
+  --on-accent: #062a1b;
+  --brand: #a970ff;
+  --brand-strong: #8b3dff;
+  --brand-soft: rgb(169 112 255 / 0.16);
+  --highlight: linear-gradient(90deg, #f472b6, #c084fc 55%, #a78bfa);
+  --glow: rgb(124 58 237 / 0.32);
+  --code-bg: #12141a;
+  --code-border: #2a2f3a;
+  --code-text: #e6e6e3;
+  --ok: #4fdc8b;
+  --ok-soft: #12321f;
+  --ko: #ff8a80;
+  --ko-soft: #3a1815;
+  --warn: #ffc857;
+  --warn-soft: #362a10;
+  --info: #93b4ff;
+  --info-soft: #1a2540;
+  /* Teinte de chaque cours (bandeau de carte) */
   --tone-container: #4fd1b6;
   --tone-container-soft: #15352f;
   --tone-terminal: #f0b257;
@@ -113,9 +44,59 @@
   --tone-shield-soft: #3d1d20;
   --tone-flow: #7cc7ea;
   --tone-flow-soft: #15303d;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
-  --grid-line: rgb(255 255 255 / 0.04);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+  --grid-line: rgb(255 255 255 / 0.035);
+  --radius: 14px;
+  --sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: var(--font-display), var(--sans);
+  --mono: var(--font-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
   color-scheme: dark;
+}
+
+/* Clair : choisi à la main avec le bouton de thème */
+:root[data-theme="light"] {
+  --bg: #f6f5fb;
+  --bg-deep: #eeecf6;
+  --surface: #ffffff;
+  --surface-2: #f1eff8;
+  --text: #19162b;
+  --muted: #5c5970;
+  --border: #e2dfee;
+  --accent: #0c9b63;
+  --accent-hover: #087d50;
+  --accent-soft: #dff5ea;
+  --on-accent: #ffffff;
+  --brand: #7c3aed;
+  --brand-strong: #6d28d9;
+  --brand-soft: #efe7fe;
+  --highlight: linear-gradient(90deg, #db2777, #9333ea 55%, #7c3aed);
+  --glow: rgb(124 58 237 / 0.14);
+  --code-bg: #14161a;
+  --code-border: #14161a;
+  --code-text: #e6e6e3;
+  --ok: #1f7a3d;
+  --ok-soft: #e5f4ea;
+  --ko: #b3261e;
+  --ko-soft: #fbe9e7;
+  --warn: #8a5a00;
+  --warn-soft: #fdf1d8;
+  --info: #2457c5;
+  --info-soft: #e8effc;
+  --tone-container: #0f7b6c;
+  --tone-container-soft: #dff1ec;
+  --tone-terminal: #a15c07;
+  --tone-terminal-soft: #fbedd7;
+  --tone-cluster: #3d4fb8;
+  --tone-cluster-soft: #e3e7fa;
+  --tone-infra: #7a3fa8;
+  --tone-infra-soft: #efe4f8;
+  --tone-shield: #b4232c;
+  --tone-shield-soft: #fbe4e5;
+  --tone-flow: #0b6e99;
+  --tone-flow-soft: #def0f8;
+  --shadow: 0 1px 2px rgb(25 22 43 / 0.05), 0 10px 28px -14px rgb(25 22 43 / 0.2);
+  --grid-line: rgb(124 58 237 / 0.06);
+  color-scheme: light;
 }
 
 * {
@@ -143,7 +124,18 @@ h1,
 h2,
 h3,
 h4 {
-  line-height: 1.25;
+  line-height: 1.2;
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Mot mis en valeur dans un titre : dégradé rose-violet */
+.hl {
+  background: var(--highlight);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 code {
@@ -173,8 +165,8 @@ code {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -188,16 +180,31 @@ code {
 }
 
 .logo {
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--text);
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .logo-mark {
-  color: var(--accent);
-  margin-right: 4px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgb(169 112 255 / 0.35), 0 4px 14px -4px var(--glow);
+}
+
+.logo-word {
+  font: 900 1.3rem/1 var(--display);
+  letter-spacing: 0.01em;
+}
+
+/* Les deux « I » de PIPELINE : des tuyaux en dégradé */
+.logo-pipe {
+  background: linear-gradient(180deg, #22d38f, #a970ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .main-nav {
@@ -207,13 +214,16 @@ code {
 }
 
 .main-nav a {
-  color: var(--muted);
+  color: var(--text);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 700;
+  font-size: 0.95rem;
+  opacity: 0.86;
 }
 
 .main-nav a:hover {
-  color: var(--text);
+  opacity: 1;
+  color: var(--brand);
 }
 
 .main-nav a,
@@ -252,16 +262,26 @@ code {
 }
 
 /* ---------- Boutons « pilule » ---------- */
+/* Boutons : rectangles arrondis, un léger relief en bas */
 .pill {
   display: inline-block;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.9rem;
   color: var(--on-accent);
   background: var(--accent);
-  padding: 7px 16px;
-  border-radius: 99px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18), 0 6px 18px -8px var(--accent);
   text-decoration: none;
   white-space: nowrap;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+
+.pill:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
 }
 
 .pill > svg {
@@ -271,13 +291,19 @@ code {
 
 .pill-lg {
   font-size: 1rem;
-  padding: 11px 22px;
+  padding: 12px 24px;
 }
 
 .pill-ghost {
-  background: transparent;
+  background: var(--surface);
   color: var(--text);
-  box-shadow: inset 0 0 0 1.5px var(--border);
+  box-shadow:
+    inset 0 0 0 1px var(--border),
+    inset 0 -3px 0 rgb(0 0 0 / 0.18);
+}
+
+.pill-ghost:hover {
+  background: var(--surface-2);
 }
 
 .pill-muted {
