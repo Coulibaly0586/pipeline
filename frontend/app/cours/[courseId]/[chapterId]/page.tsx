@@ -8,7 +8,7 @@ import { StepDone } from "@/components/progress/StepDone";
 import { Quiz } from "@/components/Quiz";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
 import { getChapter, getGlossary, getMe } from "@/lib/api";
-import { chapterSourceUrl } from "@/lib/site";
+import { chapterSourceUrl, OG_BASE } from "@/lib/site";
 import { FocusMode } from "@/components/FocusMode";
 import { ProgressiveHints } from "@/components/ProgressiveHints";
 import { ReadingProgress } from "@/components/ReadingProgress";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "article", title, description, url: path },
+    openGraph: { ...OG_BASE, type: "article", title, description, url: path },
   };
 }
 

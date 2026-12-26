@@ -15,9 +15,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/glossaire`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/a-propos`, changeFrequency: "yearly", priority: 0.3 },
   ];
-  const courses = (await getCourses()).filter((c) => c.status === "available");
-  for (const summary of courses) {
-    const course = await getCourse(summary.id);
+  const available = (await getCourses()).filter((c) => c.status === "available");
+  const courses = await Promise.all(available.map((c) => getCourse(c.id)));
+  for (const course of courses) {
     if (!course) continue;
     pages.push({ url: `${base}/cours/${course.id}`, changeFrequency: "weekly", priority: 0.9 });
     pages.push({ url: `${base}/cours/${course.id}/examen`, changeFrequency: "monthly", priority: 0.5 });

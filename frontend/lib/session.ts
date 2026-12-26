@@ -1,13 +1,14 @@
 import "server-only";
 import type { NextResponse } from "next/server";
 import { SESSION_COOKIE } from "./api";
+import { siteUrl } from "./site";
 
 export const STATE_COOKIE = "pipeline_oauth_state";
 export const NEXT_COOKIE = "pipeline_after_login";
 
 /** URL publique du site (callback OAuth). */
 export function publicUrl(path = ""): string {
-  return `${process.env.PUBLIC_URL ?? "http://localhost:3000"}${path}`;
+  return `${siteUrl()}${path}`;
 }
 
 const secure = process.env.COOKIE_SECURE === "true"; // true en production (HTTPS)

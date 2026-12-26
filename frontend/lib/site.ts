@@ -6,4 +6,7 @@ export const chapterSourceUrl = (courseId: string, chapterId: string) =>
   `${REPO_URL}/tree/main/courses/${courseId}/chapters/${chapterId}`;
 
 /** URL publique du site, sans « / » final (côté serveur : lue au démarrage, pas au build). */
+/** Champs Open Graph communs, à répéter : Next remplace openGraph du layout, il ne le fusionne pas. */
+export const OG_BASE = { siteName: "Pipeline", locale: "fr_FR" } as const;
+
 export const siteUrl = () => (process.env.PUBLIC_URL ?? "http://localhost:3000").replace(/\/$/, "");

@@ -6,7 +6,7 @@ import { CourseIcon } from "@/components/CourseIcon";
 import { Icon } from "@/components/Icon";
 import { ChapterBadge, CourseProgress, CourseStart } from "@/components/progress/CourseProgress";
 import { getCourse } from "@/lib/api";
-import { siteUrl } from "@/lib/site";
+import { OG_BASE, siteUrl } from "@/lib/site";
 import { isChapter, type ChapterSummary, type CourseDetail } from "@/lib/types";
 
 type Props = { params: Promise<{ courseId: string }> };
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: course.title,
     description: course.description,
     alternates: { canonical: path },
-    openGraph: { type: "website", title: course.title, description: course.description, url: path },
+    openGraph: { ...OG_BASE, type: "website", title: course.title, description: course.description, url: path },
   };
 }
 

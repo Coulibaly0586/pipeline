@@ -26,4 +26,6 @@ test("un cours a une image de partage et des données structurées Course", asyn
   expect(data["@type"]).toBe("Course");
   expect(data.inLanguage).toBe("fr");
   expect(data.syllabusSections.length).toBeGreaterThan(3);
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "Pipeline");
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "fr_FR");
 });

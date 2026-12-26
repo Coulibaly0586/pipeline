@@ -58,5 +58,6 @@ export function ogCard({ eyebrow, title, subtitle, tone = "container", footer }:
 /** Coupe un texte trop long pour l'image, sans couper un mot. */
 export function clip(text: string, max = 140): string {
   if (text.length <= max) return text;
-  return `${text.slice(0, text.lastIndexOf(" ", max)).replace(/[,;:.]$/, "")}…`;
+  const space = text.lastIndexOf(" ", max);
+  return `${text.slice(0, space > 0 ? space : max).replace(/[,;:.]$/, "")}…`;
 }

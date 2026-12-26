@@ -8,7 +8,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
 import { getMe, getProgressStore, getRevisionSummary } from "@/lib/api";
 import type { ProgressStore } from "@/lib/progress";
-import { siteUrl } from "@/lib/site";
+import { OG_BASE, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // Les pages lisent l'API à chaque requête (pas de pré-rendu au build,
@@ -35,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: "Pipeline", template: "%s · Pipeline" },
     description,
     applicationName: "Pipeline",
-    openGraph: { type: "website", siteName: "Pipeline", locale: "fr_FR", title: "Pipeline", description },
+    openGraph: { ...OG_BASE, type: "website", title: "Pipeline", description },
     twitter: { card: "summary_large_image" },
   };
 }
