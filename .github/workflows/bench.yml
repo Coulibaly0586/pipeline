@@ -118,6 +118,11 @@ jobs:
     name: Parcours élève (cours Ansible)
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # La machine GitHub a son propre pipx dans /opt/pipx (réservé à root) : comme sur la VM
+    # d'un élève, les outils s'installent dans le dossier personnel
+    env:
+      PIPX_HOME: /home/runner/.local/share/pipx
+      PIPX_BIN_DIR: /home/runner/.local/bin
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
