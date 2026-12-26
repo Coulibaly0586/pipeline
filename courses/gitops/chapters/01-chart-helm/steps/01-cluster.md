@@ -6,7 +6,7 @@ checks:
     run: |-
       echo "$(kind version) $(kubectl version --client) $(helm version --short)"
     expect:
-      matches: "kind v0\\.33\\.0.*v1\\.37\\.4.*v4\\.3\\.3"
+      matches: "(?s)kind v0\\.33\\.0.*v1\\.37\\.4.*v4\\.3\\.3"
   - name: "Le cluster gitops est prêt"
     run: |-
       kubectl --context kind-gitops get nodes --no-headers | grep -cw Ready
