@@ -54,6 +54,8 @@ class CourseSummary(BaseModel):
 
 class CourseDetail(CourseSummary):
     workdir: str
+    codespaces: bool  # le cours se suit dans GitHub Codespaces
+    codespaces_note: str | None
     modules: list[ModulePublic]
 
 

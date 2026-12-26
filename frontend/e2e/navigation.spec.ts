@@ -74,3 +74,18 @@ test("les étapes restent dans leur colonne, sans passer sous le sommaire (écra
   expect(overflow.worst).toBeLessThanOrEqual(1);
   expect(overflow.gap).toBeGreaterThan(0); // la carte s'arrête avant le sommaire
 });
+
+test("« Ouvrir dans Codespaces » seulement sur les cours qui y fonctionnent", async ({ page }) => {
+  await page.goto("/cours/kubernetes-cka");
+  const button = page.locator(".hero-actions").getByRole("link", { name: "Ouvrir dans Codespaces" });
+  await expect(button).toHaveAttribute("href", /^https:\/\/codespaces\.new\/.+quickstart=1/);
+  await expect(button).toHaveAttribute("href", /devcontainer_path=\.devcontainer%2Flab%2Fdevcontainer\.json/);
+  await expect(page.locator(".sidebar-codespaces")).toContainText("4 cœurs"); // codespaces_note du cours
+
+  // Docker (configuration du démon) et Linux (systemd) demandent une vraie VM
+  for (const course of ["docker-dca", "linux-essentiels"]) {
+    await page.goto(`/cours/${course}`);
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Ouvrir dans Codespaces" })).toHaveCount(0);
+  }
+});

@@ -1,6 +1,12 @@
 // Informations du projet affichées sur le site.
 export const REPO_URL = "https://github.com/Coulibaly0586/pipeline";
 
+/**
+ * Lab dans GitHub Codespaces (.devcontainer/lab) : un terminal avec Docker et la CLI,
+ * dans le navigateur. quickstart=1 rouvre le codespace existant au lieu d'en créer un autre.
+ */
+export const CODESPACES_URL = `https://codespaces.new/${REPO_URL.replace("https://github.com/", "")}?quickstart=1&devcontainer_path=${encodeURIComponent(".devcontainer/lab/devcontainer.json")}`;
+
 /** Fichier source d'un chapitre sur GitHub, pour « Proposer une correction ». */
 export const chapterSourceUrl = (courseId: string, chapterId: string) =>
   `${REPO_URL}/tree/main/courses/${courseId}/chapters/${chapterId}`;

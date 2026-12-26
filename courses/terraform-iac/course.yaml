@@ -10,6 +10,8 @@ icon: infra
 fil_rouge: "L'infrastructure de Mémo en code, du premier conteneur au module réutilisable"
 # Dossier de travail de l'élève : les vérifications y sont exécutées.
 workdir: "~/memo-infra"
+# Se suit aussi dans GitHub Codespaces (Docker fourni, pas de systemd)
+codespaces: true
 
 modules:
   - title: Les bases

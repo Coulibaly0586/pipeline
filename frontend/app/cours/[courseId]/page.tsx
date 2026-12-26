@@ -6,7 +6,7 @@ import { CourseIcon } from "@/components/CourseIcon";
 import { Icon } from "@/components/Icon";
 import { ChapterBadge, CourseProgress, CourseStart } from "@/components/progress/CourseProgress";
 import { getCourse } from "@/lib/api";
-import { OG_BASE, siteUrl } from "@/lib/site";
+import { CODESPACES_URL, OG_BASE, siteUrl } from "@/lib/site";
 import { isChapter, type ChapterSummary, type CourseDetail } from "@/lib/types";
 
 type Props = { params: Promise<{ courseId: string }> };
@@ -104,6 +104,11 @@ export default async function CoursePage({ params }: Props) {
                   Examen blanc
                 </Link>
               )}
+              {available && course.codespaces && (
+                <a href={CODESPACES_URL} className="pill pill-ghost" target="_blank" rel="noopener noreferrer">
+                  <Icon name="terminal" size={16} /> Ouvrir dans Codespaces
+                </a>
+              )}
             </div>
           )}
           {available && (
@@ -163,6 +168,19 @@ export default async function CoursePage({ params }: Props) {
             <p className="muted sidebar-workdir">
               Dossier de travail : <code>{course.workdir}</code>
             </p>
+          )}
+          {available && course.codespaces && (
+            <div className="muted sidebar-codespaces">
+              <p>
+                <strong>Sans rien installer</strong> : ce cours se suit aussi dans{" "}
+                <a href={CODESPACES_URL} target="_blank" rel="noopener noreferrer">
+                  GitHub Codespaces
+                </a>
+                , un terminal dans le navigateur avec Docker et la CLI <code>pipeline</code>. Environ 60 h gratuites par
+                mois avec un compte GitHub.
+              </p>
+              {course.codespaces_note && <p>{course.codespaces_note}</p>}
+            </div>
           )}
         </aside>
 

@@ -264,6 +264,11 @@ code {
   white-space: nowrap;
 }
 
+.pill > svg {
+  vertical-align: -3px;
+  margin-right: 2px;
+}
+
 .pill-lg {
   font-size: 1rem;
   padding: 11px 22px;
@@ -783,6 +788,29 @@ code {
 .sidebar-workdir {
   margin-top: 16px;
   padding: 0 10px;
+}
+
+.sidebar-codespaces {
+  margin-top: 12px;
+  padding: 0 10px;
+  font-size: 0.875rem;
+}
+
+.sidebar-codespaces p {
+  margin: 0 0 8px;
+}
+
+/* Lien dans le texte, pas une entrée du programme */
+.course-sidebar .sidebar-codespaces a {
+  display: inline;
+  padding: 0;
+  font-size: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.course-sidebar .sidebar-codespaces a:hover {
+  background: none;
 }
 
 .modules {

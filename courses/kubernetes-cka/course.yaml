@@ -9,6 +9,9 @@ icon: cluster
 fil_rouge: "Mémo sur Kubernetes - de l'image au cluster sécurisé"
 # Dossier de travail de l'élève : les vérifications y sont exécutées.
 workdir: "~/memo-k8s"
+# Se suit aussi dans GitHub Codespaces (Docker fourni, pas de systemd)
+codespaces: true
+codespaces_note: "Le cluster kind à trois nœuds est à l'étroit sur 2 cœurs : si tout est lent, choisis une machine 4 cœurs (le quota gratuit dure alors deux fois moins longtemps)."
 
 modules:
   - title: Les fondations

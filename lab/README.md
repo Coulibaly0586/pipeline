@@ -8,6 +8,8 @@ multipass launch 24.04 --name pipeline --cpus 4 --memory 4G --disk 50G \
 multipass shell pipeline
 ```
 
+> **Sans rien installer ?** Les cours Kubernetes, Terraform, DevSecOps et CI/CD se suivent aussi dans GitHub Codespaces (bouton « Ouvrir dans Codespaces » sur la page du cours, environ 60 h gratuites par mois). Les cours Linux et Docker ont besoin de cette VM : Codespaces n'a pas systemd.
+
 ## Ce qu'elle contient
 
 | | |

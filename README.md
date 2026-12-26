@@ -66,7 +66,7 @@ La page `/informations` rassemble chaque matin (6 h, heure de Paris) les actuali
 - **Mode focus** : sur un chapitre, masque l'en-tête et le sommaire pour pratiquer sans distraction (Échap pour sortir).
 - **Examen blanc et révision** : examen chronométré sur tout le cours (55 questions en 90 min), score par module ; la page Révision reprend les questions ratées en répétition espacée (rappels à 1, 3, 7 et 21 jours, jusqu'à les maîtriser).
 - **Référencement et partage** : `sitemap.xml` et `robots.txt` générés depuis le catalogue, image de partage par cours (LinkedIn, Slack…), données structurées schema.org `Course` ; l'adresse vient de `PUBLIC_URL`.
-- **Lab** ([lab/](lab/)) : une VM Multipass prête pour le chapitre 01, en une commande.
+- **Lab** ([lab/](lab/)) : une VM Multipass prête pour le chapitre 01, en une commande. Sans rien installer : les cours marqués `codespaces: true` (Kubernetes, Terraform, DevSecOps, CI/CD) ont un bouton « Ouvrir dans Codespaces », un terminal dans le navigateur avec Docker et la CLI ([.devcontainer/lab](.devcontainer/lab/BIENVENUE.md)). Linux et Docker restent sur la VM : ils ont besoin de systemd.
 
 ## Qualité et observabilité
 
