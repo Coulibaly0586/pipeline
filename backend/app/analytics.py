@@ -16,6 +16,7 @@ from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Uni
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from app.attempts import QuizAttempt
+from app.content.loader import get_catalog
 from app.content.models import Course
 from app.db import Base
 from app.exams import QuestionOutcome
@@ -56,6 +57,43 @@ class HintReveal(Base):
     level: Mapped[int] = mapped_column(Integer)  # 1 = premier indice
     source: Mapped[str] = mapped_column(String(10))  # site ou cli
     at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+
+def record_hint_reveal(
+    session: Session, user_id: int, course_id: str, chapter_id: str, step_id: str, level: int, source: str
+) -> bool:
+    """Enregistre un indice révélé (site ou CLI). False si l'indice n'existe pas.
+
+    Révéler l'indice 3, c'est avoir vu les indices 1 et 2 : chaque niveau est enregistré une fois.
+    """
+    course = get_catalog().get(course_id)
+    chapter = course.chapter(chapter_id) if course else None
+    step = next((s for s in chapter.steps if s.id == step_id), None) if chapter else None
+    if step is None or not 1 <= level <= len(step.hints):
+        return False
+    known = set(
+        session.scalars(
+            select(HintReveal.level).where(
+                HintReveal.user_id == user_id,
+                HintReveal.course_id == course_id,
+                HintReveal.chapter_id == chapter.id,
+                HintReveal.step_id == step.id,
+            )
+        )
+    )
+    for missing in sorted(set(range(1, level + 1)) - known):
+        session.add(
+            HintReveal(
+                user_id=user_id,
+                course_id=course_id,
+                chapter_id=chapter.id,
+                step_id=step.id,
+                level=missing,
+                source=source,
+            )
+        )
+    session.commit()
+    return True
 
 
 def course_analytics(session: Session, course: Course, days: int | None) -> dict:

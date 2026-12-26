@@ -325,13 +325,12 @@ def cmd_hint(args: argparse.Namespace) -> int:
         api(
             config,
             "POST",
-            "/api/me/progress/hints",
+            "/api/cli/hints",  # le site ne relaie que /api/cli/* vers l'API
             {
                 "course_id": chapter["course_id"],
                 "chapter_id": chapter["chapter_id"],
                 "step_id": step["id"],
                 "level": shown,
-                "source": "cli",
             },
         )
     except ApiError:
