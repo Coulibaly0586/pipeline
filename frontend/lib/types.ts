@@ -194,9 +194,25 @@ export type RevisionItem = {
   chapter_title: string;
   question: QuizQuestion;
   answered_at: string;
+  streak: number; // bonnes réponses espacées depuis la dernière erreur
 };
 
-export type RevisionFeedback = { correct: boolean; expected: number[]; explanation: string };
+export type RevisionFeedback = {
+  correct: boolean;
+  expected: number[];
+  explanation: string;
+  streak: number;
+  next_review_at: string | null; // null : maîtrisée
+  mastered: boolean;
+};
+
+export type RevisionSummary = {
+  due: number;
+  scheduled: number;
+  mastered: number;
+  next_due_at: string | null;
+  due_tomorrow: number;
+};
 
 /** « plusieurs réponses » à afficher, sauf si l'énoncé le dit déjà. */
 export const needsMultipleHint = (q: Pick<QuizQuestion, "type" | "question">) =>
