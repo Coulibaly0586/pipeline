@@ -12,11 +12,11 @@ checks:
       git show origin/modifier:memo.py | grep -c "def modifier("
     expect:
       gt: 0
-  - name: "« python3 memo.py modifier 2 Réviser Docker » remplace la note 2, et rien d'autre"
+  - name: "« python3 memo.py modifier 2 Boire un thé » remplace la note 2, et rien d'autre"
     run: |-
-      d=$(mktemp -d) && git show origin/modifier:memo.py > "$d/memo.py" && cd "$d" && python3 memo.py ajouter "Acheter du pain" > /dev/null && python3 memo.py ajouter "Réviser Git" > /dev/null && python3 memo.py ajouter "Pain de mie" > /dev/null && python3 memo.py modifier 2 Réviser Docker > /dev/null && python3 memo.py
+      d=$(mktemp -d) && git show origin/modifier:memo.py > "$d/memo.py" && cd "$d" && python3 memo.py ajouter "Acheter du pain" > /dev/null && python3 memo.py ajouter "Boire un café" > /dev/null && python3 memo.py ajouter "Cuisiner des pâtes" > /dev/null && python3 memo.py modifier 2 Boire un thé > /dev/null && python3 memo.py
     expect:
-      equals: "1. Acheter du pain\n2. Réviser Docker\n3. Pain de mie"
+      equals: "1. Acheter du pain\n2. Boire un thé\n3. Cuisiner des pâtes"
   - name: "Un numéro qui n'existe pas est refusé, avec un code d'erreur"
     run: |-
       d=$(mktemp -d) && git show origin/modifier:memo.py > "$d/memo.py" && cd "$d" && python3 memo.py ajouter "Une note" > /dev/null && python3 memo.py modifier 9 Autre texte > /dev/null 2>&1; echo "code $?"
@@ -24,7 +24,7 @@ checks:
       matches: "^code [1-9][0-9]*$"
   - name: "La branche apporte au moins deux commits à elle"
     run: |-
-      git rev-list --count --no-merges origin/modifier --not $(git rev-list --first-parent origin/main)
+      c=$(git rev-list --first-parent origin/main | while read -r c; do git merge-base --is-ancestor origin/modifier "$c" || { echo "$c"; break; }; done); git rev-list --count --no-merges "$(git merge-base origin/modifier "$c")..origin/modifier"
     expect:
       gt: 1
 hints:
@@ -37,6 +37,6 @@ hints:
 
 - une branche **`modifier`**, partie de `main`, publiée sur le dépôt distant ;
 - une fonction `modifier(numero, texte)` dans `memo.py` ;
-- une commande `python3 memo.py modifier <numéro> <nouveau texte>` qui remplace le texte de cette note et laisse les autres intactes ;
+- une commande `python3 memo.py modifier <numéro> <nouveau texte>` qui remplace le texte de cette note et laisse les autres intactes (le numéro est celui qu'affiche la liste) ;
 - un **refus** (message et code d'erreur) pour un numéro qui n'existe pas ;
 - au moins **deux commits**, chacun avec un message qui dit ce qu'il fait.
