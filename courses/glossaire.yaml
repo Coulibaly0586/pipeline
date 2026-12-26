@@ -544,7 +544,7 @@ entries:
     term: Kyverno
     definition: >-
       Contrôleur d'admission de politiques pour Kubernetes : des règles écrites
-      en YAML refusent (Enforce) ou signalent (Audit) les objets non conformes.
+      en YAML et CEL refusent (Deny) ou signalent (Audit) les objets non conformes.
     see: securite-k8s/03-kyverno
 
   - id: benchmark-cis

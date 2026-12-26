@@ -46,7 +46,7 @@ questions:
   - id: verify
     type: single
     points: 4
-    question: "Que garantit la vérification de signature (verifyImages) à l'admission ?"
+    question: "Que garantit la vérification de signature (ImageValidatingPolicy de Kyverno) à l'admission ?"
     choices:
       - "L'image a bien été produite et signée par notre CI, sans modification depuis"
       - "L'image n'a aucune faille"

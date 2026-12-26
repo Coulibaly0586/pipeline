@@ -5,7 +5,7 @@ diagnostic() {
   # Court : le banc n'affiche que les 3000 derniers caractères
   echo "--- diagnostic ---" >&2
   kubectl get pods -A --no-headers 2> /dev/null | grep -v -e " Running " -e " Completed " | head -n 8 >&2 || true
-  kubectl get clusterpolicy 2> /dev/null >&2 || true
+  kubectl get validatingpolicy 2> /dev/null >&2 || true
   kubectl -n memo get events --field-selector type=Warning --no-headers 2> /dev/null | tail -n 5 | cut -c1-300 >&2 || true
 }
 trap 'diagnostic; echo "échec : ${BASH_SOURCE[0]##*/} ligne $LINENO : $BASH_COMMAND" >&2' ERR
@@ -32,9 +32,9 @@ attendre_egal() {  # attendre_egal <valeur> <secondes> <commande…>
   done
 }
 
-politique_prete() { kubectl get clusterpolicy "$1" -o jsonpath='{.status.conditions[?(@.type=="Ready")].status}'; }
+politique_prete() { kubectl get validatingpolicy "$1" -o jsonpath='{.status.conditionStatus.ready}'; }
 
 # Résultats d'une politique dans les PolicyReports du namespace memo : « <total> <échecs> »
 rapport() {
-  kubectl -n memo get policyreport -o json | python3 -c "import json,sys; r=[x for rep in json.load(sys.stdin)['items'] for x in rep.get('results', []) if x.get('policy') == '$1']; print(len(r), sum(x['result'] == 'fail' for x in r))"
+  kubectl -n memo get policyreport -o json | python3 -c "import json,sys; r=[x for rep in json.load(sys.stdin)['items'] for x in rep.get('results', []) if x.get('policy', '').endswith('$1')]; print(len(r), sum(x['result'] == 'fail' for x in r))"
 }

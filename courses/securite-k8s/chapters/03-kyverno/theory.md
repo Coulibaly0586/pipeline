@@ -7,38 +7,36 @@ kubectl apply ──► API ──► admission (Pod Security, Kyverno…) ─�
                               │ refusé : message clair, rien n'est créé
 ```
 
-## Kyverno
+## Kyverno et ses ValidatingPolicies
 
-**Kyverno** écrit les politiques en YAML, comme les manifestes qu'elles contrôlent (son concurrent, OPA Gatekeeper, utilise le langage Rego).
+**Kyverno** décrit les politiques en YAML, comme les manifestes qu'elles contrôlent. Depuis la version 1.20, les règles s'écrivent en **CEL** (*Common Expression Language*), le langage que Kubernetes utilise lui-même pour ses `ValidatingAdmissionPolicies` (les anciennes `ClusterPolicies` ne sont plus acceptées).
 
 ```yaml
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
 metadata:
   name: interdire-latest
 spec:
-  rules:
-    - name: tag-explicite
-      match:
-        any:
-          - resources:
-              kinds: [Pod]
-      validate:
-        failureAction: Enforce        # Enforce : refuser ; Audit : seulement signaler
-        message: "L'image doit avoir un tag explicite, autre que latest."
-        pattern:
-          spec:
-            containers:
-              - image: "!*:latest & *:*"
+  validationActions: [Deny]          # Deny : refuser ; Audit : seulement signaler
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+  validations:
+    - expression: "object.spec.containers.all(c, !c.image.endsWith(':latest'))"
+      message: "L'image doit avoir un tag explicite, autre que latest."
 ```
 
-- Une règle sur les **Pods** s'applique aussi aux Deployments, StatefulSets… : Kyverno génère les règles correspondantes (*autogen*), et refuse le Deployment lui-même.
-- En mode **Audit**, rien n'est bloqué : les écarts vont dans des **PolicyReports**, un par namespace, lisibles avec `kubectl get policyreport`.
+- `object` est l'objet envoyé à l'API ; l'expression doit valoir `true` pour qu'il soit accepté. `all(c, …)` vérifie chaque conteneur.
+- Une règle sur les **Pods** peut aussi s'appliquer aux Deployments (`autogen`) : Kyverno refuse alors le Deployment lui-même, avec un message clair, au lieu de laisser ses pods bloqués sans explication.
+- En mode **Audit**, rien n'est bloqué : les écarts vont dans des **PolicyReports**, lisibles avec `kubectl get policyreport`.
 
 ## Une démarche réaliste
 
 1. Nouvelle règle en **Audit** : on mesure qui l'enfreint, sans rien casser.
 2. On corrige les applications concernées.
-3. On passe la règle en **Enforce**.
+3. On passe la règle en **Deny**.
 
-> ⚠️ Une politique en Enforce mal écrite peut bloquer tous les déploiements, y compris ceux du système. On exclut les namespaces système, et on teste avec `--dry-run=server`.
+> ⚠️ Une politique en Deny mal écrite peut bloquer tous les déploiements, y compris ceux du système. On limite chaque règle aux namespaces des applications, et on teste avec `--dry-run=server`.

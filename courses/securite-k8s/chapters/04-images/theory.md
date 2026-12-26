@@ -17,6 +17,6 @@ Une image tirée de n'importe quel registre public peut être piégée (typosqua
 |---|---|
 | registres autorisés | l'image vient d'un endroit maîtrisé |
 | tag figé, ou mieux, **digest** (`@sha256:…`) | c'est exactement l'image testée |
-| **signature** Cosign vérifiée à l'admission (Kyverno `verifyImages`) | elle a bien été produite par notre CI, sans modification |
+| **signature** Cosign vérifiée à l'admission (Kyverno `ImageValidatingPolicy`) | elle a bien été produite par notre CI, sans modification |
 
 La signature et la SBOM sont vues en détail dans le cours **DevSecOps**.
