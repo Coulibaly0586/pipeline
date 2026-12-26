@@ -1,0 +1,52 @@
+questions:
+  - id: priorite
+    type: single
+    points: 4
+    question: "couleur vaut « vert » dans group_vars/web.yml et « violet » dans host_vars/web2.yml. Que vaut-elle pour web2 ?"
+    choices: ["violet", "vert", "Ansible refuse de lancer le playbook"]
+    answer: [0]
+    explanation: "La définition la plus précise gagne : host_vars avant group_vars."
+
+  - id: extra-vars
+    type: single
+    points: 4
+    question: "Quelle définition d'une variable l'emporte sur toutes les autres ?"
+    choices:
+      - "-e en ligne de commande (extra vars)"
+      - "group_vars/all.yml"
+      - "La valeur par défaut d'un rôle"
+    answer: [0]
+    explanation: "Les extra vars sont tout en haut de l'ordre de priorité."
+
+  - id: faits
+    type: single
+    points: 4
+    question: "D'où viennent les valeurs de ansible_facts ?"
+    choices:
+      - "Ansible les collecte sur chaque serveur au début du play"
+      - "On les écrit dans group_vars"
+      - "Elles viennent de l'inventaire"
+    answer: [0]
+    explanation: "C'est la tâche « Gathering Facts » qu'on voit au début de chaque play."
+
+  - id: template
+    type: single
+    points: 4
+    question: "Quelle différence entre les modules copy et template ?"
+    choices:
+      - "template remplace les {{ variables }} avant de copier ; copy copie tel quel"
+      - "template ne fonctionne qu'avec du HTML"
+      - "copy est réservé aux fichiers binaires"
+    answer: [0]
+    explanation: "Un template Jinja2 produit un fichier différent par serveur."
+
+  - id: inventory-hostname
+    type: single
+    points: 4
+    question: "Que contient inventory_hostname ?"
+    choices:
+      - "Le nom du serveur dans l'inventaire (web1)"
+      - "Le nom de machine réel, lu sur le serveur"
+      - "L'adresse IP du serveur"
+    answer: [0]
+    explanation: "Le nom réel est un fait : ansible_facts['hostname']."

@@ -1,0 +1,55 @@
+questions:
+  - id: changed
+    type: single
+    points: 4
+    question: "Que signifie changed=0 au deuxième lancement d'un playbook ?"
+    choices:
+      - "Tout était déjà conforme : le playbook est idempotent"
+      - "Aucune tâche ne s'est exécutée"
+      - "Le playbook a échoué silencieusement"
+    answer: [0]
+    explanation: "Les tâches ont tourné et vérifié l'état ; aucune n'a eu besoin de modifier le serveur."
+
+  - id: check
+    type: single
+    points: 4
+    question: "Que fait l'option --check ?"
+    choices:
+      - "Simule le playbook et dit ce qui changerait, sans rien modifier"
+      - "Vérifie seulement la syntaxe YAML"
+      - "Lance le playbook sur un seul serveur"
+    answer: [0]
+    explanation: "--syntax-check vérifie la syntaxe ; --diff détaille les fichiers modifiés."
+
+  - id: command
+    type: single
+    points: 4
+    question: "Pourquoi préférer le module apt à command: apt-get install nginx ?"
+    choices:
+      - "apt vérifie l'état et n'agit que si nécessaire : il est idempotent"
+      - "command est interdit dans les playbooks"
+      - "apt est plus rapide à télécharger les paquets"
+    answer: [0]
+    explanation: "command s'exécute à chaque fois et apparaît toujours changed."
+
+  - id: ordre
+    type: single
+    points: 4
+    question: "Dans un play qui vise web1 et web2, comment s'enchaînent les tâches ?"
+    choices:
+      - "Chaque tâche s'exécute sur tous les serveurs avant de passer à la suivante"
+      - "Toutes les tâches sur web1, puis toutes sur web2"
+      - "Dans un ordre aléatoire"
+    answer: [0]
+    explanation: "C'est le comportement par défaut ; serial (chapitre 7) permet d'avancer serveur par serveur."
+
+  - id: fqcn
+    type: single
+    points: 4
+    question: "Pourquoi écrire ansible.builtin.apt plutôt que apt ?"
+    choices:
+      - "Le nom complet dit de quelle collection vient le module, sans ambiguïté"
+      - "apt seul ne fonctionne plus"
+      - "C'est obligatoire uniquement pour become"
+    answer: [0]
+    explanation: "Deux collections peuvent avoir un module du même nom ; ansible-lint exige le nom complet (FQCN)."

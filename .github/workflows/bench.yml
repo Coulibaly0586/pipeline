@@ -114,6 +114,28 @@ jobs:
       - name: Rejouer le parcours
         run: python bench/run.py --course git
 
+  parcours-ansible:
+    name: Parcours élève (cours Ansible)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # La machine GitHub a son propre pipx dans /opt/pipx (réservé à root) : comme sur la VM
+    # d'un élève, les outils s'installent dans le dossier personnel
+    env:
+      PIPX_HOME: /home/runner/.local/share/pipx
+      PIPX_BIN_DIR: /home/runner/.local/bin
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r backend/requirements.txt
+      - name: pipx installe dans ~/.local/bin
+        run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Rejouer le parcours
+        run: python bench/run.py --course ansible
+
   parcours-kubernetes:
     name: Parcours élève (cours Kubernetes)
     runs-on: ubuntu-latest

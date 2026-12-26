@@ -1,0 +1,52 @@
+questions:
+  - id: handler
+    type: single
+    points: 4
+    question: "Quand un handler s'exécute-t-il ?"
+    choices:
+      - "À la fin du play, si une tâche qui le notifie a changé quelque chose"
+      - "Juste après chaque tâche qui le notifie, à chaque lancement"
+      - "Au début du play suivant"
+    answer: [0]
+    explanation: "Une tâche « ok » (rien changé) ne déclenche pas ses notifications."
+
+  - id: une-fois
+    type: single
+    points: 4
+    question: "Trois tâches notifient le même handler et changent toutes. Combien de fois tourne-t-il ?"
+    choices: ["Une fois", "Trois fois", "Aucune"]
+    answer: [0]
+    explanation: "Les notifications sont regroupées : nginx n'est rechargé qu'une fois."
+
+  - id: reload-restart
+    type: single
+    points: 4
+    question: "Pourquoi préférer state: reloaded à restarted pour nginx ?"
+    choices:
+      - "reloaded relit la configuration sans couper les connexions en cours"
+      - "restarted ne prend pas en compte la nouvelle configuration"
+      - "reloaded vérifie automatiquement la syntaxe"
+    answer: [0]
+    explanation: "C'est pourquoi on vérifie la syntaxe (nginx -t) dans un handler à part, juste avant."
+
+  - id: listen
+    type: single
+    points: 4
+    question: "À quoi sert listen: dans un handler ?"
+    choices:
+      - "À faire répondre plusieurs handlers à un même nom de notification"
+      - "À écouter un port réseau"
+      - "À lancer le handler en arrière-plan"
+    answer: [0]
+    explanation: "Ici, « Recharger nginx » déclenche la vérification puis le rechargement, dans cet ordre."
+
+  - id: echec
+    type: single
+    points: 4
+    question: "Une tâche échoue après avoir notifié un handler. Que se passe-t-il par défaut ?"
+    choices:
+      - "Le handler ne tourne pas pour ce serveur (sauf --force-handlers)"
+      - "Le handler tourne quand même"
+      - "Ansible annule les tâches déjà faites"
+    answer: [0]
+    explanation: "Au lancement suivant, la tâche ne sera plus « changed » : pense à --force-handlers si besoin."

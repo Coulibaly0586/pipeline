@@ -1,0 +1,55 @@
+questions:
+  - id: sans-agent
+    type: single
+    points: 4
+    question: "Que faut-il installer sur un serveur géré par Ansible ?"
+    choices:
+      - "Python et un accès SSH, rien d'autre"
+      - "L'agent Ansible, qui tourne en permanence"
+      - "Ansible lui-même, sur chaque serveur"
+    answer: [0]
+    explanation: "Ansible est sans agent : il envoie ses modules en SSH, les exécute, puis les supprime."
+
+  - id: terraform-ansible
+    type: single
+    points: 4
+    question: "Quelle répartition des rôles entre Terraform et Ansible est la plus courante ?"
+    choices:
+      - "Terraform crée les serveurs, Ansible configure ce qui tourne dessus"
+      - "Ansible crée les serveurs, Terraform installe les paquets"
+      - "Ils font la même chose, on choisit l'un ou l'autre"
+    answer: [0]
+    explanation: "Ansible peut créer des ressources cloud et Terraform lancer des scripts, mais chacun excelle dans son rôle."
+
+  - id: idempotent
+    type: single
+    points: 4
+    question: "Que signifie qu'un module Ansible est idempotent ?"
+    choices:
+      - "Il ne change rien si l'état voulu est déjà atteint : on peut le relancer sans risque"
+      - "Il s'exécute sur tous les serveurs en même temps"
+      - "Il annule automatiquement ses changements en cas d'erreur"
+    answer: [0]
+    explanation: "C'est ce qui permet de relancer un playbook autant de fois que nécessaire."
+
+  - id: become
+    type: single
+    points: 4
+    question: "À quoi sert l'option -b (become) ?"
+    choices:
+      - "Exécuter la tâche avec les droits root, via sudo"
+      - "Lancer la commande en arrière-plan"
+      - "Se connecter avec un autre port SSH"
+    answer: [0]
+    explanation: "Installer un paquet ou gérer un service demande les droits root."
+
+  - id: host-key
+    type: single
+    points: 4
+    question: "Pourquoi ne jamais désactiver host_key_checking sur de vrais serveurs ?"
+    choices:
+      - "La clé d'hôte prouve qu'on parle au bon serveur, et pas à un imposteur"
+      - "Ansible serait plus lent"
+      - "Les serveurs refuseraient la connexion"
+    answer: [0]
+    explanation: "Sans cette vérification, une attaque de l'homme du milieu passe inaperçue."

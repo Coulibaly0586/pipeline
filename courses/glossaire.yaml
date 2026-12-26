@@ -464,3 +464,35 @@ entries:
       Demande de fusion d'une branche, sur GitHub ou GitLab : la CI lance les tests
       et un collègue relit avant que le travail n'arrive dans main.
     see: git/08-equipe
+
+  - id: playbook
+    term: playbook
+    aliases: [playbooks]
+    definition: >-
+      Fichier YAML qui décrit, pour des groupes de serveurs, l'état voulu sous forme
+      de tâches Ansible exécutées dans l'ordre.
+    see: ansible/02-playbook
+
+  - id: idempotence
+    term: idempotence
+    aliases: [idempotent, idempotents, idempotente]
+    definition: >-
+      Propriété d'une opération qu'on peut relancer sans effet supplémentaire : elle
+      ne change quelque chose que si l'état voulu n'est pas déjà atteint.
+    see: ansible/02-playbook
+
+  - id: handler
+    term: handler
+    aliases: [handlers]
+    definition: >-
+      Tâche Ansible qui ne s'exécute que si une autre tâche la notifie après avoir
+      réellement changé quelque chose, typiquement recharger un service.
+    see: ansible/04-handlers
+
+  - id: ansible-vault
+    term: Ansible Vault
+    aliases: [ansible-vault]
+    definition: >-
+      Outil d'Ansible qui chiffre des fichiers de variables (AES-256) : les secrets
+      se versionnent chiffrés et sont déchiffrés à la volée au lancement.
+    see: ansible/06-vault

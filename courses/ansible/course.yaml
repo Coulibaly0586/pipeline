@@ -1,0 +1,32 @@
+title: "Ansible - automatiser la configuration"
+description: >-
+  Configure et déploie une application sur plusieurs serveurs avec du code :
+  inventaire, playbooks idempotents, variables et templates, handlers, rôles,
+  secrets chiffrés avec Vault, puis lint et déploiement progressif. Deux vrais
+  serveurs Linux avec systemd, dans des conteneurs.
+level: intermédiaire
+status: available
+icon: gear
+fil_rouge: "Mémo sur deux serveurs : nginx et l'API configurés, déployés et mis à jour par Ansible"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-ansible"
+
+modules:
+  - title: Les bases
+    description: Installer Ansible, monter deux serveurs, écrire un inventaire et un premier playbook idempotent.
+    chapters:
+      - 01-premiers-pas
+      - 02-playbook
+
+  - title: Configurer pour de vrai
+    description: Variables, templates Jinja2, handlers, puis des rôles réutilisables qui déploient Mémo.
+    chapters:
+      - 03-variables-templates
+      - 04-handlers
+      - 05-roles
+
+  - title: En production
+    description: Des secrets chiffrés, un code vérifié et des mises à jour sans coupure.
+    chapters:
+      - 06-vault
+      - 07-qualite-deploiement

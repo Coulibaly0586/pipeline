@@ -1,0 +1,55 @@
+questions:
+  - id: versionner
+    type: single
+    points: 4
+    question: "Peut-on versionner un fichier chiffré par ansible-vault ?"
+    choices:
+      - "Oui : il est chiffré en AES-256, seul le mot de passe doit rester hors du dépôt"
+      - "Non, jamais"
+      - "Oui, avec le mot de passe dans le même dossier"
+    answer: [0]
+    explanation: "C'est tout l'intérêt : le secret voyage avec le code, chiffré."
+
+  - id: convention
+    type: single
+    points: 4
+    question: "Pourquoi déclarer memo_jeton: \"{{ vault_memo_jeton }}\" dans un vars.yml lisible ?"
+    choices:
+      - "On voit où chaque secret est défini et utilisé, sans en révéler la valeur"
+      - "Ansible ne sait pas lire directement les variables chiffrées"
+      - "Pour que le secret soit déchiffré une seule fois"
+    answer: [0]
+    explanation: "Un grep sur memo_jeton trouve sa définition ; la valeur reste dans vault.yml."
+
+  - id: no-log
+    type: single
+    points: 4
+    question: "À quoi sert no_log: true sur une tâche ?"
+    choices:
+      - "Masquer ses arguments et sa sortie, même en mode verbeux ou en cas d'erreur"
+      - "Désactiver l'écriture dans le journal du serveur"
+      - "Chiffrer le fichier déposé"
+    answer: [0]
+    explanation: "Sans lui, ansible-playbook -v afficherait le secret en clair."
+
+  - id: mot-de-passe
+    type: single
+    points: 4
+    question: "Où garder le mot de passe de Vault ?"
+    choices:
+      - "Dans un fichier hors du dépôt, en 600, ou dans un secret de la CI"
+      - "Dans ansible.cfg, versionné avec le projet"
+      - "Dans group_vars/all.yml"
+    answer: [0]
+    explanation: "ansible.cfg ne contient que le CHEMIN du fichier, jamais le mot de passe."
+
+  - id: rekey
+    type: single
+    points: 4
+    question: "Un membre de l'équipe part. Que fais-tu des secrets chiffrés ?"
+    choices:
+      - "ansible-vault rekey pour changer le mot de passe, et renouveler les secrets qu'il connaissait"
+      - "Rien : il n'a plus accès au dépôt"
+      - "Supprimer vault.yml"
+    answer: [0]
+    explanation: "Il a pu garder une copie du mot de passe et des secrets : on change les deux."

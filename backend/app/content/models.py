@@ -148,7 +148,7 @@ class CourseMeta(_Strict):
     description: str
     level: Literal["débutant", "intermédiaire", "avancé"]
     status: Literal["available", "soon"] = "available"
-    icon: Literal["container", "terminal", "cluster", "infra", "shield", "flow", "branch"]
+    icon: Literal["container", "terminal", "cluster", "infra", "shield", "flow", "branch", "gear"]
     fil_rouge: str
     workdir: str
     # Numéro du premier module (le cours Docker commence par un « module 0 : les bases »)

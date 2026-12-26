@@ -1,0 +1,56 @@
+questions:
+  - id: serial
+    type: single
+    points: 4
+    question: "Que change serial: 1 dans un play qui vise web1 et web2 ?"
+    choices:
+      - "Tout le play se déroule sur web1, puis sur web2"
+      - "Chaque tâche s'exécute une seule fois, sur un seul serveur"
+      - "Le playbook s'exécute en une seule passe, plus vite"
+    answer: [0]
+    explanation: "Pendant la mise à jour de web1, web2 continue de servir les visiteurs."
+
+  - id: max-fail
+    type: single
+    points: 4
+    question: "À quoi sert max_fail_percentage: 0 avec serial ?"
+    choices:
+      - "À arrêter le déploiement dès qu'un serveur échoue, avant d'abîmer les autres"
+      - "À relancer automatiquement les tâches en échec"
+      - "À ignorer les erreurs"
+    answer: [0]
+    explanation: "Une version cassée ne touche qu'un serveur, au lieu de tous."
+
+  - id: lint
+    type: multiple
+    points: 4
+    question: "Que signale ansible-lint ? (plusieurs réponses)"
+    choices:
+      - "Un module sans son nom complet (apt au lieu de ansible.builtin.apt)"
+      - "Un fichier copié sans mode explicite"
+      - "Une tâche command sans changed_when"
+      - "Un serveur injoignable"
+    answer: [0, 1, 2]
+    explanation: "ansible-lint lit le code, sans se connecter aux serveurs."
+
+  - id: tags-always
+    type: single
+    points: 4
+    question: "Que signifie tags: always sur une tâche ?"
+    choices:
+      - "Elle s'exécute même quand on filtre avec --tags"
+      - "Elle s'exécute à chaque tâche du playbook"
+      - "Elle ne peut pas être ignorée en cas d'erreur"
+    answer: [0]
+    explanation: "Seul --skip-tags always peut l'écarter."
+
+  - id: until
+    type: single
+    points: 4
+    question: "Dans la vérification de santé, à quoi servent until, retries et delay ?"
+    choices:
+      - "À réessayer jusqu'à 10 fois, toutes les 2 secondes, tant que Mémo ne répond pas « ok »"
+      - "À attendre 10 minutes avant de commencer"
+      - "À relancer tout le play en cas d'échec"
+    answer: [0]
+    explanation: "Un service qui redémarre a besoin de quelques secondes ; au-delà, la tâche échoue et le déploiement s'arrête."

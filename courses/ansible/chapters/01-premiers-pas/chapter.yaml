@@ -1,0 +1,8 @@
+title: "Premiers pas : deux serveurs, un inventaire"
+number: 1
+duration_minutes: 45
+objectives:
+  - Comprendre ce qu'apporte Ansible et comment il fonctionne (SSH, sans agent)
+  - Installer une version précise d'Ansible
+  - Monter deux serveurs de test, joignables en SSH par clé
+  - Écrire un inventaire et un ansible.cfg, puis lancer des commandes ad hoc

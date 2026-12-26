@@ -1,0 +1,8 @@
+title: "Les rôles : déployer Mémo"
+number: 5
+duration_minutes: 50
+objectives:
+  - Découper un playbook en rôles réutilisables (tâches, handlers, templates, valeurs par défaut)
+  - Déployer l'API Mémo avec un utilisateur dédié et un service systemd durci
+  - Utiliser une boucle et les variables par défaut d'un rôle
+  - Publier l'API derrière nginx, sur les deux serveurs

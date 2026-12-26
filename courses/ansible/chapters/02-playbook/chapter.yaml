@@ -1,0 +1,8 @@
+title: "Le premier playbook"
+number: 2
+duration_minutes: 40
+objectives:
+  - Écrire un playbook, ses plays et ses tâches en YAML
+  - Installer un paquet et gérer un service avec les modules apt et service
+  - Lire le récapitulatif ok / changed / failed
+  - Prouver l'idempotence, et prévisualiser avec --check --diff
