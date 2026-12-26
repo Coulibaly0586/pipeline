@@ -12,7 +12,7 @@ questions:
 
   - id: template
     type: single
-    points: 4    points: 3
+    points: 4
     question: "Que fait helm template ?"
     choices:
       - "Affiche les manifestes générés, sans rien installer"
