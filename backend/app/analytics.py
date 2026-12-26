@@ -12,10 +12,12 @@ Sources :
 from collections import defaultdict
 from datetime import datetime, timedelta
 
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, select
+from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, UniqueConstraint, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from app.attempts import QuizAttempt
+from app.content.loader import get_catalog
 from app.content.models import Course
 from app.db import Base
 from app.exams import QuestionOutcome
@@ -40,6 +42,65 @@ class CheckAttempt(Base):
     passed: Mapped[bool] = mapped_column(Boolean)
     failed_checks: Mapped[list[int]] = mapped_column(JSON, default=list)  # numéros des vérifications ratées
     at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+
+class HintReveal(Base):
+    """Un indice révélé par un élève (site ou CLI). Un seul enregistrement par niveau."""
+
+    __tablename__ = "hint_reveals"
+    __table_args__ = (UniqueConstraint("user_id", "course_id", "chapter_id", "step_id", "level"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    course_id: Mapped[str] = mapped_column(String(100), index=True)
+    chapter_id: Mapped[str] = mapped_column(String(100))
+    step_id: Mapped[str] = mapped_column(String(100))
+    level: Mapped[int] = mapped_column(Integer)  # 1 = premier indice
+    source: Mapped[str] = mapped_column(String(10))  # site ou cli
+    at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+
+def record_hint_reveal(
+    session: Session, user_id: int, course_id: str, chapter_id: str, step_id: str, level: int, source: str
+) -> bool:
+    """Enregistre un indice révélé (site ou CLI). False si l'indice n'existe pas.
+
+    Révéler l'indice 3, c'est avoir vu les indices 1 et 2 : chaque niveau est enregistré une fois.
+    """
+    course = get_catalog().get(course_id)
+    chapter = course.chapter(chapter_id) if course else None
+    step = next((s for s in chapter.steps if s.id == step_id), None) if chapter else None
+    if step is None or not 1 <= level <= len(step.hints):
+        return False
+    known = set(
+        session.scalars(
+            select(HintReveal.level).where(
+                HintReveal.user_id == user_id,
+                HintReveal.course_id == course_id,
+                HintReveal.chapter_id == chapter.id,
+                HintReveal.step_id == step.id,
+            )
+        )
+    )
+    for missing in sorted(set(range(1, level + 1)) - known):
+        # Deux révélations simultanées (double clic, site et CLI en même temps) peuvent
+        # insérer le même niveau : la contrainte d'unicité tranche, sans perdre les autres
+        try:
+            with session.begin_nested():
+                session.add(
+                    HintReveal(
+                        user_id=user_id,
+                        course_id=course_id,
+                        chapter_id=chapter.id,
+                        step_id=step.id,
+                        level=missing,
+                        source=source,
+                    )
+                )
+        except IntegrityError:
+            pass  # déjà enregistré par l'autre requête
+    session.commit()
+    return True
 
 
 def course_analytics(session: Session, course: Course, days: int | None) -> dict:
@@ -78,6 +139,17 @@ def course_analytics(session: Session, course: Course, days: int | None) -> dict
     for row in session.scalars(query.order_by(CheckAttempt.at, CheckAttempt.id)):
         attempts[(row.chapter_id, row.step_id)].append(row)
 
+    # Indices : le niveau le plus haut atteint par chaque élève, étape par étape
+    hint_query = select(HintReveal.user_id, HintReveal.chapter_id, HintReveal.step_id, HintReveal.level).where(
+        HintReveal.course_id == course.id
+    )
+    if since:
+        hint_query = hint_query.where(HintReveal.at >= since)
+    hint_levels: dict[tuple[str, str], dict[int, int]] = defaultdict(dict)
+    for user_id, chapter_id, step_id, level in session.execute(hint_query):
+        levels = hint_levels[(chapter_id, step_id)]
+        levels[user_id] = max(levels.get(user_id, 0), level)
+
     chapters, blockers = [], []
     for chapter in course.chapters:
         step_ids = {s.id for s in chapter.steps}
@@ -101,7 +173,15 @@ def course_analytics(session: Session, course: Course, days: int | None) -> dict
         )
         for index, step in enumerate(chapter.steps):
             rows = attempts.get((chapter.id, step.id), [])
+            levels = hint_levels.get((chapter.id, step.id), {})
+            hints = {
+                "hint_learners": len(levels),
+                "avg_hints": round(sum(levels.values()) / len(levels), 1) if levels else None,
+                "hint_count": len(step.hints),
+            }
             if not rows:
+                if levels:  # des indices demandés sans passage de pipeline check : à signaler quand même
+                    blockers.append(_empty_blocker(course, chapter, index, step) | hints)
                 continue
             by_user: dict[int, list[CheckAttempt]] = defaultdict(list)
             for row in rows:
@@ -137,11 +217,17 @@ def course_analytics(session: Session, course: Course, days: int | None) -> dict
                         key=lambda c: -c["failures"],
                     ),
                 }
+                | hints
             )
     # Une vraie difficulté : un élève bloqué, 2 essais ou plus en moyenne, ou un passage sur deux en échec.
     # Les étapes qui bloquent le plus d'élèves d'abord, puis celles qui échouent le plus.
     def difficult(b: dict) -> bool:
-        return b["stuck"] > 0 or (b["avg_tries"] or 0) >= 2 or 2 * b["failures"] >= b["attempts"]
+        return (
+            b["stuck"] > 0
+            or (b["avg_tries"] or 0) >= 2
+            or (b["attempts"] > 0 and 2 * b["failures"] >= b["attempts"])
+            or (b["avg_hints"] or 0) >= 2  # deux indices ou plus en moyenne : la consigne n'est pas assez claire
+        )
 
     measured = len(blockers)
     blockers = sorted(
@@ -189,6 +275,25 @@ def course_analytics(session: Session, course: Course, days: int | None) -> dict
         "check_attempts": sum(len(r) for r in attempts.values()),
         "chapters": chapters,
         "blockers": blockers[:15],
-        "steps_measured": measured,  # étapes avec au moins un passage, difficiles ou non
+        "steps_measured": measured,  # étapes avec un passage de pipeline check ou un indice demandé
         "questions": [x for x in questions if x["wrong"] > 0][:15],
+    }
+
+
+def _empty_blocker(course: Course, chapter, index: int, step) -> dict:
+    """Une étape sans passage de pipeline check (seulement des indices demandés)."""
+    return {
+        "chapter_id": chapter.id,
+        "chapter_number": chapter.number,
+        "step_id": step.id,
+        "step_number": index + 1,
+        "step_title": step.title,
+        "path": f"{course.id}/chapters/{chapter.id}/steps/{step.id}.md",
+        "attempts": 0,
+        "failures": 0,
+        "learners": 0,
+        "stuck": 0,
+        "success_rate": 0,
+        "avg_tries": None,
+        "checks": [],
     }

@@ -5,7 +5,7 @@ import uuid
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.attempts import ForfeitReason
 
@@ -268,6 +268,13 @@ class ChapterProgressOut(BaseModel):
     verified: list[str]  # sous-ensemble de steps validé par pipeline check
     best_quiz: int | None
     attempts_24h: int
+
+
+class HintRevealIn(BaseModel):
+    course_id: str = Field(max_length=100)
+    chapter_id: str = Field(max_length=100)
+    step_id: str = Field(max_length=100)
+    level: int = Field(ge=1, le=20)  # la source (site ou cli) vient de la route, pas du client
 
 
 class StepUpdate(BaseModel):

@@ -42,6 +42,9 @@ class StepBlocker(BaseModel):
     success_rate: int
     avg_tries: float | None
     checks: list[FailingCheck]
+    hint_learners: int = 0
+    avg_hints: float | None = None
+    hint_count: int = 0
 
 
 class MissedQuestion(BaseModel):

@@ -155,6 +155,14 @@ export async function getNews(params: { tag?: string; source?: string; page?: nu
   return get<NewsPage>(`/api/news${query.size ? `?${query}` : ""}`);
 }
 
+export const revealHint = (courseId: string, chapterId: string, stepId: string, level: number) =>
+  apiRequest<void>("POST", "/api/me/progress/hints", {
+    course_id: courseId,
+    chapter_id: chapterId,
+    step_id: stepId,
+    level,
+  });
+
 // ------------------------------------------------------------- Activité et certificats
 
 export const getActivity = () => get<Activity>("/api/me/activity", { auth: true });

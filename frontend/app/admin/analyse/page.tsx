@@ -111,7 +111,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
         <p className="muted">
           {data.steps_measured === 0
             ? "Aucun passage de pipeline check sur cette période."
-            : `${data.blockers.length} étape${data.blockers.length > 1 ? "s" : ""} en difficulté sur ${data.steps_measured} mesurée${data.steps_measured > 1 ? "s" : ""} : un élève bloqué, 2 essais ou plus en moyenne, ou un passage sur deux en échec.`}
+            : `${data.blockers.length} étape${data.blockers.length > 1 ? "s" : ""} en difficulté sur ${data.steps_measured} mesurée${data.steps_measured > 1 ? "s" : ""} : un élève bloqué, 2 essais ou plus en moyenne, un passage sur deux en échec, ou 2 indices ou plus en moyenne.`}
         </p>
         {data.blockers.length > 0 && (
           <ul className="blockers">
@@ -131,14 +131,26 @@ export default async function AnalyticsPage({ searchParams }: Props) {
                   </span>
                 </div>
                 <p className="blocker-stats">
-                  <span>
-                    {b.stuck > 0 ? <strong>{b.stuck}</strong> : b.stuck} bloqué{b.stuck > 1 ? "s" : ""} sur {b.learners}
-                  </span>
-                  <span>{b.success_rate} % de réussite</span>
-                  <span>
-                    {b.failures} échec{b.failures > 1 ? "s" : ""} sur {b.attempts} passage{b.attempts > 1 ? "s" : ""}
-                  </span>
-                  {b.avg_tries !== null && <span>{String(b.avg_tries).replace(".", ",")} essai(s) pour réussir</span>}
+                  {b.attempts === 0 ? (
+                    <span>Aucun passage de pipeline check : seulement des indices demandés</span>
+                  ) : (
+                    <>
+                      <span>
+                        {b.stuck > 0 ? <strong>{b.stuck}</strong> : b.stuck} bloqué{b.stuck > 1 ? "s" : ""} sur {b.learners}
+                      </span>
+                      <span>{b.success_rate} % de réussite</span>
+                      <span>
+                        {b.failures} échec{b.failures > 1 ? "s" : ""} sur {b.attempts} passage{b.attempts > 1 ? "s" : ""}
+                      </span>
+                      {b.avg_tries !== null && <span>{String(b.avg_tries).replace(".", ",")} essai(s) pour réussir</span>}
+                    </>
+                  )}
+                  {b.hint_learners > 0 && (
+                    <span className="blocker-hints">
+                      💡 {b.hint_learners} élève{b.hint_learners > 1 ? "s ont" : " a"} demandé un indice (en moyenne{" "}
+                      {String(b.avg_hints).replace(".", ",")}/{b.hint_count})
+                    </span>
+                  )}
                 </p>
                 {b.checks.length > 0 && (
                   <ul className="blocker-checks">

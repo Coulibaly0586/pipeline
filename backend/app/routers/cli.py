@@ -5,7 +5,7 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, Response, status
 from sqlalchemy import func, select
 
-from app.analytics import CheckAttempt
+from app.analytics import CheckAttempt, record_hint_reveal
 from app.attempts import QuizAttempt
 from app.auth import CurrentUser, SessionDep, create_session
 from app.checks import evaluate
@@ -20,6 +20,7 @@ from app.schemas import (
     CliStatus,
     CliStep,
     CliStepStatus,
+    HintRevealIn,
     VerifyRequest,
     VerifyResult,
 )
@@ -87,6 +88,14 @@ def get_chapter_checks(course_id: str, chapter: str, _: CurrentUser) -> CliChapt
             for i, step in enumerate(found.steps, start=1)
         ],
     )
+
+
+@router.post("/hints", status_code=status.HTTP_204_NO_CONTENT)
+def cli_reveal_hint(reveal: HintRevealIn, user: CurrentUser, session: SessionDep) -> Response:
+    """`pipeline hint` : indice révélé dans le terminal (mesuré comme sur le site)."""
+    if not record_hint_reveal(session, user.id, reveal.course_id, reveal.chapter_id, reveal.step_id, reveal.level, "cli"):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Indice introuvable")
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.get("/status/{course_id}")

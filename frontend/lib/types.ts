@@ -394,6 +394,9 @@ export type CourseAnalytics = {
     success_rate: number;
     avg_tries: number | null;
     checks: { name: string; failures: number }[];
+    hint_learners: number;
+    avg_hints: number | null;
+    hint_count: number;
   }[];
   questions: {
     chapter_id: string;

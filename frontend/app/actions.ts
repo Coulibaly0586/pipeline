@@ -8,6 +8,7 @@ import {
   getContentFile,
   proposeContent,
   resetAdminUserProgress,
+  revealHint,
   revokeAdminCertificate,
   scaffoldChapter,
   setAdminNewsHidden,
@@ -141,4 +142,10 @@ export async function scaffoldChapterAction(body: {
 
 export async function proposeContentAction(body: { title: string; description: string; changes: ContentChanges }) {
   return proposeContent(body);
+}
+
+/** Mesure d'un indice révélé ; sans compte, l'API répond 401 et rien n'est enregistré. */
+export async function recordHintAction(courseId: string, chapterId: string, stepId: string, level: number) {
+  if (!(await getMe())) return;
+  await revealHint(courseId, chapterId, stepId, level);
 }
