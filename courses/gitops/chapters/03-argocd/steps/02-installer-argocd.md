@@ -23,7 +23,7 @@ Installe Argo CD, en version fixe, dans son namespace :
 kubectl create namespace argocd
 kubectl apply -n argocd --server-side --force-conflicts \
   -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.6/manifests/install.yaml
-kubectl -n argocd wait --for=condition=Available deployment --all --timeout=5m
+kubectl -n argocd wait --for=condition=Available deployment --all --timeout=10m
 kubectl -n argocd get pods
 ```
 
