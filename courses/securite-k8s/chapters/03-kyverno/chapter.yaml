@@ -1,0 +1,8 @@
+title: "Des politiques en code avec Kyverno"
+number: 3
+duration_minutes: 50
+objectives:
+  - Comprendre le rôle d'un contrôleur d'admission de politiques
+  - Installer Kyverno et écrire des ValidatingPolicies (YAML et expressions CEL)
+  - Refuser ce qui est dangereux (mode Deny) et signaler le reste (mode Audit)
+  - Lire les rapports de conformité (PolicyReport) et corriger

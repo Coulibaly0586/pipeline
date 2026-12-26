@@ -11,6 +11,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "observabilite", why: "Métriques, logs, tableaux de bord et alertes : savoir ce qui se passe en production." },
   { id: "kubernetes-cka", why: "Déployer, exposer, sécuriser et dépanner sur un cluster." },
   { id: "gitops", why: "Helm et Argo CD : Git devient la seule source de vérité de ce qui tourne." },
+  { id: "securite-k8s", why: "Pod Security, politiques Kyverno, images scannées et audit CIS du cluster." },
 ];
 
 /** Rang d'un cours dans le parcours (les cours hors parcours à la fin). */

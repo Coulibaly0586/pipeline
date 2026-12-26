@@ -53,6 +53,7 @@ uvicorn app.main:app --reload
 | 8 | [Observabilité](courses/observabilite) (6 chapitres) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO |
 | 9 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (8 chapitres) | Mémo sur un cluster kind, Gateway API |
 | 10 | [GitOps - Helm et Argo CD](courses/gitops) (5 chapitres) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
+| 11 | [Sécurité de Kubernetes](courses/securite-k8s) (5 chapitres) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
 
 Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
 

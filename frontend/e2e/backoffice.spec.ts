@@ -69,7 +69,7 @@ test("l'analyse pédagogique affiche l'entonnoir et filtre par cours et période
   await expect(page.getByRole("heading", { name: "Parcours chapitre par chapitre" })).toBeVisible();
   await expect(page.locator(".funnel li").first()).toContainText("01");
 
-  await page.getByRole("navigation", { name: "Cours analysé" }).getByRole("link", { name: "Kubernetes" }).click();
+  await page.getByRole("navigation", { name: "Cours analysé" }).getByRole("link", { name: /^Kubernetes/ }).click();
   await expect(page).toHaveURL(/cours=kubernetes-cka/);
   await expect(page.locator(".funnel")).toContainText("Architecture d'un cluster");
   await page.getByRole("navigation", { name: "Période analysée" }).getByRole("link", { name: "30 jours" }).click();
