@@ -1,0 +1,8 @@
+title: "Projet final : un troisième serveur, et des serveurs durcis"
+number: 8
+duration_minutes: 90
+projet: true
+objectives:
+  - "configurer un serveur neuf de bout en bout avec le playbook existant, sans rien faire à la main"
+  - "écrire un rôle de durcissement de SSH, validé avant d'être appliqué"
+  - "garder un playbook idempotent, propre pour ansible-lint, sur les trois serveurs"

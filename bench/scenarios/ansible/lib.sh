@@ -62,5 +62,7 @@ attendre_ssh() {
 # Relance le playbook et exige changed=0 sur les deux serveurs (idempotence)
 idempotent() {
   local out; out=$(ansible-playbook site.yml 2>&1)
-  [ "$(grep -cE 'changed=0 .*failed=0' <<< "$out")" = "2" ] || { echo "$out" | tail -n 30 >&2; return 1; }
+  # Tous les serveurs de l'inventaire (2, puis 3 avec le projet final) : aucun n'a changé
+  local total; total=$(grep -cE '^\S+\s+: ok=' <<< "$out")
+  [ "$total" -ge 2 ] && [ "$(grep -cE 'changed=0 .*failed=0' <<< "$out")" = "$total" ] || { echo "$out" | tail -n 30 >&2; return 1; }
 }

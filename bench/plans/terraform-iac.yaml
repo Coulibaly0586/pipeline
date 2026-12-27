@@ -21,3 +21,12 @@
   expect: fail
 - scenario: "06"
   checks: [06-qualite-ci]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/terraform-iac/projet/)
+- scenario: 07-code
+  checks: ["07-projet-final:01-code"]
+# Contre-test : le code est là mais rien n'est appliqué, la partie 3 doit être refusée
+- scenario: 07-code
+  checks: ["07-projet-final:03-service"]
+  expect: fail
+- scenario: "07"
+  checks: [07-projet-final]

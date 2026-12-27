@@ -51,4 +51,4 @@ nano verifier.sh && chmod +x verifier.sh
 ./verifier.sh
 ```
 
-✔️ **Fin du cours Terraform.** L'infrastructure de Mémo est décrite en code : image construite, volume, application et proxy, paramétrés par des variables, avec un state distant verrouillé dans PostgreSQL, un module réutilisable refactorisé sans rien recréer, et un script de vérification prêt pour la CI. Pour tout effacer : `terraform destroy`, puis `docker rm -f tfstate`.
+✔️ **Fin des chapitres.** L'infrastructure de Mémo est décrite en code : image construite, volume, application et proxy, paramétrés par des variables, avec un state distant verrouillé dans PostgreSQL, un module réutilisable refactorisé sans rien recréer, et un script de vérification prêt pour la CI. Reste le **projet final** : l'environnement de recette. Quand tu auras tout fini : `terraform destroy` dans `recette/` puis à la racine, et enfin `docker rm -f tfstate`.

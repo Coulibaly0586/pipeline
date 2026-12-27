@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Relais : une petite API de webhooks, VOLONTAIREMENT vulnérable.
+
+C'est la cible du projet final du cours DevSecOps : à toi de trouver ses failles
+avec les outils du cours, puis de les corriger. Ne la déploie jamais telle quelle.
+
+    GET  /sante              -> {"statut": "ok"}
+    POST /comptes            -> crée un compte {"nom": ..., "mot_de_passe": ...}
+    GET  /jeton              -> un jeton d'accès pour un webhook
+    POST /import             -> importe des webhooks (liste sérialisée)
+"""
+
+import hashlib
+import json
+import pickle
+import random
+import string
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+COMPTES: dict[str, str] = {}
+WEBHOOKS: list = []
+
+
+def hacher(mot_de_passe: str) -> str:
+    # FAILLE : MD5 est cassé, et rapide à attaquer par force brute
+    return hashlib.md5(mot_de_passe.encode()).hexdigest()
+
+
+def nouveau_jeton() -> str:
+    # FAILLE : random est prévisible, il ne doit jamais produire un secret
+    return "".join(random.choice(string.hexdigits.lower()[:16]) for _ in range(32))
+
+
+def importer(donnees: bytes) -> list:
+    # FAILLE : pickle.loads exécute du code arbitraire caché dans les données reçues
+    return pickle.loads(donnees)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def _send(self, status: int, body: object) -> None:
+        payload = json.dumps(body, ensure_ascii=False).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def _corps(self) -> bytes:
+        return self.rfile.read(int(self.headers.get("Content-Length", 0)))
+
+    def do_GET(self) -> None:  # noqa: N802
+        if self.path == "/sante":
+            self._send(200, {"statut": "ok"})
+        elif self.path == "/jeton":
+            self._send(200, {"jeton": nouveau_jeton()})
+        else:
+            self._send(404, {"erreur": "route inconnue"})
+
+    def do_POST(self) -> None:  # noqa: N802
+        if self.path == "/comptes":
+            compte = json.loads(self._corps())
+            COMPTES[compte["nom"]] = hacher(compte["mot_de_passe"])
+            self._send(201, {"nom": compte["nom"]})
+        elif self.path == "/import":
+            WEBHOOKS.extend(importer(self._corps()))
+            self._send(200, {"webhooks": len(WEBHOOKS)})
+        else:
+            self._send(404, {"erreur": "route inconnue"})
+
+
+if __name__ == "__main__":
+    HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()

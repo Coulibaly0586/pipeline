@@ -1,0 +1,11 @@
+---
+# Rôle de durcissement de SSH (solution de référence du projet final Ansible)
+- name: SSH refuse les mots de passe et root, et n'accepte que l'utilisateur ansible
+  ansible.builtin.template:
+    src: 10-durcissement.conf.j2
+    dest: /etc/ssh/sshd_config.d/10-durcissement.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Recharger ssh

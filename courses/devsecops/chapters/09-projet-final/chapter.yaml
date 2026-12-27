@@ -1,0 +1,9 @@
+title: "Projet final : l'audit de Relais"
+number: 9
+duration_minutes: 120
+projet: true
+objectives:
+  - "auditer un service inconnu : secret dans l'historique, dépendances, code, Dockerfile, avec des rapports"
+  - "écrire tes propres règles Semgrep pour des failles que le cours n'a pas couvertes"
+  - "corriger chaque faille sans casser le service"
+  - "livrer une image durcie et un securite.sh qui bloque toute régression"

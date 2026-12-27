@@ -27,3 +27,8 @@ modules:
       - 04-state-distant
       - 05-modules
       - 06-qualite-ci
+
+  - title: Projet final
+    description: Décrire seul un environnement de recette qui grandit en changeant une variable.
+    chapters:
+      - 07-projet-final
