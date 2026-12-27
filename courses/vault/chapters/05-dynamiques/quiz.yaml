@@ -1,0 +1,55 @@
+questions:
+  - id: dynamique
+    type: single
+    points: 4
+    question: "Qu'apporte un secret dynamique par rapport à un mot de passe rangé dans KV ?"
+    choices:
+      - "Un compte propre à chaque client, qui expire seul et se révoque sans toucher aux autres"
+      - "Un mot de passe plus long"
+      - "Il n'a pas besoin de politique"
+    answer: [0]
+    explanation: "Et le journal de la base dit quelle instance a fait quoi."
+
+  - id: rotate-root
+    type: single
+    points: 4
+    question: "Pourquoi lancer database/rotate-root après avoir configuré la connexion ?"
+    choices:
+      - "Pour que plus personne, sauf Vault, ne connaisse le mot de passe administrateur"
+      - "Pour créer le premier compte dynamique"
+      - "Pour vider la base"
+    answer: [0]
+    explanation: "Le mot de passe d'origine, qui a traîné dans .env et l'historique du terminal, ne vaut plus rien."
+
+  - id: bail
+    type: single
+    points: 4
+    question: "Que se passe-t-il quand le bail d'un compte dynamique expire ?"
+    choices:
+      - "Vault supprime le compte dans PostgreSQL"
+      - "Le compte reste, mais sans droits"
+      - "Rien : il faut le supprimer à la main"
+    answer: [0]
+    explanation: "VALID UNTIL protège aussi côté PostgreSQL, si Vault était indisponible."
+
+  - id: incident
+    type: single
+    points: 4
+    question: "Une instance de Mémo est compromise. Comment couper tous les comptes PostgreSQL de ce rôle ?"
+    choices:
+      - "vault lease revoke -prefix database/creds/memo-lecture"
+      - "Changer le mot de passe de chaque compte à la main"
+      - "Redémarrer Vault"
+    answer: [0]
+    explanation: "Les instances saines redemandent simplement un compte."
+
+  - id: trust
+    type: single
+    points: 4
+    question: "Pourquoi les essais de connexion passent-ils par psql -h postgres ?"
+    choices:
+      - "Sans -h, la connexion locale du conteneur est en « trust » : aucun mot de passe ne serait vérifié"
+      - "Parce que localhost est interdit dans Compose"
+      - "Pour aller plus vite"
+    answer: [0]
+    explanation: "Un test qui ne vérifie pas le mot de passe ne prouve rien."

@@ -18,7 +18,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 
 LANG = {".yaml": "yaml", ".yml": "yaml", ".tf": "hcl", ".tftpl": "nginx", ".py": "python", ".sh": "bash",
-        ".json": "json", ".service": "ini", ".timer": "ini", ".nginx": "nginx", ".j2": "ini", "Dockerfile": "dockerfile"}
+        ".json": "json", ".hcl": "hcl", ".service": "ini", ".timer": "ini", ".nginx": "nginx", ".j2": "ini", "Dockerfile": "dockerfile"}
 
 # cours : (chapitre du projet, choix importants, [(fichier du banc, chemin chez l'élève)])
 PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
@@ -88,6 +88,13 @@ PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
         "Le Role ne donne que les Deployments : ni Secrets, ni RoleBindings, rien hors du namespace.",
     ], [("paiement.yaml", "paiement/paiement.yaml"), ("garde-fous.yaml", "paiement/garde-fous.yaml"),
         ("deployeur.yaml", "paiement/deployeur.yaml")]),
+    "vault": ("07-projet-final", [
+        "Quatre chemins dans la politique, chacun avec la seule capacité utile : `read` pour KV et les comptes, `update` pour chiffrer et déchiffrer.",
+        "`secret_id_num_uses=1` : un secret_id qui a servi ne vaut plus rien, une fuite après coup est inutile.",
+        "La connexion `memo` est mise à jour avec le seul `allowed_roles` : Vault garde l'adresse et le mot de passe qu'il est seul à connaître.",
+        "Les trois opérations de l'étape 3 sont faites avec le jeton AppRole de la Paie, jamais avec le jeton root : c'est ce que prouve l'audit.",
+    ], [("paie.hcl", "politiques/paie.hcl"), ("politique.sh", "commandes de l'étape 1"),
+        ("acces.sh", "commandes de l'étape 2"), ("preuve.sh", "commandes de l'étape 3")]),
 }
 
 

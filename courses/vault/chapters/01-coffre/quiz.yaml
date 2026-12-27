@@ -1,0 +1,55 @@
+questions:
+  - id: sprawl
+    type: single
+    points: 4
+    question: "Quel problème un gestionnaire de secrets résout-il d'abord ?"
+    choices:
+      - "Des secrets dispersés (code, .env, CI, serveurs), sans savoir qui les lit ni comment les changer"
+      - "La lenteur des applications"
+      - "Le manque d'espace disque"
+    answer: [0]
+    explanation: "Un seul endroit, chiffré, avec des droits, des durées de vie et un journal d'accès."
+
+  - id: scelle
+    type: single
+    points: 4
+    question: "Que signifie « Vault est scellé » ?"
+    choices:
+      - "Il ne connaît pas la clé maîtresse : il ne peut rien déchiffrer, donc ne sert aucun secret"
+      - "Il refuse seulement les écritures"
+      - "Il est arrêté"
+    answer: [0]
+    explanation: "Le processus tourne, répond à /sys/seal-status, mais la barrière reste fermée."
+
+  - id: shamir
+    type: single
+    points: 4
+    question: "Avec -key-shares=3 -key-threshold=2, que faut-il pour desceller ?"
+    choices:
+      - "Deux parts différentes sur les trois"
+      - "Les trois parts"
+      - "Le jeton root"
+    answer: [0]
+    explanation: "Le jeton root ne sert qu'une fois le coffre descellé ; on confie les parts à des personnes différentes."
+
+  - id: redemarrage
+    type: single
+    points: 4
+    question: "Pourquoi Vault est-il de nouveau scellé après un redémarrage ?"
+    choices:
+      - "La clé maîtresse reconstituée n'est gardée qu'en mémoire, jamais sur le disque"
+      - "C'est un bug du mode serveur"
+      - "Le volume a été effacé"
+    answer: [0]
+    explanation: "En production, l'auto-unseal (KMS, HSM) évite l'intervention humaine à chaque redémarrage."
+
+  - id: dev
+    type: single
+    points: 4
+    question: "Pourquoi ne pas utiliser vault server -dev pour ce cours ?"
+    choices:
+      - "Il garde tout en mémoire, déjà descellé, avec un jeton connu : rien ne ressemble à la production"
+      - "Il est payant"
+      - "Il ne propose pas le moteur KV"
+    answer: [0]
+    explanation: "Le mode dev est fait pour un essai de cinq minutes, pas pour apprendre à exploiter Vault."

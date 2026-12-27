@@ -1,0 +1,8 @@
+title: "Chiffrer et tracer : Transit et l'audit"
+number: 6
+duration_minutes: 45
+objectives:
+  - "Chiffrer des données sans jamais manipuler de clé, avec le moteur Transit"
+  - "Faire tourner une clé, et rechiffrer les anciennes données (rewrap)"
+  - "Activer le journal d'audit, et y retrouver qui a lu quel secret"
+  - "Comprendre pourquoi le journal ne contient aucun secret en clair"

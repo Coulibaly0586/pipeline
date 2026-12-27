@@ -1,0 +1,9 @@
+title: "Projet final : les secrets de l'équipe Paie"
+number: 7
+duration_minutes: 75
+projet: true
+objectives:
+  - "Ouvrir seul l'accès aux secrets d'une nouvelle équipe, au moindre privilège"
+  - "Combiner KV, secrets dynamiques et Transit dans une seule politique"
+  - "Donner à l'application de l'équipe une identité courte et à usage unique"
+  - "Prouver, par le journal d'audit, que tout passe par cette identité"

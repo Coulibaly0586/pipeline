@@ -1,0 +1,8 @@
+title: "Livrer les secrets avec Vault Agent"
+number: 4
+duration_minutes: 45
+objectives:
+  - "Comprendre le rôle de Vault Agent : s'authentifier, renouveler, livrer"
+  - "Écrire un modèle qui produit le fichier de configuration de l'application"
+  - "Faire tourner l'agent avec l'utilisateur de l'application, pas en root"
+  - "Changer un secret dans Vault et le voir arriver sans redémarrer"
