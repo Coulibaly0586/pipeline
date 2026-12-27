@@ -5,7 +5,7 @@ import { getNews } from "@/lib/api";
 import type { NewsItem } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Informations",
+  title: "Veille DevOps",
   description: "Les actualités DevOps et DevSecOps du jour, collectées chaque matin depuis les sources officielles.",
 };
 
@@ -29,10 +29,10 @@ function href(params: { theme?: string; source?: string; page?: number }) {
   if (params.theme) query.set("theme", params.theme);
   if (params.source) query.set("source", params.source);
   if (params.page && params.page > 1) query.set("page", String(params.page));
-  return `/informations${query.size ? `?${query}` : ""}`;
+  return `/veille${query.size ? `?${query}` : ""}`;
 }
 
-export default async function InformationsPage({ searchParams }: Props) {
+export default async function VeillePage({ searchParams }: Props) {
   const { theme, source, page: rawPage } = await searchParams;
   const page = Math.max(1, Number(rawPage) || 1);
   const news = await getNews({ tag: theme, source, page });
@@ -50,8 +50,8 @@ export default async function InformationsPage({ searchParams }: Props) {
         <span className="page-icon" aria-hidden>
           <Icon name="info" size={26} />
         </span>
-        <span className="tag">Veille</span>
-        <h1>Informations</h1>
+        <span className="tag">Chaque matin</span>
+        <h1>La veille DevOps</h1>
         <p className="lead">
           L&apos;actualité DevOps et DevSecOps : nouvelles versions des outils, failles de sécurité, annonces de
           l&apos;écosystème. Collectée chaque matin à 6 h depuis {news?.sources.length ?? "les"} sources officielles.

@@ -1,6 +1,6 @@
-# La partie « Informations »
+# La partie « Veille »
 
-La page `/informations` rassemble les actualités DevOps et DevSecOps : nouvelles versions des outils, annonces des projets, avis de sécurité. Elles sont collectées **chaque matin à 6 h (heure de Paris)**.
+La page `/veille` rassemble (l'ancienne adresse `/informations` y redirige) les actualités DevOps et DevSecOps : nouvelles versions des outils, annonces des projets, avis de sécurité. Elles sont collectées **chaque matin à 6 h (heure de Paris)**.
 
 ## Comment ça marche
 
@@ -12,7 +12,7 @@ flux RSS / Atom officiels ──► lecture sécurisée (defusedxml) ──► c
                                                                      │
                                        PostgreSQL : news_items ◄─────┘ (dédoublonnage par URL)
                                                 │
-                         GET /api/news?tag=&source=&page= ──► page /informations
+                         GET /api/news?tag=&source=&page= ──► page /veille
 ```
 
 - **Sources** : uniquement des flux **publics et officiels**, prévus pour être lus par des programmes. Aucune page n'est « scrapée ».
@@ -49,4 +49,4 @@ En production, le service `news` sort vers Internet par son propre réseau `egre
 
 ## Tests
 
-`backend/tests/test_news.py` : lecture RSS et Atom, refus d'une « bombe XML », classement, nettoyage du HTML, calcul du prochain passage, dédoublonnage, filtrage des sources généralistes, cache HTTP (304) et API. `frontend/e2e/informations.spec.ts` : la page et ses filtres.
+`backend/tests/test_news.py` : lecture RSS et Atom, refus d'une « bombe XML », classement, nettoyage du HTML, calcul du prochain passage, dédoublonnage, filtrage des sources généralistes, cache HTTP (304) et API. `frontend/e2e/veille.spec.ts` : la page et ses filtres.
