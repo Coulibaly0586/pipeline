@@ -1,0 +1,55 @@
+questions:
+  - id: monter
+    type: single
+    points: 4
+    question: "Que signifie « monter le moteur kv-v2 au chemin secret/ » ?"
+    choices:
+      - "Toutes les requêtes dont le chemin commence par secret/ sont traitées par ce moteur KV"
+      - "Les secrets sont copiés dans un dossier secret/ du disque"
+      - "Le chemin secret/ devient public"
+    answer: [0]
+    explanation: "On peut monter plusieurs moteurs, du même type ou non, à des chemins différents."
+
+  - id: put-patch
+    type: single
+    points: 4
+    question: "secret/memo/config contient api_cle et jeton_webhook. Que fait vault kv put secret/memo/config api_cle=x ?"
+    choices:
+      - "Une nouvelle version qui ne contient plus que api_cle"
+      - "Une nouvelle version où seul api_cle change"
+      - "Une erreur : le secret existe déjà"
+    answer: [0]
+    explanation: "put remplace tout ; kv patch ne change que les clés données."
+
+  - id: delete
+    type: single
+    points: 4
+    question: "Après vault kv delete, peut-on récupérer le secret ?"
+    choices:
+      - "Oui, avec kv undelete : la suppression est douce, seul destroy est définitif"
+      - "Non, jamais"
+      - "Seulement en restaurant une sauvegarde"
+    answer: [0]
+    explanation: "Les métadonnées gardent la version, marquée par deletion_time."
+
+  - id: data
+    type: single
+    points: 4
+    question: "Avec KV v2, quel chemin de l'API donne les valeurs de secret/memo/config ?"
+    choices:
+      - "/v1/secret/data/memo/config"
+      - "/v1/secret/memo/config"
+      - "/v1/kv/memo/config"
+    answer: [0]
+    explanation: "Et /v1/secret/metadata/memo/config pour les versions : ce sont ces chemins que visent les politiques."
+
+  - id: max-versions
+    type: single
+    points: 4
+    question: "Pourquoi limiter le nombre de versions gardées d'un secret ?"
+    choices:
+      - "Une ancienne valeur encore lisible est une ancienne valeur qui peut encore fuir"
+      - "Vault devient lent au-delà de 5 versions"
+      - "C'est obligatoire avec KV v2"
+    answer: [0]
+    explanation: "L'historique sert à revenir en arrière, pas à garder tous les anciens mots de passe."

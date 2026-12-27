@@ -1,0 +1,55 @@
+questions:
+  - id: defaut
+    type: single
+    points: 4
+    question: "Un jeton a la seule politique memo (read sur secret/data/memo/*). Que se passe-t-il s'il lit secret/data/paie/config ?"
+    choices:
+      - "Refusé : tout ce qu'aucune politique n'autorise est interdit"
+      - "Autorisé, car read est accordé"
+      - "Autorisé, mais journalisé"
+    answer: [0]
+    explanation: "Vault refuse par défaut ; les politiques ne font qu'ouvrir des chemins."
+
+  - id: chemin-api
+    type: single
+    points: 4
+    question: "Quelle politique permet de lire secret/memo/config (moteur KV v2) ?"
+    choices:
+      - 'path "secret/data/memo/config" { capabilities = ["read"] }'
+      - 'path "secret/memo/config" { capabilities = ["read"] }'
+      - 'path "secret/*" { capabilities = ["list"] }'
+    answer: [0]
+    explanation: "La politique vise le chemin de l'API, avec data/."
+
+  - id: ttl
+    type: single
+    points: 4
+    question: "Pourquoi donner une durée de vie courte aux jetons ?"
+    choices:
+      - "Un jeton qui fuit ne sert que jusqu'à son expiration"
+      - "Les jetons longs ralentissent Vault"
+      - "Pour économiser de la mémoire"
+    answer: [0]
+    explanation: "Durée courte et renouvellement : la fuite a une date de fin."
+
+  - id: approle
+    type: single
+    points: 4
+    question: "Pourquoi AppRole sépare-t-il role_id et secret_id ?"
+    choices:
+      - "Pour les livrer par deux chemins différents : il faut les deux pour obtenir un jeton"
+      - "Le role_id sert à lire, le secret_id à écrire"
+      - "Pour pouvoir se passer de politique"
+    answer: [0]
+    explanation: "Le role_id est peu sensible ; le secret_id, lui, expire et se remplace."
+
+  - id: capabilities
+    type: single
+    points: 4
+    question: "Comment vérifier ce qu'un jeton peut faire sur un chemin, sans risquer d'écrire ?"
+    choices:
+      - "vault token capabilities <jeton> <chemin>"
+      - "Essayer un kv put en production"
+      - "Lire le journal d'audit"
+    answer: [0]
+    explanation: "La réponse liste les capacités : read, deny…"

@@ -1,0 +1,8 @@
+title: "Politiques et identité des applications"
+number: 3
+duration_minutes: 50
+objectives:
+  - "Écrire une politique au moindre privilège, chemin par chemin"
+  - "Comprendre les jetons : politiques, durée de vie, renouvellement"
+  - "Vérifier ce qu'un jeton peut faire, avant de le donner"
+  - "Donner une identité à une application avec AppRole (role_id et secret_id)"

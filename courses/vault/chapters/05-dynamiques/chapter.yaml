@@ -1,0 +1,8 @@
+title: "Des identifiants qui expirent seuls : secrets dynamiques"
+number: 5
+duration_minutes: 55
+objectives:
+  - "Comprendre la différence entre un secret statique et un secret dynamique"
+  - "Confier à Vault la création des comptes PostgreSQL, et lui laisser le seul mot de passe administrateur"
+  - "Obtenir des identifiants à la demande, au moindre privilège, avec une durée de vie"
+  - "Gérer les baux : les consulter, les renouveler, les révoquer"

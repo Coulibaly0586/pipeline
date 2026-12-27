@@ -553,3 +553,37 @@ entries:
       Référentiel de recommandations de durcissement publié par le Center for
       Internet Security ; kube-bench le vérifie sur un cluster Kubernetes.
     see: securite-k8s/05-audit-cis
+
+  - id: descellement
+    term: descellement
+    aliases: [desceller, descellé, unseal]
+    definition: >-
+      Opération qui rend Vault utilisable après chaque démarrage : assez de parts
+      de la clé (partage de Shamir) reconstituent la clé maîtresse, gardée en
+      mémoire seulement. Tant qu'il est scellé, Vault ne sert aucun secret.
+    see: vault/01-coffre
+
+  - id: approle
+    term: AppRole
+    definition: >-
+      Méthode d'authentification de Vault pour les applications : un role_id peu
+      sensible et un secret_id à durée de vie limitée, livrés séparément, donnent
+      un jeton qui porte les politiques du rôle.
+    see: vault/03-acces
+
+  - id: vault-agent
+    term: Vault Agent
+    definition: >-
+      Processus placé à côté d'une application : il s'authentifie auprès de Vault,
+      renouvelle son jeton et écrit les secrets dans des fichiers à partir de
+      modèles. L'application ne connaît ni Vault ni jeton.
+    see: vault/04-agent
+
+  - id: secret-dynamique
+    term: secret dynamique
+    aliases: [secrets dynamiques]
+    definition: >-
+      Identifiants créés à la demande par Vault (compte de base de données, clé
+      cloud), propres à un client et liés à un bail : ils expirent seuls et se
+      révoquent sans toucher aux autres.
+    see: vault/05-dynamiques

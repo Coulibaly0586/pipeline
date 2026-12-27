@@ -181,6 +181,21 @@ jobs:
       - name: Rejouer le parcours
         run: python bench/run.py --course securite-k8s
 
+  parcours-vault:
+    name: Parcours élève (cours Vault)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r backend/requirements.txt
+      - name: Rejouer le parcours
+        run: python bench/run.py --course vault
+
   parcours-kubernetes:
     name: Parcours élève (cours Kubernetes)
     runs-on: ubuntu-latest

@@ -1,0 +1,41 @@
+title: "Vault - gérer les secrets"
+description: >-
+  Sors les mots de passe des fichiers et des variables d'environnement :
+  un coffre-fort Vault en mode serveur, scellé et descellé, des secrets
+  versionnés, des politiques au moindre privilège, l'authentification
+  AppRole pour les applications, Vault Agent qui livre les secrets,
+  des identifiants PostgreSQL éphémères, le chiffrement avec Transit et
+  le journal d'audit. Toute la stack tourne avec Docker Compose.
+level: avancé
+status: available
+icon: key
+fil_rouge: "Les secrets de Mémo : du mot de passe en clair aux identifiants éphémères et tracés"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-vault"
+# Se suit aussi dans GitHub Codespaces (Docker fourni, pas de systemd)
+codespaces: true
+codespaces_note: "L'interface web de Vault s'ouvre depuis l'onglet « Ports » de Codespaces (port 8200)."
+
+modules:
+  - title: Le coffre
+    description: Un serveur Vault qui démarre scellé, et des secrets rangés et versionnés.
+    chapters:
+      - 01-coffre
+      - 02-kv
+
+  - title: Qui a accès à quoi
+    description: Des politiques au moindre privilège, une identité pour l'application, et des secrets livrés sans jamais les écrire dans le code.
+    chapters:
+      - 03-acces
+      - 04-agent
+
+  - title: Aller plus loin que le mot de passe
+    description: Des identifiants qui expirent seuls, du chiffrement sans gérer de clé, et la trace de chaque accès.
+    chapters:
+      - 05-dynamiques
+      - 06-transit-audit
+
+  - title: Projet final
+    description: Ouvrir seul, au moindre privilège, l'accès aux secrets d'une nouvelle équipe.
+    chapters:
+      - 07-projet-final

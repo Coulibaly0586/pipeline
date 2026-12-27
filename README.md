@@ -48,12 +48,13 @@ uvicorn app.main:app --reload
 | 3 | [Docker - préparation DCA](courses/docker-dca) (38 chapitres, dont un projet final) | Nourri : Next.js, Strapi, PostgreSQL, MinIO, Traefik |
 | 4 | [CI/CD avec GitHub Actions](courses/cicd-github-actions) (7 chapitres, dont un projet final) | Mémo testé, construit et publié sur GHCR |
 | 5 | [DevSecOps](courses/devsecops) (9 chapitres, dont un projet final) | Vigie, une API volontairement vulnérable à sécuriser |
-| 6 | [Terraform](courses/terraform-iac) (7 chapitres, dont un projet final) | L'infrastructure de Mémo en code, provider Docker |
-| 7 | [Ansible](courses/ansible) (8 chapitres, dont un projet final) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
-| 8 | [Observabilité](courses/observabilite) (9 chapitres, dont un projet final) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO, traces OpenTelemetry et Tempo |
-| 9 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
-| 10 | [GitOps - Helm et Argo CD](courses/gitops) (6 chapitres, dont un projet final) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
-| 11 | [Sécurité de Kubernetes](courses/securite-k8s) (6 chapitres, dont un projet final) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
+| 6 | [Vault - gérer les secrets](courses/vault) (7 chapitres, dont un projet final) | Les secrets de Mémo : KV, politiques, AppRole, Vault Agent, PostgreSQL dynamique, Transit, audit |
+| 7 | [Terraform](courses/terraform-iac) (7 chapitres, dont un projet final) | L'infrastructure de Mémo en code, provider Docker |
+| 8 | [Ansible](courses/ansible) (8 chapitres, dont un projet final) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
+| 9 | [Observabilité](courses/observabilite) (9 chapitres, dont un projet final) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO, traces OpenTelemetry et Tempo |
+| 10 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
+| 11 | [GitOps - Helm et Argo CD](courses/gitops) (6 chapitres, dont un projet final) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
+| 12 | [Sécurité de Kubernetes](courses/securite-k8s) (6 chapitres, dont un projet final) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
 
 Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
 

@@ -1,0 +1,55 @@
+questions:
+  - id: role
+    type: single
+    points: 4
+    question: "Que fait Vault Agent pour l'application ?"
+    choices:
+      - "Il s'authentifie, renouvelle le jeton et écrit les secrets dans un fichier que l'application lit"
+      - "Il chiffre le disque de l'application"
+      - "Il remplace Vault sur la machine"
+    answer: [0]
+    explanation: "L'application ne connaît ni Vault ni jeton : elle lit un fichier."
+
+  - id: data-data
+    type: single
+    points: 4
+    question: "Dans un modèle, pourquoi .Data.data.api_cle pour un secret KV v2 ?"
+    choices:
+      - "La réponse de KV v2 range les valeurs sous data, à côté des métadonnées"
+      - "C'est une faute de frappe tolérée"
+      - "Pour lire la version précédente"
+    answer: [0]
+    explanation: "Avec KV v1, ce serait .Data.api_cle."
+
+  - id: utilisateur
+    type: single
+    points: 4
+    question: "Pourquoi faire tourner l'agent avec l'utilisateur de l'application ?"
+    choices:
+      - "Il lit le secret_id (600) et produit un fichier (600) que seule l'application peut lire, sans droits root"
+      - "L'image de Vault l'exige"
+      - "Pour qu'il démarre plus vite"
+    answer: [0]
+    explanation: "Moindre privilège, encore : rien ne tourne en root sans raison."
+
+  - id: changement
+    type: single
+    points: 4
+    question: "Le fichier est réécrit, mais l'application ne lit sa configuration qu'au démarrage. Que faire ?"
+    choices:
+      - "Une command dans le bloc template (recharger l'application), ou le mode exec de l'agent"
+      - "Rien, elle verra la nouvelle valeur"
+      - "Redémarrer Vault"
+    answer: [0]
+    explanation: "Le mode exec lance l'application et la redémarre quand ses secrets changent."
+
+  - id: k8s
+    type: single
+    points: 4
+    question: "Sur Kubernetes, comment un pod prouve-t-il son identité à Vault, sans secret_id ?"
+    choices:
+      - "Avec la méthode kubernetes : le jeton de son compte de service"
+      - "Avec son adresse IP"
+      - "Avec le nom de son namespace"
+    answer: [0]
+    explanation: "Vault demande à l'API de Kubernetes de valider le jeton du compte de service."

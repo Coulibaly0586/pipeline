@@ -1,0 +1,8 @@
+title: "Ranger les secrets : le moteur KV"
+number: 2
+duration_minutes: 40
+objectives:
+  - "Activer un moteur de secrets à un chemin, et lister ce qui est monté"
+  - "Écrire, lire et changer des secrets avec KV version 2"
+  - "Retrouver une ancienne version, et récupérer un secret supprimé par erreur"
+  - "Lire les mêmes secrets par l'API HTTP, comme le ferait une application"

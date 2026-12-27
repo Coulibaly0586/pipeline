@@ -1,0 +1,33 @@
+# Le cours Vault : Vault 2.2 en mode serveur, Vault Agent et PostgreSQL avec Compose.
+- scenario: "01"
+  checks: [01-coffre]
+- scenario: "02"
+  checks: [02-kv]
+- scenario: "03"
+  checks: [03-acces]
+# Contre-test : une politique qui permet aussi d'écrire doit être refusée
+- scenario: 03-trop-large
+  checks: ["03-acces:01-politiques"]
+  expect: fail
+- scenario: 03-retour
+  checks: [03-acces]
+- scenario: "04"
+  checks: [04-agent]
+- scenario: "05"
+  checks: [05-dynamiques]
+- scenario: "06"
+  checks: [06-transit-audit]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/vault/projet/)
+- scenario: 07-politique
+  checks: ["07-projet-final:01-politique"]
+# Contre-test : la politique seule ne suffit pas, l'étape 2 doit être refusée
+- scenario: 07-attente
+  checks: ["07-projet-final:02-acces"]
+  expect: fail
+- scenario: 07-acces
+  checks: ["07-projet-final:01-politique", "07-projet-final:02-acces"]
+- scenario: "07"
+  checks: [07-projet-final]
+# Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
+- scenario: fin
+  checks: [01-coffre, 02-kv, 03-acces, 04-agent, 05-dynamiques, 06-transit-audit, 07-projet-final]

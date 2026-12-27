@@ -6,6 +6,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "docker-dca", why: "Conteneuriser, composer et exploiter une application complète." },
   { id: "cicd-github-actions", why: "Tester, construire et publier automatiquement à chaque commit." },
   { id: "devsecops", why: "Secrets, dépendances, code et images : la sécurité dans le pipeline." },
+  { id: "vault", why: "Un coffre-fort pour les secrets : politiques, AppRole, identifiants éphémères et audit." },
   { id: "terraform-iac", why: "Décrire l'infrastructure en code, avec un state partagé et des modules." },
   { id: "ansible", why: "Configurer et déployer sur plusieurs serveurs avec des playbooks idempotents." },
   { id: "observabilite", why: "Métriques, logs, tableaux de bord et alertes : savoir ce qui se passe en production." },
@@ -41,8 +42,8 @@ export const CAREERS: Career[] = [
   {
     id: "devsecops",
     title: "Ingénieur DevSecOps",
-    role: "Mettre la sécurité dans chaque étape : secrets, dépendances, code, images, pipeline et cluster.",
-    ids: ["linux-essentiels", "git", "docker-dca", "cicd-github-actions", "devsecops", "kubernetes-cka", "securite-k8s"],
+    role: "Mettre la sécurité dans chaque étape : coffre-fort de secrets, dépendances, code, images, pipeline et cluster.",
+    ids: ["linux-essentiels", "git", "docker-dca", "cicd-github-actions", "devsecops", "vault", "kubernetes-cka", "securite-k8s"],
   },
   {
     id: "sre",

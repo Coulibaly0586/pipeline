@@ -1,0 +1,8 @@
+title: "Un coffre-fort pour les secrets"
+number: 1
+duration_minutes: 50
+objectives:
+  - "Comprendre pourquoi un gestionnaire de secrets plutôt que des fichiers .env et des variables de CI"
+  - "Situer les pièces de Vault : barrière chiffrée, stockage, moteurs de secrets, méthodes d'authentification, politiques"
+  - "Démarrer Vault en mode serveur, avec le stockage intégré (raft)"
+  - "Initialiser le coffre, le desceller avec le partage de Shamir, et savoir pourquoi il se rescelle à chaque redémarrage"

@@ -1,0 +1,55 @@
+questions:
+  - id: transit
+    type: single
+    points: 4
+    question: "Qu'est-ce qui distingue Transit d'un chiffrement fait par l'application ?"
+    choices:
+      - "La clé ne quitte jamais Vault : l'application n'a aucune clé à ranger ni à protéger"
+      - "Transit stocke les données chiffrées"
+      - "Transit est plus rapide"
+    answer: [0]
+    explanation: "Transit ne stocke rien : l'application range le texte chiffré dans sa propre base."
+
+  - id: version
+    type: single
+    points: 4
+    question: "Après une rotation de la clé, que deviennent les données chiffrées en vault:v1:… ?"
+    choices:
+      - "Elles restent déchiffrables ; rewrap les rechiffre en v2 sans les exposer"
+      - "Elles sont perdues"
+      - "Vault les rechiffre tout seul dans la base"
+    answer: [0]
+    explanation: "min_decryption_version permet ensuite d'interdire les anciennes versions."
+
+  - id: capacite
+    type: single
+    points: 4
+    question: "Quelle capacité donne le droit de chiffrer avec transit/encrypt/memo-notes ?"
+    choices:
+      - "update"
+      - "read"
+      - "create"
+    answer: [0]
+    explanation: "Chiffrer est une écriture (POST) ; la rotation et la lecture de la clé restent refusées."
+
+  - id: hmac
+    type: single
+    points: 4
+    question: "Pourquoi le journal d'audit ne contient-il aucun secret en clair ?"
+    choices:
+      - "Les valeurs sensibles sont remplacées par leur HMAC, qu'on peut recalculer avec sys/audit-hash"
+      - "Vault ne journalise pas les lectures"
+      - "Le journal est chiffré avec Transit"
+    answer: [0]
+    explanation: "On peut donc vérifier si une valeur précise a circulé, sans que le journal devienne une fuite."
+
+  - id: bloque
+    type: single
+    points: 4
+    question: "Que fait Vault si aucun périphérique d'audit ne peut écrire ?"
+    choices:
+      - "Il refuse les requêtes : pas de secret servi sans trace"
+      - "Il continue sans journal"
+      - "Il se scelle"
+    answer: [0]
+    explanation: "D'où deux périphériques en production, et une surveillance du disque."
