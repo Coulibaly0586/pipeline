@@ -22,3 +22,32 @@ export function pathRank(id: string): number {
 
 export const byPath = <T extends { id: string }>(items: T[]): T[] =>
   [...items].sort((a, b) => pathRank(a.id) - pathRank(b.id));
+
+// Parcours par métier : des sous-ensembles du parcours conseillé, dans le même ordre
+export type Career = { id: string; title: string; role: string; ids: string[] };
+export const CAREERS: Career[] = [
+  {
+    id: "complet",
+    title: "Parcours complet",
+    role: "Tous les cours, du terminal au cluster sécurisé : la vue d'ensemble d'une plateforme moderne.",
+    ids: LEARNING_PATH.map((p) => p.id),
+  },
+  {
+    id: "devops",
+    title: "Ingénieur DevOps",
+    role: "Automatiser la livraison et l'exploitation : conteneurs, pipelines, infrastructure en code, Kubernetes et GitOps.",
+    ids: ["linux-essentiels", "git", "docker-dca", "cicd-github-actions", "terraform-iac", "ansible", "kubernetes-cka", "gitops"],
+  },
+  {
+    id: "devsecops",
+    title: "Ingénieur DevSecOps",
+    role: "Mettre la sécurité dans chaque étape : secrets, dépendances, code, images, pipeline et cluster.",
+    ids: ["linux-essentiels", "git", "docker-dca", "cicd-github-actions", "devsecops", "kubernetes-cka", "securite-k8s"],
+  },
+  {
+    id: "sre",
+    title: "SRE / exploitation",
+    role: "Garder la production fiable : serveurs, configuration, observabilité, alertes, SLO et dépannage du cluster.",
+    ids: ["linux-essentiels", "git", "docker-dca", "ansible", "observabilite", "kubernetes-cka", "gitops"],
+  },
+];
