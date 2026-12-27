@@ -1,0 +1,8 @@
+title: "Projet final : les sondes de l'extérieur"
+number: 7
+duration_minutes: 100
+projet: true
+objectives:
+  - "sonder Mémo et Grafana de l'extérieur, comme un utilisateur, avec le blackbox exporter"
+  - "alerter quand une sonde échoue, avec une règle testée par promtool, jusqu'à l'e-mail"
+  - "montrer l'état et la durée des sondes dans un tableau de bord Grafana écrit en code"

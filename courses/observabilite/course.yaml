@@ -32,3 +32,8 @@ modules:
     chapters:
       - 05-alertes
       - 06-slo
+
+  - title: Projet final
+    description: Sonder les services de l'extérieur, avec un outil appris seul, jusqu'à l'alerte et au tableau de bord.
+    chapters:
+      - 07-projet-final

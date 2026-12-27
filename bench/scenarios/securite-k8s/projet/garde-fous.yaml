@@ -1,0 +1,37 @@
+# Politique Kyverno et NetworkPolicy du namespace paiement
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: paiement-lecture-seule
+spec:
+  validationActions: [Deny]
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: paiement
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+  autogen:
+    podControllers:
+      controllers: [deployments]
+  validations:
+    - expression: >-
+        object.spec.containers.all(c, has(c.securityContext)
+        && has(c.securityContext.readOnlyRootFilesystem)
+        && c.securityContext.readOnlyRootFilesystem == true)
+      message: "Dans paiement, chaque conteneur doit avoir un système de fichiers en lecture seule (readOnlyRootFilesystem: true)."
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: entree-depuis-paiement-seulement
+  namespace: paiement
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {}

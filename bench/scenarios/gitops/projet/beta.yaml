@@ -1,0 +1,3 @@
+nom: beta
+replicas: 2
+nodePort: 30084

@@ -34,4 +34,4 @@ Choisis au moins **trois** recommandations en `FAIL` ou `WARN`, et pour chacune 
 
 Prends les numéros **dans ton rapport** (`grep -E "^\[(FAIL|WARN)\]" cis.txt`) : ils varient selon la version de Kubernetes et du benchmark.
 
-Ce tri, argumenté, est exactement ce qu'on attend d'un ingénieur DevSecOps face à un audit : pas « tout est rouge », mais « voici ce qui compte, et pourquoi ».
+Ce tri, argumenté, est exactement ce qu'on attend d'un ingénieur DevSecOps face à un audit : pas « tout est rouge », mais « voici ce qui compte, et pourquoi ». Reste le **projet final** : préparer seul le namespace d'une nouvelle équipe.
