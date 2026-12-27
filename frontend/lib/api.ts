@@ -45,6 +45,7 @@ import type {
   GlossaryTerm,
   SearchHit,
   Stats,
+  PublicProfile,
 } from "./types";
 import type { ProgressStore } from "./progress";
 
@@ -175,6 +176,13 @@ export const getMyCertificates = async () =>
 
 export const issueCertificate = (courseId: string) =>
   apiRequest<Certificate>("POST", `/api/me/certificates/${enc(courseId)}`);
+
+// ------------------------------------------------------------- Profil public
+export const setPublicProfile = (isPublic: boolean) =>
+  apiRequest<{ public: boolean }>("PUT", "/api/me/public-profile", { public: isPublic });
+
+/** Public : le portfolio d'un élève qui l'a activé (null sinon). */
+export const getPublicProfile = (login: string) => get<PublicProfile>(`/api/public/profiles/${enc(login)}`);
 
 /** Public : n'importe qui peut vérifier un certificat. */
 export const getCertificate = (certificateId: string) => get<Certificate>(`/api/certificates/${enc(certificateId)}`);

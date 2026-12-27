@@ -262,6 +262,46 @@ class Me(BaseModel):
     quiz_attempts_per_day: int
     is_admin: bool = False  # accès à tout le backoffice
     role: str = "eleve"  # eleve, editeur ou admin
+    public_profile: bool = False  # profil public (/u/<login>) activé
+
+
+class PublicProfileSetting(BaseModel):
+    public: bool
+
+
+class PublicCertificate(BaseModel):
+    id: str
+    course_id: str
+    course_title: str
+    issued_at: datetime
+
+
+class PublicProject(BaseModel):
+    course_id: str
+    course_title: str
+    icon: str
+    chapter_id: str
+    title: str
+
+
+class PublicBadge(BaseModel):
+    course_id: str
+    course_title: str
+    icon: str
+    module_title: str
+
+
+class PublicProfile(BaseModel):
+    """Le portfolio public d'un élève qui l'a activé : seulement ce qu'il a réussi."""
+
+    login: str
+    name: str | None
+    avatar_url: str | None
+    member_since: datetime
+    validated_chapters: int
+    certificates: list[PublicCertificate]
+    projects: list[PublicProject]
+    badges: list[PublicBadge]
 
 
 class AuthResult(BaseModel):

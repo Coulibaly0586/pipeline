@@ -105,7 +105,25 @@ export type QuizResult = {
 export type User = { id: number; login: string; name: string | null; avatar_url: string | null };
 
 export type Role = "eleve" | "editeur" | "admin";
-export type Me = { user: User; quiz_attempts_per_day: number; is_admin?: boolean; role?: Role };
+export type Me = {
+  user: User;
+  quiz_attempts_per_day: number;
+  is_admin?: boolean;
+  role?: Role;
+  public_profile?: boolean; // profil public (/u/<login>) activé
+};
+
+/** Le portfolio public d'un élève qui l'a activé : seulement ce qu'il a réussi. */
+export type PublicProfile = {
+  login: string;
+  name: string | null;
+  avatar_url: string | null;
+  member_since: string;
+  validated_chapters: number;
+  certificates: { id: string; course_id: string; course_title: string; issued_at: string }[];
+  projects: { course_id: string; course_title: string; icon: CourseIcon; chapter_id: string; title: string }[];
+  badges: { course_id: string; course_title: string; icon: CourseIcon; module_title: string }[];
+};
 
 export type AuthResult = { token: string; user: User };
 

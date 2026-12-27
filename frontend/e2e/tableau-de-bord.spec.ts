@@ -43,3 +43,21 @@ test("le mode focus masque l'en-tête et le sommaire, Échap le quitte", async (
   await expect(page.locator(".site-header")).toBeVisible();
   await expect(page.getByRole("button", { name: "Mode focus" })).toHaveAttribute("aria-pressed", "false");
 });
+
+test("le profil public s'active depuis l'onglet Compte, puis disparaît une fois désactivé", async ({ page }) => {
+  const login = await loginDev(page, "/profil?onglet=compte");
+  const reglage = page.getByLabel("Rendre mon profil public");
+  await expect(reglage).not.toBeChecked();
+  await reglage.check();
+  await expect(page.getByRole("link", { name: `/u/${login}` })).toBeVisible();
+
+  await page.goto(`/u/${login}`);
+  await expect(page.locator("h1")).toContainText(login);
+  await expect(page.getByText("Pas encore de réussite à montrer")).toBeVisible();
+
+  await page.goto("/profil?onglet=compte");
+  await page.getByLabel("Rendre mon profil public").uncheck();
+  await expect(page.getByText("personne d'autre que toi ne voit ta progression")).toBeVisible();
+  const response = await page.goto(`/u/${login}`);
+  expect(response?.status()).toBe(404);
+});

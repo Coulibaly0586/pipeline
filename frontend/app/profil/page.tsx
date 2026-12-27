@@ -5,6 +5,7 @@ import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 import { CertificateButton } from "@/components/CertificateButton";
 import { CliToken } from "@/components/CliToken";
 import { CourseIcon } from "@/components/CourseIcon";
+import { PublicProfileToggle } from "@/components/PublicProfileToggle";
 import { SkillBadge } from "@/components/SkillBadge";
 import { getActivity, getCourse, getCourses, getMe, getMyCertificates, getProgress, getRevisionSummary } from "@/lib/api";
 import { byPath } from "@/lib/path";
@@ -114,6 +115,11 @@ export default async function ProfilePage({ searchParams }: Props) {
           </ul>
         </div>
         <div className="profile-actions">
+          {me.public_profile && (
+            <Link href={`/u/${encodeURIComponent(me.user.login)}`} className="pill pill-ghost">
+              Mon profil public
+            </Link>
+          )}
           {(me.is_admin || me.role === "editeur") && (
             <Link href={me.is_admin ? "/admin" : "/admin/contenu"} className="pill pill-ghost">
               Backoffice
@@ -470,6 +476,14 @@ export default async function ProfilePage({ searchParams }: Props) {
           <section id="cli" className="card anchor">
             <h2>Valider tes étapes avec la CLI</h2>
             <CliToken site={publicUrl()} />
+          </section>
+          <section className="card profile-account" aria-labelledby="profil-public">
+            <h2 id="profil-public">Profil public</h2>
+            <p className="muted">
+              Une page à mettre sur ton CV ou ton profil LinkedIn : tes certificats, tes projets finaux réussis et tes
+              badges, tous vérifiés automatiquement.
+            </p>
+            <PublicProfileToggle login={me.user.login} initial={Boolean(me.public_profile)} />
           </section>
           <section className="card profile-account">
             <h2>Ton compte</h2>

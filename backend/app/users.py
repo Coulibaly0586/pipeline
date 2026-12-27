@@ -25,6 +25,8 @@ class User(Base):
     role: Mapped[str] = mapped_column(String(20), default="eleve", server_default="eleve")
     # Compte suspendu : plus de connexion, sessions refusées
     suspended: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    # Profil public (/u/<login>) : certificats, projets finaux et badges ; désactivé par défaut
+    public_profile: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
 
 
 class AuthSession(Base):
