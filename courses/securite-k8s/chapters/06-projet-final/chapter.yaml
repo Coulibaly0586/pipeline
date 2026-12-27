@@ -1,0 +1,8 @@
+title: "Projet final : un namespace pour l'équipe paiement"
+number: 6
+duration_minutes: 100
+projet: true
+objectives:
+  - "accueillir une équipe dans un namespace restricted, avec une application verrouillée et sans jeton"
+  - "imposer le système de fichiers en lecture seule par une politique, et fermer le réseau par défaut"
+  - "donner à l'équipe un compte de déploiement aux droits minimaux, vérifiés"
