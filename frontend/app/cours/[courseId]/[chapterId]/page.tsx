@@ -7,7 +7,7 @@ import { ChapterToc } from "@/components/progress/ChapterToc";
 import { StepDone } from "@/components/progress/StepDone";
 import { Quiz } from "@/components/Quiz";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
-import { getChapter, getGlossary, getMe } from "@/lib/api";
+import { getChapter, getCorrige, getGlossary, getMe } from "@/lib/api";
 import { chapterSourceUrl, OG_BASE } from "@/lib/site";
 import { FocusMode } from "@/components/FocusMode";
 import { ProgressiveHints } from "@/components/ProgressiveHints";
@@ -39,6 +39,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export default async function ChapterPage({ params }: Props) {
   const { courseId, chapterId } = await params;
   const [chapter, me, glossary] = await Promise.all([getChapter(courseId, chapterId), getMe(), getGlossary()]);
+  // Projet final : son corrigé, donné par l'API seulement une fois le projet validé
+  const corrige = chapter?.projet && me ? await getCorrige(courseId, chapterId) : null;
   if (!chapter) notFound();
   // Partagé par tous les blocs Markdown : chaque terme n'est souligné qu'une fois par chapitre
   const seen = new Set<string>();
@@ -175,6 +177,33 @@ export default async function ChapterPage({ params }: Props) {
             ))}
           </ol>
         </section>
+        )}
+
+        {chapter.projet && (
+          <section id="corrige" className="anchor" aria-labelledby="corrige-titre">
+            <h2 className="section-title" id="corrige-titre">
+              <span className="section-icon">
+                <Icon name={corrige?.etat === "ouvert" ? "check" : "lock"} />
+              </span>
+              Le corrigé
+            </h2>
+            {corrige?.etat === "ouvert" ? (
+              <details className="card corrige">
+                <summary>Projet validé : voir le corrigé</summary>
+                <div className="prose">
+                  <Markdown glossary={glossary} seen={seen}>
+                    {corrige.markdown}
+                  </Markdown>
+                </div>
+              </details>
+            ) : (
+              <p className="card corrige-verrouille">
+                {me
+                  ? "Le corrigé s'ouvre quand toutes les étapes de ton projet sont validées par pipeline check : compare-le alors avec ta solution."
+                  : "Connecte-toi et termine le projet : le corrigé s'ouvre quand toutes ses étapes sont validées par pipeline check."}
+              </p>
+            )}
+          </section>
         )}
 
         {chapter.quiz && (

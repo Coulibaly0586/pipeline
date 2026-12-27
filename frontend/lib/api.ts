@@ -177,6 +177,19 @@ export const getMyCertificates = async () =>
 export const issueCertificate = (courseId: string) =>
   apiRequest<Certificate>("POST", `/api/me/certificates/${enc(courseId)}`);
 
+// ------------------------------------------------------------- Corrigé d'un projet final
+export type Corrige = { etat: "ouvert"; markdown: string } | { etat: "verrouille" } | { etat: "absent" };
+
+/** Le corrigé n'est donné qu'une fois le projet validé (403 avant, 401 sans connexion). */
+export async function getCorrige(courseId: string, chapterId: string): Promise<Corrige> {
+  const response = await fetch(apiUrl(`/api/me/corriges/${enc(courseId)}/${enc(chapterId)}`), {
+    cache: "no-store",
+    headers: await authHeaders(),
+  });
+  if (response.ok) return { etat: "ouvert", markdown: ((await response.json()) as { markdown: string }).markdown };
+  return response.status === 403 ? { etat: "verrouille" } : { etat: "absent" };
+}
+
 // ------------------------------------------------------------- Profil public
 export const setPublicProfile = (isPublic: boolean) =>
   apiRequest<{ public: boolean }>("PUT", "/api/me/public-profile", { public: isPublic });

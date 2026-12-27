@@ -6,7 +6,7 @@ from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
 
 from app.auth import CurrentUser, SessionDep
-from app.certificates import Certificate, activity, course_status
+from app.certificates import Certificate, activity, course_status, validated_chapters
 from app.content.loader import get_catalog
 from app.schemas import ActivityOut, CertificateOut, CourseCertificateStatus
 from app.users import User
@@ -99,3 +99,15 @@ def verify_certificate(certificate_id: str, session: SessionDep) -> CertificateO
     if cert is None or user is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Certificat introuvable")
     return _out(cert, user)
+
+
+@router.get("/api/me/corriges/{course_id}/{chapter_id}")
+def corrige(course_id: str, chapter_id: str, user: CurrentUser, session: SessionDep) -> dict[str, str]:
+    """Le corrigé d'un projet final, seulement une fois ce projet validé par l'élève."""
+    course = get_catalog().get(course_id)
+    chapter = course.chapter(chapter_id) if course else None
+    if course is None or chapter is None or chapter.corrige is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Corrigé introuvable")
+    if chapter.id not in validated_chapters(session, user.id, course):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Le corrigé s'ouvre une fois le projet validé")
+    return {"markdown": chapter.corrige}

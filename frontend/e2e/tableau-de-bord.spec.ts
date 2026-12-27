@@ -61,3 +61,11 @@ test("le profil public s'active depuis l'onglet Compte, puis disparaît une fois
   const response = await page.goto(`/u/${login}`);
   expect(response?.status()).toBe(404);
 });
+
+test("le corrigé d'un projet final reste verrouillé tant que le projet n'est pas validé", async ({ page }) => {
+  await loginDev(page, "/cours/git/09-projet-final");
+  const corrige = page.locator("#corrige");
+  await expect(corrige.getByRole("heading", { name: "Le corrigé" })).toBeVisible();
+  await expect(corrige).toContainText("s'ouvre quand toutes les étapes de ton projet sont validées");
+  await expect(corrige.locator("details")).toHaveCount(0);
+});
