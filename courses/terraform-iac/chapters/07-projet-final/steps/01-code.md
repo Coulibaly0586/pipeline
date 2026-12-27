@@ -4,7 +4,7 @@ points: 30
 checks:
   - name: "recette/ est au format de Terraform et passe TFLint"
     run: |-
-      cd recette && terraform fmt -check -recursive && docker run --rm -v "$PWD:/data" -w /data ghcr.io/terraform-linters/tflint:v0.66.0 && echo propre
+      terraform fmt -check -recursive recette && docker run --rm -v "$PWD:/data" -w /data ghcr.io/terraform-linters/tflint:v0.66.0 --chdir=recette 2>&1 && echo propre
     expect:
       equals: "propre"
   - name: "Il réutilise le module du cours, avec for_each"
@@ -21,6 +21,7 @@ hints:
   - "variable \"equipes\" { type = set(string) … validation { condition = length(var.equipes) > 0 … } }"
   - "module \"memo\" { for_each = var.equipes … nom = \"memo-recette-${each.key}\" … }"
   - "TFLint veut required_version et la version du provider dans le bloc terraform (chapitre 6)."
+  - "Lance TFLint depuis ~/memo-infra avec --chdir=recette : en conteneur, ../modules doit rester visible."
 ---
 
 **Ce qui est attendu**, dans `~/memo-infra/recette/` :
