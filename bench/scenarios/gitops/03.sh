@@ -10,12 +10,16 @@ bash -euo pipefail -c "${body/git push -u origin main/}"     # le push attend qu
 attendre_depot
 git push -u origin main
 
-# Les images d'Argo CD, tirées sur la machine (avec des essais) puis chargées dans kind : un
-# registre lent ne bloque plus le démarrage d'Argo CD (le banc échouait parfois sur Redis)
+# Les images d'Argo CD, tirées d'avance par le nœud kind lui-même (avec des essais) : un registre
+# lent ne bloque plus le démarrage d'Argo CD (le banc échouait parfois sur Redis). « kind load »
+# ne sait pas importer ces images multi-architectures, d'où crictl pull dans le nœud.
 manifeste=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.6/manifests/install.yaml)
 for image in $(grep -oE 'image: [^ ]+' <<< "$manifeste" | awk '{print $2}' | sort -u); do
-  for essai in 1 2 3 4 5; do docker pull -q "$image" > /dev/null && break; sleep $((essai * 10)); done
-  kind load docker-image "$image" --name gitops
+  for essai in 1 2 3 4 5 6; do
+    docker exec gitops-control-plane crictl pull "$image" > /dev/null && break
+    [ "$essai" = 6 ] && { echo "impossible de tirer $image" >&2; exit 1; }
+    sleep $((essai * 10))
+  done
 done
 # Le manifeste impose imagePullPolicy: Always (le kubelet retéléchargerait tout) : le banc installe
 # une copie identique, à cette seule différence près, IfNotPresent pour utiliser les images chargées
