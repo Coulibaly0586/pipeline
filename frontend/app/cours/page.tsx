@@ -5,7 +5,7 @@ import { CourseIcon } from "@/components/CourseIcon";
 import { Icon } from "@/components/Icon";
 import { ResumeBanner } from "@/components/ResumeBanner";
 import { getCourses, type CourseSummary } from "@/lib/api";
-import { byPath, LEARNING_PATH } from "@/lib/path";
+import { byPath, CAREERS, LEARNING_PATH } from "@/lib/path";
 
 export const metadata: Metadata = {
   title: "Cours",
@@ -19,14 +19,27 @@ const LEVELS: { id: CourseSummary["level"]; title: string; text: string }[] = [
   { id: "avancé", title: "Avancé", text: "Kubernetes, sécurité et observabilité, niveau certification." },
 ];
 
-type Props = { searchParams: Promise<{ niveau?: string }> };
+type Props = { searchParams: Promise<{ niveau?: string; metier?: string }> };
 
 export default async function CoursesPage({ searchParams }: Props) {
-  const { niveau } = await searchParams;
+  const { niveau, metier } = await searchParams;
+  const career = CAREERS.find((c) => c.id === metier) ?? CAREERS[0];
+  // Les liens gardent l'autre filtre (niveau ou métier) de la page
+  const href = (params: { niveau?: string; metier?: string }) => {
+    const q = new URLSearchParams();
+    const n = "niveau" in params ? params.niveau : niveau;
+    const m = "metier" in params ? params.metier : metier;
+    if (n) q.set("niveau", n);
+    if (m && m !== CAREERS[0].id) q.set("metier", m);
+    const s = q.toString();
+    return s ? `/cours?${s}` : "/cours";
+  };
   const courses = byPath(await getCourses());
   const level = LEVELS.find((l) => l.id === niveau);
   const shown = level ? courses.filter((c) => c.level === level.id) : courses;
-  const path = LEARNING_PATH.map((p) => ({ ...p, course: courses.find((c) => c.id === p.id) })).filter(
+  const path = LEARNING_PATH.filter((p) => career.ids.includes(p.id))
+    .map((p) => ({ ...p, course: courses.find((c) => c.id === p.id) }))
+    .filter(
     (p): p is typeof p & { course: CourseSummary } => p.course?.status === "available",
   );
 
@@ -51,13 +64,26 @@ export default async function CoursesPage({ searchParams }: Props) {
           <section id="parcours" className="courses-section" aria-labelledby="parcours-titre">
             <div className="section-label">
               <h2 id="parcours-titre">
-                <Icon name="route" size={18} /> Le parcours conseillé
+                <Icon name="route" size={18} /> {career.id === "complet" ? "Le parcours conseillé" : `Parcours : ${career.title}`}
               </h2>
               <p>
-                {path.length} cours dans l&apos;ordre, du terminal au cluster Kubernetes :{" "}
+                {career.role} {path.length} cours dans l&apos;ordre,{" "}
                 {formatDuration(path.reduce((total, p) => total + p.course.duration_minutes, 0))} de pratique.
               </p>
             </div>
+            <nav className="tabs-nav" aria-label="Parcours par métier">
+              {CAREERS.map((c) => (
+                <Link
+                  key={c.id}
+                  href={`${href({ metier: c.id })}#parcours`}
+                  aria-current={c.id === career.id ? "page" : undefined}
+                  scroll={false}
+                >
+                  {c.title}
+                  <span className="tab-count">{c.ids.length}</span>
+                </Link>
+              ))}
+            </nav>
             <ol className="path">
               {path.map((p, i) => (
                 <li key={p.id} className="path-step">
@@ -91,13 +117,13 @@ export default async function CoursesPage({ searchParams }: Props) {
             <p>Chaque cours se suit seul : choisis ton niveau, ou pioche le sujet qui t&apos;intéresse.</p>
           </div>
           <div className="level-chips" role="group" aria-label="Filtrer par niveau">
-            <Link href="/cours#cours" className={`chip ${level ? "" : "is-active"}`} aria-current={level ? undefined : "page"}>
+            <Link href={`${href({ niveau: undefined })}#cours`} className={`chip ${level ? "" : "is-active"}`} aria-current={level ? undefined : "page"}>
               Tous
             </Link>
             {LEVELS.map((l) => (
               <Link
                 key={l.id}
-                href={niveau === l.id ? "/cours#cours" : `/cours?niveau=${encodeURIComponent(l.id)}#cours`}
+                href={`${href({ niveau: niveau === l.id ? undefined : l.id })}#cours`}
                 className={`chip ${niveau === l.id ? "is-active" : ""}`}
                 title={l.text}
                 aria-current={niveau === l.id ? "page" : undefined}
