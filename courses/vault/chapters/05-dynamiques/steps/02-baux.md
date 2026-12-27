@@ -4,7 +4,7 @@ points: 40
 checks:
   - name: "La politique memo permet de demander des comptes memo-lecture"
     run: |-
-      T=$(python3 -c "import json; print(json.load(open('init.json'))['root_token'])"); t=$(curl -s -H "X-Vault-Token: $T" -X POST -d '{"policies": ["memo"], "ttl": "1m", "no_default_policy": true}' http://127.0.0.1:8200/v1/auth/token/create | python3 -c "import json, sys; print(json.load(sys.stdin)['auth']['client_token'])"); curl -s -H "X-Vault-Token: $t" -X POST -d '{"paths": ["database/creds/memo-lecture"]}' http://127.0.0.1:8200/v1/sys/capabilities-self | python3 -c "import json, sys; print(json.load(sys.stdin)['database/creds/memo-lecture'])"
+      T=$(python3 -c "import json; print(json.load(open('init.json'))['root_token'])"); t=$(curl -s -H "X-Vault-Token: $T" -X POST -d '{"policies": ["memo"], "ttl": "1m"}' http://127.0.0.1:8200/v1/auth/token/create | python3 -c "import json, sys; print(json.load(sys.stdin)['auth']['client_token'])"); curl -s -H "X-Vault-Token: $t" -X POST -d '{"paths": ["database/creds/memo-lecture"]}' http://127.0.0.1:8200/v1/sys/capabilities-self | python3 -c "import json, sys; print(json.load(sys.stdin)['database/creds/memo-lecture'])"
     expect:
       equals: "['read']"
   - name: "Un compte memo-lecture lit les notes, mais ne peut pas en écrire"

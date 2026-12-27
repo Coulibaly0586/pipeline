@@ -9,7 +9,7 @@ checks:
       equals: "True"
   - name: "Un jeton memo lit secret/data/memo/config, et rien d'autre"
     run: |-
-      T=$(python3 -c "import json; print(json.load(open('init.json'))['root_token'])"); t=$(curl -s -H "X-Vault-Token: $T" -X POST -d '{"policies": ["memo"], "ttl": "1m", "no_default_policy": true}' http://127.0.0.1:8200/v1/auth/token/create | python3 -c "import json, sys; print(json.load(sys.stdin)['auth']['client_token'])"); curl -s -H "X-Vault-Token: $t" -X POST -d '{"paths": ["secret/data/memo/config", "secret/data/paie/config", "secret/metadata/memo/config"]}' http://127.0.0.1:8200/v1/sys/capabilities-self | python3 -c "import json, sys; d=json.load(sys.stdin); print(d['secret/data/memo/config'], d['secret/data/paie/config'], d['secret/metadata/memo/config'])"
+      T=$(python3 -c "import json; print(json.load(open('init.json'))['root_token'])"); t=$(curl -s -H "X-Vault-Token: $T" -X POST -d '{"policies": ["memo"], "ttl": "1m"}' http://127.0.0.1:8200/v1/auth/token/create | python3 -c "import json, sys; print(json.load(sys.stdin)['auth']['client_token'])"); curl -s -H "X-Vault-Token: $t" -X POST -d '{"paths": ["secret/data/memo/config", "secret/data/paie/config", "secret/metadata/memo/config"]}' http://127.0.0.1:8200/v1/sys/capabilities-self | python3 -c "import json, sys; d=json.load(sys.stdin); print(d['secret/data/memo/config'], d['secret/data/paie/config'], d['secret/metadata/memo/config'])"
     expect:
       equals: "['read'] ['deny'] ['deny']"
   - name: "essai-politique.txt garde le refus d'écriture"

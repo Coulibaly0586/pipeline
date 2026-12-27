@@ -14,7 +14,7 @@ checks:
       equals: "Rendez-vous avec le banquier jeudi"
   - name: "Mémo chiffre et déchiffre, mais ne peut ni tourner ni lire la clé"
     run: |-
-      T=$(python3 -c "import json; print(json.load(open('init.json'))['root_token'])"); t=$(curl -s -H "X-Vault-Token: $T" -X POST -d '{"policies": ["memo"], "ttl": "1m", "no_default_policy": true}' http://127.0.0.1:8200/v1/auth/token/create | python3 -c "import json, sys; print(json.load(sys.stdin)['auth']['client_token'])"); curl -s -H "X-Vault-Token: $t" -X POST -d '{"paths": ["transit/encrypt/memo-notes", "transit/decrypt/memo-notes", "transit/keys/memo-notes/rotate", "transit/keys/memo-notes"]}' http://127.0.0.1:8200/v1/sys/capabilities-self | python3 -c "import json, sys; d=json.load(sys.stdin); print(d['transit/encrypt/memo-notes'], d['transit/decrypt/memo-notes'], d['transit/keys/memo-notes/rotate'], d['transit/keys/memo-notes'])"
+      T=$(python3 -c "import json; print(json.load(open('init.json'))['root_token'])"); t=$(curl -s -H "X-Vault-Token: $T" -X POST -d '{"policies": ["memo"], "ttl": "1m"}' http://127.0.0.1:8200/v1/auth/token/create | python3 -c "import json, sys; print(json.load(sys.stdin)['auth']['client_token'])"); curl -s -H "X-Vault-Token: $t" -X POST -d '{"paths": ["transit/encrypt/memo-notes", "transit/decrypt/memo-notes", "transit/keys/memo-notes/rotate", "transit/keys/memo-notes"]}' http://127.0.0.1:8200/v1/sys/capabilities-self | python3 -c "import json, sys; d=json.load(sys.stdin); print(d['transit/encrypt/memo-notes'], d['transit/decrypt/memo-notes'], d['transit/keys/memo-notes/rotate'], d['transit/keys/memo-notes'])"
     expect:
       equals: "['update'] ['update'] ['deny'] ['deny']"
 hints:
