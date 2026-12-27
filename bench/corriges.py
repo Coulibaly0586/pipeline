@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Génère le corrigé de chaque projet final à partir de la solution de référence du banc.
+
+    python bench/corriges.py           écrit courses/<cours>/chapters/<projet>/corrige.md
+    python bench/corriges.py --check   échoue si un corrigé n'est plus à jour (CI, pytest)
+
+Le corrigé montre exactement les fichiers que le banc applique et vérifie à chaque commit :
+il ne peut pas s'écarter d'une solution qui marche. Le site ne le donne qu'une fois le
+projet validé.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+
+LANG = {".yaml": "yaml", ".yml": "yaml", ".tf": "hcl", ".tftpl": "nginx", ".py": "python", ".sh": "bash",
+        ".json": "json", ".service": "ini", ".timer": "ini", ".nginx": "nginx", ".j2": "ini", "Dockerfile": "dockerfile"}
+
+# cours : (chapitre du projet, choix importants, [(fichier du banc, chemin chez l'élève)])
+PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
+    "linux-essentiels": ("11-projet-final", [
+        "Le même `memo.py` pour les deux instances : seules les variables d'environnement changent.",
+        "Le durcissement de Mémo est repris tel quel, avec `ReadWritePaths` sur les seules données d'`equipe`.",
+        "Le script de sauvegarde n'est pas copié : le service du timer le réutilise avec d'autres variables.",
+    ], [("memo-equipe.service", "/etc/systemd/system/memo-equipe.service"),
+        ("equipe.nginx", "/etc/nginx/sites-available/equipe"),
+        ("memo-equipe-sauvegarde.service", "/etc/systemd/system/memo-equipe-sauvegarde.service"),
+        ("memo-equipe-sauvegarde.timer", "/etc/systemd/system/memo-equipe-sauvegarde.timer")]),
+    "git": ("09-projet-final", [
+        "La branche `modifier` part de `main` à jour, avec un commit pour la fonction et un pour la commande.",
+        "Le conflit se résout en gardant la version de `main` (avec `derniere`) et en remettant `modifier` par-dessus.",
+        "La fusion se fait avec `--no-ff`, comme une pull request ; le tag est annoté puis poussé à part.",
+    ], []),
+    "docker-dca": ("37-projet-final", [
+        "Une image `python:3.12-slim`, un utilisateur créé dans l'image, un healthcheck en Python (pas de curl).",
+        "Une stack `memo` à part, branchée sur le réseau **externe** `nourri_web` : Traefik la voit sans rien toucher à Nourri.",
+        "L'image vient du registre : la stack ne la construit pas.",
+    ], [("Dockerfile", "memo/Dockerfile"), ("dockerignore", "memo/.dockerignore"), ("compose.yaml", "memo/compose.yaml")]),
+    "cicd-github-actions": ("07-projet-final", [
+        "`permissions: contents: read` en tête, et `packages: write` dans le seul job `image`.",
+        "L'image est construite et scannée par Trivy **avant** d'être publiée, et jamais publiée depuis une pull request.",
+        "`concurrency` annule les runs dépassés ; chaque job a sa durée maximale.",
+    ], [("workflows/ci.yml", ".github/workflows/ci.yml"), ("dependabot.yml", ".github/dependabot.yml")]),
+    "devsecops": ("09-projet-final", [
+        "Trois règles Semgrep, une par catégorie : désérialisation, hachage de mot de passe, aléa pour un secret.",
+        "Corrections : `json.loads`, `hashlib.pbkdf2_hmac` avec un sel, `secrets.token_hex`.",
+        "`securite.sh` enchaîne les barrières et échoue si une seule échoue.",
+    ], [("semgrep/regles.yml", "semgrep/regles.yml"), ("relais.py", "relais.py"), ("requirements.txt", "requirements.txt"),
+        ("Dockerfile", "Dockerfile"), ("securite.sh", "securite.sh")]),
+    "terraform-iac": ("07-projet-final", [
+        "`schema_name = \"recette\"` dans le backend : même base, state séparé de la production.",
+        "`for_each = var.equipes` sur le module : une équipe de plus, c'est une valeur de plus dans la variable.",
+        "`templatefile` génère une `location` nginx par équipe ; l'image a son propre nom (`memo:recette`).",
+    ], [("main.tf", "recette/main.tf"), ("variables.tf", "recette/variables.tf"), ("outputs.tf", "recette/outputs.tf"),
+        ("nginx.conf.tftpl", "recette/nginx.conf.tftpl")]),
+    "ansible": ("08-projet-final", [
+        "web3 n'a besoin que d'une ligne dans l'inventaire : le playbook fait le reste.",
+        "Le fichier de SSH est validé par `sshd -t` **avant** de remplacer l'ancien, et un handler recharge ssh.",
+        "Le rôle est ajouté en tête de `site.yml` avec son tag : `- role: durcissement` / `tags: durcissement`.",
+    ], [("durcissement/tasks/main.yml", "roles/durcissement/tasks/main.yml"),
+        ("durcissement/handlers/main.yml", "roles/durcissement/handlers/main.yml"),
+        ("durcissement/templates/10-durcissement.conf.j2", "roles/durcissement/templates/10-durcissement.conf.j2")]),
+    "observabilite": ("07-projet-final", [
+        "Le relabeling passe l'adresse en paramètre `target`, la garde comme `instance`, et envoie la collecte au blackbox exporter.",
+        "Le test unitaire vérifie l'alerte avant (rien) et après la minute d'échec (déclenchée).",
+        "Le tableau de bord est un fichier JSON avec `\"uid\": \"sondes\"`, provisionné comme celui de Mémo.",
+    ], [("blackbox.yml", "blackbox/blackbox.yml"), ("compose-blackbox.yaml", "compose.yaml (service ajouté)"),
+        ("job-sondes.yaml", "prometheus/prometheus.yml (job ajouté)"), ("sondes.yml", "prometheus/sondes.yml"),
+        ("sondes.test.yml", "prometheus/sondes.test.yml"), ("sondes.json", "grafana/dashboards/sondes.json")]),
+    "kubernetes-cka": ("12-projet-final", [
+        "`restricted` impose les quatre réglages du conteneur ; `runAsUser: 10001` satisfait `runAsNonRoot`.",
+        "`maxUnavailable: 0` et un PodDisruptionBudget `minAvailable: 2` : ni mise à jour ni maintenance ne descendent sous 2 pods.",
+        "`ScheduleAnyway` répartit les pods sans bloquer un drain.",
+    ], [("01-base.yaml", "manifests/projet/01-base.yaml"), ("02-production.yaml", "manifests/projet/02-production.yaml")]),
+    "gitops": ("06-projet-final", [
+        "Le générateur Git « files » lit `equipes/*.yaml` ; `goTemplate` donne accès à `.nom`, `.replicas`, `.nodePort`.",
+        "Le finalizer de ressources supprime le Deployment et le Service d'une équipe retirée.",
+        "`requeueAfterSeconds: 30` : Argo CD relit le dépôt toutes les 30 secondes au lieu de 3 minutes.",
+    ], [("memo-equipes.yaml", "argocd/memo-equipes.yaml"), ("alpha.yaml", "equipes/alpha.yaml"),
+        ("gamma.yaml", "equipes/gamma.yaml")]),
+    "securite-k8s": ("06-projet-final", [
+        "Le namespace impose `restricted` ; le Deployment est déjà conforme, système de fichiers en lecture seule compris.",
+        "La politique cible le seul namespace `paiement` et s'applique aussi aux Deployments (`autogen`).",
+        "Le Role ne donne que les Deployments : ni Secrets, ni RoleBindings, rien hors du namespace.",
+    ], [("paiement.yaml", "paiement/paiement.yaml"), ("garde-fous.yaml", "paiement/garde-fous.yaml"),
+        ("deployeur.yaml", "paiement/deployeur.yaml")]),
+}
+
+
+# Quand la solution est une suite de commandes plutôt que des fichiers (le script du banc,
+# bench/scenarios/git/projet/modifier.py, fait la même chose)
+EXTRA: dict[str, str] = {
+    "git": r'''## Les commandes
+
+```bash
+git switch main && git pull
+git switch -c modifier
+# … la fonction modifier dans memo.py, puis :
+git commit -am "Ajouter la fonction modifier"
+# … la commande dans le bloc if __name__ == "__main__", puis :
+git commit -am "Ajouter la commande modifier"
+git push -u origin modifier
+
+# Camille publie sa fonction (le script du contexte), puis l'intégration :
+git switch main && git pull
+git merge --no-ff modifier -m "Fusionner la branche modifier (pull request)"
+# Conflit : garder les deux fonctions, l'une après l'autre, puis
+git add memo.py && git commit --no-edit && git push
+
+# La version : __version__ = "1.1.0" et une section 1.1.0 dans CHANGELOG.md
+git commit -am "Version 1.1.0"
+git tag -a v1.1.0 -m "Mémo 1.1.0 : modifier une note"
+git push && git push origin v1.1.0
+```
+
+## Le code
+
+```python
+def modifier(numero, texte):
+    """Remplace le texte de la note numéro `numero` (à partir de 1)."""
+    notes = lister()
+    if not 1 <= numero <= len(notes):
+        sys.exit(f"Pas de note numéro {numero}")
+    notes[numero - 1] = texte
+    CARNET.write_text("".join(note + "\n" for note in notes), encoding="utf-8")
+```
+
+Et, en premier test du bloc principal :
+
+```python
+    if len(sys.argv) > 3 and sys.argv[1] == "modifier":
+        modifier(int(sys.argv[2]), " ".join(sys.argv[3:]))
+```
+''',
+}
+
+
+def _lang(path: str) -> str:
+    name = Path(path).name
+    return LANG.get(name) or LANG.get(Path(path).suffix, "")
+
+
+def generate(course: str) -> str:
+    _chapter, choix, files = PROJECTS[course]
+    lines = [
+        "Une solution possible : celle du banc d'essai, appliquée et vérifiée automatiquement à chaque modification "
+        "du cours. La tienne peut être différente et tout aussi juste : ce sont les vérifications qui comptent.",
+        "",
+        "## Les choix importants",
+        "",
+        *[f"- {c}" for c in choix],
+    ]
+    if course in EXTRA:
+        lines += ["", EXTRA[course].rstrip("\n")]
+    if files:
+        lines += ["", "## Les fichiers"]
+    for source, dest in files:
+        content = (REPO / "bench" / "scenarios" / course / "projet" / source).read_text(encoding="utf-8").rstrip("\n")
+        lines += ["", f"`{dest}` :", "", f"```{_lang(source)}", content, "```"]
+    return "\n".join(lines) + "\n"
+
+
+def target(course: str) -> Path:
+    return REPO / "courses" / course / "chapters" / PROJECTS[course][0] / "corrige.md"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true", help="échoue si un corrigé n'est plus à jour")
+    args = parser.parse_args()
+    stale = []
+    for course in PROJECTS:
+        expected = generate(course)
+        path = target(course)
+        if args.check:
+            if not path.is_file() or path.read_text(encoding="utf-8") != expected:
+                stale.append(str(path.relative_to(REPO)))
+        else:
+            path.write_text(expected, encoding="utf-8", newline="\n")
+            print(f"écrit : {path.relative_to(REPO)}")
+    if stale:
+        print("Corrigés à régénérer (python bench/corriges.py) :\n  " + "\n  ".join(stale), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

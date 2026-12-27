@@ -84,9 +84,15 @@ def load_chapter(directory: Path) -> Chapter:
     if not step_paths and not quiz.questions:
         raise ContentError(directory, "un chapitre sans étape (steps/*.md) doit avoir un quiz")
 
+    corrige_path = directory / "corrige.md"
+    corrige = corrige_path.read_text(encoding="utf-8").strip() if corrige_path.is_file() else None
+    if corrige is not None and not meta.projet:
+        raise ContentError(corrige_path, "un corrigé n'existe que pour un projet final (projet: true)")
+
     return Chapter(
         id=directory.name,
         theory=theory_path.read_text(encoding="utf-8").strip(),
+        corrige=corrige,
         steps=[_load_step(path) for path in step_paths],
         quiz=quiz.questions,
         **meta.model_dump(),

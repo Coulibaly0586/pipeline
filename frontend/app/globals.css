@@ -5311,3 +5311,18 @@ a.admin-tile:hover {
 .portfolio .badges-section {
   margin-top: 22px;
 }
+
+/* ---------- Corrigé d'un projet final ---------- */
+.corrige summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.corrige[open] summary {
+  margin-bottom: 14px;
+}
+
+.corrige-verrouille {
+  margin: 0;
+  color: var(--muted);
+}

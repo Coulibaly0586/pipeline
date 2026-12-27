@@ -120,6 +120,8 @@ class Chapter(ChapterMeta):
     theory: str
     steps: list[Step]
     quiz: list[QuizQuestion]
+    # Projet final : le corrigé (corrige.md, généré par bench/corriges.py), donné une fois le projet validé
+    corrige: str | None = None
 
     @property
     def practice_points(self) -> int:

@@ -59,3 +59,26 @@ def test_profil_public_montre_certificats_projets_et_badges(client: TestClient):
 
 def test_reglage_reserve_a_l_eleve_connecte(client: TestClient):
     assert client.put("/api/me/public-profile", json={"public": True}).status_code == 401
+
+
+def test_corrige_du_projet_seulement_une_fois_valide(client: TestClient):
+    name = "corrige-eleve"
+    headers = login(client, name)
+    url = f"/api/me/corriges/{COURSE}/07-projet-final"
+    assert client.get(url).status_code == 401
+    assert client.get(url, headers=headers).status_code == 403
+    assert client.get(f"/api/me/corriges/{COURSE}/01-premier-pipeline", headers=headers).status_code == 404
+    _complete(name)
+    corrige = client.get(url, headers=headers).json()["markdown"]
+    assert "## Les choix importants" in corrige and ".github/workflows/ci.yml" in corrige
+
+
+def test_corriges_a_jour_avec_le_banc():
+    """Les corrigés sont générés depuis les solutions de référence du banc : ils ne doivent pas s'en écarter."""
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    repo = Path(__file__).resolve().parents[2]
+    result = subprocess.run([sys.executable, str(repo / "bench" / "corriges.py"), "--check"], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
