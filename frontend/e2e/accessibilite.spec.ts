@@ -11,7 +11,7 @@ const PAGES = [
   "/cours/docker-dca/13-multi-stage-build",
   "/cours/docker-dca/examen",
   "/glossaire",
-  "/informations",
+  "/veille",
   "/a-propos",
   "/commencer",
   "/connexion",
