@@ -5061,6 +5061,214 @@ a.admin-tile:hover {
   line-height: 1.55;
 }
 
+/* ---------- Profil rangé en onglets ---------- */
+.profile-head {
+  flex-wrap: wrap;
+}
+
+.profile-identity {
+  flex: 1;
+  min-width: 200px;
+}
+
+.profile-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.profile-facts strong {
+  color: var(--text);
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-actions .logout-form {
+  margin: 0;
+}
+
+.profile-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 22px;
+  padding: 4px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-deep);
+  scrollbar-width: thin;
+}
+
+.profile-tabs a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.profile-tabs a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.profile-tabs a[aria-current="page"] {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.tab-count {
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.profile-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 26px 0 10px;
+}
+
+.profile-section-head h2 {
+  margin: 0;
+}
+
+.profile-empty {
+  margin: 0;
+}
+
+.profile-current,
+.profile-others,
+.profile-exams {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-current li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.profile-current-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--tone-soft, var(--accent-soft));
+  color: var(--tone, var(--accent));
+}
+
+.profile-current-body {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.profile-current-body .progress {
+  margin: 4px 0 0;
+}
+
+.profile-revision {
+  margin-top: 18px;
+}
+
+.profile-others {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.profile-others a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.profile-others a:hover {
+  background: var(--bg-deep);
+}
+
+.profile-others .profile-current-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.profile-exams {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin-top: 14px;
+}
+
+.profile-exams .shortcut {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+}
+
+.profile-exams .shortcut > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.badges-course + .badges-course {
+  margin-top: 22px;
+}
+
+.badges-course h3 {
+  margin: 18px 0 10px;
+  font-size: 1rem;
+}
+
+.profile-account form {
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .profile-current li {
+    flex-wrap: wrap;
+  }
+
+  .profile-current li .pill {
+    margin-left: 58px;
+  }
+}
+
+.profile-empty + .card,
+.profile-course + .card {
+  margin-top: 16px;
+}
+
 /* ---------- Onglets génériques (parcours par métier) ---------- */
 .tabs-nav {
   display: flex;

@@ -39,7 +39,8 @@ for (const theme of ["sombre", "clair"] as const) {
 test("accessibilité : pages d'un élève connecté", async ({ page }) => {
   await loginDev(page, "/profil");
   const found: string[] = [];
-  for (const path of ["/profil", "/revision"]) {
+  const onglets = ["cours", "certificats", "examens", "compte"].map((o) => `/profil?onglet=${o}`);
+  for (const path of ["/profil", ...onglets, "/revision"]) {
     await page.goto(path);
     await expect(page.locator("h1").first()).toBeVisible();
     found.push(...(await violations(page)).map((v) => `${path} → ${v}`));
