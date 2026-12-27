@@ -9,12 +9,12 @@ checks:
       equals: "ok"
   - name: "Tempo a reçu des traces du service memo"
     run: |-
-      curl -sG http://127.0.0.1:3200/api/search --data-urlencode 'q={ resource.service.name = "memo" }' --data-urlencode "start=$(( $(date +%s) - 86400 ))" --data-urlencode 'limit=20' | python3 -c "import json, sys; print(len(json.load(sys.stdin).get('traces') or []))"
+      curl -sG http://127.0.0.1:3200/api/search --data-urlencode 'q={ resource.service.name = "memo" }' --data-urlencode "start=$(( $(date +%s) - 86400 ))" --data-urlencode "end=$(( $(date +%s) + 60 ))" --data-urlencode 'limit=20' | python3 -c "import json, sys; print(len(json.load(sys.stdin).get('traces') or []))"
     expect:
       gt: 0
   - name: "Les écritures ont leur propre span, enfant de la requête"
     run: |-
-      curl -sG http://127.0.0.1:3200/api/search --data-urlencode 'q={ resource.service.name = "memo" && name = "écrire les notes" }' --data-urlencode "start=$(( $(date +%s) - 86400 ))" --data-urlencode 'limit=5' | python3 -c "import json, sys; print(len(json.load(sys.stdin).get('traces') or []))"
+      curl -sG http://127.0.0.1:3200/api/search --data-urlencode 'q={ resource.service.name = "memo" && name = "écrire les notes" }' --data-urlencode "start=$(( $(date +%s) - 86400 ))" --data-urlencode "end=$(( $(date +%s) + 60 ))" --data-urlencode 'limit=5' | python3 -c "import json, sys; print(len(json.load(sys.stdin).get('traces') or []))"
     expect:
       gt: 0
 hints:
@@ -52,7 +52,7 @@ docker compose up -d --build memo
 ./charge.sh 100
 docker compose logs --tail 3 memo      # un trace_id dans chaque ligne
 sleep 10
-curl -sG http://127.0.0.1:3200/api/search --data-urlencode 'q={ resource.service.name = "memo" }' --data-urlencode "start=$(( $(date +%s) - 86400 ))" --data-urlencode 'limit=3'
+curl -sG http://127.0.0.1:3200/api/search --data-urlencode 'q={ resource.service.name = "memo" }' --data-urlencode "start=$(( $(date +%s) - 86400 ))" --data-urlencode "end=$(( $(date +%s) + 60 ))" --data-urlencode 'limit=3'
 ```
 
 Dans Grafana, **Explore** → source **Tempo** → onglet **Search**, puis ouvre une trace : la requête, et en dessous ses spans `lire les notes` et `écrire les notes`, avec leur durée.

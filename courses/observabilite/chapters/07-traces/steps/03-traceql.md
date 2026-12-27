@@ -4,12 +4,12 @@ points: 20
 checks:
   - name: "TraceQL trouve des requêtes de plus de 500 ms"
     run: |-
-      curl -sG http://127.0.0.1:3200/api/search --data-urlencode 'q={ resource.service.name = "memo" && duration > 500ms }' --data-urlencode "start=$(( $(date +%s) - 86400 ))" --data-urlencode 'limit=5' | python3 -c "import json, sys; print(len(json.load(sys.stdin).get('traces') or []))"
+      curl -sG http://127.0.0.1:3200/api/search --data-urlencode 'q={ resource.service.name = "memo" && duration > 500ms }' --data-urlencode "start=$(( $(date +%s) - 86400 ))" --data-urlencode "end=$(( $(date +%s) + 60 ))" --data-urlencode 'limit=5' | python3 -c "import json, sys; print(len(json.load(sys.stdin).get('traces') or []))"
     expect:
       gt: 0
   - name: "… et des requêtes en erreur"
     run: |-
-      curl -sG http://127.0.0.1:3200/api/search --data-urlencode 'q={ resource.service.name = "memo" && status = error }' --data-urlencode "start=$(( $(date +%s) - 86400 ))" --data-urlencode 'limit=5' | python3 -c "import json, sys; print(len(json.load(sys.stdin).get('traces') or []))"
+      curl -sG http://127.0.0.1:3200/api/search --data-urlencode 'q={ resource.service.name = "memo" && status = error }' --data-urlencode "start=$(( $(date +%s) - 86400 ))" --data-urlencode "end=$(( $(date +%s) + 60 ))" --data-urlencode 'limit=5' | python3 -c "import json, sys; print(len(json.load(sys.stdin).get('traces') or []))"
     expect:
       gt: 0
   - name: "requetes.traceql garde tes deux requêtes"
