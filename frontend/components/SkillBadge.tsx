@@ -14,6 +14,7 @@ const TONES: Record<IconName, [string, string]> = {
   sync: ["#0d7377", "#6cc4c8"],
   lock: ["#8a2a3c", "#e08a9a"],
   key: ["#7a6300", "#e8cf6a"],
+  network: ["#155e8c", "#6fb0e8"],
 };
 
 type Props = {

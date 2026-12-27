@@ -1,0 +1,12 @@
+table inet filtre
+delete table inet filtre
+
+table inet filtre {
+  chain entree {
+    type filter hook input priority 0; policy accept;
+    iif "lo" accept
+    ct state established,related accept
+    tcp dport 8080 ip saddr 10.10.2.2 accept
+    tcp dport 8080 drop
+  }
+}

@@ -1,0 +1,8 @@
+title: "Projet final : publier le service stats"
+number: 7
+duration_minutes: 75
+projet: true
+objectives:
+  - "Publier seul un nouveau service, du nom DNS jusqu'au pare-feu"
+  - "Signer un certificat avec les bons noms, et le servir à côté d'un autre (SNI)"
+  - "Isoler le service : joignable par le proxy seulement"

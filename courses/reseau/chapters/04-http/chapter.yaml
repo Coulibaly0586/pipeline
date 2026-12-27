@@ -1,0 +1,8 @@
+title: "HTTP et le proxy inverse"
+number: 4
+duration_minutes: 50
+objectives:
+  - "Lire une requête et une réponse HTTP : méthode, chemin, en-têtes, code de retour"
+  - "Placer un proxy inverse (nginx) devant une application, avec des hôtes virtuels"
+  - "Transmettre l'adresse du client et le nom demandé (X-Forwarded-For, Host)"
+  - "Reconnaître un 502 et un 504, et savoir de quel côté chercher"

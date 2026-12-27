@@ -1,0 +1,40 @@
+title: "Réseau pour le DevOps"
+description: >-
+  Comprends ce qui se passe entre deux machines, et dépanne quand ça ne
+  passe plus : adresses et routes, un DNS privé, TCP et ses ports vus dans
+  une capture, HTTP derrière un proxy inverse, TLS avec ta propre autorité
+  de certification, un pare-feu nftables, puis une méthode de dépannage
+  couche par couche. Toute la stack tourne avec Docker Compose.
+level: intermédiaire
+status: available
+icon: network
+fil_rouge: "Mémo en réseau : de deux réseaux isolés à un service publié en HTTPS, derrière un pare-feu"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-reseau"
+# Se suit aussi dans GitHub Codespaces (Docker fourni, pas de systemd)
+codespaces: true
+codespaces_note: "Tout se passe dans les réseaux de Compose : aucun port n'est ouvert sur la machine, le poste « outils » sert de client."
+
+modules:
+  - title: Se trouver
+    description: Des adresses, des réseaux, des routes, et des noms plutôt que des adresses.
+    chapters:
+      - 01-adresses
+      - 02-dns
+
+  - title: Se parler
+    description: TCP vu de près, puis HTTP derrière un proxy inverse.
+    chapters:
+      - 03-tcp
+      - 04-http
+
+  - title: Se protéger
+    description: Chiffrer avec TLS, filtrer avec un pare-feu, et dépanner couche par couche.
+    chapters:
+      - 05-tls
+      - 06-filtrer
+
+  - title: Projet final
+    description: Publier seul un nouveau service, en HTTPS, derrière le pare-feu.
+    chapters:
+      - 07-projet-final

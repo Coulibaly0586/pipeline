@@ -1,0 +1,8 @@
+  stats:
+    build: ./app
+    environment:
+      MEMO_VERSION: stats-1.0
+    networks:
+      back:
+        ipv4_address: 10.10.2.20
+    restart: unless-stopped

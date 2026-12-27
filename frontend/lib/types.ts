@@ -1,6 +1,6 @@
 // Types partagés entre serveur et navigateur (miroir de backend/app/schemas.py).
 
-export type CourseIcon = "container" | "terminal" | "cluster" | "infra" | "shield" | "flow" | "branch" | "gear" | "chart" | "sync" | "lock" | "key";
+export type CourseIcon = "container" | "terminal" | "cluster" | "infra" | "shield" | "flow" | "branch" | "gear" | "chart" | "sync" | "lock" | "key" | "network";
 
 export type CourseSummary = {
   id: string;

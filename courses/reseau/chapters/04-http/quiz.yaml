@@ -1,0 +1,55 @@
+questions:
+  - id: host
+    type: single
+    points: 4
+    question: "Comment nginx choisit-il le bloc server qui traite une requête sur le port 80 ?"
+    choices:
+      - "Avec l'en-tête Host de la requête, comparé aux server_name"
+      - "Avec l'adresse IP du client"
+      - "Au hasard"
+    answer: [0]
+    explanation: "Sans correspondance, c'est le default_server qui répond."
+
+  - id: xff
+    type: single
+    points: 4
+    question: "Pourquoi le proxy ajoute-t-il X-Forwarded-For ?"
+    choices:
+      - "L'application ne voit que l'adresse du proxy : l'en-tête lui donne celle du client"
+      - "Pour chiffrer la requête"
+      - "Pour choisir le serveur"
+    answer: [0]
+    explanation: "Utile pour les journaux, les limites par client, la géolocalisation."
+
+  - id: famille
+    type: single
+    points: 4
+    question: "Un 404 et un 500 : qui s'est trompé ?"
+    choices:
+      - "404 : le client (ressource inexistante) ; 500 : le serveur"
+      - "Les deux : le serveur"
+      - "Les deux : le client"
+    answer: [0]
+    explanation: "4xx côté client, 5xx côté serveur."
+
+  - id: 502-504
+    type: single
+    points: 4
+    question: "Le proxy renvoie 504. Où chercher en premier ?"
+    choices:
+      - "L'application répond trop lentement (ou le délai du proxy est trop court)"
+      - "L'application est arrêtée"
+      - "Le DNS ne résout pas le nom"
+    answer: [0]
+    explanation: "Une application arrêtée donne un 502."
+
+  - id: version
+    type: single
+    points: 4
+    question: "Pourquoi server_tokens off ?"
+    choices:
+      - "Ne pas donner aux attaquants la version exacte de nginx, et donc ses failles connues"
+      - "Pour accélérer les réponses"
+      - "C'est obligatoire avec un proxy"
+    answer: [0]
+    explanation: "Une petite mesure, qui ne remplace pas les mises à jour."

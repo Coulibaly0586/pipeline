@@ -1,0 +1,55 @@
+questions:
+  - id: cname
+    type: single
+    points: 4
+    question: "www.memo.lab est un CNAME vers proxy.memo.lab. Que renvoie le serveur pour www.memo.lab ?"
+    choices:
+      - "Le CNAME, puis l'enregistrement A de proxy.memo.lab"
+      - "Une erreur : il faut un A"
+      - "Seulement le nom proxy.memo.lab, sans adresse"
+    answer: [0]
+    explanation: "Le client suit l'alias jusqu'à une adresse."
+
+  - id: ttl
+    type: single
+    points: 4
+    question: "Une migration de serveur est prévue vendredi. Que faire du TTL du nom concerné ?"
+    choices:
+      - "Le baisser quelques jours avant, pour que le changement se propage vite"
+      - "L'augmenter, pour éviter les erreurs"
+      - "Rien, le TTL ne joue pas"
+    answer: [0]
+    explanation: "Les caches gardent l'ancienne réponse jusqu'à la fin du TTL."
+
+  - id: serie
+    type: single
+    points: 4
+    question: "Tu modifies la zone sans changer le numéro de série du SOA. Que se passe-t-il ?"
+    choices:
+      - "Les serveurs considèrent que la zone n'a pas changé et gardent l'ancienne"
+      - "Le changement s'applique quand même"
+      - "La zone est supprimée"
+    answer: [0]
+    explanation: "Le numéro de série doit augmenter à chaque modification."
+
+  - id: nxdomain
+    type: single
+    points: 4
+    question: "dig répond « status: NXDOMAIN ». Qu'est-ce que ça veut dire ?"
+    choices:
+      - "Le serveur a répondu : ce nom n'existe pas"
+      - "Le serveur DNS est arrêté"
+      - "Le port 53 est filtré"
+    answer: [0]
+    explanation: "Un serveur arrêté ou filtré donne un délai dépassé, pas NXDOMAIN."
+
+  - id: docker-dns
+    type: single
+    points: 4
+    question: "Dans un réseau de Compose, qui résout le nom d'un service comme « proxy » ?"
+    choices:
+      - "Le DNS intégré de Docker, à l'adresse 127.0.0.11 de chaque conteneur"
+      - "CoreDNS, forcément"
+      - "Le fichier /etc/hosts de la machine"
+    answer: [0]
+    explanation: "Avec dns:, Docker transmet à CoreDNS les noms qu'il ne connaît pas."

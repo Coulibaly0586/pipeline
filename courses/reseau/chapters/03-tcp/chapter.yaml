@@ -1,0 +1,8 @@
+title: "TCP, ports et sockets"
+number: 3
+duration_minutes: 50
+objectives:
+  - "Comprendre une connexion TCP : la poignée de main, les échanges, la fermeture"
+  - "Savoir qui écoute sur quel port (ss), y compris dans un conteneur sans outils"
+  - "Distinguer un port ouvert, fermé (refused) et filtré (timeout)"
+  - "Capturer le trafic avec tcpdump, et lire la capture"
