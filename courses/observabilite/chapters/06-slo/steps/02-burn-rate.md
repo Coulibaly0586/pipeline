@@ -86,4 +86,4 @@ docker compose exec -w /etc/prometheus prometheus promtool test rules slo.test.y
 docker compose restart prometheus
 ```
 
-Tu as maintenant toute la chaîne d'une équipe SRE : des métriques, un tableau de bord, les logs pour comprendre, des alertes qui préviennent, et un objectif chiffré qui dit quand ralentir pour fiabiliser. Reste le **projet final** : les sondes de l'extérieur.
+Tu as maintenant toute la chaîne d'une équipe SRE : des métriques, un tableau de bord, les logs pour comprendre, des alertes qui préviennent, et un objectif chiffré qui dit quand ralentir pour fiabiliser. Il manque un signal : les **traces**, qui disent où passe le temps d'une requête.

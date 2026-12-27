@@ -64,7 +64,7 @@ PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
     ], [("durcissement/tasks/main.yml", "roles/durcissement/tasks/main.yml"),
         ("durcissement/handlers/main.yml", "roles/durcissement/handlers/main.yml"),
         ("durcissement/templates/10-durcissement.conf.j2", "roles/durcissement/templates/10-durcissement.conf.j2")]),
-    "observabilite": ("07-projet-final", [
+    "observabilite": ("09-projet-final", [
         "Le relabeling passe l'adresse en paramètre `target`, la garde comme `instance`, et envoie la collecte au blackbox exporter.",
         "Le test unitaire vérifie l'alerte avant (rien) et après la minute d'échec (déclenchée).",
         "Le tableau de bord est un fichier JSON avec `\"uid\": \"sondes\"`, provisionné comme celui de Mémo.",

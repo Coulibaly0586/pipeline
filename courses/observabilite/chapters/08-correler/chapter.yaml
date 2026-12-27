@@ -1,0 +1,7 @@
+title: "Relier métriques, logs et traces"
+number: 8
+duration_minutes: 45
+objectives:
+  - "Mettre l'identifiant de trace dans chaque ligne de log"
+  - "Passer en un clic d'un log à sa trace, et d'une trace à ses logs, dans Grafana"
+  - "Mener une enquête complète : de l'alerte à la ligne de log, puis à l'étape qui a échoué"

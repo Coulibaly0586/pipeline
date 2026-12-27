@@ -17,6 +17,10 @@ La même API de notes que dans le cours Linux, plus trois choses :
 
 Variables d'environnement : MEMO_HOST (défaut 0.0.0.0), MEMO_PORT (8080), MEMO_DATA_DIR (./data),
 MEMO_VERSION (2.0.0, la version affichée).
+
+Traces OpenTelemetry (cours Observabilité, chapitre 7) : actives seulement si le SDK est installé
+(opentelemetry-sdk, opentelemetry-exporter-otlp-proto-http) ET si OTEL_EXPORTER_OTLP_ENDPOINT est
+défini. Sinon, Mémo reste sans aucune dépendance et ne change pas de comportement.
 """
 
 import json
@@ -26,9 +30,21 @@ import signal
 import sys
 import threading
 import time
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+try:  # le SDK OpenTelemetry est facultatif
+    from opentelemetry import trace
+    from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+    from opentelemetry.propagate import extract
+    from opentelemetry.sdk.resources import Resource
+    from opentelemetry.sdk.trace import TracerProvider
+    from opentelemetry.sdk.trace.export import BatchSpanProcessor
+    from opentelemetry.trace import SpanKind, Status, StatusCode
+except ImportError:
+    trace = None
 
 # La version affichée (/sante, memo_build_info) : MEMO_VERSION la fixe au déploiement (cours GitOps)
 VERSION = os.environ.get("MEMO_VERSION", "2.0.0")
@@ -46,9 +62,35 @@ _durations: dict[str, list[float]] = {}               # route -> [compte par sea
 _chaos = {"taux_erreur": 0.0, "latence_ms": 0}
 
 
+def _tracer():
+    """Le traceur OpenTelemetry, ou None si les traces ne sont pas activées."""
+    if trace is None or not os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT"):
+        return None
+    resource = Resource.create({"service.name": os.environ.get("OTEL_SERVICE_NAME", "memo"), "service.version": VERSION})
+    provider = TracerProvider(resource=resource)
+    # Les spans partent par lots, en OTLP/HTTP, vers OTEL_EXPORTER_OTLP_ENDPOINT (+ /v1/traces)
+    provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
+    trace.set_tracer_provider(provider)
+    return trace.get_tracer("memo", VERSION)
+
+
+TRACER = _tracer()
+
+
+def span(nom: str, **attributs):
+    """Un span enfant de la requête en cours (lecture, écriture, chaos) ; rien sans traces."""
+    if TRACER is None or not trace.get_current_span().is_recording():
+        return nullcontext()
+    return TRACER.start_as_current_span(nom, attributes=attributs)
+
+
 def log(niveau: str, message: str, **champs) -> None:
     """Une ligne JSON par événement : facile à filtrer dans Loki (| json)."""
     ligne = {"ts": datetime.now(timezone.utc).isoformat(timespec="milliseconds"), "niveau": niveau, "msg": message}
+    if TRACER is not None:  # le lien entre ce log et sa trace (chapitre 8)
+        contexte = trace.get_current_span().get_span_context()
+        if contexte.is_valid:
+            ligne["trace_id"] = format(contexte.trace_id, "032x")
     print(json.dumps({**ligne, **champs}, ensure_ascii=False), flush=True)
 
 
@@ -98,10 +140,11 @@ def metrics() -> str:
 
 
 def read_notes() -> list:
-    try:
-        return json.loads(NOTES.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        return []
+    with span("lire les notes"):
+        try:
+            return json.loads(NOTES.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return []
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -120,19 +163,32 @@ class Handler(BaseHTTPRequestHandler):
         start = time.perf_counter()
         route = self.path.split("?")[0] if self.path.split("?")[0] in ROUTES else "autre"
         self._status = 500
-        try:
-            if route == "/notes" and (_chaos["latence_ms"] or _chaos["taux_erreur"]):
-                time.sleep(_chaos["latence_ms"] / 1000)
-                if random.random() < _chaos["taux_erreur"]:
-                    self._send(500, {"erreur": "panne simulée (mode chaos)"})
-                    return
-            getattr(self, f"_{method.lower()}")(route)
-        finally:
-            duration = time.perf_counter() - start
-            if route != "/metrics":  # les scrapes de Prometheus ne comptent pas comme du trafic
-                observe(method, route, self._status, duration)
-                log("erreur" if self._status >= 500 else "info", "requête", methode=method, route=route,
-                    code=self._status, duree_ms=round(duration * 1000, 1))
+        # Un span « serveur » par requête, qui reprend le contexte de l'appelant (en-tête traceparent)
+        requete = nullcontext()
+        if TRACER is not None and route != "/metrics":
+            requete = TRACER.start_as_current_span(
+                f"{method} {route}", context=extract(dict(self.headers.items())), kind=SpanKind.SERVER,
+                attributes={"http.request.method": method, "http.route": route},
+            )
+        with requete as courant:
+            try:
+                if route == "/notes" and (_chaos["latence_ms"] or _chaos["taux_erreur"]):
+                    with span("chaos", **{"chaos.latence_ms": _chaos["latence_ms"], "chaos.taux_erreur": _chaos["taux_erreur"]}):
+                        time.sleep(_chaos["latence_ms"] / 1000)
+                    if random.random() < _chaos["taux_erreur"]:
+                        self._send(500, {"erreur": "panne simulée (mode chaos)"})
+                        return
+                getattr(self, f"_{method.lower()}")(route)
+            finally:
+                duration = time.perf_counter() - start
+                if route != "/metrics":  # les scrapes de Prometheus ne comptent pas comme du trafic
+                    observe(method, route, self._status, duration)
+                    if courant is not None:
+                        courant.set_attribute("http.response.status_code", self._status)
+                        if self._status >= 500:
+                            courant.set_status(Status(StatusCode.ERROR))
+                    log("erreur" if self._status >= 500 else "info", "requête", methode=method, route=route,
+                        code=self._status, duree_ms=round(duration * 1000, 1))
 
     def _get(self, route: str) -> None:
         if route == "/sante":
@@ -159,8 +215,9 @@ class Handler(BaseHTTPRequestHandler):
                 return
             notes = read_notes()
             notes.append({"texte": str(body["texte"])[:500], "date": datetime.now(timezone.utc).isoformat(timespec="seconds")})
-            DATA_DIR.mkdir(parents=True, exist_ok=True)
-            NOTES.write_text(json.dumps(notes, ensure_ascii=False, indent=2), encoding="utf-8")
+            with span("écrire les notes", **{"memo.notes": len(notes)}):
+                DATA_DIR.mkdir(parents=True, exist_ok=True)
+                NOTES.write_text(json.dumps(notes, ensure_ascii=False, indent=2), encoding="utf-8")
             self._send(201, notes[-1])
         elif route == "/chaos":
             _chaos["taux_erreur"] = min(max(float(body.get("taux_erreur", 0)), 0.0), 1.0)
@@ -192,6 +249,8 @@ def main() -> None:
     log("info", "démarré", hote=HOST, port=PORT, version=VERSION)
     server.serve_forever()
     server.server_close()
+    if TRACER is not None:
+        trace.get_tracer_provider().shutdown()  # envoie les derniers spans avant de quitter
     sys.exit(0)
 
 

@@ -55,3 +55,28 @@ mails() {  # mails <motif1> <motif2> : nombre d'e-mails dont le sujet contient l
   curl -s "http://127.0.0.1:8025/api/v1/messages?limit=200" \
     | python3 -c "import json,sys; print(sum('$1' in m['Subject'] and '$2' in m['Subject'] for m in json.load(sys.stdin)['messages']))"
 }
+
+# Insère le contenu reçu après la première ligne exactement égale au repère
+inserer_apres() {
+  EDIT_CONTENT="$(cat)" python3 - "$1" "$2" <<'PY'
+import os, sys
+path, marker = sys.argv[1:3]
+lines = open(path, encoding="utf-8").read().split("\n")
+i = lines.index(marker) + 1
+lines[i:i] = os.environ["EDIT_CONTENT"].rstrip("\n").split("\n")
+open(path, "w", encoding="utf-8").write("\n".join(lines))
+PY
+}
+
+# Nombre de traces trouvées par une requête TraceQL (dernières 24 h)
+traces() {
+  curl -sG http://127.0.0.1:3200/api/search --data-urlencode "q=$1" --data-urlencode "start=$(( $(date +%s) - 86400 ))" \
+    --data-urlencode "limit=20" 2> /dev/null | python3 -c "import json,sys; print(len(json.load(sys.stdin).get('traces') or []))" 2> /dev/null || echo 0
+}
+attendre_traces() {  # attendre_traces <requête TraceQL> [secondes]
+  local fin=$(( SECONDS + ${2:-120} ))
+  until [ "$(traces "$1")" -gt 0 ]; do
+    (( SECONDS < fin )) || { echo "tempo : « $1 » ne trouve aucune trace après ${2:-120} s" >&2; return 1; }
+    sleep 3
+  done
+}

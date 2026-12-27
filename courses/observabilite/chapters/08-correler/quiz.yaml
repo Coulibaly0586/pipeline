@@ -1,0 +1,55 @@
+questions:
+  - id: fil
+    type: single
+    points: 4
+    question: "Quel identifiant relie une ligne de log à sa trace ?"
+    choices:
+      - "Le trace_id, présent dans la ligne de log et dans la trace"
+      - "L'heure de la ligne"
+      - "Le nom du conteneur"
+    answer: [0]
+    explanation: "Recouper par l'heure est fragile : plusieurs requêtes arrivent à la même seconde."
+
+  - id: derived
+    type: single
+    points: 4
+    question: "Que fait un derived field sur la source Loki ?"
+    choices:
+      - "Il reconnaît une valeur dans la ligne de log (le trace_id) et en fait un lien vers Tempo"
+      - "Il ajoute un label à chaque ligne dans Loki"
+      - "Il supprime les lignes sans trace_id"
+    answer: [0]
+    explanation: "Rien ne change dans Loki : c'est un réglage d'affichage de Grafana."
+
+  - id: ordre
+    type: single
+    points: 4
+    question: "Dans quel ordre utiliser les signaux lors d'une panne ?"
+    choices:
+      - "Métriques pour détecter, logs pour délimiter, traces pour localiser"
+      - "Traces d'abord, toujours"
+      - "Logs seulement, les autres sont redondants"
+    answer: [0]
+    explanation: "Chaque signal répond à une question différente."
+
+  - id: exemplars
+    type: single
+    points: 4
+    question: "Que sont les exemplars ?"
+    choices:
+      - "Des trace_id attachés à des points de métriques, pour passer d'un graphique à une trace"
+      - "Des tableaux de bord d'exemple"
+      - "Des alertes de test"
+    answer: [0]
+    explanation: "Ils demandent une bibliothèque de métriques qui les produise."
+
+  - id: code
+    type: single
+    points: 4
+    question: "Pourquoi garder les réglages de liens dans sources.yml plutôt que dans l'interface ?"
+    choices:
+      - "Ils sont versionnés : toute personne qui démarre la stack a les mêmes liens"
+      - "L'interface ne permet pas de les régler"
+      - "Pour qu'ils soient plus rapides"
+    answer: [0]
+    explanation: "La configuration en code, encore une fois : reproductible et relue."

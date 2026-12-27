@@ -1,0 +1,55 @@
+questions:
+  - id: trace-span
+    type: single
+    points: 4
+    question: "Qu'est-ce qu'un span ?"
+    choices:
+      - "Une opération d'une trace, avec un début, une durée, un statut et des attributs"
+      - "Une ligne de log"
+      - "Une série de métriques"
+    answer: [0]
+    explanation: "Une trace est un arbre de spans : la requête, puis ses étapes."
+
+  - id: traceparent
+    type: single
+    points: 4
+    question: "Comment une trace continue-t-elle d'un service à l'autre ?"
+    choices:
+      - "Le contexte voyage dans l'en-tête HTTP traceparent, que le service appelé reprend"
+      - "Les deux services partagent une base de données"
+      - "Tempo devine le lien à partir des horaires"
+    answer: [0]
+    explanation: "Mémo reprend traceparent avec extract() : un appelant instrumenté verra Mémo dans sa trace."
+
+  - id: otlp
+    type: single
+    points: 4
+    question: "Que fait le collecteur (Alloy) entre l'application et Tempo ?"
+    choices:
+      - "Il reçoit l'OTLP, peut transformer, et route vers un ou plusieurs stockages"
+      - "Il stocke les traces pour toujours"
+      - "Il remplace le SDK dans l'application"
+    answer: [0]
+    explanation: "L'application ne connaît qu'une adresse : changer de stockage ne touche pas son code."
+
+  - id: signaux
+    type: single
+    points: 4
+    question: "Une page est lente. Quel signal dit où passe le temps ?"
+    choices:
+      - "Les traces : la durée de chaque étape de la requête"
+      - "Les métriques : le p95"
+      - "Les logs : le code de retour"
+    answer: [0]
+    explanation: "Les métriques détectent la lenteur, les traces la localisent."
+
+  - id: traceql
+    type: single
+    points: 4
+    question: "Quelle requête TraceQL donne les traces en erreur de Mémo ?"
+    choices:
+      - '{ resource.service.name = "memo" && status = error }'
+      - 'rate(memo_http_requests_total{code="500"}[5m])'
+      - '{service="memo"} | json | code >= 500'
+    answer: [0]
+    explanation: "La deuxième est du PromQL, la troisième du LogQL."

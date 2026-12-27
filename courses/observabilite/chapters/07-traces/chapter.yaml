@@ -1,0 +1,8 @@
+title: "Les traces avec OpenTelemetry"
+number: 7
+duration_minutes: 60
+objectives:
+  - "Comprendre ce qu'est une trace : des spans, leurs attributs, et le contexte qui les relie"
+  - "Situer OpenTelemetry : l'API, le SDK, le protocole OTLP et le collecteur"
+  - "Stocker les traces dans Tempo, en passant par Alloy, et les lire dans Grafana"
+  - "Retrouver les requêtes lentes et en erreur avec TraceQL"
