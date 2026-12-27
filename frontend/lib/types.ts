@@ -262,6 +262,7 @@ export type NewsItem = {
   title: string;
   url: string;
   summary: string;
+  resume_fr?: string | null; // résumé en français écrit par Claude, s'il existe
   source: string;
   source_name: string;
   lang: string;

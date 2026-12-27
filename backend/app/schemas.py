@@ -463,6 +463,7 @@ class NewsItemOut(BaseModel):
     title: str
     url: str
     summary: str
+    resume_fr: str | None = None  # résumé en français écrit par Claude, s'il existe
     source: str
     source_name: str
     lang: str

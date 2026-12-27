@@ -156,9 +156,13 @@ jobs:
 
       - name: Scan Trivy (CVE critiques et hautes corrigeables)
         run: |
+          # Le code source du SDK anthropic contient des exemples de clés dans sa documentation
+          # (faux positifs du scan de secrets) ; ses vulnérabilités restent analysées, à partir de
+          # ses métadonnées (anthropic-*.dist-info), qui ne sont pas dans ce dossier
           for image in ${{ steps.meta.outputs.backend }} ${{ steps.meta.outputs.frontend }}; do
             docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
               aquasec/trivy:0.73.0 image --exit-code 1 --ignore-unfixed \
+              --skip-dirs /opt/venv/lib/python3.12/site-packages/anthropic \
               --severity CRITICAL,HIGH "$image:${{ steps.meta.outputs.tag }}"
           done
 

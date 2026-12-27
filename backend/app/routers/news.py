@@ -39,6 +39,7 @@ def list_news(
                 title=r.title,
                 url=r.url,
                 summary=r.summary,
+                resume_fr=r.resume_fr,
                 source=r.source,
                 source_name=_NAMES[r.source].name if r.source in _NAMES else r.source,
                 lang=r.lang,
