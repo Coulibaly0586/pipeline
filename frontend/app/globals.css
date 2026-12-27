@@ -5268,3 +5268,46 @@ a.admin-tile:hover {
 .profile-course + .card {
   margin-top: 16px;
 }
+
+/* ---------- Profil public (portfolio) ---------- */
+.public-toggle {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.public-toggle-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.public-toggle-switch input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.public-toggle p {
+  margin: 0;
+}
+
+.portfolio .tag {
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.portfolio-proof {
+  margin: 0 0 22px;
+}
+
+.portfolio-title {
+  margin: 26px 0 12px;
+}
+
+.portfolio .certificates,
+.portfolio .badges-section {
+  margin-top: 22px;
+}

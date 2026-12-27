@@ -10,7 +10,22 @@ from app.content.loader import get_catalog
 from app.content_editor import content_snapshot
 from app.observability import ObservabilityMiddleware, metrics_response, setup_logging
 from app.search import get_index
-from app.routers import admin, admin_content, analytics, auth, certificates, cli, courses, discover, exams, health, news, progress, quiz
+from app.routers import (
+    admin,
+    admin_content,
+    analytics,
+    auth,
+    certificates,
+    cli,
+    courses,
+    discover,
+    exams,
+    health,
+    news,
+    profiles,
+    progress,
+    quiz,
+)
 
 
 setup_logging(get_settings().log_format)
@@ -65,3 +80,4 @@ app.include_router(cli.router)
 app.include_router(discover.router)
 app.include_router(news.router)
 app.include_router(certificates.router)
+app.include_router(profiles.router)

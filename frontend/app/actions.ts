@@ -26,6 +26,7 @@ import {
   importProgress,
   issueCertificate,
   searchCourses,
+  setPublicProfile,
   sendFeedback,
   setStepDone,
   startExamAttempt,
@@ -94,6 +95,10 @@ export async function answerRevisionAction(courseId: string, chapterId: string, 
 
 export async function issueCertificateAction(courseId: string) {
   return issueCertificate(courseId);
+}
+
+export async function setPublicProfileAction(isPublic: boolean) {
+  return setPublicProfile(isPublic);
 }
 
 // ------------------------------------------------------------- Backoffice

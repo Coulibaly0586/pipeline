@@ -40,6 +40,35 @@ class Certificate(Base):
     issued_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
 
+def validated_chapters(session: Session, user_id: int, course: Course) -> set[str]:
+    """Les chapitres validés d'un cours : toutes les étapes vérifiées et quiz >= 70 % (s'il existe)."""
+    verified: dict[str, set[str]] = defaultdict(set)
+    rows = session.execute(
+        select(StepProgress.chapter_id, StepProgress.step_id).where(
+            StepProgress.user_id == user_id, StepProgress.course_id == course.id, StepProgress.verified.is_(True)
+        )
+    )
+    for chapter_id, step_id in rows:
+        verified[chapter_id].add(step_id)
+    best = dict(
+        session.execute(
+            select(QuizAttempt.chapter_id, func.max(QuizAttempt.score))
+            .where(
+                QuizAttempt.user_id == user_id,
+                QuizAttempt.course_id == course.id,
+                QuizAttempt.status == "submitted",
+            )
+            .group_by(QuizAttempt.chapter_id)
+        ).all()
+    )
+    return {
+        chapter.id
+        for chapter in course.chapters
+        if {s.id for s in chapter.steps} <= verified[chapter.id]
+        and (chapter.quiz_points == 0 or (best.get(chapter.id) or 0) >= chapter.quiz_points * QUIZ_THRESHOLD)
+    }
+
+
 def course_status(session: Session, user_id: int, course: Course) -> dict:
     """Chapitres validés (étapes vérifiées + quiz >= 70 %) et moyenne des quiz."""
     verified: dict[str, set[str]] = defaultdict(set)

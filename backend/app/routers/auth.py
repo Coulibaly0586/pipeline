@@ -100,4 +100,5 @@ def me(user: CurrentUser) -> Me:
         quiz_attempts_per_day=settings.quiz_attempts_per_day,
         is_admin=role == "admin",
         role=role,
+        public_profile=user.public_profile,
     )
