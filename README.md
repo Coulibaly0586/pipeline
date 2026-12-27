@@ -57,9 +57,9 @@ uvicorn app.main:app --reload
 
 Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
 
-## Informations
+## Veille
 
-La page `/informations` rassemble chaque matin (6 h, heure de Paris) les actualités DevOps et DevSecOps tirées de flux RSS officiels, classées par thème en français. Détails : [docs/informations.md](docs/informations.md).
+La page `/veille` rassemble chaque matin (6 h, heure de Paris) les actualités DevOps et DevSecOps tirées de flux RSS officiels, classées par thème en français. Détails : [docs/veille.md](docs/veille.md).
 
 ## Comptes et CLI
 
@@ -112,7 +112,7 @@ pipeline/
 | 3 | Infra de la plateforme : Ansible, K3s, Helm, ArgoCD, Loki | |
 | 4 | Terminal dans le navigateur avec environnements isolés et éphémères | |
 | 5 | Nouveaux cours : Linux, DevSecOps, CI/CD, Terraform, Kubernetes | ✅ |
-| 5 bis | Partie « Informations » : actualités DevOps et DevSecOps chaque matin | ✅ |
+| 5 bis | Partie « Veille » : actualités DevOps et DevSecOps chaque matin | ✅ |
 | 6 | Cours Git (8 chapitres) | ✅ |
 | 7 | Cours Ansible (7 chapitres) | ✅ |
 | 8 | Cours Observabilité (6 chapitres) | ✅ |

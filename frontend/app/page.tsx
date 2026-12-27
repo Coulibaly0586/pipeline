@@ -262,10 +262,10 @@ export default async function HomePage({ searchParams }: Props) {
           <section id="actualites" className="home-section" aria-labelledby="actualites-titre">
             <div className="section-head">
               <h2 className="section-title" id="actualites-titre">
-                Dernières informations
+                La veille du jour
               </h2>
-              <Link href="/informations" className="muted">
-                Toutes les informations →
+              <Link href="/veille" className="muted">
+                Toute la veille →
               </Link>
             </div>
             <ul className="news-teaser">

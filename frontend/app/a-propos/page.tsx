@@ -44,7 +44,7 @@ const ROADMAP: { done: boolean; title: string; text: string }[] = [
   { done: true, title: "Cours DevSecOps", text: "8 chapitres : secrets, SCA, SAST, images, SBOM, signature, pipeline." },
   { done: true, title: "Cours CI/CD avec GitHub Actions", text: "6 chapitres : matrice, cache, GHCR, actions épinglées, releases." },
   { done: true, title: "Cours Terraform et Kubernetes", text: "Infrastructure as code, state distant, modules ; kind et Gateway API." },
-  { done: true, title: "Informations", text: "Les actualités DevOps et DevSecOps, collectées chaque matin." },
+  { done: true, title: "Veille", text: "Les actualités DevOps et DevSecOps, collectées chaque matin." },
   { done: false, title: "Mise en ligne", text: "Pipeline CI/CD prêt ; reste un serveur et un domaine." },
   { done: false, title: "Plateforme sur Kubernetes", text: "Ansible, K3s, ArgoCD et supervision pour Pipeline elle-même." },
   { done: true, title: "Cours Git", text: "8 chapitres : commits, historique, annulations, branches, conflits, rebase, dépôt distant, versions." },
