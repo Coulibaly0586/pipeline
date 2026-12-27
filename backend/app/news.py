@@ -19,9 +19,11 @@ from __future__ import annotations
 import argparse
 import html
 import logging
+import os
 import re
 import tempfile
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -31,7 +33,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 from defusedxml import ElementTree
-from sqlalchemy import JSON, Boolean, DateTime, Integer, String, false, select
+from sqlalchemy import JSON, Boolean, DateTime, Integer, String, Text, false, select
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from app.db import Base
@@ -41,6 +43,7 @@ log = logging.getLogger("pipeline.news")
 USER_AGENT = "PipelineNews/1.0 (+https://github.com/Coulibaly0586/pipeline)"
 KEEP_DAYS = 90
 MAX_PER_SOURCE = 30  # les N articles les plus récents de chaque flux
+CONTENT_FOR_SUMMARY = 6000  # caractères du flux donnés au résumé en français
 
 
 # ---------------------------------------------------------------- sources
@@ -141,6 +144,8 @@ class NewsItem(Base):
     title: Mapped[str] = mapped_column(String(500))
     url: Mapped[str] = mapped_column(String(1000), unique=True)
     summary: Mapped[str] = mapped_column(String(600), default="")
+    # Résumé en français écrit par Claude pendant la collecte (None si la fonction est désactivée)
+    resume_fr: Mapped[str | None] = mapped_column(Text, nullable=True)
     lang: Mapped[str] = mapped_column(String(5), default="en")
     tags: Mapped[list[str]] = mapped_column(JSON, default=list)
     published_at: Mapped[datetime] = mapped_column(DateTime, index=True)
@@ -220,16 +225,28 @@ def parse_feed(content: bytes) -> list[dict]:
                     link = candidate.get("href", link)
                     break
         published = _date(_text(_child(entry, "pubDate", "published", "updated", "date")))
+        raw = _text(_child(entry, "content", "description", "summary"))
         summary = clean(_text(_child(entry, "description", "summary", "content")), 280)
         if title and link.startswith(("https://", "http://")) and published:
-            articles.append({"title": title, "url": link, "published_at": published, "summary": summary})
+            articles.append(
+                {
+                    "title": title,
+                    "url": link,
+                    "published_at": published,
+                    "summary": summary,
+                    # Texte plus long, seulement pour le résumé en français (pas enregistré)
+                    "content": clean(raw, CONTENT_FOR_SUMMARY),
+                }
+            )
     return articles
 
 
 # ---------------------------------------------------------------- collecte
 
 
-def fetch_source(session: Session, client: httpx.Client, source: Source) -> int:
+def fetch_source(
+    session: Session, client: httpx.Client, source: Source, resumes: SummaryBudget | None = None
+) -> int:
     """Collecte une source ; renvoie le nombre d'articles ajoutés."""
     state = session.get(NewsSourceState, source.id) or NewsSourceState(id=source.id)
     session.add(state)
@@ -274,20 +291,37 @@ def fetch_source(session: Session, client: httpx.Client, source: Source) -> int:
         # « sécurité » ou « IA » (sinon chaque avis de sécurité passerait)
         if source.filtered and not set(found) - GENERIC_TAGS:
             continue
-        session.add(NewsItem(source=source.id, lang=source.lang, tags=tags, **article))
+        content = article.pop("content", "")
+        resume = resumes.resumer(article["title"], content or article["summary"]) if resumes else None
+        session.add(NewsItem(source=source.id, lang=source.lang, tags=tags, resume_fr=resume, **article))
         known.add(article["url"])
         added += 1
     state.last_status = f"ok : {added} nouveau(x)"
     return added
 
 
-def fetch_all(session: Session, client: httpx.Client | None = None) -> dict[str, int]:
+class SummaryBudget:
+    """Le résumeur, avec un plafond d'appels par collecte (le coût reste borné)."""
+
+    def __init__(self, resumer: Callable[[str, str], str | None], limit: int) -> None:
+        self._resumer, self.left = resumer, limit
+
+    def resumer(self, title: str, text: str) -> str | None:
+        if self.left <= 0:
+            return None
+        self.left -= 1
+        return self._resumer(title, text)
+
+
+def fetch_all(
+    session: Session, client: httpx.Client | None = None, resumes: SummaryBudget | None = None
+) -> dict[str, int]:
     owns = client is None
     client = client or httpx.Client(timeout=20, follow_redirects=True)
     try:
         report = {}
         for source in SOURCES:
-            report[source.id] = fetch_source(session, client, source)
+            report[source.id] = fetch_source(session, client, source, resumes)
             session.commit()
         # On ne garde que les 90 derniers jours
         old = session.scalars(select(NewsItem).where(NewsItem.published_at < utcnow() - timedelta(days=KEEP_DAYS)))
@@ -334,8 +368,12 @@ def healthy(now: float | None = None) -> bool:
 def _run_once() -> None:
     from app.db import _sessionmaker
 
+    from app.resumes import resumer_depuis_env
+
+    resumer = resumer_depuis_env()
+    limit = int(os.environ.get("NEWS_SUMMARY_MAX", "80"))
     with _sessionmaker()() as session:
-        report = fetch_all(session)
+        report = fetch_all(session, resumes=SummaryBudget(resumer, limit) if resumer else None)
     log.info("actualités collectées", extra={"fields": {"ajouts": sum(report.values()), "sources": len(report)}})
 
 

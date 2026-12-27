@@ -5326,3 +5326,31 @@ a.admin-tile:hover {
   margin: 0;
   color: var(--muted);
 }
+
+/* ---------- Résumé en français d'un article de la veille ---------- */
+.news-resume {
+  margin: 6px 0 4px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--accent-soft);
+}
+
+.news-resume p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.news-resume-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 8px !important;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.news-resume-foot a {
+  font-weight: 600;
+}

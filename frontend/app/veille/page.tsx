@@ -114,7 +114,22 @@ export default async function VeillePage({ searchParams }: Props) {
                           <span className="sr-only"> (nouvel onglet)</span>
                         </a>
                       </h3>
-                      {item.summary && <p className="news-summary">{item.summary}</p>}
+                      {item.resume_fr ? (
+                        <div className="news-resume">
+                          <p>{item.resume_fr}</p>
+                          <p className="news-resume-foot">
+                            <span title="Écrit automatiquement par une IA à partir de l'article : la source fait foi">
+                              Résumé automatique
+                            </span>
+                            <a href={item.url} target="_blank" rel="noopener noreferrer nofollow">
+                              Lire la source{item.lang === "en" ? " (en anglais)" : ""} →
+                              <span className="sr-only"> (nouvel onglet)</span>
+                            </a>
+                          </p>
+                        </div>
+                      ) : (
+                        item.summary && <p className="news-summary">{item.summary}</p>
+                      )}
                       {item.tags.length > 0 && (
                         <ul className="news-tags" aria-label="Thèmes">
                           {item.tags.map((t) => (
