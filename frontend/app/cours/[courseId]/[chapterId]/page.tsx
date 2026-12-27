@@ -167,7 +167,7 @@ export default async function ChapterPage({ params }: Props) {
                     <code>
                       pipeline check {courseId} {chapter.number} {index + 1}
                     </code>{" "}
-                    (<Link href="/profil#cli">installer la CLI</Link>), ou coche-la toi-même.
+                    (<Link href="/profil?onglet=compte#cli">installer la CLI</Link>), ou coche-la toi-même.
                   </p>
                   <StepDone courseId={courseId} chapterId={chapter.id} stepId={step.id} />
                 </div>
