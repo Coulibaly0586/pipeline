@@ -1,4 +1,4 @@
-# Le cours Observabilité : Mémo, Prometheus, Grafana, Loki, Alloy, Alertmanager et Mailpit avec Compose.
+# Le cours Observabilité : Mémo, Prometheus, Grafana, Loki, Alloy, Alertmanager, Mailpit et Tempo avec Compose.
 # Le chapitre 5 attend un vrai e-mail d'alerte puis de résolution (une dizaine de minutes).
 - scenario: "01"
   checks: [01-premiere-stack]
@@ -22,17 +22,21 @@
   expect: fail
 - scenario: 06-retour
   checks: [06-slo]
-# Projet final : le banc applique sa solution de référence (bench/scenarios/observabilite/projet/)
-- scenario: 07-sondes
-  checks: ["07-projet-final:01-sondes"]
-# Contre-test : les sondes tournent, mais ni alerte ni panne, la partie 2 doit être refusée
-- scenario: 07-attente
-  checks: ["07-projet-final:02-alerte"]
-  expect: fail
-- scenario: 07-alerte
-  checks: ["07-projet-final:01-sondes", "07-projet-final:02-alerte"]
 - scenario: "07"
-  checks: [07-projet-final]
+  checks: [07-traces]
+- scenario: "08"
+  checks: [08-correler]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/observabilite/projet/)
+- scenario: 09-sondes
+  checks: ["09-projet-final:01-sondes"]
+# Contre-test : les sondes tournent, mais ni alerte ni panne, la partie 2 doit être refusée
+- scenario: 09-attente
+  checks: ["09-projet-final:02-alerte"]
+  expect: fail
+- scenario: 09-alerte
+  checks: ["09-projet-final:01-sondes", "09-projet-final:02-alerte"]
+- scenario: "09"
+  checks: [09-projet-final]
 # Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
 - scenario: fin
-  checks: [01-premiere-stack, 02-promql, 03-grafana, 04-logs-loki, 05-alertes, 06-slo, 07-projet-final]
+  checks: [01-premiere-stack, 02-promql, 03-grafana, 04-logs-loki, 05-alertes, 06-slo, 07-traces, 08-correler, 09-projet-final]

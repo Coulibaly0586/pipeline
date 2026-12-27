@@ -1,13 +1,13 @@
-title: "Observabilité - métriques, logs et alertes"
+title: "Observabilité - métriques, logs, traces et alertes"
 description: >-
   Sache à tout moment si ton application va bien, et pourquoi elle va mal :
   métriques Prometheus et PromQL, tableaux de bord Grafana en code, logs
-  centralisés avec Loki, alertes par e-mail, puis des objectifs de service
-  (SLO) et leur budget d'erreur. Toute la stack tourne avec Docker Compose.
+  centralisés avec Loki, alertes par e-mail, objectifs de service (SLO),
+  puis les traces OpenTelemetry avec Tempo, reliées aux logs pour enquêter. Toute la stack tourne avec Docker Compose.
 level: intermédiaire
 status: available
 icon: chart
-fil_rouge: "Mémo observable : du premier /metrics aux alertes sur un objectif de disponibilité"
+fil_rouge: "Mémo observable : du premier /metrics à l'enquête qui relie métriques, logs et traces"
 # Dossier de travail de l'élève : les vérifications y sont exécutées.
 workdir: "~/memo-obs"
 # Se suit aussi dans GitHub Codespaces (Docker fourni, pas de systemd)
@@ -33,7 +33,13 @@ modules:
       - 05-alertes
       - 06-slo
 
+  - title: Les traces
+    description: Suivre chaque requête de bout en bout avec OpenTelemetry, et relier les trois signaux.
+    chapters:
+      - 07-traces
+      - 08-correler
+
   - title: Projet final
     description: Sonder les services de l'extérieur, avec un outil appris seul, jusqu'à l'alerte et au tableau de bord.
     chapters:
-      - 07-projet-final
+      - 09-projet-final
