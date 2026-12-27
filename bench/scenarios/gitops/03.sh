@@ -10,7 +10,18 @@ bash -euo pipefail -c "${body/git push -u origin main/}"     # le push attend qu
 attendre_depot
 git push -u origin main
 
-run_block 03-argocd/steps/02-installer-argocd.md bash 0
+# Les images d'Argo CD, tirées sur la machine (avec des essais) puis chargées dans kind : un
+# registre lent ne bloque plus le démarrage d'Argo CD (le banc échouait parfois sur Redis)
+manifeste=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.6/manifests/install.yaml)
+for image in $(grep -oE 'image: [^ ]+' <<< "$manifeste" | awk '{print $2}' | sort -u); do
+  for essai in 1 2 3 4 5; do docker pull -q "$image" > /dev/null && break; sleep $((essai * 10)); done
+  kind load docker-image "$image" --name gitops
+done
+# Le manifeste impose imagePullPolicy: Always (le kubelet retéléchargerait tout) : le banc installe
+# une copie identique, à cette seule différence près, IfNotPresent pour utiliser les images chargées
+sed 's/imagePullPolicy: Always/imagePullPolicy: IfNotPresent/' <<< "$manifeste" > /tmp/argocd-install.yaml
+body=$(block 03-argocd/steps/02-installer-argocd.md bash 0)
+bash -euo pipefail -c "${body//https:\/\/raw.githubusercontent.com\/argoproj\/argo-cd\/v3.6.6\/manifests\/install.yaml//tmp/argocd-install.yaml}"
 run_block 03-argocd/steps/02-installer-argocd.md bash 1
 
 step=03-argocd/steps/03-application.md
