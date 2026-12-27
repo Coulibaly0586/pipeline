@@ -1,0 +1,3 @@
+nom: gamma
+replicas: 1
+nodePort: 30085

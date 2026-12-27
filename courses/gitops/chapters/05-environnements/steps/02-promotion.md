@@ -59,4 +59,4 @@ curl -s http://127.0.0.1:8092/sante           # de nouveau "version": "2.0.0"
 git log --oneline -5                          # la promotion et son annulation, tracées
 ```
 
-La staging garde la 2.1.0, pour qu'on y corrige la régression avant une nouvelle promotion. Tout l'historique des déploiements est dans `git log` : c'est GitOps.
+La staging garde la 2.1.0, pour qu'on y corrige la régression avant une nouvelle promotion. Tout l'historique des déploiements est dans `git log` : c'est GitOps. Reste le **projet final** : une application par équipe, générée.

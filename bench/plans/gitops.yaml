@@ -20,6 +20,15 @@
   checks: [04-synchronisation]
 - scenario: "05"
   checks: [05-environnements]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/gitops/projet/)
+- scenario: 06-generateur
+  checks: ["06-projet-final:01-generateur", "06-projet-final:02-equipes"]
+# Contre-test : gamma n'est pas encore arrivée ni beta partie, la partie 3 doit être refusée
+- scenario: 06-attente
+  checks: ["06-projet-final:03-arrivee-depart"]
+  expect: fail
+- scenario: "06"
+  checks: [06-projet-final]
 # Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
 - scenario: fin
-  checks: [01-chart-helm, 02-valeurs-mises-a-jour, 03-argocd, 04-synchronisation, 05-environnements]
+  checks: [01-chart-helm, 02-valeurs-mises-a-jour, 03-argocd, 04-synchronisation, 05-environnements, 06-projet-final]

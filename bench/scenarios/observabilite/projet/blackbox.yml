@@ -1,0 +1,8 @@
+# Configuration du blackbox exporter (solution de référence du projet final Observabilité)
+modules:
+  http_2xx:
+    prober: http
+    timeout: 5s
+    http:
+      valid_status_codes: []   # vide = toute réponse 2xx
+      method: GET

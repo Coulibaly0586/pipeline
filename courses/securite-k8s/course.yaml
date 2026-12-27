@@ -28,3 +28,8 @@ modules:
     description: Mesurer le cluster lui-même par rapport au référentiel CIS.
     chapters:
       - 05-audit-cis
+
+  - title: Projet final
+    description: Préparer seul un espace sûr par défaut pour une nouvelle équipe.
+    chapters:
+      - 06-projet-final

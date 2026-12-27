@@ -1,0 +1,75 @@
+# Solution de référence du projet final Sécurité de Kubernetes (le cours n'en donne pas : le banc en a une)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: paiement
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: paiement
+  namespace: paiement
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paiement
+  namespace: paiement
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: paiement
+  template:
+    metadata:
+      labels:
+        app: paiement
+    spec:
+      serviceAccountName: paiement
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: memo
+          image: memo:2.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              memory: 64Mi
+          volumeMounts:
+            - name: donnees
+              mountPath: /app/data
+      volumes:
+        - name: donnees
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: paiement
+  namespace: paiement
+spec:
+  selector:
+    app: paiement
+  ports:
+    - port: 80
+      targetPort: 8080
