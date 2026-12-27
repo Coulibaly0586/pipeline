@@ -28,3 +28,8 @@ modules:
     description: Plusieurs environnements, une promotion par commit, un retour arrière par git revert.
     chapters:
       - 05-environnements
+
+  - title: Projet final
+    description: Une application par équipe, générée par un ApplicationSet, ajoutée et retirée par Git.
+    chapters:
+      - 06-projet-final

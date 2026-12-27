@@ -20,6 +20,15 @@
   expect: fail
 - scenario: 05-retour
   checks: [05-audit-cis]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/securite-k8s/projet/)
+- scenario: 06-namespace
+  checks: ["06-projet-final:01-namespace"]
+# Contre-test : l'application tourne, mais ni politique ni NetworkPolicy, la partie 2 doit être refusée
+- scenario: 06-attente
+  checks: ["06-projet-final:02-politiques"]
+  expect: fail
+- scenario: "06"
+  checks: [06-projet-final]
 # Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
 - scenario: fin
-  checks: [01-pod-security, 02-comptes-secrets, 03-kyverno, 04-images, 05-audit-cis]
+  checks: [01-pod-security, 02-comptes-secrets, 03-kyverno, 04-images, 05-audit-cis, 06-projet-final]

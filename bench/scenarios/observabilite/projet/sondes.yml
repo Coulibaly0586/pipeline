@@ -1,0 +1,11 @@
+groups:
+  - name: sondes
+    rules:
+      - alert: SondeEnEchec
+        expr: probe_success{job="sondes"} == 0
+        for: 1m
+        labels:
+          severity: critique
+        annotations:
+          summary: "La sonde de {{ $labels.instance }} échoue"
+          description: "Vu de l'extérieur, {{ $labels.instance }} ne répond plus correctement depuis 1 minute."

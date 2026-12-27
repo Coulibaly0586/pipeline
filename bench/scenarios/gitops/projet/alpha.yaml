@@ -1,0 +1,3 @@
+nom: alpha
+replicas: 1
+nodePort: 30083

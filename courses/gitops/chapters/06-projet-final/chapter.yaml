@@ -1,0 +1,8 @@
+title: "Projet final : une application par équipe, générée"
+number: 6
+duration_minutes: 100
+projet: true
+objectives:
+  - "générer une Application Argo CD par fichier d'équipe, avec un ApplicationSet versionné"
+  - "régler chaque équipe (réplicas, port) depuis son seul fichier"
+  - "ajouter et retirer une équipe uniquement par des commits, ressources comprises"

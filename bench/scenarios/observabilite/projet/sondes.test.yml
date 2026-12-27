@@ -1,0 +1,24 @@
+rule_files:
+  - sondes.yml
+
+evaluation_interval: 15s
+
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'probe_success{job="sondes", instance="http://memo:8080/sante"}'
+        values: "1 1 0 0 0 0 0 0 0"
+    alert_rule_test:
+      - eval_time: 30s
+        alertname: SondeEnEchec
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: SondeEnEchec
+        exp_alerts:
+          - exp_labels:
+              severity: critique
+              job: sondes
+              instance: http://memo:8080/sante
+            exp_annotations:
+              summary: "La sonde de http://memo:8080/sante échoue"
+              description: "Vu de l'extérieur, http://memo:8080/sante ne répond plus correctement depuis 1 minute."
