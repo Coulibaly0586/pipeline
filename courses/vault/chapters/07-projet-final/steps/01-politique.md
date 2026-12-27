@@ -19,7 +19,7 @@ checks:
       equals: "['read'] ['read'] ['update'] ['update']"
   - name: "… et rien de Mémo, ni la gestion de la clé"
     run: |-
-      T=$(python3 -c "import json; print(json.load(open('init.json'))['root_token'])"); t=$(curl -s -H "X-Vault-Token: $T" -X POST -d '{"policies": ["paie"], "ttl": "1m"}' http://127.0.0.1:8200/v1/auth/token/create | python3 -c "import json, sys; print(json.load(sys.stdin)['auth']['client_token'])"); curl -s -H "X-Vault-Token: $t" -X POST -d '{"paths": ["secret/data/memo/config", "secret/metadata/paie/config", "database/creds/memo-lecture", "transit/encrypt/memo-notes", "transit/keys/paie/rotate", "transit/keys/paie"]}' http://127.0.0.1:8200/v1/sys/capabilities-self | python3 -c "import json, sys; d=json.load(sys.stdin); print(sorted({c for v in d.values() for c in v}))"
+      T=$(python3 -c "import json; print(json.load(open('init.json'))['root_token'])"); t=$(curl -s -H "X-Vault-Token: $T" -X POST -d '{"policies": ["paie"], "ttl": "1m"}' http://127.0.0.1:8200/v1/auth/token/create | python3 -c "import json, sys; print(json.load(sys.stdin)['auth']['client_token'])"); curl -s -H "X-Vault-Token: $t" -X POST -d '{"paths": ["secret/data/memo/config", "secret/metadata/paie/config", "database/creds/memo-lecture", "transit/encrypt/memo-notes", "transit/keys/paie/rotate", "transit/keys/paie"]}' http://127.0.0.1:8200/v1/sys/capabilities-self | python3 -c "import json, sys; d=json.load(sys.stdin); print(sorted({c for p in ['secret/data/memo/config', 'secret/metadata/paie/config', 'database/creds/memo-lecture', 'transit/encrypt/memo-notes', 'transit/keys/paie/rotate', 'transit/keys/paie'] for c in d[p]}))"
     expect:
       equals: "['deny']"
 hints:
