@@ -25,6 +25,7 @@ checks:
 hints:
   - "amtool tourne dans le conteneur alertmanager ; --alertmanager.url=http://127.0.0.1:9093."
   - "Une valeur qui contient des espaces se met entre guillemets : --comment=\"maintenance du disque\"."
+  - "MemoInjoignable a sonné après la maintenance ? Le silence a été levé avant que l'alerte soit résolue : attends qu'elle disparaisse d'Alertmanager."
 ---
 
 Une maintenance prévue : Mémo sera arrêté une minute. Avant de toucher à quoi que ce soit, on prévient l'astreinte… en posant un **silence** de 10 minutes, signé et expliqué.
@@ -51,7 +52,10 @@ docker compose start memo
 
 Une fois la maintenance finie, on **lève** le silence plutôt que d'attendre qu'il expire : une vraie panne, dans les minutes qui suivent, doit sonner.
 
+Mais pas trop tôt : Mémo répond de nouveau, et pourtant l'alerte est **encore active** tant que Prometheus n'a pas constaté son retour (une collecte, puis une évaluation). Lever le silence à ce moment-là, c'est réveiller l'astreinte pour une panne déjà finie. On attend donc que l'alerte disparaisse d'Alertmanager :
+
 ```bash
+until ! curl -s http://127.0.0.1:9093/api/v2/alerts | grep -q MemoInjoignable; do sleep 5; done
 docker compose exec alertmanager amtool --alertmanager.url=http://127.0.0.1:9093 silence expire \
   $(docker compose exec -T alertmanager amtool --alertmanager.url=http://127.0.0.1:9093 silence query -q alertname=MemoInjoignable)
 ```
