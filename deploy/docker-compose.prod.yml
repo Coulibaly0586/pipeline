@@ -314,7 +314,7 @@ services:
         limits: { memory: 64m }
 
   grafana:
-    image: grafana/grafana:13.3.2
+    image: grafana/grafana:13.4.1
     profiles: [observabilite]
     # Sans mot de passe, Grafana prendrait « admin » : on refuse de démarrer.
     # (Un ${VAR:?} casserait tout le déploiement, même sans ce profil.)
