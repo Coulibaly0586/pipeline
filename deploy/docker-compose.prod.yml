@@ -298,7 +298,7 @@ services:
 
   # Métriques du serveur (disque, mémoire) et âge des sauvegardes (fichiers .prom)
   node-exporter:
-    image: prom/node-exporter:v1.10.2
+    image: prom/node-exporter:v1.13.1
     profiles: [observabilite]
     command:
       - --path.rootfs=/host
