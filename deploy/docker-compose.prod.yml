@@ -276,7 +276,7 @@ services:
 
   # Envoie les alertes de Prometheus par e-mail (ALERT_EMAIL_TO, SMTP_* dans .env)
   alertmanager:
-    image: prom/alertmanager:v0.29.0
+    image: prom/alertmanager:v0.35.1
     profiles: [observabilite]
     entrypoint: ["sh", "/am/entrypoint.sh"] # écrit la configuration depuis le .env
     environment:
