@@ -54,9 +54,10 @@ uvicorn app.main:app --reload
 | 9 | [Terraform](courses/terraform-iac) (7 chapitres, dont un projet final) | L'infrastructure de Mémo en code, provider Docker |
 | 10 | [Ansible](courses/ansible) (8 chapitres, dont un projet final) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
 | 11 | [Observabilité](courses/observabilite) (9 chapitres, dont un projet final) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO, traces OpenTelemetry et Tempo |
-| 12 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
-| 13 | [GitOps - Helm et Argo CD](courses/gitops) (6 chapitres, dont un projet final) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
-| 14 | [Sécurité de Kubernetes](courses/securite-k8s) (6 chapitres, dont un projet final) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
+| 12 | [SRE et gestion des incidents](courses/sre) (7 chapitres, dont un projet final) | Mémo sous astreinte : routage Alertmanager, inhibition, runbooks, incident, post-mortem, chaos |
+| 13 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
+| 14 | [GitOps - Helm et Argo CD](courses/gitops) (6 chapitres, dont un projet final) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
+| 15 | [Sécurité de Kubernetes](courses/securite-k8s) (6 chapitres, dont un projet final) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
 
 Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
 

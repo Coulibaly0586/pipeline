@@ -18,7 +18,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 
 LANG = {".yaml": "yaml", ".yml": "yaml", ".tf": "hcl", ".tftpl": "nginx", ".py": "python", ".sh": "bash",
-        ".json": "json", ".hcl": "hcl", ".conf": "nginx", ".nft": "text", ".ext": "text", ".service": "ini", ".timer": "ini", ".nginx": "nginx", ".j2": "ini", "Dockerfile": "dockerfile"}
+        ".json": "json", ".hcl": "hcl", ".conf": "nginx", ".nft": "text", ".ext": "text", ".md": "markdown", ".service": "ini", ".timer": "ini", ".nginx": "nginx", ".j2": "ini", "Dockerfile": "dockerfile"}
 
 # cours : (chapitre du projet, choix importants, [(fichier du banc, chemin chez l'élève)])
 PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
@@ -111,6 +111,15 @@ PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
         "La fusion se fait par un commit de fusion (méthode par défaut) : c'est lui que la recette doit faire tourner.",
     ], [("stats-ci-verifier.yml", "stats/.gitlab-ci.yml (étape 1)"), ("projet.sh", "commandes de l'étape 1"),
         ("stats-ci.yml", "stats/.gitlab-ci.yml (étapes 2 et 3)"), ("merge-request.sh", "commandes de l'étape 3")]),
+    "sre": ("07-projet-final", [
+        "Les règles de stats filtrent sur `job=\"stats\"` : mêmes noms de métriques que Mémo, mais pas les mêmes alertes.",
+        "Le label `equipe: stats` porte le routage : la route de l'équipe passe avant la route générale `severity=\"critique\"`.",
+        "Le receiver `stats-astreinte` envoie aussi la résolution (`send_resolved`), dont le post-mortem tire la durée.",
+        "Le post-mortem d'un exercice reste sans reproche : il teste le système (routage, fiche), pas les personnes.",
+    ], [("compose-stats.yaml", "compose.yaml (service ajouté)"), ("job-stats.yaml", "prometheus/prometheus.yml (job ajouté)"),
+        ("alertes-stats.yaml", "prometheus/alertes.yml (groupe ajouté)"), ("stats-erreurs.md", "runbooks/stats-erreurs.md"),
+        ("stats-injoignable.md", "runbooks/stats-injoignable.md"), ("route-stats.yaml", "alertmanager/alertmanager.yml (route ajoutée)"),
+        ("receiver-stats.yaml", "alertmanager/alertmanager.yml (receiver ajouté)"), ("postmortem-stats.md", "incident/postmortem-stats.md")]),
 }
 
 

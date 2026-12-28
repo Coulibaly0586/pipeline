@@ -1,0 +1,2 @@
+    - matchers: ['equipe="stats"']
+      receiver: stats-astreinte

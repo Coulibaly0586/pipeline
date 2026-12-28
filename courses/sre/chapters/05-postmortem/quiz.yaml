@@ -1,0 +1,55 @@
+questions:
+  - id: blameless
+    type: single
+    points: 4
+    question: "Pourquoi un post-mortem est-il « sans reproche » ?"
+    choices:
+      - "Une équipe qui cherche des coupables apprend à cacher ses erreurs ; une qui cherche des causes apprend à les éviter"
+      - "Pour ne vexer personne, même si la faute est claire"
+      - "Parce que les incidents n'ont jamais de cause humaine"
+    answer: [0]
+    explanation: "On cherche ce qui, dans le système, a rendu l'erreur possible."
+
+  - id: cinq
+    type: single
+    points: 4
+    question: "Quand s'arrêter dans les cinq pourquoi ?"
+    choices:
+      - "Quand on atteint une cause sur laquelle on peut agir"
+      - "Toujours après exactement cinq questions"
+      - "Quand on a trouvé qui a fait l'erreur"
+    answer: [0]
+    explanation: "Le chiffre cinq est indicatif."
+
+  - id: action
+    type: single
+    points: 4
+    question: "Laquelle est une bonne action de post-mortem ?"
+    choices:
+      - "« Le mode chaos s'arrête seul au bout de 15 minutes » (Camille, 15/01)"
+      - "« Faire plus attention au mode chaos »"
+      - "« Améliorer la supervision »"
+    answer: [0]
+    explanation: "Précise, vérifiable, avec une personne et une date."
+
+  - id: budget
+    type: single
+    points: 4
+    question: "Le budget du mois est de 500 requêtes en erreur. L'incident en a coûté 150. Quelle part du budget ?"
+    choices:
+      - "30 %"
+      - "15 %"
+      - "0,5 %"
+    answer: [0]
+    explanation: "150 / 500 = 0,3."
+
+  - id: bien
+    type: single
+    points: 4
+    question: "Pourquoi noter aussi ce qui a bien marché ?"
+    choices:
+      - "Pour le garder : une alerte rapide ou une fiche juste ne le restent que si on les entretient"
+      - "Pour rassurer la direction"
+      - "Ce n'est pas utile"
+    answer: [0]
+    explanation: "Un post-mortem apprend des réussites autant que des échecs."

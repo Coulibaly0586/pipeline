@@ -16,6 +16,7 @@ const TONES: Record<IconName, [string, string]> = {
   key: ["#7a6300", "#e8cf6a"],
   network: ["#155e8c", "#6fb0e8"],
   fox: ["#a3410f", "#f0915a"],
+  pager: ["#a3332a", "#ec8a7f"],
 };
 
 type Props = {

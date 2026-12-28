@@ -1,0 +1,8 @@
+title: "Mener un incident"
+number: 4
+duration_minutes: 50
+objectives:
+  - "Déclarer un incident, avec une gravité et des rôles clairs"
+  - "Tenir une chronologie pendant l'incident, minute par minute"
+  - "Communiquer : un message d'état pour les utilisateurs, avec l'heure de la prochaine mise à jour"
+  - "Atténuer d'abord, puis confirmer la résolution"

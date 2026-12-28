@@ -1,0 +1,28 @@
+# Le cours SRE : Mémo, Prometheus, Alertmanager et un bipeur d'astreinte avec Compose.
+# Chaque chapitre attend de vraies alertes (et leur résolution) : compter une bonne vingtaine de minutes.
+- scenario: "01"
+  checks: [01-astreinte]
+- scenario: "02"
+  checks: [02-bruit]
+- scenario: "03"
+  checks: [03-runbooks]
+- scenario: "04"
+  checks: [04-incident]
+- scenario: "05"
+  checks: [05-postmortem]
+- scenario: "06"
+  checks: [06-resilience]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/sre/projet/)
+- scenario: 07-surveiller
+  checks: ["07-projet-final:01-surveiller"]
+# Contre-test : stats est surveillé, mais ni routé ni exercé : l'étape 2 doit être refusée
+- scenario: 07-attente
+  checks: ["07-projet-final:02-router"]
+  expect: fail
+- scenario: 07-router
+  checks: ["07-projet-final:01-surveiller", "07-projet-final:02-router"]
+- scenario: "07"
+  checks: [07-projet-final]
+# Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
+- scenario: fin
+  checks: [01-astreinte, 02-bruit, 03-runbooks, 04-incident, 05-postmortem, 06-resilience, 07-projet-final]

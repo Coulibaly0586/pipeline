@@ -1,0 +1,23 @@
+  - name: stats
+    rules:
+      - alert: StatsInjoignable
+        expr: up{job="stats"} == 0
+        for: 30s
+        labels:
+          severity: critique
+          equipe: stats
+        annotations:
+          summary: "stats ne répond plus"
+          description: "Prometheus n'arrive plus à lire /metrics de {{ $labels.instance }}."
+          runbook_url: "runbooks/stats-injoignable.md"
+
+      - alert: StatsErreurs
+        expr: sum(rate(memo_http_requests_total{job="stats", code=~"5.."}[1m])) / sum(rate(memo_http_requests_total{job="stats"}[1m])) > 0.05
+        for: 30s
+        labels:
+          severity: critique
+          equipe: stats
+        annotations:
+          summary: "Plus de 5 % des requêtes de stats échouent"
+          description: "{{ $value | humanizePercentage }} d'erreurs sur une minute."
+          runbook_url: "runbooks/stats-erreurs.md"

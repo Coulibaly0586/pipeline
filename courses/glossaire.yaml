@@ -654,3 +654,38 @@ entries:
       il est transmis aux jobs suivants et téléchargeable, contrairement au cache,
       qui ne sert qu'à accélérer.
     see: gitlab-ci/03-artefacts
+
+  - id: astreinte
+    term: astreinte
+    aliases: [on-call]
+    definition: >-
+      Organisation où une personne, à tour de rôle, est joignable à toute heure pour
+      répondre aux alertes graves. Elle ne tient que si chaque alerte qui réveille
+      demande vraiment une action immédiate.
+    see: sre/01-astreinte
+
+  - id: runbook
+    term: runbook
+    aliases: [runbooks]
+    definition: >-
+      Fiche d'intervention liée à une alerte : symptôme, impact, commandes de
+      diagnostic, remédiation et escalade, pour agir vite même sans connaître le
+      service.
+    see: sre/03-runbooks
+
+  - id: post-mortem
+    term: post-mortem
+    aliases: [post-mortems]
+    definition: >-
+      Analyse écrite après un incident : chronologie, impact chiffré, causes (les cinq
+      pourquoi) et actions datées. Sans reproche : on cherche ce qui, dans le système,
+      a rendu l'erreur possible.
+    see: sre/05-postmortem
+
+  - id: inhibition
+    term: inhibition
+    definition: >-
+      Règle d'Alertmanager par laquelle une alerte active (la source) fait taire des
+      alertes qui n'en sont que la conséquence (les cibles) : une panne, une seule
+      notification.
+    see: sre/02-bruit

@@ -1,0 +1,8 @@
+title: "Projet final : le service stats sous astreinte"
+number: 7
+duration_minutes: 75
+projet: true
+objectives:
+  - "Mettre seul un nouveau service sous surveillance, avec des alertes actionnables et leurs fiches"
+  - "Router ses alertes vers l'astreinte de son équipe, sans déranger celle de Mémo"
+  - "Mener un exercice de panne (game day) jusqu'au post-mortem chiffré"

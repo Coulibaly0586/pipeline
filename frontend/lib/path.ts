@@ -12,6 +12,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "terraform-iac", why: "Décrire l'infrastructure en code, avec un state partagé et des modules." },
   { id: "ansible", why: "Configurer et déployer sur plusieurs serveurs avec des playbooks idempotents." },
   { id: "observabilite", why: "Métriques, logs, tableaux de bord et alertes : savoir ce qui se passe en production." },
+  { id: "sre", why: "Astreinte, runbooks, incidents et post-mortems : réagir quand ça casse, et apprendre." },
   { id: "kubernetes-cka", why: "Déployer, exposer, sécuriser et dépanner sur un cluster." },
   { id: "gitops", why: "Helm et Argo CD : Git devient la seule source de vérité de ce qui tourne." },
   { id: "securite-k8s", why: "Pod Security, politiques Kyverno, images scannées et audit CIS du cluster." },
@@ -51,6 +52,6 @@ export const CAREERS: Career[] = [
     id: "sre",
     title: "SRE / exploitation",
     role: "Garder la production fiable : serveurs, configuration, observabilité, alertes, SLO et dépannage du cluster.",
-    ids: ["linux-essentiels", "git", "docker-dca", "reseau", "ansible", "observabilite", "kubernetes-cka", "gitops"],
+    ids: ["linux-essentiels", "git", "docker-dca", "reseau", "ansible", "observabilite", "sre", "kubernetes-cka", "gitops"],
   },
 ];

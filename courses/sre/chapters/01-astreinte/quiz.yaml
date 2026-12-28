@@ -1,0 +1,55 @@
+questions:
+  - id: reveil
+    type: single
+    points: 4
+    question: "Quelle alerte doit réveiller la personne d'astreinte ?"
+    choices:
+      - "Celle qui demande une action humaine tout de suite, parce que les utilisateurs sont touchés"
+      - "Toute alerte, par précaution"
+      - "Le CPU d'un serveur à 80 %"
+    answer: [0]
+    explanation: "Le reste va dans un ticket ; sinon, c'est la fatigue d'alerte."
+
+  - id: fatigue
+    type: single
+    points: 4
+    question: "Qu'est-ce que la fatigue d'alerte ?"
+    choices:
+      - "Trop d'alertes inutiles : on finit par les ignorer, et on rate la vraie panne"
+      - "La fatigue après une nuit d'astreinte"
+      - "Une alerte qui sonne trop tard"
+    answer: [0]
+    explanation: "Chaque alerte inutile use la confiance dans toutes les autres."
+
+  - id: for
+    type: single
+    points: 4
+    question: "À quoi sert for: 30s dans une règle d'alerte ?"
+    choices:
+      - "La condition doit rester vraie 30 secondes avant que l'alerte passe en firing"
+      - "L'alerte est envoyée toutes les 30 secondes"
+      - "L'alerte s'efface au bout de 30 secondes"
+    answer: [0]
+    explanation: "On évite de réveiller quelqu'un pour un pic d'une seconde."
+
+  - id: routage
+    type: single
+    points: 4
+    question: "Une alerte de gravité avertissement arrive. Où va-t-elle, avec ce routage ?"
+    choices:
+      - "Vers tickets, le receiver de la route racine : aucune route enfant ne correspond"
+      - "Vers astreinte"
+      - "Nulle part"
+    answer: [0]
+    explanation: "Seul le critique correspond à la route vers astreinte."
+
+  - id: resolu
+    type: single
+    points: 4
+    question: "Pourquoi send_resolved: true ?"
+    choices:
+      - "Pour être prévenu quand l'alerte s'arrête : la personne d'astreinte sait que c'est fini"
+      - "Pour résoudre l'alerte automatiquement"
+      - "Pour ne plus jamais recevoir cette alerte"
+    answer: [0]
+    explanation: "La fin d'une alerte est une information, utile aussi au post-mortem."

@@ -1,0 +1,55 @@
+questions:
+  - id: hypothese
+    type: single
+    points: 4
+    question: "Pourquoi écrire l'hypothèse avant l'expérience de chaos ?"
+    choices:
+      - "Pour savoir ce qu'on attend, et constater honnêtement si ça tient"
+      - "Pour la direction"
+      - "Ce n'est pas nécessaire"
+    answer: [0]
+    explanation: "Sans hypothèse, on interprète le résultat après coup, dans le sens qui arrange."
+
+  - id: masquer
+    type: single
+    points: 4
+    question: "Mémo plante dix fois par heure et redémarre en 3 secondes. Que voit l'astreinte ?"
+    choices:
+      - "Rien : MemoInjoignable demande 30 secondes d'arrêt ; il faut aussi surveiller les redémarrages"
+      - "Dix alertes par heure"
+      - "Une alerte critique permanente"
+    answer: [0]
+    explanation: "Le redémarrage automatique peut cacher un vrai problème."
+
+  - id: test
+    type: single
+    points: 4
+    question: "Pourquoi injecter une alerte de test chaque semaine ?"
+    choices:
+      - "La chaîne d'alerte peut casser sans bruit : on vérifie qu'elle livre encore"
+      - "Pour réveiller l'astreinte"
+      - "Pour remplir le bipeur"
+    answer: [0]
+    explanation: "Une mauvaise URL de webhook ne sonne jamais d'elle-même."
+
+  - id: veille
+    type: single
+    points: 4
+    question: "Comment une alerte « veille » (Watchdog) donne-t-elle l'alarme ?"
+    choices:
+      - "Par son silence : un service extérieur s'inquiète quand elle cesse d'arriver"
+      - "En réveillant l'astreinte chaque minute"
+      - "En s'arrêtant de sonner quand tout va bien"
+    answer: [0]
+    explanation: "Elle est toujours vraie ; c'est son absence qui signale la panne de la chaîne."
+
+  - id: ordre
+    type: single
+    points: 4
+    question: "Pourquoi la route de Watchdog doit-elle venir avant les autres ?"
+    choices:
+      - "Les routes sont lues dans l'ordre : une route plus générale pourrait la prendre avant"
+      - "Pour qu'elle soit plus rapide"
+      - "Alertmanager l'exige pour toutes les routes"
+    answer: [0]
+    explanation: "Première route qui correspond, première servie."

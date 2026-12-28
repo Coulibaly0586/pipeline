@@ -211,6 +211,21 @@ jobs:
       - name: Rejouer le parcours
         run: python bench/run.py --course reseau
 
+  parcours-sre:
+    name: Parcours élève (cours SRE)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r backend/requirements.txt
+      - name: Rejouer le parcours
+        run: python bench/run.py --course sre
+
   parcours-gitlab-ci:
     name: Parcours élève (cours GitLab CI)
     runs-on: ubuntu-latest
