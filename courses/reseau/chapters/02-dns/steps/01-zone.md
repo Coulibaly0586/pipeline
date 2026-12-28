@@ -11,7 +11,7 @@ checks:
     run: |-
       docker compose exec -T outils dig +short www.memo.lab | tr '\n' ' '
     expect:
-      equals: "proxy.memo.lab. 10.10.1.10 "
+      equals: "proxy.memo.lab. 10.10.1.10"
   - name: "Les réponses de la zone ont un TTL de 60 secondes"
     run: |-
       docker compose exec -T outils dig @10.10.1.53 +noall +answer proxy.memo.lab | awk '{print $2}'

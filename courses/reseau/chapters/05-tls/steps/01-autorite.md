@@ -21,7 +21,7 @@ checks:
     run: |-
       stat -c %a tls/ca.key tls/memo.key | tr '\n' ' '
     expect:
-      equals: "600 600 "
+      equals: "600 600"
 hints:
   - "Le SAN vient du fichier memo.ext, passé à la signature avec -extfile."
   - "openssl x509 -in tls/memo.crt -noout -text : tout le contenu du certificat."

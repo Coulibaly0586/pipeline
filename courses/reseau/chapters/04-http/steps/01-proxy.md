@@ -19,9 +19,9 @@ checks:
       equals: "000"
   - name: "nginx ne dévoile pas sa version"
     run: |-
-      docker compose exec -T outils curl -skL -o /dev/null -D - http://www.memo.lab/sante | grep -i "^server:" | tail -n 1 | tr -d '\r'
+      docker compose exec -T outils curl -skL -o /dev/null -D - http://www.memo.lab/sante | grep -i "^server:" | tail -n 1 | tr -d '\r' | tr 'A-Z' 'a-z'
     expect:
-      equals: "Server: nginx"
+      equals: "server: nginx"
 hints:
   - "docker compose exec proxy nginx -t : nginx dit quelle ligne pose problème."
   - "444 est un code propre à nginx : il ferme la connexion sans rien répondre (curl affiche 000)."

@@ -6,7 +6,7 @@ checks:
     run: |-
       docker compose exec -T proxy ip -4 -o addr | awk '$2 != "lo" {print $4}' | sort | tr '\n' ' '
     expect:
-      equals: "10.10.1.10/24 10.10.2.2/24 "
+      equals: "10.10.1.10/24 10.10.2.2/24"
   - name: "Depuis le proxy, Mémo répond"
     run: |-
       docker compose exec -T proxy wget -qO- http://10.10.2.10:8080/sante

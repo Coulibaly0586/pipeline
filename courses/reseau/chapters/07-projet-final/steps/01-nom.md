@@ -6,12 +6,12 @@ checks:
     run: |-
       docker inspect -f '{{range $n, $c := .NetworkSettings.Networks}}{{$c.IPAddress}} {{end}}' "$(docker compose ps -q stats)"
     expect:
-      equals: "10.10.2.20 "
+      equals: "10.10.2.20"
   - name: "stats.memo.lab est un alias du proxy"
     run: |-
       docker compose exec -T outils dig +short stats.memo.lab | tr '\n' ' '
     expect:
-      equals: "proxy.memo.lab. 10.10.1.10 "
+      equals: "proxy.memo.lab. 10.10.1.10"
   - name: "Le certificat de stats est signé par l'AC du lab, pour le seul nom stats.memo.lab"
     run: |-
       openssl verify -CAfile tls/ca.crt tls/stats.crt > /dev/null && openssl x509 -in tls/stats.crt -noout -ext subjectAltName | tail -n 1 | tr -d ' '

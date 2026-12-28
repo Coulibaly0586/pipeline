@@ -6,7 +6,7 @@ checks:
     run: |-
       docker compose exec -T outils dig +short www.memo.lab | tr '\n' ' '
     expect:
-      equals: "proxy.memo.lab. 10.10.1.10 "
+      equals: "proxy.memo.lab. 10.10.1.10"
   - name: "https://www.memo.lab répond de nouveau"
     run: |-
       docker compose exec -T outils curl -s -m 5 --cacert /certs/ca.crt https://www.memo.lab/sante
