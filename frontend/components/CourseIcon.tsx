@@ -3,8 +3,9 @@ import type { CourseIcon as IconName } from "@/lib/types";
 
 // Logo de la technologie de chaque cours, en une couleur (currentColor : le ton du cours).
 // Tracés de Simple Icons 16.40.0 (CC0, https://simpleicons.org), les marques restent à leurs
-// propriétaires. Sécurité de Kubernetes : le logo Kubernetes, marqué d'un cadenas.
-const LOGOS: Record<Exclude<IconName, "lock">, string> = {
+// propriétaires. Sécurité de Kubernetes : le logo Kubernetes, marqué d'un cadenas ;
+// SRE : le logo Prometheus, marqué d'une cloche d'astreinte.
+const LOGOS: Record<Exclude<IconName, "lock" | "pager">, string> = {
   // Docker : logo Docker
   container: "M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z",
   // Linux : logo Linux
@@ -34,12 +35,24 @@ const LOGOS: Record<Exclude<IconName, "lock">, string> = {
 };
 
 const KUBERNETES = LOGOS.cluster;
+const PROMETHEUS = LOGOS.chart;
 
 export function CourseIcon({ name, size = 28 }: { name: IconName; size?: number }) {
   const maskId = useId();
   return (
     <svg width={size} height={size} viewBox="-1.5 -1.5 27 27" fill="currentColor" aria-hidden>
-      {name === "lock" ? (
+      {name === "pager" ? (
+        <>
+          <mask id={maskId}>
+            <rect x="-2" y="-2" width="28" height="28" fill="#fff" />
+            <circle cx="18.5" cy="18.5" r="6.6" fill="#000" />
+          </mask>
+          <path d={PROMETHEUS} mask={`url(#${maskId})`} />
+          {/* La cloche d'astreinte, dans l'encoche */}
+          <path d="M18.5 14.6a2.7 2.7 0 0 0-2.7 2.7v2.3l-1.1 1.5h7.6l-1.1-1.5v-2.3a2.7 2.7 0 0 0-2.7-2.7z" />
+          <circle cx="18.5" cy="22.3" r="1" />
+        </>
+      ) : name === "lock" ? (
         <>
           <mask id={maskId}>
             <rect x="-2" y="-2" width="28" height="28" fill="#fff" />

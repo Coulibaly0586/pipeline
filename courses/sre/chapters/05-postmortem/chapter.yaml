@@ -1,0 +1,8 @@
+title: "Le post-mortem sans reproche"
+number: 5
+duration_minutes: 50
+objectives:
+  - "Comprendre pourquoi un post-mortem cherche des causes, jamais des coupables"
+  - "Chiffrer un incident : durée, requêtes en erreur, part du budget d'erreur consommée"
+  - "Remonter à la cause racine avec les « cinq pourquoi »"
+  - "Écrire des actions précises, avec une personne responsable et une échéance"

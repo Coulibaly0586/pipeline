@@ -1,0 +1,8 @@
+title: "L'astreinte : la bonne alerte à la bonne personne"
+number: 1
+duration_minutes: 55
+objectives:
+  - "Comprendre le rôle du SRE et de l'astreinte : qui est réveillé, pour quoi"
+  - "Classer les alertes par gravité : ce qui réveille, ce qui attend le matin"
+  - "Router les alertes avec Alertmanager vers des canaux différents"
+  - "Suivre une alerte de bout en bout : la règle, le routage, la notification, la résolution"

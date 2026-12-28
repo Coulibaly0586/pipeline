@@ -1,0 +1,4 @@
+  - name: stats-astreinte
+    webhook_configs:
+      - url: http://bipeur:9000/stats
+        send_resolved: true

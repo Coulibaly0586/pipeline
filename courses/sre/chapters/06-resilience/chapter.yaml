@@ -1,0 +1,7 @@
+title: "Provoquer les pannes avant qu'elles arrivent"
+number: 6
+duration_minutes: 45
+objectives:
+  - "Mener une expérience de chaos : une hypothèse, une méthode, un résultat, une conclusion"
+  - "Vérifier qu'un service qui plante redémarre seul, et mesurer ce que voient les utilisateurs"
+  - "Tester l'astreinte elle-même : une alerte de test, et une alerte « veille » qui sonne en permanence"

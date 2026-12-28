@@ -1,0 +1,40 @@
+title: "SRE et gestion des incidents"
+description: >-
+  Quand l'alerte sonne à 3 h du matin : la bonne personne prévenue, sans
+  bruit inutile, avec une fiche qui dit quoi faire ; un incident mené avec
+  des rôles et une chronologie ; un post-mortem sans reproche, chiffré ;
+  puis des pannes provoquées exprès pour vérifier que tout tient. Mémo,
+  Prometheus, Alertmanager et un bipeur d'astreinte, avec Docker Compose.
+level: avancé
+status: available
+icon: pager
+fil_rouge: "Mémo sous astreinte : de l'alerte routée au post-mortem, puis aux pannes provoquées"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-sre"
+# Se suit aussi dans GitHub Codespaces (Docker fourni, pas de systemd)
+codespaces: true
+codespaces_note: "Prometheus (9090) et Alertmanager (9093) s'ouvrent depuis l'onglet « Ports » de Codespaces."
+
+modules:
+  - title: Être prévenu, sans bruit
+    description: La bonne alerte à la bonne personne, et rien d'autre.
+    chapters:
+      - 01-astreinte
+      - 02-bruit
+
+  - title: Réagir
+    description: Des fiches qui disent quoi faire, et un incident mené avec méthode.
+    chapters:
+      - 03-runbooks
+      - 04-incident
+
+  - title: Apprendre et s'endurcir
+    description: Un post-mortem sans reproche, puis des pannes provoquées exprès.
+    chapters:
+      - 05-postmortem
+      - 06-resilience
+
+  - title: Projet final
+    description: Mettre seul un nouveau service sous astreinte, jusqu'au post-mortem.
+    chapters:
+      - 07-projet-final

@@ -1,0 +1,55 @@
+questions:
+  - id: declarer
+    type: single
+    points: 4
+    question: "Quand déclarer un incident ?"
+    choices:
+      - "Quand l'impact dure, s'étend, ou que la fiche ne suffit pas"
+      - "À chaque alerte"
+      - "Seulement quand la direction le demande"
+    answer: [0]
+    explanation: "Une alerte réglée en deux minutes avec la fiche reste une alerte."
+
+  - id: gravite
+    type: single
+    points: 4
+    question: "On hésite entre SEV1 et SEV2. Que faire ?"
+    choices:
+      - "Déclarer SEV1, quitte à descendre ensuite"
+      - "Déclarer SEV2, quitte à monter ensuite"
+      - "Attendre d'en savoir plus"
+    answer: [0]
+    explanation: "Mieux vaut trop de monde au début que trop peu."
+
+  - id: commandant
+    type: single
+    points: 4
+    question: "Pourquoi le commandant ne tape-t-il pas les commandes ?"
+    choices:
+      - "Il doit garder la vue d'ensemble : coordonner, décider, fixer les points d'étape"
+      - "Il n'a pas les droits"
+      - "C'est une règle de sécurité informatique"
+    answer: [0]
+    explanation: "Quelqu'un doit voir la forêt pendant que les autres regardent les arbres."
+
+  - id: chronologie
+    type: single
+    points: 4
+    question: "Pourquoi tenir la chronologie pendant l'incident, plutôt qu'après ?"
+    choices:
+      - "Après, on oublie les heures, les fausses pistes et les décisions : c'est la matière du post-mortem"
+      - "Pour la facturation du temps passé"
+      - "C'est plus rapide"
+    answer: [0]
+    explanation: "La mémoire reconstruit ; la chronologie, elle, est datée."
+
+  - id: etat
+    type: single
+    points: 4
+    question: "Que doit contenir un message d'état aux utilisateurs ?"
+    choices:
+      - "Ce qui ne marche pas, pour qui, ce qu'on fait, et l'heure de la prochaine information"
+      - "La cause technique détaillée"
+      - "Le nom de la personne responsable de la panne"
+    answer: [0]
+    explanation: "Même « rien de neuf » est une information, à l'heure promise."

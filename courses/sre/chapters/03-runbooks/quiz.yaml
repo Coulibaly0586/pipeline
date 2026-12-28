@@ -1,0 +1,55 @@
+questions:
+  - id: runbook
+    type: single
+    points: 4
+    question: "À quoi sert le runbook_url d'une alerte ?"
+    choices:
+      - "À donner, dans la notification, la fiche qui dit quoi faire"
+      - "À relancer l'alerte"
+      - "À désactiver l'alerte"
+    answer: [0]
+    explanation: "La personne réveillée n'a pas forcément écrit le service."
+
+  - id: douleur
+    type: single
+    points: 4
+    question: "En plein incident, par quoi commencer ?"
+    choices:
+      - "Arrêter la douleur (retour arrière, redémarrage, bascule), puis comprendre au calme"
+      - "Trouver la cause racine avant de toucher à quoi que ce soit"
+      - "Écrire le post-mortem"
+    answer: [0]
+    explanation: "Les utilisateurs d'abord ; l'enquête vient après."
+
+  - id: commandes
+    type: single
+    points: 4
+    question: "Pourquoi des commandes à copier dans un runbook, plutôt que des explications ?"
+    choices:
+      - "On le lit sous stress : il faut pouvoir agir sans réfléchir à la syntaxe"
+      - "Pour qu'il soit plus court"
+      - "Parce que les explications sont interdites"
+    answer: [0]
+    explanation: "Le pourquoi a sa place dans la théorie et le post-mortem."
+
+  - id: escalade
+    type: single
+    points: 4
+    question: "Que contient la section Escalade ?"
+    choices:
+      - "Qui appeler si la fiche ne suffit pas, et au bout de combien de temps"
+      - "La liste des alertes à faire taire"
+      - "Les mots de passe de production"
+    answer: [0]
+    explanation: "Personne ne doit rester seul face à une panne qui dure."
+
+  - id: toil
+    type: single
+    points: 4
+    question: "Qu'est-ce que le toil ?"
+    choices:
+      - "Le travail manuel, répétitif et automatisable, qui grandit avec le service"
+      - "Un outil de supervision"
+      - "Le temps passé en réunion"
+    answer: [0]
+    explanation: "Un runbook sûr et répétitif est un bon candidat à l'automatisation."

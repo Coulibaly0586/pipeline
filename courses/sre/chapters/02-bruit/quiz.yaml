@@ -1,0 +1,55 @@
+questions:
+  - id: inhibition
+    type: single
+    points: 4
+    question: "Mémo est en erreur et lent à la fois. Avec l'inhibition, que reçoit l'astreinte ?"
+    choices:
+      - "Une seule notification, MemoErreurs ; MemoLent reste visible mais étouffée"
+      - "Rien du tout"
+      - "Les deux, comme avant"
+    answer: [0]
+    explanation: "L'alerte inhibée existe toujours : on la retrouve en enquêtant."
+
+  - id: silence-champs
+    type: single
+    points: 4
+    question: "Pourquoi un silence a-t-il un auteur, une raison et une durée ?"
+    choices:
+      - "La personne d'astreinte suivante doit savoir qui a fait taire quoi, pourquoi, jusqu'à quand"
+      - "Alertmanager refuse les silences anonymes pour des raisons de licence"
+      - "Pour la facturation"
+    answer: [0]
+    explanation: "Un silence sans fin ni raison, c'est une alerte supprimée en douce."
+
+  - id: lever
+    type: single
+    points: 4
+    question: "La maintenance est finie avant la fin du silence. Que faire ?"
+    choices:
+      - "Lever le silence tout de suite (silence expire) : une vraie panne doit sonner"
+      - "Attendre qu'il expire"
+      - "Le prolonger par sécurité"
+    answer: [0]
+    explanation: "Le silence ne protège que la maintenance, pas ce qui suit."
+
+  - id: regroupement
+    type: single
+    points: 4
+    question: "À quoi sert group_wait: 10s ?"
+    choices:
+      - "Attendre un peu, pour envoyer ensemble les alertes du même groupe qui arrivent presque en même temps"
+      - "Retarder toutes les alertes de 10 secondes, pour rien"
+      - "Répéter l'alerte toutes les 10 secondes"
+    answer: [0]
+    explanation: "Une notification par panne, plutôt qu'une par instance."
+
+  - id: souvent
+    type: single
+    points: 4
+    question: "Une alerte est mise sous silence presque chaque semaine. Qu'en conclure ?"
+    choices:
+      - "Elle est mal réglée : il faut corriger son seuil, sa durée ou sa gravité, ou la supprimer"
+      - "Le silence fonctionne bien"
+      - "Il faut un silence permanent"
+    answer: [0]
+    explanation: "Faire taire n'est pas réparer."

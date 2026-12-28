@@ -1,0 +1,7 @@
+title: "Des alertes qui disent quoi faire : les runbooks"
+number: 3
+duration_minutes: 45
+objectives:
+  - "Écrire une alerte actionnable : un résumé, une description, et le lien vers sa fiche"
+  - "Rédiger un runbook : symptôme, impact, diagnostic, remédiation, escalade"
+  - "Vérifier que la fiche arrive avec la notification, là où on la lira à 3 h du matin"

@@ -1,0 +1,7 @@
+title: "Moins de bruit : regrouper, inhiber, faire taire"
+number: 2
+duration_minutes: 45
+objectives:
+  - "Regrouper les alertes qui arrivent ensemble en une seule notification"
+  - "Inhiber les alertes qui ne sont que la conséquence d'une plus grave"
+  - "Poser un silence pendant une maintenance prévue, avec un auteur et une raison"
