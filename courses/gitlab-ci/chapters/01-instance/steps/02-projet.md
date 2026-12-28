@@ -63,9 +63,9 @@ cd ~/memo-gitlab
 jeton_runner=$(curl -s -X POST http://127.0.0.1:8929/api/v4/user/runners -H "PRIVATE-TOKEN: $(grep '^GITLAB_TOKEN=' .env | cut -d= -f2-)" \
   --data "runner_type=instance_type&description=runner-du-lab&run_untagged=true" | python3 -c "import json, sys; print(json.load(sys.stdin)['token'])")
 docker compose exec -T runner gitlab-runner register --non-interactive \
-  --url http://gitlab:8929 --token "$jeton_runner" \
+  --url http://localhost:8929 --token "$jeton_runner" \
   --executor docker --docker-image python:3.13-slim --docker-network-mode host
 docker compose exec runner gitlab-runner list
 ```
 
-Le runner parle à GitLab par le réseau de Compose (`http://gitlab:8929`) ; les jobs, eux, le joignent par `localhost:8929`, grâce au réseau de l'hôte. Dans l'interface : **Admin → CI/CD → Runners**, le runner est en ligne.
+Le runner et ses jobs utilisent le **réseau de l'hôte** : pour eux, GitLab est `http://localhost:8929`, comme pour toi. C'est important pour le clone, mais aussi pour l'envoi des artefacts et des rapports (chapitre 3), fait par un conteneur auxiliaire du runner. Dans l'interface : **Admin → CI/CD → Runners**, le runner est en ligne.

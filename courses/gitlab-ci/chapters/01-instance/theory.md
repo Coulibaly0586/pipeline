@@ -36,6 +36,6 @@ Pour parler à l'**API** de GitLab (créer un projet, lire un pipeline) et pouss
 
 ## Le réseau de ce lab
 
-GitLab répond sur `http://localhost:8929` (et son registre d'images sur `localhost:5050`). Les jobs tournent avec le **réseau de l'hôte** : pour eux, `localhost:8929` est bien GitLab, comme pour toi. C'est un choix de lab, simple ; en production, GitLab a un vrai nom et du HTTPS.
+GitLab répond sur `http://localhost:8929` (et son registre d'images sur `localhost:5050`). Le runner et ses jobs tournent avec le **réseau de l'hôte** : pour eux, `localhost:8929` est bien GitLab, comme pour toi. C'est un choix de lab, simple ; en production, GitLab a un vrai nom et du HTTPS.
 
 GitLab est gourmand : compte **4 Go de mémoire** libres, et quelques minutes au premier démarrage.

@@ -67,6 +67,7 @@ services:
 
   runner:
     image: gitlab/gitlab-runner:v19.6.2
+    network_mode: host                               # comme ses jobs : GitLab est à localhost:8929
     volumes:
       - runner_config:/etc/gitlab-runner
       - /var/run/docker.sock:/var/run/docker.sock    # l'exécuteur Docker lance un conteneur par job

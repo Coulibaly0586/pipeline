@@ -10,6 +10,15 @@ diagnostic() {
   echo "--- diagnostic ---" >&2
   docker compose ps --format '{{.Service}} {{.Status}}' >&2 2> /dev/null || true
   [ -f .env ] && api "projects/root%2Fmemo/pipelines?per_page=3" 2> /dev/null | head -c 600 >&2 && echo >&2 || true
+  # La fin du journal des jobs en échec du dernier pipeline (de memo et de stats)
+  local projet p j
+  for projet in memo stats; do
+    p=$(api "projects/root%2F$projet/pipelines?per_page=1" 2> /dev/null | python3 -c "import json, sys; d=json.load(sys.stdin); print(d[0]['id'] if d else '')" 2> /dev/null) || continue
+    [ -n "$p" ] || continue
+    for j in $(api "projects/root%2F$projet/pipelines/$p/jobs" 2> /dev/null | python3 -c "import json, sys; [print(x['id']) for x in json.load(sys.stdin) if x['status'] == 'failed']" 2> /dev/null); do
+      echo "[job $j de $projet]" >&2; api "projects/root%2F$projet/jobs/$j/trace" 2> /dev/null | tail -n 25 | cut -c1-200 >&2
+    done
+  done
   echo "[runner]" >&2; docker compose logs --tail 8 --no-log-prefix runner 2>&1 | cut -c1-250 >&2 || true
 }
 trap 'diagnostic; echo "échec : ${BASH_SOURCE[0]##*/} ligne $LINENO : $BASH_COMMAND" >&2' ERR
