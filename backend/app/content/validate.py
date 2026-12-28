@@ -3,7 +3,7 @@
 import sys
 
 from app.config import get_settings
-from app.content.loader import ContentError, load_catalog, load_glossary
+from app.content.loader import ContentError, load_blog, load_catalog, load_glossary
 
 
 def main() -> int:
@@ -35,6 +35,12 @@ def main() -> int:
         print(f"❌ Glossaire invalide\n{exc}", file=sys.stderr)
         return 1
     print(f"✅ glossaire : {len(glossary.entries)} termes")
+    try:
+        blog = load_blog(courses_dir, catalog)
+    except ContentError as exc:
+        print(f"❌ Article de blog invalide\n{exc}", file=sys.stderr)
+        return 1
+    print(f"✅ blog : {len(blog)} articles ({sum(a.type == 'erreur' for a in blog)} erreurs, {sum(a.type == 'conseil' for a in blog)} conseils)")
     print(f"{len(catalog)} cours valides dans {courses_dir}")
     return 0
 

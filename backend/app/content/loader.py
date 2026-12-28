@@ -7,10 +7,12 @@ Arborescence attendue :
     courses/<cours>/chapters/<chapitre>/theory.md
     courses/<cours>/chapters/<chapitre>/steps/NN-<etape>.md
     courses/<cours>/chapters/<chapitre>/quiz.yaml      (optionnel)
+    courses/blog/<article>.md                          (le blog, optionnel)
 """
 
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -21,6 +23,8 @@ from pydantic import BaseModel, ValidationError
 
 from app.config import get_settings
 from app.content.models import (
+    Article,
+    ArticleMeta,
     Chapter,
     ChapterMeta,
     Course,
@@ -159,3 +163,39 @@ def load_glossary(courses_dir: Path, catalog: dict[str, Course]) -> Glossary:
 @lru_cache
 def get_glossary() -> Glossary:
     return load_glossary(get_settings().courses_dir, get_catalog())
+
+
+def load_blog(courses_dir: Path, catalog: dict[str, Course]) -> list[Article]:
+    """courses/blog/*.md : un article par fichier, le plus récent d'abord.
+
+    Le nom du fichier donne l'adresse de l'article (/blog/<nom>) ; le cours et le
+    chapitre cités doivent exister.
+    """
+    directory = courses_dir / "blog"
+    if not directory.is_dir():
+        return []
+    articles = []
+    for path in sorted(directory.glob("*.md")):
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", path.stem):
+            raise ContentError(path, "nom de fichier : minuscules, chiffres et tirets seulement")
+        post = frontmatter.loads(path.read_text(encoding="utf-8"))
+        meta = _validate(ArticleMeta, post.metadata, path)
+        course = catalog.get(meta.cours)
+        if course is None:
+            raise ContentError(path, f"cours inconnu : {meta.cours}")
+        if meta.chapitre and course.chapter(meta.chapitre) is None:
+            raise ContentError(path, f"chapitre inconnu dans {meta.cours} : {meta.chapitre}")
+        words = len(re.findall(r"\w+", post.content))
+        article = _validate(
+            Article,
+            {**meta.model_dump(), "slug": path.stem, "body": post.content.strip(), "minutes": max(1, round(words / 200))},
+            path,
+        )
+        articles.append(article)
+    return sorted(articles, key=lambda a: (a.date, a.slug), reverse=True)
+
+
+@lru_cache
+def get_blog() -> list[Article]:
+    return load_blog(get_settings().courses_dir, get_catalog())
+

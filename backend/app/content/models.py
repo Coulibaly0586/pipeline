@@ -7,6 +7,7 @@ YAML doit casser la CI, pas la page d'un élève.
 from __future__ import annotations
 
 import re
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -236,3 +237,48 @@ class Glossary(_Strict):
         if duplicates:
             raise ValueError(f"termes en double dans le glossaire : {', '.join(duplicates)}")
         return self
+
+
+# ------------------------------------------------------------------ blog
+
+# Les sections obligatoires d'un article « erreur », dans cet ordre
+SECTIONS_ERREUR = ("Le symptôme", "La cause", "La solution", "Pour éviter que ça revienne")
+
+
+class ArticleMeta(_Strict):
+    """L'en-tête d'un article : courses/blog/<slug>.md."""
+
+    title: str
+    date: date
+    type: Literal["erreur", "conseil"]
+    resume: str = Field(max_length=220)  # la carte de la liste, et la description pour les moteurs
+    cours: str  # le cours lié : logo, couleur, et « pour aller plus loin »
+    chapitre: str | None = None  # le chapitre qui explique la notion
+    tags: list[str] = []
+    auteur: str
+    raconte_par: str | None = None  # l'histoire vient de quelqu'un d'autre
+    symptome: str | None = None  # le message d'erreur exact, tel qu'on le cherche
+
+    @model_validator(mode="after")
+    def _symptome(self) -> ArticleMeta:
+        if self.type == "erreur" and not self.symptome:
+            raise ValueError("un article « erreur » donne le message exact dans symptome")
+        return self
+
+
+class Article(ArticleMeta):
+    slug: str
+    body: str
+    minutes: int  # temps de lecture estimé
+
+    @model_validator(mode="after")
+    def _sections(self) -> Article:
+        if self.type == "erreur":
+            titres = re.findall(r"^## (.+?)\s*$", self.body, re.M)
+            manquantes = [s for s in SECTIONS_ERREUR if s not in titres]
+            if manquantes:
+                raise ValueError(f"sections manquantes : {', '.join(manquantes)}")
+            if [t for t in titres if t in SECTIONS_ERREUR] != list(SECTIONS_ERREUR):
+                raise ValueError(f"les sections vont dans cet ordre : {', '.join(SECTIONS_ERREUR)}")
+        return self
+
