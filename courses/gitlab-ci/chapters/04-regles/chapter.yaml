@@ -1,0 +1,8 @@
+title: "Règles, merge requests et variables"
+number: 4
+duration_minutes: 55
+objectives:
+  - "Décider quand un pipeline se crée (workflow: rules), sans doublon entre branche et merge request"
+  - "Décider quand un job tourne (rules) : tout sur main, seulement les vérifications sur une merge request"
+  - "Ouvrir et fusionner une merge request, et lire son pipeline"
+  - "Ranger un secret dans une variable masquée et protégée, et voir pourquoi elle est vide hors de main"

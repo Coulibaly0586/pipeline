@@ -627,3 +627,30 @@ entries:
       Pare-feu du noyau Linux, successeur d'iptables : des tables et des chaînes de
       règles, lues dans l'ordre, qui acceptent, rejettent ou jettent les paquets.
     see: reseau/06-filtrer
+
+  - id: runner
+    term: runner
+    aliases: [runners]
+    definition: >-
+      Programme qui exécute les jobs d'intégration continue : il demande du travail
+      à la forge (GitLab, GitHub), lance chaque job (souvent dans un conteneur neuf)
+      et renvoie journaux, résultats et artefacts.
+    see: gitlab-ci/01-instance
+
+  - id: merge-request
+    term: merge request
+    aliases: [merge requests]
+    definition: >-
+      Demande de fusion d'une branche dans GitLab, l'équivalent d'une pull request :
+      on relit et discute le changement, avec le résultat de son pipeline, avant
+      de l'intégrer.
+    see: gitlab-ci/04-regles
+
+  - id: artefact
+    term: artefact
+    aliases: [artefacts]
+    definition: >-
+      Fichier produit par un job (paquet, rapport de tests) et conservé par la forge :
+      il est transmis aux jobs suivants et téléchargeable, contrairement au cache,
+      qui ne sert qu'à accélérer.
+    see: gitlab-ci/03-artefacts

@@ -35,18 +35,48 @@ attendre_cmd() {
 }
 
 # Le statut final du pipeline d'un commit (attend qu'il soit terminé)
-statut_pipeline() {  # statut_pipeline <sha> [secondes]
-  local fin=$(( SECONDS + ${2:-600} )) s=""
+statut_pipeline() {  # statut_pipeline <sha> [ref] [projet]
+  local fin=$(( SECONDS + 600 )) s="" filtre="sha=$1"
+  [ -n "${2:-}" ] && filtre="$filtre&ref=$2"
   while (( SECONDS < fin )); do
-    s=$(api "projects/root%2Fmemo/pipelines?sha=$1&per_page=1" | python3 -c "import json, sys; d=json.load(sys.stdin); print(d[0]['status'] if d else 'absent')" 2> /dev/null || echo "?")
+    s=$(api "projects/root%2F${3:-memo}/pipelines?$filtre&per_page=1" | python3 -c "import json, sys; d=json.load(sys.stdin); print(d[0]['status'] if d else 'absent')" 2> /dev/null || echo "?")
     case "$s" in success|failed|canceled|skipped|manual) echo "$s"; return 0 ;; esac
     sleep 5
   done
   echo "délai dépassé ($s)"
 }
-attendre_pipeline() {  # attendre_pipeline <sha> <statut attendu>
-  local s; s=$(statut_pipeline "$1")
-  [ "$s" = "$2" ] || { echo "pipeline de ${1:0:8} : $s, attendu $2" >&2; return 1; }
+attendre_pipeline() {  # attendre_pipeline <sha> <statut attendu> [ref] [projet]
+  local s; s=$(statut_pipeline "$1" "${3:-}" "${4:-}")
+  [ "$s" = "$2" ] || { echo "pipeline de ${1:0:8} (${3:-toute ref}, ${4:-memo}) : $s, attendu $2" >&2; return 1; }
+}
+
+# Petites retouches de fichier, avec le contenu reçu sur l'entrée standard
+remplacer_ligne() {  # remplacer_ligne <fichier> <ligne exacte>
+  EDIT_CONTENT="$(cat)" python3 - "$1" "$2" <<'PY'
+import os, sys
+path, ligne = sys.argv[1:3]
+lines = open(path, encoding="utf-8").read().split("\n")
+i = lines.index(ligne)
+lines[i:i + 1] = os.environ["EDIT_CONTENT"].rstrip("\n").split("\n")
+open(path, "w", encoding="utf-8").write("\n".join(lines))
+PY
+}
+inserer_apres_toutes() {  # inserer_apres_toutes <fichier> <ligne exacte> : après chaque occurrence
+  EDIT_CONTENT="$(cat)" python3 - "$1" "$2" <<'PY'
+import os, sys
+path, repere = sys.argv[1:3]
+ajout = os.environ["EDIT_CONTENT"].rstrip("\n").split("\n")
+sortie = []
+for ligne in open(path, encoding="utf-8").read().split("\n"):
+    sortie.append(ligne)
+    if ligne == repere:
+        sortie.extend(ajout)
+assert len(sortie) > len(open(path, encoding="utf-8").read().split("\n")), f"repère absent : {repere!r}"
+open(path, "w", encoding="utf-8").write("\n".join(sortie))
+PY
+}
+ajouter() {  # ajouter <fichier> : à la fin, après une ligne vide
+  { printf '\n'; cat; } >> "$1"
 }
 dernier_commit() { git -C memo rev-parse HEAD; }
 jeton_valide() { api user | grep -q '"username":"root"'; }

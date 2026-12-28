@@ -1,0 +1,55 @@
+questions:
+  - id: doublon
+    type: single
+    points: 4
+    question: "Pourquoi la règle « $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS : never » ?"
+    choices:
+      - "Pour éviter deux pipelines par commit : un de branche et un de merge request"
+      - "Pour interdire les merge requests"
+      - "Pour ne jamais tester les branches"
+    answer: [0]
+    explanation: "Le pipeline de la merge request suffit."
+
+  - id: aucune
+    type: single
+    points: 4
+    question: "Aucune règle de workflow ne correspond à un push. Que se passe-t-il ?"
+    choices:
+      - "Aucun pipeline n'est créé"
+      - "Un pipeline est créé avec tous les jobs"
+      - "GitLab renvoie une erreur au push"
+    answer: [0]
+    explanation: "C'est ce qui arrive à une branche sans merge request."
+
+  - id: needs-rules
+    type: single
+    points: 4
+    question: "verifier a needs: [paquet], et paquet ne tourne que sur main. Que faut-il à verifier ?"
+    choices:
+      - "La même règle : sinon, dans une merge request, il dépendrait d'un job absent et le pipeline serait invalide"
+      - "Rien de plus"
+      - "when: manual"
+    answer: [0]
+    explanation: "Un job ne peut pas attendre un job qui n'est pas dans le pipeline."
+
+  - id: protegee
+    type: single
+    points: 4
+    question: "Pourquoi une variable protégée est-elle vide dans le pipeline d'une merge request ?"
+    choices:
+      - "Elle n'est donnée qu'aux branches et tags protégés : une branche quelconque ne peut pas la lire"
+      - "C'est un bug de GitLab"
+      - "Les merge requests n'ont pas de variables"
+    answer: [0]
+    explanation: "Sinon, n'importe quel push pourrait afficher le secret dans un job."
+
+  - id: masquee
+    type: single
+    points: 4
+    question: "Que garantit une variable masquée ?"
+    choices:
+      - "Sa valeur est remplacée par [MASKED] si elle apparaît dans un journal"
+      - "Elle est chiffrée dans le dépôt Git"
+      - "Personne ne peut l'utiliser"
+    answer: [0]
+    explanation: "Masquée n'empêche pas de l'utiliser : protégée limite qui la reçoit."

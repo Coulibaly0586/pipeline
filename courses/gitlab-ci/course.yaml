@@ -14,8 +14,25 @@ fil_rouge: "Mémo sur GitLab : du premier push au déploiement par environnement
 workdir: "~/memo-gitlab"
 
 modules:
-  - title: L'instance
-    description: GitLab et son runner sur ta machine, puis un premier pipeline.
+  - title: L'instance et les pipelines
+    description: GitLab et son runner sur ta machine, un premier pipeline, puis artefacts, cache et rapports de tests.
     chapters:
       - 01-instance
       - 02-pipeline
+      - 03-artefacts
+
+  - title: Travailler en équipe
+    description: Des merge requests, des règles, des secrets protégés.
+    chapters:
+      - 04-regles
+
+  - title: Livrer
+    description: Une image dans le registre, des modèles partagés, et des déploiements par environnement.
+    chapters:
+      - 05-registre
+      - 06-deployer
+
+  - title: Projet final
+    description: Monter seul le pipeline d'un nouveau service, jusqu'à la recette, par merge request.
+    chapters:
+      - 07-projet-final

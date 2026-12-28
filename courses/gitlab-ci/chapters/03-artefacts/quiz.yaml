@@ -1,0 +1,55 @@
+questions:
+  - id: artefact-cache
+    type: single
+    points: 4
+    question: "Le job deployer a besoin du paquet construit par le job paquet. Artefact ou cache ?"
+    choices:
+      - "Artefact : il est garanti et transmis aux jobs suivants"
+      - "Cache : c'est plus rapide"
+      - "Les deux sont équivalents"
+    answer: [0]
+    explanation: "Le cache peut manquer à tout moment : il ne sert qu'à accélérer."
+
+  - id: when-always
+    type: single
+    points: 4
+    question: "Pourquoi when: always sur les artefacts du job de tests ?"
+    choices:
+      - "Pour publier le rapport même quand des tests échouent, justement quand on en a besoin"
+      - "Pour garder les artefacts pour toujours"
+      - "Pour lancer le job même si le lint échoue"
+    answer: [0]
+    explanation: "Par défaut, les artefacts ne sont publiés qu'en cas de succès."
+
+  - id: cle
+    type: single
+    points: 4
+    question: "Que fait cache: key: files: [requirements-dev.txt] ?"
+    choices:
+      - "La clé du cache change quand ce fichier change : de nouvelles dépendances, un cache neuf"
+      - "Il met requirements-dev.txt en cache"
+      - "Il interdit le cache si le fichier change"
+    answer: [0]
+    explanation: "Tant que le fichier ne bouge pas, le même cache est réutilisé."
+
+  - id: needs
+    type: single
+    points: 4
+    question: "Que change needs: [] sur le job tests, à l'étape test ?"
+    choices:
+      - "Il démarre aussitôt, sans attendre les jobs de l'étape lint"
+      - "Il ne s'exécute jamais"
+      - "Il attend tous les jobs du pipeline"
+    answer: [0]
+    explanation: "Le pipeline devient un graphe : plus rapide."
+
+  - id: predefinie
+    type: single
+    points: 4
+    question: "D'où vient $CI_COMMIT_SHORT_SHA ?"
+    choices:
+      - "C'est une variable prédéfinie, fournie par GitLab à chaque job"
+      - "Il faut la définir dans .gitlab-ci.yml"
+      - "C'est une variable d'environnement de ta machine"
+    answer: [0]
+    explanation: "GitLab en fournit des dizaines : branche, source du pipeline, chemin du projet…"

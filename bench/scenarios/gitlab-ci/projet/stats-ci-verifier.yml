@@ -1,0 +1,18 @@
+include:
+  - project: root/memo
+    file: ci/modeles.yml
+
+stages: [verifier, build, deploy]
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+verifier:
+  extends: .python
+  stage: verifier
+  script:
+    - python -m py_compile memo.py
