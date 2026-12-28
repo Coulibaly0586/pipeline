@@ -1,0 +1,7 @@
+title: "Réutiliser, puis déployer par environnement"
+number: 6
+duration_minutes: 60
+objectives:
+  - "Factoriser un pipeline : modèles de jobs cachés, extends, include d'un fichier"
+  - "Déployer automatiquement en recette depuis main, et manuellement en production depuis une version"
+  - "Lire l'historique des déploiements d'un environnement, et savoir quel commit tourne où"

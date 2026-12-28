@@ -1,0 +1,8 @@
+title: "Artefacts, cache et rapports de tests"
+number: 3
+duration_minutes: 50
+objectives:
+  - "Distinguer artefact (le résultat d'un job, transmis et téléchargeable) et cache (une accélération, sans garantie)"
+  - "Publier un rapport de tests JUnit, lu par GitLab"
+  - "Accélérer les installations avec un cache dont la clé suit le fichier des dépendances"
+  - "Passer un fichier d'un job à l'autre, et lancer un job sans attendre son étape (needs)"

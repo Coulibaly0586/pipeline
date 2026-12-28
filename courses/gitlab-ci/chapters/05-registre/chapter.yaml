@@ -1,0 +1,7 @@
+title: "Une image dans le registre de GitLab"
+number: 5
+duration_minutes: 50
+objectives:
+  - "Construire une image Docker dans un job, et mesurer ce que cela donne comme droits au job"
+  - "Publier l'image dans le registre du projet, avec les variables fournies par GitLab"
+  - "Nommer les images par commit, et par version sur un tag Git"

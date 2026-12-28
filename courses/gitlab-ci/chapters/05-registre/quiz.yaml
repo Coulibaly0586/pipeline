@@ -1,0 +1,55 @@
+questions:
+  - id: socket
+    type: single
+    points: 4
+    question: "Que donne au job le socket Docker de l'hôte monté dans son conteneur ?"
+    choices:
+      - "Le contrôle du Docker de l'hôte : l'équivalent d'un accès root à la machine du runner"
+      - "Seulement le droit de construire des images"
+      - "Rien de plus qu'un job normal"
+    answer: [0]
+    explanation: "Acceptable sur un runner dédié à des projets de confiance, jamais sur un runner partagé."
+
+  - id: identifiants
+    type: single
+    points: 4
+    question: "D'où viennent CI_REGISTRY_USER et CI_REGISTRY_PASSWORD ?"
+    choices:
+      - "GitLab les fournit au job : un identifiant valable le temps du job"
+      - "Il faut les créer dans les variables du projet"
+      - "C'est le mot de passe root"
+    answer: [0]
+    explanation: "Aucun secret durable à gérer pour pousser dans le registre du projet."
+
+  - id: stdin
+    type: single
+    points: 4
+    question: "Pourquoi docker login --password-stdin plutôt que -p ?"
+    choices:
+      - "Un mot de passe en argument se voit dans la liste des processus et l'historique"
+      - "-p n'existe pas"
+      - "C'est plus rapide"
+    answer: [0]
+    explanation: "Les secrets passent par l'entrée standard ou des fichiers, pas par les arguments."
+
+  - id: tag-commit
+    type: single
+    points: 4
+    question: "Pourquoi étiqueter chaque image avec le commit ?"
+    choices:
+      - "Pour savoir exactement quel code tourne, et revenir à une image précise"
+      - "Parce que latest est interdit par GitLab"
+      - "Pour économiser de la place"
+    answer: [0]
+    explanation: "latest change sous tes pieds ; le commit, jamais."
+
+  - id: dind
+    type: single
+    points: 4
+    question: "Quelle façon de construire une image n'exige aucun privilège ?"
+    choices:
+      - "Un outil sans démon, comme Buildah ou BuildKit sans root"
+      - "Docker-in-Docker"
+      - "Le socket de l'hôte"
+    answer: [0]
+    explanation: "Docker-in-Docker demande le mode privilégié."

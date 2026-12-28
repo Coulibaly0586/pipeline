@@ -17,6 +17,7 @@ const TONES: Record<string, string> = {
   lock: "#e08a9a",
   key: "#e8cf6a",
   network: "#6fb0e8",
+  fox: "#f0915a",
 };
 
 type Card = { eyebrow: string; title: string; subtitle?: string; tone?: string; footer?: string };

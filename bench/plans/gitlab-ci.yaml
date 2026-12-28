@@ -1,0 +1,28 @@
+# Le cours GitLab CI : GitLab CE et son runner (exécuteur Docker) avec Compose.
+# Le premier démarrage de GitLab prend plusieurs minutes ; chaque chapitre attend de vrais pipelines.
+- scenario: "01"
+  checks: [01-instance]
+- scenario: "02"
+  checks: [02-pipeline]
+- scenario: "03"
+  checks: [03-artefacts]
+- scenario: "04"
+  checks: [04-regles]
+- scenario: "05"
+  checks: [05-registre]
+- scenario: "06"
+  checks: [06-deployer]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/gitlab-ci/projet/)
+- scenario: 07-projet
+  checks: ["07-projet-final:01-projet"]
+# Contre-test : stats vérifie son code, mais ne construit ni ne déploie : l'étape 2 doit être refusée
+- scenario: 07-attente
+  checks: ["07-projet-final:02-livrer"]
+  expect: fail
+- scenario: 07-livrer
+  checks: ["07-projet-final:01-projet", "07-projet-final:02-livrer"]
+- scenario: "07"
+  checks: [07-projet-final]
+# Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
+- scenario: fin
+  checks: [01-instance, 02-pipeline, 03-artefacts, 04-regles, 05-registre, 06-deployer, 07-projet-final]

@@ -1,0 +1,55 @@
+questions:
+  - id: cache
+    type: single
+    points: 4
+    question: "Que signifie le point au début de .python ?"
+    choices:
+      - "C'est un job caché : un modèle, jamais exécuté seul"
+      - "Le job s'exécute en premier"
+      - "Le job est désactivé par erreur"
+    answer: [0]
+    explanation: "On le réutilise avec extends."
+
+  - id: include-project
+    type: single
+    points: 4
+    question: "Quel intérêt à include: project vers un fichier de modèles commun ?"
+    choices:
+      - "Une correction dans le fichier commun profite à tous les projets d'un coup"
+      - "Les pipelines vont plus vite"
+      - "Il remplace le runner"
+    answer: [0]
+    explanation: "C'est ainsi qu'une équipe plateforme diffuse ses bonnes pratiques."
+
+  - id: environnement
+    type: single
+    points: 4
+    question: "Qu'apporte environment: à un job de déploiement ?"
+    choices:
+      - "L'historique des déploiements : quel commit tourne où, depuis quand, et un retour arrière en un clic"
+      - "Il crée la machine de recette"
+      - "Il chiffre le déploiement"
+    answer: [0]
+    explanation: "Operate → Environments répond à « qu'est-ce qui tourne en production ? »."
+
+  - id: manual
+    type: single
+    points: 4
+    question: "Pourquoi when: manual sur la production ?"
+    choices:
+      - "Une personne choisit le moment de livrer, même si tout est prêt"
+      - "Parce que la production ne peut pas être automatisée"
+      - "Pour que le job ne se lance jamais"
+    answer: [0]
+    explanation: "La recette, elle, suit chaque commit de main automatiquement."
+
+  - id: retour
+    type: single
+    points: 4
+    question: "La version 1.1.0 casse la production. Comment revenir à la précédente avec GitLab ?"
+    choices:
+      - "Re-deploy sur le déploiement précédent de l'environnement production"
+      - "Supprimer le tag v1.1.0"
+      - "Redémarrer GitLab"
+    answer: [0]
+    explanation: "C'est l'intérêt d'images étiquetées par version et d'un historique des déploiements."

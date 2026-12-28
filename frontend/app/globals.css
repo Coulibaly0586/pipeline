@@ -58,6 +58,8 @@
   --tone-key-soft: #352d0e;
   --tone-network: #6fb0e8;
   --tone-network-soft: #13283d;
+  --tone-fox: #f0915a;
+  --tone-fox-soft: #3a1f10;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -16px rgb(0 0 0 / 0.7);
   --grid-line: rgb(255 255 255 / 0.035);
   --radius: 14px;
@@ -122,6 +124,8 @@
   --tone-key-soft: #fbf3cf;
   --tone-network: #155e8c;
   --tone-network-soft: #dceefa;
+  --tone-fox: #a3410f;
+  --tone-fox-soft: #fde8dc;
   --shadow: 0 1px 2px rgb(25 22 43 / 0.05), 0 10px 28px -14px rgb(25 22 43 / 0.2);
   --grid-line: rgb(124 58 237 / 0.06);
   color-scheme: light;
@@ -626,6 +630,11 @@ code {
 .tone-network {
   --tone: var(--tone-network);
   --tone-soft: var(--tone-network-soft);
+}
+
+.tone-fox {
+  --tone: var(--tone-fox);
+  --tone-soft: var(--tone-fox-soft);
 }
 
 .course-card {

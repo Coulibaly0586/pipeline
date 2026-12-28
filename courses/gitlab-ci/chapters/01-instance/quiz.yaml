@@ -1,0 +1,55 @@
+questions:
+  - id: runner
+    type: single
+    points: 4
+    question: "Qui contacte qui, entre GitLab et un runner ?"
+    choices:
+      - "Le runner interroge GitLab pour demander des jobs : il peut tourner derrière un pare-feu"
+      - "GitLab se connecte au runner pour lui envoyer les jobs"
+      - "Ils ne communiquent que par e-mail"
+    answer: [0]
+    explanation: "Aucun port à ouvrir vers le runner."
+
+  - id: executeur
+    type: single
+    points: 4
+    question: "Que fait l'exécuteur Docker pour chaque job ?"
+    choices:
+      - "Il lance un conteneur neuf, à partir de l'image du job, et le jette à la fin"
+      - "Il réutilise le même conteneur pour tous les jobs"
+      - "Il exécute le job directement sur la machine du runner"
+    answer: [0]
+    explanation: "Rien ne traîne d'un job à l'autre : c'est reproductible."
+
+  - id: fichier
+    type: single
+    points: 4
+    question: "Où se décrit le pipeline d'un projet GitLab ?"
+    choices:
+      - "Dans .gitlab-ci.yml, à la racine du dépôt"
+      - "Dans .github/workflows/"
+      - "Uniquement dans l'interface web"
+    answer: [0]
+    explanation: "Un seul fichier, qui peut en inclure d'autres (chapitre 6)."
+
+  - id: jeton
+    type: single
+    points: 4
+    question: "Pourquoi l'aide aux identifiants plutôt que http://root:jeton@localhost:8929/… ?"
+    choices:
+      - "Un jeton dans l'URL finit en clair dans .git/config et dans l'historique du terminal"
+      - "Git refuse les URL avec un mot de passe"
+      - "C'est plus rapide"
+    answer: [0]
+    explanation: "Le jeton reste dans .env, lisible par toi seul."
+
+  - id: portees
+    type: single
+    points: 4
+    question: "Pourquoi limiter les portées et la durée du jeton d'accès ?"
+    choices:
+      - "S'il fuit, il ne permet que ce qui est nécessaire, et pas pour toujours"
+      - "GitLab l'exige pour le compte root"
+      - "Les jetons sans date sont plus lents"
+    answer: [0]
+    explanation: "Moindre privilège, encore une fois."

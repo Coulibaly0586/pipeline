@@ -1,0 +1,39 @@
+include:
+  - project: root/memo
+    file: ci/modeles.yml
+
+stages: [verifier, build, deploy]
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# Sur tous les pipelines : le code se compile
+verifier:
+  extends: .python
+  stage: verifier
+  script:
+    - python -m py_compile memo.py
+
+# Sur main seulement : l'image, puis la recette
+image-docker:
+  extends: [.docker, .sur-main]
+  stage: build
+  needs: [verifier]
+  script:
+    - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+
+deployer-recette:
+  extends: [.docker, .sur-main]
+  stage: deploy
+  needs: [image-docker]
+  environment:
+    name: recette-stats
+    url: http://localhost:8093
+  script:
+    - docker rm -f stats-recette || true
+    - docker run -d --name stats-recette --restart unless-stopped -p 127.0.0.1:8093:8080 "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"

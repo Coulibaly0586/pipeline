@@ -1,0 +1,8 @@
+title: "Projet final : le pipeline du service stats"
+number: 7
+duration_minutes: 75
+projet: true
+objectives:
+  - "Monter seul le pipeline complet d'un nouveau projet, jusqu'au déploiement en recette"
+  - "Réutiliser les modèles d'un autre projet (include: project)"
+  - "Faire passer un changement par une merge request, sans rien livrer avant la fusion"

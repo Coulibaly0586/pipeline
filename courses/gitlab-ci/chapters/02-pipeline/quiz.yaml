@@ -1,0 +1,55 @@
+questions:
+  - id: etapes
+    type: single
+    points: 4
+    question: "Deux jobs sont dans la même étape. Comment s'exécutent-ils ?"
+    choices:
+      - "En parallèle, si des runners sont disponibles"
+      - "L'un après l'autre, dans l'ordre du fichier"
+      - "Seul le premier s'exécute"
+    answer: [0]
+    explanation: "Ce sont les étapes qui s'enchaînent, pas les jobs d'une même étape."
+
+  - id: skipped
+    type: single
+    points: 4
+    question: "Le job lint échoue. Que devient le job tests, à l'étape suivante ?"
+    choices:
+      - "Il est sauté (skipped) : l'étape précédente n'a pas réussi"
+      - "Il s'exécute quand même"
+      - "Il échoue aussi"
+    answer: [0]
+    explanation: "On peut changer ce comportement avec needs (chapitre 3) ou allow_failure."
+
+  - id: script
+    type: single
+    points: 4
+    question: "Une commande du script échoue (code de sortie non nul). Que fait le job ?"
+    choices:
+      - "Il s'arrête aussitôt et passe en échec"
+      - "Il continue avec les commandes suivantes"
+      - "Il recommence trois fois"
+    answer: [0]
+    explanation: "Comme un script shell avec set -e."
+
+  - id: pending
+    type: single
+    points: 4
+    question: "Un job reste en pending. Que vérifier d'abord ?"
+    choices:
+      - "Qu'un runner est en ligne et accepte ce job (tags, run_untagged)"
+      - "La syntaxe du script"
+      - "La connexion à Internet de ton navigateur"
+    answer: [0]
+    explanation: "pending veut dire : aucun runner ne l'a encore pris."
+
+  - id: clone
+    type: single
+    points: 4
+    question: "Que trouve un job au début de son conteneur ?"
+    choices:
+      - "Le dépôt cloné, au commit qui a déclenché le pipeline"
+      - "Les fichiers du job précédent"
+      - "Un conteneur vide, sans le code"
+    answer: [0]
+    explanation: "Pour passer des fichiers d'un job à l'autre, il faut des artefacts (chapitre 3)."

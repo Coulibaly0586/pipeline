@@ -104,6 +104,13 @@ PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
         ("stats.ext", "tls/stats.ext"), ("stats.conf", "proxy/conf.d/stats.conf"),
         ("publier.sh", "commandes de l'étape 2"), ("stats.nft", "pare-feu/stats.nft"),
         ("proteger.sh", "commandes de l'étape 3")]),
+    "gitlab-ci": ("07-projet-final", [
+        "Les modèles `.python`, `.docker` et `.sur-main` viennent de `root/memo` par `include: project` : rien n'est recopié.",
+        "Pas de règle de tag dans le workflow : `stats` ne publie pas encore de versions, seulement la recette depuis `main`.",
+        "`verifier` tourne partout ; `image-docker` et `deployer-recette` étendent `.sur-main` : une merge request ne livre rien.",
+        "La fusion se fait par un commit de fusion (méthode par défaut) : c'est lui que la recette doit faire tourner.",
+    ], [("stats-ci-verifier.yml", "stats/.gitlab-ci.yml (étape 1)"), ("projet.sh", "commandes de l'étape 1"),
+        ("stats-ci.yml", "stats/.gitlab-ci.yml (étapes 2 et 3)"), ("merge-request.sh", "commandes de l'étape 3")]),
 }
 
 

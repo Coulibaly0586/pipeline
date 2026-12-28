@@ -48,14 +48,15 @@ uvicorn app.main:app --reload
 | 3 | [Docker - préparation DCA](courses/docker-dca) (38 chapitres, dont un projet final) | Nourri : Next.js, Strapi, PostgreSQL, MinIO, Traefik |
 | 4 | [Réseau pour le DevOps](courses/reseau) (7 chapitres, dont un projet final) | Mémo en réseau : deux réseaux, DNS CoreDNS, TCP capturé, proxy nginx, TLS avec sa propre AC, nftables |
 | 5 | [CI/CD avec GitHub Actions](courses/cicd-github-actions) (7 chapitres, dont un projet final) | Mémo testé, construit et publié sur GHCR |
-| 6 | [DevSecOps](courses/devsecops) (9 chapitres, dont un projet final) | Vigie, une API volontairement vulnérable à sécuriser |
-| 7 | [Vault - gérer les secrets](courses/vault) (7 chapitres, dont un projet final) | Les secrets de Mémo : KV, politiques, AppRole, Vault Agent, PostgreSQL dynamique, Transit, audit |
-| 8 | [Terraform](courses/terraform-iac) (7 chapitres, dont un projet final) | L'infrastructure de Mémo en code, provider Docker |
-| 9 | [Ansible](courses/ansible) (8 chapitres, dont un projet final) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
-| 10 | [Observabilité](courses/observabilite) (9 chapitres, dont un projet final) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO, traces OpenTelemetry et Tempo |
-| 11 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
-| 12 | [GitOps - Helm et Argo CD](courses/gitops) (6 chapitres, dont un projet final) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
-| 13 | [Sécurité de Kubernetes](courses/securite-k8s) (6 chapitres, dont un projet final) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
+| 6 | [CI/CD avec GitLab](courses/gitlab-ci) (7 chapitres, dont un projet final) | Mémo sur ta propre instance GitLab : runner, pipelines, merge requests, registre, environnements |
+| 7 | [DevSecOps](courses/devsecops) (9 chapitres, dont un projet final) | Vigie, une API volontairement vulnérable à sécuriser |
+| 8 | [Vault - gérer les secrets](courses/vault) (7 chapitres, dont un projet final) | Les secrets de Mémo : KV, politiques, AppRole, Vault Agent, PostgreSQL dynamique, Transit, audit |
+| 9 | [Terraform](courses/terraform-iac) (7 chapitres, dont un projet final) | L'infrastructure de Mémo en code, provider Docker |
+| 10 | [Ansible](courses/ansible) (8 chapitres, dont un projet final) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
+| 11 | [Observabilité](courses/observabilite) (9 chapitres, dont un projet final) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO, traces OpenTelemetry et Tempo |
+| 12 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
+| 13 | [GitOps - Helm et Argo CD](courses/gitops) (6 chapitres, dont un projet final) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
+| 14 | [Sécurité de Kubernetes](courses/securite-k8s) (6 chapitres, dont un projet final) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
 
 Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
 
