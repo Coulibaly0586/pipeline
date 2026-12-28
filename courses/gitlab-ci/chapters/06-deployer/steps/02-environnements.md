@@ -65,6 +65,7 @@ git push
 Le pipeline de `main` déploie la recette : http://localhost:8091/sante. Puis une version, pour la production :
 
 ```bash
+cd ~/memo-gitlab/memo
 git tag -a v1.1.0 -m "Mémo 1.1.0"
 git push origin v1.1.0
 ```

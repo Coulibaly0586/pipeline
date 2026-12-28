@@ -1,6 +1,6 @@
 # Fonctions communes aux scénarios du cours GitLab CI (machine jetable avec Docker).
 # Dossier courant : ~/memo-gitlab (Mémo est dans memo/). Le contenu vient des blocs du cours.
-set -euo pipefail
+set -Eeuo pipefail    # -E : le piège ERR vaut aussi dans les fonctions (diagnostic)
 API=http://127.0.0.1:8929/api/v4
 jeton() { grep '^GITLAB_TOKEN=' "$HOME/memo-gitlab/.env" | cut -d= -f2-; }
 api() { local chemin="$1"; shift; curl -s "$API/$chemin" -H "PRIVATE-TOKEN: $(jeton)" "$@"; }

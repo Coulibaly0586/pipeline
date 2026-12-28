@@ -66,6 +66,7 @@ git push
 Dans le pipeline, l'onglet **Tests** détaille chaque test. Relance ensuite le pipeline (bouton **Run pipeline** sur `main`, ou un commit vide) pour voir le cache servir :
 
 ```bash
+cd ~/memo-gitlab/memo
 git commit --allow-empty -m "CI : relance (cache)"
 git push
 ```

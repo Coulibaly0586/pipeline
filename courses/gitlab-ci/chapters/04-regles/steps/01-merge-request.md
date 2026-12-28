@@ -49,6 +49,7 @@ Et une règle aux jobs `paquet` et `verifier`, sous leur ligne `stage: build` : 
 ```
 
 ```bash
+cd ~/memo-gitlab/memo
 git commit -am "CI : pipelines de merge request, paquet seulement sur main"
 git push -u origin regles
 ```
