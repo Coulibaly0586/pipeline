@@ -1,0 +1,8 @@
+title: "Une instance GitLab et son runner"
+number: 1
+duration_minutes: 60
+objectives:
+  - "Situer les pièces de GitLab CI : l'instance, le projet, le pipeline, le runner, l'exécuteur"
+  - "Démarrer GitLab et un runner avec Docker Compose, sur ta machine"
+  - "Créer un jeton d'accès personnel, et s'en servir sans l'écrire dans le dépôt"
+  - "Créer un projet, y pousser Mémo, et enregistrer un runner avec l'exécuteur Docker"

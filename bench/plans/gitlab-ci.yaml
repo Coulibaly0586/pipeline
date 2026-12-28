@@ -1,0 +1,9 @@
+# Le cours GitLab CI : GitLab CE et son runner (exécuteur Docker) avec Compose.
+# Le premier démarrage de GitLab prend plusieurs minutes.
+- scenario: "01"
+  checks: [01-instance]
+- scenario: "02"
+  checks: [02-pipeline]
+# Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
+- scenario: fin
+  checks: [01-instance, 02-pipeline]

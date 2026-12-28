@@ -1,0 +1,7 @@
+title: "Un premier pipeline"
+number: 2
+duration_minutes: 45
+objectives:
+  - "Écrire un .gitlab-ci.yml : des étapes (stages), des jobs, une image, un script"
+  - "Suivre un pipeline dans l'interface et par l'API"
+  - "Lire le journal d'un job qui échoue, et comprendre pourquoi les étapes suivantes sont sautées"

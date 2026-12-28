@@ -15,6 +15,7 @@ const TONES: Record<IconName, [string, string]> = {
   lock: ["#8a2a3c", "#e08a9a"],
   key: ["#7a6300", "#e8cf6a"],
   network: ["#155e8c", "#6fb0e8"],
+  fox: ["#a3410f", "#f0915a"],
 };
 
 type Props = {

@@ -1,0 +1,21 @@
+title: "CI/CD avec GitLab"
+description: >-
+  Le pendant GitLab du cours GitHub Actions, sur ta propre instance :
+  GitLab et son runner dans Docker Compose, des pipelines en
+  .gitlab-ci.yml (étapes, jobs, artefacts, cache, rapports de tests),
+  des règles pour les merge requests, des variables protégées, une image
+  publiée dans le registre de GitLab, puis des environnements de
+  déploiement.
+level: intermédiaire
+status: available
+icon: fox
+fil_rouge: "Mémo sur GitLab : du premier push au déploiement par environnement"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-gitlab"
+
+modules:
+  - title: L'instance
+    description: GitLab et son runner sur ta machine, puis un premier pipeline.
+    chapters:
+      - 01-instance
+      - 02-pipeline
