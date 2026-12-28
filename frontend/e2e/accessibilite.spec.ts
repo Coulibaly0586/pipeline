@@ -12,6 +12,8 @@ const PAGES = [
   "/cours/docker-dca/examen",
   "/glossaire",
   "/veille",
+  "/blog",
+  "/blog/nginx-504-conteneur-recree",
   "/a-propos",
   "/commencer",
   "/connexion",

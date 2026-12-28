@@ -15,6 +15,7 @@ from app.routers import (
     admin_content,
     analytics,
     auth,
+    blog,
     certificates,
     cli,
     courses,
@@ -81,3 +82,4 @@ app.include_router(discover.router)
 app.include_router(news.router)
 app.include_router(certificates.router)
 app.include_router(profiles.router)
+app.include_router(blog.router)

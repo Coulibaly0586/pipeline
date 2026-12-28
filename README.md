@@ -65,6 +65,10 @@ Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine Git
 
 La page `/veille` rassemble chaque matin (6 h, heure de Paris) les actualités DevOps et DevSecOps tirées de flux RSS officiels, classées par thème en français. Détails : [docs/veille.md](docs/veille.md).
 
+## Blog
+
+La page `/blog` réunit des erreurs vécues et des conseils du terrain : le message exact, la cause, la solution en quelques commandes, et le chapitre qui explique la notion. Un article est un fichier Markdown dans `courses/blog/`, validé comme les cours. Écrire un article : [docs/blog.md](docs/blog.md).
+
 ## Comptes et CLI
 
 - **Connexion** : GitHub OAuth (voir [docs/connexion-github.md](docs/connexion-github.md)). En local, `AUTH_DEV_LOGIN=true` ajoute une connexion sans GitHub.

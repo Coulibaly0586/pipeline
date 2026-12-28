@@ -1,4 +1,4 @@
-"""Recherche plein texte dans les cours (titres, théorie, étapes, commandes).
+"""Recherche plein texte dans les cours (titres, théorie, étapes, commandes) et le blog.
 
 Le catalogue est petit et change seulement au déploiement : un index en
 mémoire, construit une fois, suffit largement (pas besoin d'Elasticsearch).
@@ -9,7 +9,7 @@ import unicodedata
 from dataclasses import dataclass
 from functools import lru_cache
 
-from app.content.loader import get_catalog
+from app.content.loader import get_blog, get_catalog
 
 
 def _fold(char: str) -> str:
@@ -39,7 +39,7 @@ class SearchDoc:
     chapter_id: str
     chapter_number: int
     chapter_title: str
-    kind: str  # "chapitre" | "essentiel" | "etape"
+    kind: str  # "chapitre" | "essentiel" | "etape" | "article" (blog : chapter_id porte le slug)
     anchor: str  # ancre dans la page du chapitre
     title: str
     text: str
@@ -74,6 +74,24 @@ def get_index() -> tuple[SearchDoc, ...]:
             for index, step in enumerate(chapter.steps, start=1):
                 text = " ".join([step.body, *step.hints, *(c.name for c in step.checks)])
                 docs.append(_doc(course, chapter, "etape", f"step-{step.id}", f"{index}. {step.title}", text))
+    catalog = get_catalog()
+    for article in get_blog():
+        text = plain(" ".join([article.resume, article.symptome or "", *article.tags, article.body]))
+        docs.append(
+            SearchDoc(
+                course_id=article.cours,
+                course_title=catalog[article.cours].title,
+                chapter_id=article.slug,
+                chapter_number=0,
+                chapter_title=article.title,
+                kind="article",
+                anchor="",
+                title=article.title,
+                text=text,
+                title_norm=normalize(article.title),
+                text_norm=normalize(text),
+            )
+        )
     return tuple(docs)
 
 
@@ -96,7 +114,7 @@ def search(query: str, limit: int = 12) -> list[tuple[SearchDoc, str]]:
         if not all(t in doc.title_norm or t in doc.text_norm for t in terms):
             continue
         score = sum(10 * doc.title_norm.count(t) + min(doc.text_norm.count(t), 5) for t in terms)
-        score += {"chapitre": 3, "etape": 1, "essentiel": 0}[doc.kind]
+        score += {"chapitre": 3, "article": 2, "etape": 1, "essentiel": 0}[doc.kind]
         scored.append((score, doc))
     scored.sort(key=lambda item: (-item[0], item[1].chapter_number))
     return [(doc, _snippet(doc, terms)) for _, doc in scored[:limit]]

@@ -7,7 +7,8 @@ import { ChapterToc } from "@/components/progress/ChapterToc";
 import { StepDone } from "@/components/progress/StepDone";
 import { Quiz } from "@/components/Quiz";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
-import { getChapter, getCorrige, getGlossary, getMe } from "@/lib/api";
+import { ArticleCard } from "@/components/ArticleCard";
+import { getBlog, getChapter, getCorrige, getGlossary, getMe } from "@/lib/api";
 import { chapterSourceUrl, OG_BASE } from "@/lib/site";
 import { FocusMode } from "@/components/FocusMode";
 import { ProgressiveHints } from "@/components/ProgressiveHints";
@@ -38,7 +39,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export default async function ChapterPage({ params }: Props) {
   const { courseId, chapterId } = await params;
-  const [chapter, me, glossary] = await Promise.all([getChapter(courseId, chapterId), getMe(), getGlossary()]);
+  const [chapter, me, glossary, blog] = await Promise.all([
+    getChapter(courseId, chapterId),
+    getMe(),
+    getGlossary(),
+    getBlog({ cours: courseId, chapitre: chapterId }).catch(() => null),
+  ]);
   // Projet final : son corrigé, donné par l'API seulement une fois le projet validé
   const corrige = chapter?.projet && me ? await getCorrige(courseId, chapterId) : null;
   if (!chapter) notFound();
@@ -222,6 +228,23 @@ export default async function ChapterPage({ params }: Props) {
               points={chapter.quiz.points}
               attemptsPerDay={me ? me.quiz_attempts_per_day : null}
             />
+          </section>
+        )}
+
+        {blog && blog.articles.length > 0 && (
+          <section className="chapter-blog" aria-labelledby="chapitre-blog">
+            <h2 className="section-title" id="chapitre-blog">
+              <span className="section-icon">
+                <Icon name="pencil" />
+              </span>
+              Erreurs et conseils du blog
+            </h2>
+            <p className="muted">Des situations vécues sur ce sujet : le message exact, la cause, et la solution.</p>
+            <div className="blog-grid">
+              {blog.articles.map((article) => (
+                <ArticleCard key={article.slug} article={article} />
+              ))}
+            </div>
           </section>
         )}
 

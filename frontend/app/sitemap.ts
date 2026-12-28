@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { getCourse, getCourses } from "@/lib/api";
+import { getBlog, getCourse, getCourses } from "@/lib/api";
 import { siteUrl } from "@/lib/site";
 import { isChapter } from "@/lib/types";
 
 export const dynamic = "force-dynamic"; // l'API n'existe pas pendant `docker build`
 
-/** Toutes les pages publiques : accueil, liste des cours, cours disponibles, chapitres et examens blancs. */
+/** Toutes les pages publiques : accueil, liste des cours, cours disponibles, chapitres, examens blancs et blog. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
   const pages: MetadataRoute.Sitemap = [
@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/cours`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/commencer`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/veille`, changeFrequency: "daily", priority: 0.6 },
+    { url: `${base}/blog`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/glossaire`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/a-propos`, changeFrequency: "yearly", priority: 0.3 },
   ];
@@ -25,6 +26,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const chapter of course.modules.flatMap((m) => m.entries).filter(isChapter)) {
       pages.push({ url: `${base}/cours/${course.id}/${chapter.id}`, changeFrequency: "monthly", priority: 0.7 });
     }
+  }
+  for (const article of (await getBlog())?.articles ?? []) {
+    pages.push({ url: `${base}/blog/${article.slug}`, lastModified: article.date, changeFrequency: "monthly", priority: 0.6 });
   }
   return pages;
 }

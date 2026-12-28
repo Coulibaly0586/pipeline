@@ -46,6 +46,8 @@ import type {
   SearchHit,
   Stats,
   PublicProfile,
+  Article,
+  BlogList,
 } from "./types";
 import type { ProgressStore } from "./progress";
 
@@ -148,6 +150,16 @@ export const answerRevision = (courseId: string, chapterId: string, questionId: 
     question_id: questionId,
     answer,
   });
+
+// ------------------------------------------------------------- Blog
+
+export async function getBlog(params: { type?: string; cours?: string; chapitre?: string; q?: string } = {}) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) if (value) query.set(key, value);
+  return get<BlogList>(`/api/blog${query.size ? `?${query}` : ""}`);
+}
+
+export const getArticle = (slug: string) => get<Article>(`/api/blog/${enc(slug)}`);
 
 // ------------------------------------------------------------- Actualités
 

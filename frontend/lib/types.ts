@@ -142,7 +142,7 @@ export type SearchHit = {
   chapter_id: string;
   chapter_number: number;
   chapter_title: string;
-  kind: "chapitre" | "essentiel" | "etape";
+  kind: "chapitre" | "essentiel" | "etape" | "article"; // article : chapter_id porte le slug du billet
   anchor: string;
   title: string;
   snippet: string;
@@ -452,3 +452,36 @@ export type CourseAnalytics = {
   }[];
   courses: { id: string; title: string }[];
 };
+
+// ------------------------------------------------------------- Blog
+
+export type ArticleType = "erreur" | "conseil";
+
+export type ArticleSummary = {
+  slug: string;
+  title: string;
+  date: string; // AAAA-MM-JJ
+  type: ArticleType;
+  resume: string;
+  cours: string;
+  cours_title: string;
+  icon: CourseIcon;
+  chapitre: string | null;
+  chapitre_title: string | null;
+  tags: string[];
+  auteur: string;
+  raconte_par: string | null;
+  minutes: number;
+};
+
+export type Article = ArticleSummary & {
+  symptome: string | null;
+  body: string;
+  autres: ArticleSummary[];
+};
+
+export type BlogList = {
+  articles: ArticleSummary[];
+  cours: { id: string; title: string; icon: CourseIcon; articles: number }[];
+};
+

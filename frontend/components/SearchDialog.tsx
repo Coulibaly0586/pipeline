@@ -10,11 +10,13 @@ const KIND: Record<SearchHit["kind"], { label: string; icon: IconName }> = {
   chapitre: { label: "Chapitre", icon: "book" },
   essentiel: { label: "Théorie", icon: "info" },
   etape: { label: "Pratique", icon: "terminal" },
+  article: { label: "Blog", icon: "pencil" },
 };
 
 const SUGGESTIONS = ["multi-stage", "docker history", "cache", "entrypoint", "ARG ENV"];
 
 function hrefOf(hit: SearchHit) {
+  if (hit.kind === "article") return `/blog/${hit.chapter_id}`;
   return `/cours/${hit.course_id}/${hit.chapter_id}${hit.anchor ? `#${hit.anchor}` : ""}`;
 }
 
@@ -157,8 +159,14 @@ export function SearchDialog() {
                     <span className="search-hit">
                       <span className="search-hit-title">{hit.title}</span>
                       <span className="search-hit-path">
-                        Ch. {String(hit.chapter_number).padStart(2, "0")} · {hit.chapter_title} ·{" "}
-                        {KIND[hit.kind].label}
+                        {hit.kind === "article" ? (
+                          <>Blog · {hit.course_title.split(" - ")[0]}</>
+                        ) : (
+                          <>
+                            Ch. {String(hit.chapter_number).padStart(2, "0")} · {hit.chapter_title} ·{" "}
+                            {KIND[hit.kind].label}
+                          </>
+                        )}
                       </span>
                       <span className="search-hit-snippet">{hit.snippet}</span>
                     </span>
