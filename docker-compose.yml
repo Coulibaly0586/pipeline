@@ -137,7 +137,7 @@ services:
 
   # Alertes : en local, sans ALERT_EMAIL_TO, elles restent visibles sur http://localhost:9093
   alertmanager:
-    image: prom/alertmanager:v0.29.0
+    image: prom/alertmanager:v0.35.1
     profiles: [observabilite]
     entrypoint: ["sh", "/am/entrypoint.sh"]
     environment:
