@@ -16,8 +16,16 @@ kubectl -n memo rollout status deployment/memo --timeout=3m
 kubectl -n planif rollout status deployment/rapide --timeout=3m
 # Le drain a pu déplacer Traefik (la Gateway) : attendre qu'il serve de nouveau la route du projet
 kubectl -n traefik rollout status deployment/traefik --timeout=3m
-for _ in $(seq 1 40); do
-  curl -sf -H 'Host: projet.localhost' http://127.0.0.1:8088/sante > /dev/null && break
+# Trois réponses d'affilée : juste après le drain, Traefik peut répondre une fois puis renvoyer 504,
+# le temps que ses cibles se stabilisent
+ok=0
+for _ in $(seq 1 80); do
+  if curl -sf -m 5 -H 'Host: projet.localhost' http://127.0.0.1:8088/sante > /dev/null; then
+    ok=$((ok + 1)); [ "$ok" -ge 3 ] && break
+  else
+    ok=0
+  fi
   sleep 3
 done
+[ "$ok" -ge 3 ] || { echo "la Gateway ne sert pas projet.localhost de façon stable" >&2; false; }
 attendre_memo
