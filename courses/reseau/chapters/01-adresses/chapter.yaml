@@ -1,0 +1,8 @@
+title: "Adresses, réseaux et routes"
+number: 1
+duration_minutes: 50
+objectives:
+  - "Lire une adresse IPv4 et son masque en notation CIDR (10.10.1.0/24)"
+  - "Savoir quand deux machines se joignent directement, et quand il faut une passerelle"
+  - "Lire les interfaces et la table de routage d'une machine (ip addr, ip route)"
+  - "Créer des réseaux isolés avec Docker Compose, et une machine reliée aux deux"

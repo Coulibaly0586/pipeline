@@ -1,0 +1,2 @@
+subjectAltName = DNS:stats.memo.lab
+extendedKeyUsage = serverAuth

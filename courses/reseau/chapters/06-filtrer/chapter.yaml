@@ -1,0 +1,8 @@
+title: "Filtrer et dépanner"
+number: 6
+duration_minutes: 55
+objectives:
+  - "Écrire des règles nftables : une chaîne, une politique, des règles lues dans l'ordre"
+  - "N'autoriser que le proxy à joindre Mémo, sans casser ce qui passe par la boucle locale"
+  - "Savoir où vivent les règles d'un conteneur, et pourquoi elles disparaissent"
+  - "Dépanner couche par couche : nom, route, port, TLS, application"

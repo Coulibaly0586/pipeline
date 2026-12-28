@@ -1,0 +1,55 @@
+questions:
+  - id: poignee
+    type: single
+    points: 4
+    question: "Dans quel ordre se fait la poignée de main TCP ?"
+    choices:
+      - "SYN, puis SYN-ACK, puis ACK"
+      - "ACK, puis SYN"
+      - "GET, puis 200 OK"
+    answer: [0]
+    explanation: "Les données ne passent qu'une fois la connexion établie."
+
+  - id: refused
+    type: single
+    points: 4
+    question: "nc répond « Connection refused » immédiatement. Qu'en déduire ?"
+    choices:
+      - "La machine est joignable, mais aucun programme n'écoute sur ce port"
+      - "Un pare-feu bloque le port"
+      - "La machine est éteinte"
+    answer: [0]
+    explanation: "Le système a répondu RST. Un pare-feu qui jette les paquets donnerait un délai dépassé."
+
+  - id: ecoute
+    type: single
+    points: 4
+    question: "Une application écoute sur 127.0.0.1:8080 dans un conteneur. Le proxy peut-il la joindre ?"
+    choices:
+      - "Non : 127.0.0.1 n'est joignable que depuis le conteneur lui-même"
+      - "Oui, si le port est publié"
+      - "Oui, 127.0.0.1 désigne toutes les interfaces"
+    answer: [0]
+    explanation: "Il faut écouter sur 0.0.0.0 (ou l'adresse de l'interface)."
+
+  - id: netns
+    type: single
+    points: 4
+    question: "L'image d'un conteneur n'a pas ss. Comment voir ses ports en écoute ?"
+    choices:
+      - "Lancer un conteneur d'outils dans son espace réseau : docker run --network container:<nom> … ss -tlnp"
+      - "Installer ss dans l'image en production"
+      - "C'est impossible"
+    answer: [0]
+    explanation: "Les deux conteneurs partagent alors les mêmes interfaces et les mêmes sockets."
+
+  - id: clair
+    type: single
+    points: 4
+    question: "Que montre la capture d'une requête HTTP (sans TLS) ?"
+    choices:
+      - "Tout le contenu, en clair : requête, en-têtes, réponse"
+      - "Seulement les adresses IP"
+      - "Rien, HTTP est chiffré"
+    answer: [0]
+    explanation: "D'où TLS dès qu'une donnée sort d'un réseau de confiance."

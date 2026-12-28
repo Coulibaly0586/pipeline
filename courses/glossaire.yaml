@@ -587,3 +587,43 @@ entries:
       cloud), propres à un client et liés à un bail : ils expirent seuls et se
       révoquent sans toucher aux autres.
     see: vault/05-dynamiques
+
+  - id: cidr
+    term: CIDR
+    definition: >-
+      Notation d'un réseau IP : l'adresse suivie du nombre de bits qui désignent
+      le réseau. 10.10.1.0/24 couvre 10.10.1.0 à 10.10.1.255, soit 254 machines.
+    see: reseau/01-adresses
+
+  - id: proxy-inverse
+    term: proxy inverse
+    aliases: [reverse proxy]
+    definition: >-
+      Serveur placé devant les applications : il reçoit les requêtes des clients,
+      les transmet à la bonne application (selon le nom demandé) et centralise TLS,
+      journaux, limites et délais.
+    see: reseau/04-http
+
+  - id: autorite-certification
+    term: autorité de certification
+    aliases: [AC]
+    definition: >-
+      Entité qui signe des certificats. Un client fait confiance à un certificat
+      s'il remonte, par signatures, à une autorité de son magasin de confiance.
+    see: reseau/05-tls
+
+  - id: sni
+    term: SNI
+    definition: >-
+      Extension de TLS : le client donne le nom demandé dès le début de la poignée
+      de main, ce qui permet à un même serveur de présenter le bon certificat parmi
+      plusieurs sur le port 443.
+    see: reseau/05-tls
+
+  - id: nftables
+    term: nftables
+    aliases: [nft]
+    definition: >-
+      Pare-feu du noyau Linux, successeur d'iptables : des tables et des chaînes de
+      règles, lues dans l'ordre, qui acceptent, rejettent ou jettent les paquets.
+    see: reseau/06-filtrer

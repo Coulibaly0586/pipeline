@@ -1,0 +1,55 @@
+questions:
+  - id: identite
+    type: single
+    points: 4
+    question: "Qu'est-ce qui prouve au client qu'il parle bien à www.memo.lab ?"
+    choices:
+      - "Un certificat pour ce nom, signé par une AC de son magasin de confiance"
+      - "Le chiffrement de la connexion"
+      - "L'adresse IP du serveur"
+    answer: [0]
+    explanation: "Le chiffrement seul ne dit pas avec qui on parle."
+
+  - id: san
+    type: single
+    points: 4
+    question: "Où le client cherche-t-il le nom du serveur dans le certificat ?"
+    choices:
+      - "Dans l'extension SAN (Subject Alternative Name)"
+      - "Seulement dans le CN"
+      - "Dans la date de validité"
+    answer: [0]
+    explanation: "Les navigateurs ignorent le CN depuis des années."
+
+  - id: issuer
+    type: single
+    points: 4
+    question: "curl répond « unable to get local issuer certificate ». Que faire ?"
+    choices:
+      - "Donner à curl le certificat de l'AC (--cacert), ou l'installer dans le magasin de confiance"
+      - "Ajouter -k en production"
+      - "Régénérer la clé du serveur"
+    answer: [0]
+    explanation: "-k désactive toute vérification : à réserver aux essais."
+
+  - id: hsts
+    type: single
+    points: 4
+    question: "À quoi sert l'en-tête Strict-Transport-Security ?"
+    choices:
+      - "Le navigateur n'essaiera plus jamais ce site en HTTP, pendant la durée indiquée"
+      - "Il chiffre les cookies"
+      - "Il remplace le certificat"
+    answer: [0]
+    explanation: "Il ferme la fenêtre de la première requête en clair, qu'un attaquant pourrait détourner."
+
+  - id: cle-ac
+    type: single
+    points: 4
+    question: "Pourquoi le proxy ne reçoit-il jamais ca.key ?"
+    choices:
+      - "Avec elle, on peut signer un certificat pour n'importe quel nom : elle reste hors des serveurs"
+      - "nginx ne sait pas la lire"
+      - "Elle est trop grosse"
+    answer: [0]
+    explanation: "Un serveur compromis ne doit exposer que sa propre clé."

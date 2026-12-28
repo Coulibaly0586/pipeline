@@ -1,0 +1,55 @@
+questions:
+  - id: ordre
+    type: single
+    points: 4
+    question: "Dans une chaîne nftables, comment les règles sont-elles appliquées ?"
+    choices:
+      - "Dans l'ordre : la première qui correspond décide"
+      - "Toutes à la fois, la plus stricte gagne"
+      - "Au hasard"
+    answer: [0]
+    explanation: "D'où l'accept du proxy AVANT le drop du port 8080."
+
+  - id: drop-reject
+    type: single
+    points: 4
+    question: "Quelle différence entre drop et reject ?"
+    choices:
+      - "drop jette en silence (le client attend un délai) ; reject répond un refus immédiat"
+      - "drop journalise, reject non"
+      - "Aucune"
+    answer: [0]
+    explanation: "C'est la différence entre « timed out » et « refused » vue au chapitre 3."
+
+  - id: lo
+    type: single
+    points: 4
+    question: "Pourquoi la règle iif \"lo\" accept ?"
+    choices:
+      - "Ce qui passe par 127.0.0.1 (le healthcheck de Mémo, le DNS de Docker) doit rester permis"
+      - "Pour laisser passer le proxy"
+      - "Elle est obligatoire dans toute table"
+    answer: [0]
+    explanation: "Sans elle, Mémo passe unhealthy alors que rien n'a changé pour les clients."
+
+  - id: memoire
+    type: single
+    points: 4
+    question: "Pourquoi les règles de Mémo disparaissent-elles quand il redémarre ?"
+    choices:
+      - "Elles vivent en mémoire, dans l'espace réseau du conteneur, recréé au redémarrage"
+      - "Docker les efface volontairement à chaque démarrage pour des raisons de sécurité"
+      - "nftables ne garde ses règles qu'une heure"
+    answer: [0]
+    explanation: "En production : pare-feu de l'hôte, groupes de sécurité ou NetworkPolicy, réappliqués tout seuls."
+
+  - id: couches
+    type: single
+    points: 4
+    question: "Un site ne répond plus. Par quoi commencer ?"
+    choices:
+      - "Par la couche la plus basse : le nom donne-t-il la bonne adresse ? puis la route, le port, TLS, l'application"
+      - "Redémarrer tous les services"
+      - "Lire les journaux de l'application, rien d'autre"
+    answer: [0]
+    explanation: "Chaque couche vérifiée élimine des causes."

@@ -1,0 +1,8 @@
+title: "DNS : des noms plutôt que des adresses"
+number: 2
+duration_minutes: 50
+objectives:
+  - "Comprendre la résolution d'un nom : client, résolveur, serveur qui fait autorité"
+  - "Écrire une zone DNS : SOA, NS, A, CNAME, TXT, et la durée de vie (TTL)"
+  - "Interroger un serveur avec dig, et lire sa réponse"
+  - "Distinguer NXDOMAIN, SERVFAIL et un délai dépassé, pour dépanner"

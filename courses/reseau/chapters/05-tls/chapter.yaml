@@ -1,0 +1,8 @@
+title: "TLS et certificats"
+number: 5
+duration_minutes: 55
+objectives:
+  - "Comprendre ce que garantit TLS : confidentialité, intégrité, identité du serveur"
+  - "Créer une autorité de certification, et signer un certificat de serveur avec ses noms (SAN)"
+  - "Servir Mémo en HTTPS avec nginx, et rediriger HTTP vers HTTPS"
+  - "Inspecter une connexion TLS avec openssl s_client, et lire les erreurs de certificat"

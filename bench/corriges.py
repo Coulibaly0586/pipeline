@@ -18,7 +18,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 
 LANG = {".yaml": "yaml", ".yml": "yaml", ".tf": "hcl", ".tftpl": "nginx", ".py": "python", ".sh": "bash",
-        ".json": "json", ".hcl": "hcl", ".service": "ini", ".timer": "ini", ".nginx": "nginx", ".j2": "ini", "Dockerfile": "dockerfile"}
+        ".json": "json", ".hcl": "hcl", ".conf": "nginx", ".nft": "text", ".ext": "text", ".service": "ini", ".timer": "ini", ".nginx": "nginx", ".j2": "ini", "Dockerfile": "dockerfile"}
 
 # cours : (chapitre du projet, choix importants, [(fichier du banc, chemin chez l'élève)])
 PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
@@ -95,6 +95,15 @@ PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
         "Les trois opérations de l'étape 3 sont faites avec le jeton AppRole de la Paie, jamais avec le jeton root : c'est ce que prouve l'audit.",
     ], [("paie.hcl", "politiques/paie.hcl"), ("politique.sh", "commandes de l'étape 1"),
         ("acces.sh", "commandes de l'étape 2"), ("preuve.sh", "commandes de l'étape 3")]),
+    "reseau": ("07-projet-final", [
+        "`stats` n'est que dans `back` : seul le proxy, relié aux deux réseaux, peut le joindre, et `outils` passe forcément par lui.",
+        "Un certificat par service, avec le seul nom utile dans le SAN : nginx choisit lequel présenter grâce au SNI.",
+        "`set $amont` + `resolver` : nginx relit l'adresse de `stats` dans le DNS de Docker au lieu de la figer au démarrage.",
+        "Les règles de `stats` reprennent celles de Mémo, boucle locale comprise, sinon le healthcheck est jeté.",
+    ], [("compose-stats.yaml", "compose.yaml (service ajouté)"), ("nom.sh", "commandes de l'étape 1"),
+        ("stats.ext", "tls/stats.ext"), ("stats.conf", "proxy/conf.d/stats.conf"),
+        ("publier.sh", "commandes de l'étape 2"), ("stats.nft", "pare-feu/stats.nft"),
+        ("proteger.sh", "commandes de l'étape 3")]),
 }
 
 

@@ -1,0 +1,33 @@
+# Le cours Réseau : Mémo, nginx, CoreDNS et le poste netshoot avec Compose, dans deux réseaux.
+- scenario: "01"
+  checks: [01-adresses]
+- scenario: "02"
+  checks: [02-dns]
+- scenario: "03"
+  checks: [03-tcp]
+- scenario: "04"
+  checks: [04-http]
+- scenario: "05"
+  checks: [05-tls]
+- scenario: "06"
+  checks: [06-filtrer]
+# Contre-test : sans la boucle locale, le healthcheck de Mémo est jeté
+- scenario: 06-sans-lo
+  checks: ["06-filtrer:01-pare-feu"]
+  expect: fail
+- scenario: 06-retour
+  checks: [06-filtrer]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/reseau/projet/)
+- scenario: 07-nom
+  checks: ["07-projet-final:01-nom"]
+# Contre-test : stats a son nom et son certificat, mais n'est pas publié : l'étape 2 doit être refusée
+- scenario: 07-attente
+  checks: ["07-projet-final:02-publier"]
+  expect: fail
+- scenario: 07-publier
+  checks: ["07-projet-final:01-nom", "07-projet-final:02-publier"]
+- scenario: "07"
+  checks: [07-projet-final]
+# Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
+- scenario: fin
+  checks: [01-adresses, 02-dns, 03-tcp, 04-http, 05-tls, 06-filtrer, 07-projet-final]

@@ -1,0 +1,55 @@
+questions:
+  - id: cidr
+    type: single
+    points: 4
+    question: "Combien de machines un réseau /24 peut-il contenir ?"
+    choices:
+      - "254 : 256 adresses, moins celle du réseau et celle de diffusion"
+      - "256"
+      - "24"
+    answer: [0]
+    explanation: "8 bits pour les machines : 2⁸ = 256 adresses, dont 2 réservées."
+
+  - id: meme-reseau
+    type: single
+    points: 4
+    question: "10.10.1.20/24 et 10.10.2.10/24 sont-elles dans le même réseau ?"
+    choices:
+      - "Non : les 24 premiers bits diffèrent (10.10.1 et 10.10.2)"
+      - "Oui, elles commencent toutes deux par 10.10"
+      - "Oui, toutes les adresses en 10. sont dans le même réseau"
+    answer: [0]
+    explanation: "Avec un /16, elles le seraient."
+
+  - id: route
+    type: single
+    points: 4
+    question: "Que signifie la route « default via 10.10.1.1 dev eth0 » ?"
+    choices:
+      - "Tout ce qui n'est pas dans un réseau directement relié part vers la passerelle 10.10.1.1"
+      - "10.10.1.1 est l'adresse de la machine"
+      - "Seul 10.10.1.1 est joignable"
+    answer: [0]
+    explanation: "La passerelle fait suivre, si elle connaît le chemin."
+
+  - id: prive
+    type: single
+    points: 4
+    question: "Pourquoi utiliser des adresses en 10.x.x.x pour ces réseaux ?"
+    choices:
+      - "C'est une plage privée : jamais routée sur Internet, libre d'usage dans un réseau interne"
+      - "Ce sont les seules adresses que Docker accepte"
+      - "Elles sont plus rapides"
+    answer: [0]
+    explanation: "Comme 172.16.0.0/12 et 192.168.0.0/16."
+
+  - id: isolation
+    type: single
+    points: 4
+    question: "Pourquoi outils ne joint-il pas Mémo, alors que les deux tournent sur la même machine ?"
+    choices:
+      - "Ils n'ont aucun réseau Docker en commun : les réseaux de Compose sont isolés"
+      - "Mémo n'écoute pas sur le port 8080"
+      - "outils n'a pas de carte réseau"
+    answer: [0]
+    explanation: "C'est voulu : seul le proxy, relié aux deux, fera le lien."
