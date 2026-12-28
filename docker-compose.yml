@@ -121,7 +121,7 @@ services:
   #  Prometheus : http://localhost:9090   Grafana : http://localhost:3001
   # ---------------------------------------------------------------
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     profiles: [observabilite]
     command:
       - --config.file=/etc/prometheus/prometheus.yml
