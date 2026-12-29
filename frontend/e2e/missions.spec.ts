@@ -5,7 +5,9 @@ test("les mises en situation s'ouvrent depuis l'en-tête, à part des cours", as
   await page.locator("header").getByRole("link", { name: "Mises en situation", exact: true }).click();
   await expect(page).toHaveURL(/\/missions$/);
   await expect(page.locator("h1")).toHaveText("Mises en situation");
-  await expect(page.locator(".mission-card")).toContainText(["Notéo"]);
+  await expect(page.locator(".mission-card")).toHaveCount(2);
+  await expect(page.locator(".mission-card", { hasText: "Lumio" })).toContainText("astreinte");
+  await expect(page.locator(".mission-card", { hasText: "Notéo" })).toContainText("Kubernetes");
   // Une mission n'apparaît pas dans le catalogue des cours
   await page.goto("/cours");
   await expect(page.getByText("Notéo : migrer Mémo vers Kubernetes")).toHaveCount(0);
@@ -13,7 +15,7 @@ test("les mises en situation s'ouvrent depuis l'en-tête, à part des cours", as
 
 test("une mission : le brief, les jalons, et pas d'examen blanc", async ({ page }) => {
   await page.goto("/missions");
-  await page.locator(".mission-card").first().click();
+  await page.locator(".mission-card", { hasText: "Notéo" }).click();
   await expect(page).toHaveURL(/\/cours\/mission-noteo$/);
   await expect(page.getByRole("heading", { name: "La demande" })).toBeVisible();
   await expect(page.locator(".mission-mail")).toContainText("Camille Martin");

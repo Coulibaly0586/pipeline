@@ -1,0 +1,6 @@
+title: "Être prévenu avant les clients"
+number: 2
+duration_minutes: 50
+objectives:
+  - "Deux alertes qui comptent : Mémo injoignable, et des notes qui disparaissent"
+  - "Des alertes testées avec promtool, y compris le cas où elles ne doivent pas se déclencher"

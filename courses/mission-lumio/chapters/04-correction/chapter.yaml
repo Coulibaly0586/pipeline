@@ -1,0 +1,6 @@
+title: "Corriger pour de bon"
+number: 4
+duration_minutes: 45
+objectives:
+  - "Trouver la cause racine, et déployer la 2.2.0 correctement"
+  - "Ajouter un garde-fou : un Mémo qui ne lit pas ses données sur le volume n'est pas déclaré en bonne santé"

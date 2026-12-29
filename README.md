@@ -68,6 +68,7 @@ Après les cours, la page `/missions` propose des projets comme en entreprise : 
 | Mise en situation | Ce qu'on te confie |
 |---|---|
 | [Notéo : migrer Mémo vers Kubernetes, en GitOps](courses/mission-noteo) (6 jalons, ~6 h) | Reprendre un Mémo en Compose, le migrer sur kind avec un chart Helm et Argo CD sans perdre une note, passer une mise à jour urgente sans erreur, puis documenter et rendre compte |
+| [Lumio : une semaine d'astreinte sur Mémo](courses/mission-lumio) (5 jalons, ~4 h) | Superviser Mémo avec des alertes testées, gérer l'incident d'une mise en production qui « perd » les notes sans en perdre une, corriger avec un garde-fou, puis écrire le post-mortem sans reproche |
 
 ## Veille
 

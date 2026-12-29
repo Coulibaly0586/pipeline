@@ -1,0 +1,7 @@
+title: "La prise de poste"
+number: 1
+duration_minutes: 45
+objectives:
+  - "Faire tourner Mémo tel qu'il est en production, avec les notes des clients"
+  - "Le rendre visible : Prometheus collecte Mémo, dont le nombre de notes"
+  - "Ne rien exposer de plus que nécessaire"

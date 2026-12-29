@@ -1,0 +1,28 @@
+services:
+  memo:
+    build: ./app
+    image: lumio-memo:${MEMO_VERSION}
+    environment:
+      MEMO_VERSION: ${MEMO_VERSION}
+      MEMO_DATA_DIR: /app/data          # la production décide, au même endroit que le volume
+    volumes:
+      - memo_data:/app/data
+    ports:
+      - "127.0.0.1:8096:8080"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import os, urllib.request; assert os.path.ismount(os.environ['MEMO_DATA_DIR']), 'données hors volume'; urllib.request.urlopen('http://127.0.0.1:8080/sante')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+    ports:
+      - "127.0.0.1:9096:9090"
+    restart: unless-stopped
+
+volumes:
+  memo_data:
