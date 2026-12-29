@@ -10,6 +10,7 @@ spec:
   replicas: 1                          # Mémo écrit dans un fichier : un seul écrivain
   template:
     spec:
+      enableServiceLinks: false        # pas de MEMO_PORT=tcp://… injecté par le Service memo
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
@@ -41,6 +42,7 @@ spec:
 
 ## Les erreurs fréquentes
 
+- **Mémo qui plante au démarrage** (`invalid literal for int() with base 10: 'tcp://…'`) : pour chaque Service, Kubernetes injecte des variables d'environnement dans les pods du namespace (les *service links*). Celle du Service `memo` s'appelle `MEMO_PORT`… exactement la variable de configuration de Mémo. `enableServiceLinks: false` dans la spécification du pod coupe cette injection héritée des débuts de Kubernetes (le DNS la remplace).
 - **`Permission denied` sur `/app/data`** : le volume appartient à root ; sans `fsGroup: 10001`, l'utilisateur de Mémo ne peut pas écrire.
 - **Deux réplicas** « pour la haute disponibilité » : deux Mémo écrivent le même fichier, et des notes disparaissent.
 - **Une sonde de vie trop pressée** (sans `initialDelaySeconds`) : Kubernetes tue le conteneur avant qu'il ait fini de démarrer.

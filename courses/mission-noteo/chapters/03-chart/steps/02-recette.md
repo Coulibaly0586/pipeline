@@ -25,6 +25,7 @@ checks:
 hints:
   - "Un pod Pending : kubectl describe pod le dit (volume non lié, image introuvable, ressources)."
   - "Un pod qui redémarre en boucle : kubectl logs --previous montre l'erreur, souvent « Permission denied » sur /app/data (fsGroup)."
+  - "« invalid literal for int() … tcp:// » ? Kubernetes injecte une variable MEMO_PORT=tcp://… pour le Service memo (les service links), et Mémo la lit comme son port : enableServiceLinks: false dans le pod."
 ---
 
 Installe le chart une fois, à la main, dans le namespace `noteo`, comme en recette :

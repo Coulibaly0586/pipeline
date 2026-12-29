@@ -14,6 +14,7 @@ spec:
       labels:
         app.kubernetes.io/name: memo
     spec:
+      enableServiceLinks: false # sinon Kubernetes injecte MEMO_PORT=tcp://… (Service memo), que Mémo lit comme son port
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
