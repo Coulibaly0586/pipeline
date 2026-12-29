@@ -1,0 +1,26 @@
+# Sur un serveur où le Caddy d'une autre application tient déjà les ports 80 et 443 :
+# pas de Traefik ; le frontend rejoint le réseau commun « proxy », où ce Caddy le trouve
+# sous le nom « pipeline ». Le Caddy reçoit alors un bloc :
+#
+#   pipeline.example.fr {
+#   	reverse_proxy pipeline:3000
+#   }
+#
+# Activé par COMPOSE_FILE dans .env :
+#   COMPOSE_FILE=docker-compose.prod.yml:compose.proxy.yaml
+# (le HTTPS, les en-têtes de sécurité et la limitation de débit sont alors l'affaire de ce Caddy)
+services:
+  traefik:
+    profiles: [traefik] # jamais démarré ici
+
+  frontend:
+    networks:
+      app:
+      caddy:
+        aliases:
+          - pipeline
+
+networks:
+  caddy:
+    name: proxy
+    external: true

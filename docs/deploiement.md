@@ -79,6 +79,49 @@ Et une **variable** d'environnement `DOMAIN` = `pipeline.ton-domaine.fr` (utilis
 
 Pousse sur `main` (ou relance le dernier workflow) : la CI teste, construit, scanne, publie, puis déploie. Le premier certificat HTTPS est obtenu automatiquement en quelques secondes.
 
+## Variante : derrière le Caddy d'une autre application
+
+Sur un serveur où une autre application tient déjà les ports 80 et 443 avec Caddy (c'est le cas de `pipeline.techledger.io`), Pipeline ne lance **pas** son Traefik : il rejoint le réseau commun `proxy`, et ce Caddy lui transmet les requêtes.
+
+1. Sur le serveur, dans `~/pipeline` : `docker-compose.prod.yml`, `compose.proxy.yaml`, `backup/` et le `.env`, avec en tête :
+
+   ```
+   COMPOSE_FILE=docker-compose.prod.yml:compose.proxy.yaml
+   ```
+
+   `compose.proxy.yaml` désactive Traefik et donne au frontend le nom `pipeline` sur le réseau `proxy` (qui doit exister : `docker network create proxy`).
+
+2. `docker compose pull && docker compose up -d` : base, migrations, backend, veille, frontend, sauvegardes.
+
+3. Dans la configuration du Caddy existant, un bloc pour le domaine :
+
+   ```
+   pipeline.techledger.io {
+   	encode zstd gzip
+   	header {
+   		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+   		X-Content-Type-Options "nosniff"
+   		X-Frame-Options "DENY"
+   		Referrer-Policy "strict-origin-when-cross-origin"
+   		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+   		-Server
+   	}
+   	reverse_proxy pipeline:3000
+   }
+   ```
+
+   Sur `pipeline.techledger.io`, ce bloc est dans `~/space/docker-compose.override.yml` (la configuration `partage` du Caddy de `space`, qui sert déjà le portfolio). Avant de recréer Caddy, on valide la configuration dans un conteneur jetable, puis on recrée **de force** (Compose ne voit pas qu'une configuration écrite dans le fichier a changé) :
+
+   ```bash
+   cd ~/space
+   docker compose run --rm --no-deps -T web caddy validate --config /etc/caddy/partage.caddy --adapter caddyfile
+   docker compose up -d --no-deps --force-recreate web        # quelques secondes de coupure pour tous les sites
+   ```
+
+   Retour arrière : remettre `docker-compose.override.yml.avant-pipeline`, puis la même commande.
+
+La limitation de débit de Traefik n'existe pas dans le Caddy standard : sur ce serveur, elle n'est pas appliquée.
+
 ## Exploitation
 
 ```bash
