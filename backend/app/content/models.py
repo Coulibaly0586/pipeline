@@ -67,6 +67,8 @@ class StepMeta(_Strict):
     points: int = Field(ge=0)
     checks: list[Check] = Field(min_length=1)
     hints: list[str] = []
+    # Mise en situation : un événement qui surgit en cours de mission (affiché à part)
+    imprevu: bool = False
 
 
 class Step(StepMeta):
@@ -146,9 +148,24 @@ class ModuleMeta(_Strict):
     chapters: list[str | SoonChapter] = Field(min_length=1)
 
 
+class MissionBrief(_Strict):
+    """Mise en situation : la demande, telle qu'elle arrive en entreprise."""
+
+    entreprise: str  # l'entreprise (fictive) et son activité, en une phrase
+    demandeur: str  # qui confie la mission : « Camille Martin, responsable de l'équipe plateforme »
+    demande: str  # le message, en Markdown
+    contraintes: list[str] = Field(min_length=1)
+    livrables: list[str] = Field(min_length=1)
+    prerequis: list[str] = []  # les cours conseillés avant (identifiants)
+    duree_heures: int = Field(gt=0)
+
+
 class CourseMeta(_Strict):
     """Contenu de course.yaml."""
 
+    # « mission » : une mise en situation, avec un brief et des jalons au lieu des chapitres
+    kind: Literal["cours", "mission"] = "cours"
+    mission: MissionBrief | None = None
     title: str
     description: str
     level: Literal["débutant", "intermédiaire", "avancé"]
@@ -173,6 +190,8 @@ class CourseMeta(_Strict):
             raise ValueError("un cours 'available' doit avoir au moins un chapitre rédigé")
         if self.codespaces_note and not self.codespaces:
             raise ValueError("codespaces_note sans codespaces: true")
+        if (self.kind == "mission") != (self.mission is not None):
+            raise ValueError("une mise en situation (kind: mission) a un bloc mission, et lui seul")
         return self
 
 
@@ -190,6 +209,8 @@ class Module(BaseModel):
 
 class Course(BaseModel):
     id: str
+    kind: str = "cours"  # « mission » : une mise en situation
+    mission: MissionBrief | None = None
     title: str
     description: str
     level: str

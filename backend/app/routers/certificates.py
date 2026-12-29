@@ -109,5 +109,6 @@ def corrige(course_id: str, chapter_id: str, user: CurrentUser, session: Session
     if course is None or chapter is None or chapter.corrige is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Corrigé introuvable")
     if chapter.id not in validated_chapters(session, user.id, course):
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "Le corrigé s'ouvre une fois le projet validé")
+        quoi = "Le débrief s'ouvre une fois le jalon validé" if course.kind == "mission" else "Le corrigé s'ouvre une fois le projet validé"
+        raise HTTPException(status.HTTP_403_FORBIDDEN, quoi)
     return {"markdown": chapter.corrige}

@@ -5722,3 +5722,167 @@ a.admin-tile:hover {
     position: static;
   }
 }
+
+/* ---------- Mises en situation : la liste, le brief, les imprévus ---------- */
+.missions-how {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.missions-how li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  counter-increment: etape;
+}
+
+.missions-how li strong::before {
+  content: counter(etape) ". ";
+  color: var(--accent);
+}
+
+.missions-how li span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.missions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.mission-card {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.mission-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.mission-card h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.mission-card p {
+  margin: 0;
+}
+
+.mission-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.mission-brief {
+  display: grid;
+  gap: 18px;
+  margin: 28px 0 8px;
+}
+
+.mission-mail {
+  padding: 24px;
+  border-left: 4px solid var(--accent);
+}
+
+.mission-mail h2 {
+  margin: 8px 0 10px;
+  font-size: 1.2rem;
+}
+
+.mission-mail-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.mission-cadre {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.mission-cadre .card {
+  padding: 18px 20px;
+}
+
+.mission-cadre h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.mission-cadre ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.mission-cadre li + li {
+  margin-top: 4px;
+}
+
+.mission-prerequis {
+  padding-left: 0 !important;
+  list-style: none;
+}
+
+.mission-prerequis a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step.is-imprevu {
+  border-color: rgb(230 150 60 / 0.6);
+  box-shadow: inset 4px 0 0 rgb(230 150 60 / 0.9);
+}
+
+.step-imprevu {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  color: #e9a25a;
+  background: rgb(230 150 60 / 0.14);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+:root[data-theme="light"] .step-imprevu {
+  color: #8a4a00;
+  background: #fdebd6;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .step-imprevu {
+    color: #8a4a00;
+    background: #fdebd6;
+  }
+}

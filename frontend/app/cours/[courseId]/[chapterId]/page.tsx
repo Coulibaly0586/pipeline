@@ -45,8 +45,10 @@ export default async function ChapterPage({ params }: Props) {
     getGlossary(),
     getBlog({ cours: courseId, chapitre: chapterId }).catch(() => null),
   ]);
-  // Projet final : son corrigé, donné par l'API seulement une fois le projet validé
-  const corrige = chapter?.projet && me ? await getCorrige(courseId, chapterId) : null;
+  // Mise en situation : chaque chapitre est un jalon, avec son débrief
+  const jalon = chapter?.course_kind === "mission";
+  // Projet final (ou jalon) : son corrigé (ou débrief), donné par l'API une fois validé
+  const corrige = (chapter?.projet || jalon) && me ? await getCorrige(courseId, chapterId) : null;
   if (!chapter) notFound();
   // Partagé par tous les blocs Markdown : chaque terme n'est souligné qu'une fois par chapitre
   const seen = new Set<string>();
@@ -85,6 +87,11 @@ export default async function ChapterPage({ params }: Props) {
                   <Icon name="award" size={14} /> Projet final
                 </span>
               )}
+              {jalon && (
+                <span className="project-badge">
+                  <Icon name="route" size={14} /> Jalon {chapter.number}
+                </span>
+              )}
             </p>
           </div>
         </header>
@@ -103,9 +110,25 @@ export default async function ChapterPage({ params }: Props) {
           </aside>
         )}
 
+        {jalon && (
+          <aside className="project-intro">
+            <Icon name="route" size={22} className="project-intro-icon" />
+            <div>
+              <strong>Mise en situation : comme en entreprise.</strong>
+              <p>
+                On te dit ce qu&apos;on attend et comment une équipe s&apos;y prendrait, pas quelles commandes taper. Les
+                vérifications notent le résultat sur ta machine ; les indices sont là si tu bloques, et le débrief
+                s&apos;ouvre une fois le jalon validé.
+              </p>
+            </div>
+          </aside>
+        )}
+
         {chapter.objectives.length > 0 && (
           <div className="callout">
-            <strong>{chapter.projet ? "Ta solution doit :" : "À la fin de ce chapitre, tu sauras :"}</strong>
+            <strong>
+              {jalon ? "Ce qu'on attend de toi :" : chapter.projet ? "Ta solution doit :" : "À la fin de ce chapitre, tu sauras :"}
+            </strong>
             <ul>
               {chapter.objectives.map((objective) => (
                 <li key={objective}>{objective}</li>
@@ -119,7 +142,15 @@ export default async function ChapterPage({ params }: Props) {
             <span className="section-icon">
               <Icon name="book" />
             </span>
-            {chapter.projet ? "Le contexte" : <>L&apos;essentiel <span className="ratio">10 %</span></>}
+            {jalon ? (
+              "Comment on s'y prendrait en entreprise"
+            ) : chapter.projet ? (
+              "Le contexte"
+            ) : (
+              <>
+                L&apos;essentiel <span className="ratio">10 %</span>
+              </>
+            )}
           </h2>
           <div className="card prose">
             <Markdown glossary={glossary} seen={seen}>
@@ -134,11 +165,24 @@ export default async function ChapterPage({ params }: Props) {
             <span className="section-icon">
               <Icon name="terminal" />
             </span>
-            {chapter.projet ? "Le cahier des charges" : <>Pratique <span className="ratio">90 %</span></>}
+            {jalon ? (
+              "Les tâches"
+            ) : chapter.projet ? (
+              "Le cahier des charges"
+            ) : (
+              <>
+                Pratique <span className="ratio">90 %</span>
+              </>
+            )}
           </h2>
           <ol className="steps">
             {chapter.steps.map((step, index) => (
-              <li key={step.id} id={`step-${step.id}`} className="card step anchor">
+              <li key={step.id} id={`step-${step.id}`} className={`card step anchor${step.imprevu ? " is-imprevu" : ""}`}>
+                {step.imprevu && (
+                  <p className="step-imprevu">
+                    <Icon name="alert" size={16} /> Imprévu
+                  </p>
+                )}
                 <div className="step-head">
                   <span className="step-index">{index + 1}</span>
                   <h3>{step.title}</h3>
@@ -185,17 +229,17 @@ export default async function ChapterPage({ params }: Props) {
         </section>
         )}
 
-        {chapter.projet && (
+        {(chapter.projet || jalon) && (
           <section id="corrige" className="anchor" aria-labelledby="corrige-titre">
             <h2 className="section-title" id="corrige-titre">
               <span className="section-icon">
                 <Icon name={corrige?.etat === "ouvert" ? "check" : "lock"} />
               </span>
-              Le corrigé
+              {jalon ? "Le débrief" : "Le corrigé"}
             </h2>
             {corrige?.etat === "ouvert" ? (
               <details className="card corrige">
-                <summary>Projet validé : voir le corrigé</summary>
+                <summary>{jalon ? "Jalon validé : voir le débrief" : "Projet validé : voir le corrigé"}</summary>
                 <div className="prose">
                   <Markdown glossary={glossary} seen={seen}>
                     {corrige.markdown}
@@ -204,9 +248,13 @@ export default async function ChapterPage({ params }: Props) {
               </details>
             ) : (
               <p className="card corrige-verrouille">
-                {me
-                  ? "Le corrigé s'ouvre quand toutes les étapes de ton projet sont validées par pipeline check : compare-le alors avec ta solution."
-                  : "Connecte-toi et termine le projet : le corrigé s'ouvre quand toutes ses étapes sont validées par pipeline check."}
+                {jalon
+                  ? me
+                    ? "Le débrief s'ouvre quand toutes les tâches du jalon sont validées par pipeline check : la démarche commentée, et les erreurs fréquentes."
+                    : "Connecte-toi et termine le jalon : le débrief s'ouvre quand toutes ses tâches sont validées par pipeline check."
+                  : me
+                    ? "Le corrigé s'ouvre quand toutes les étapes de ton projet sont validées par pipeline check : compare-le alors avec ta solution."
+                    : "Connecte-toi et termine le projet : le corrigé s'ouvre quand toutes ses étapes sont validées par pipeline check."}
               </p>
             )}
           </section>
@@ -263,7 +311,7 @@ export default async function ChapterPage({ params }: Props) {
         <nav className="chapter-nav" aria-label="Navigation entre chapitres">
           {chapter.previous ? (
             <Link href={`/cours/${courseId}/${chapter.previous.id}`} className="chapter-nav-link">
-              <span className="muted">← Chapitre précédent</span>
+              <span className="muted">← {jalon ? "Jalon précédent" : "Chapitre précédent"}</span>
               <strong>
                 {pad(chapter.previous.number)} · {chapter.previous.title}
               </strong>
@@ -273,7 +321,7 @@ export default async function ChapterPage({ params }: Props) {
           )}
           {chapter.next ? (
             <Link href={`/cours/${courseId}/${chapter.next.id}`} className="chapter-nav-link is-next">
-              <span className="muted">Chapitre suivant →</span>
+              <span className="muted">{jalon ? "Jalon suivant" : "Chapitre suivant"} →</span>
               <strong>
                 {pad(chapter.next.number)} · {chapter.next.title}
               </strong>

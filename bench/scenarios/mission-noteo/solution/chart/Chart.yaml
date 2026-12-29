@@ -1,0 +1,6 @@
+apiVersion: v2
+name: memo
+description: Mémo, l'application de notes de Notéo
+type: application
+version: 0.1.0
+appVersion: "2.0.0"

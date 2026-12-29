@@ -1,0 +1,7 @@
+title: "Le cluster et l'image"
+number: 2
+duration_minutes: 40
+objectives:
+  - "Un cluster kind « noteo » : un nœud de contrôle et un nœud de travail"
+  - "Mémo joignable depuis la machine sur le port 8095 (NodePort 30095)"
+  - "L'image memo:2.0.0 construite depuis le code de l'existant, et chargée dans le cluster"

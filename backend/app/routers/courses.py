@@ -7,6 +7,7 @@ from app.schemas import (
     ChapterPublic,
     ChapterSummary,
     CourseDetail,
+    MissionOut,
     CourseSummary,
     ModulePublic,
     ModuleRef,
@@ -35,6 +36,7 @@ def get_chapter_or_404(course_id: str, chapter_id: str) -> Chapter:
 def _summary(course: Course) -> dict:
     return {
         "id": course.id,
+        "kind": course.kind,
         "title": course.title,
         "description": course.description,
         "level": course.level,
@@ -79,6 +81,7 @@ def get_course(course_id: str) -> CourseDetail:
     course = get_course_or_404(course_id)
     return CourseDetail(
         **_summary(course),
+        mission=MissionOut(**course.mission.model_dump()) if course.mission else None,
         workdir=course.workdir,
         codespaces=course.codespaces,
         codespaces_note=course.codespaces_note,
@@ -109,6 +112,7 @@ def get_chapter(course_id: str, chapter_id: str) -> ChapterPublic:
     return ChapterPublic(
         id=chapter.id,
         course_id=course.id,
+        course_kind=course.kind,
         course_title=course.title,
         module=ModuleRef(number=module.number, title=module.title),
         number=chapter.number,
@@ -125,6 +129,7 @@ def get_chapter(course_id: str, chapter_id: str) -> ChapterPublic:
                 body=step.body,
                 hints=step.hints,
                 checks=[check.name for check in step.checks],
+                imprevu=step.imprevu,
             )
             for step in chapter.steps
         ],

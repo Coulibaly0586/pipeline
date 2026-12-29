@@ -1,0 +1,7 @@
+title: "La bascule"
+number: 5
+duration_minutes: 75
+objectives:
+  - "Migrer les notes des clients sans en perdre une seule, et le prouver"
+  - "Arrêter l'ancien serveur au bon moment"
+  - "Faire passer une mise à jour urgente en pleine journée, sans une seule erreur pour les utilisateurs, et le mesurer"

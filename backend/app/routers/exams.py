@@ -70,6 +70,8 @@ def _course_or_404(course_id: str) -> Course:
     course = get_catalog().get(course_id)
     if course is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"Cours inconnu : {course_id}")
+    if course.kind == "mission":
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Une mise en situation n'a pas d'examen blanc")
     return course
 
 

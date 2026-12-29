@@ -1,0 +1,6 @@
+title: "La passation"
+number: 6
+duration_minutes: 45
+objectives:
+  - "Un README d'exploitation : ce qu'il faut à l'équipe pour déployer, revenir en arrière et dépanner sans toi"
+  - "Un compte rendu pour Camille : ce qui a été fait, les chiffres, les risques qui restent"

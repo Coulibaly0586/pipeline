@@ -61,6 +61,14 @@ uvicorn app.main:app --reload
 
 Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
 
+## Mises en situation
+
+Après les cours, la page `/missions` propose des projets comme en entreprise : une demande (qui, pourquoi, avec quelles contraintes et quels livrables), des jalons qui expliquent la démarche sans donner les commandes, des imprévus en cours de route, et un débrief qui s'ouvre une fois le jalon validé. Une mise en situation est un cours avec `kind: mission` et un bloc `mission:` ; elle est vérifiée et rejouée par le banc comme les autres.
+
+| Mise en situation | Ce qu'on te confie |
+|---|---|
+| [Notéo : migrer Mémo vers Kubernetes, en GitOps](courses/mission-noteo) (6 jalons, ~6 h) | Reprendre un Mémo en Compose, le migrer sur kind avec un chart Helm et Argo CD sans perdre une note, passer une mise à jour urgente sans erreur, puis documenter et rendre compte |
+
 ## Veille
 
 La page `/veille` rassemble chaque matin (6 h, heure de Paris) les actualités DevOps et DevSecOps tirées de flux RSS officiels, classées par thème en français. Détails : [docs/veille.md](docs/veille.md).

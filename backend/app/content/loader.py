@@ -73,7 +73,7 @@ def _load_step(path: Path) -> Step:
     return Step(id=path.stem, body=post.content.strip(), **meta.model_dump())
 
 
-def load_chapter(directory: Path) -> Chapter:
+def load_chapter(directory: Path, mission: bool = False) -> Chapter:
     meta = _validate(ChapterMeta, _read_yaml(directory / "chapter.yaml"), directory / "chapter.yaml")
 
     theory_path = directory / "theory.md"
@@ -90,7 +90,8 @@ def load_chapter(directory: Path) -> Chapter:
 
     corrige_path = directory / "corrige.md"
     corrige = corrige_path.read_text(encoding="utf-8").strip() if corrige_path.is_file() else None
-    if corrige is not None and not meta.projet:
+    # Un corrigé pour un projet final ; pour chaque jalon d'une mise en situation, c'est le débrief
+    if corrige is not None and not (meta.projet or mission):
         raise ContentError(corrige_path, "un corrigé n'existe que pour un projet final (projet: true)")
 
     return Chapter(
@@ -116,7 +117,7 @@ def load_course(directory: Path) -> Course:
             chapter_dir = directory / "chapters" / entry
             if not chapter_dir.is_dir():
                 raise ContentError(meta_path, f"chapitre '{entry}' listé mais dossier absent")
-            entries.append(load_chapter(chapter_dir))
+            entries.append(load_chapter(chapter_dir, mission=meta.kind == "mission"))
         modules.append(
             Module(
                 number=number,
@@ -131,11 +132,16 @@ def load_course(directory: Path) -> Course:
 def load_catalog(courses_dir: Path) -> dict[str, Course]:
     if not courses_dir.is_dir():
         raise ContentError(courses_dir, "dossier des cours introuvable")
-    return {
+    catalog = {
         directory.name: load_course(directory)
         for directory in sorted(courses_dir.iterdir())
         if (directory / "course.yaml").is_file()
     }
+    for course in catalog.values():
+        inconnus = [c for c in (course.mission.prerequis if course.mission else []) if c not in catalog]
+        if inconnus:
+            raise ContentError(courses_dir / course.id / "course.yaml", f"cours prérequis inconnus : {', '.join(inconnus)}")
+    return catalog
 
 
 @lru_cache

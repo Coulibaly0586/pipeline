@@ -41,7 +41,7 @@ def test_stats_are_computed_from_content(client: TestClient) -> None:
     from app.content.loader import get_catalog
 
     stats = client.get("/api/stats").json()
-    available = [c for c in get_catalog().values() if c.status == "available"]
+    available = [c for c in get_catalog().values() if c.status == "available" and c.kind == "cours"]  # sans les mises en situation
     chapters = [ch for c in available for ch in c.chapters]
     # Les chiffres affichés sur l'accueil sont la somme du contenu réel, rien en dur
     assert stats["courses_available"] == len(available) >= 2

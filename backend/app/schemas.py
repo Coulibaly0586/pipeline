@@ -39,8 +39,21 @@ class ModulePublic(BaseModel):
     entries: list[ChapterSummary | SoonEntry]
 
 
+class MissionOut(BaseModel):
+    """Le brief d'une mise en situation."""
+
+    entreprise: str
+    demandeur: str
+    demande: str
+    contraintes: list[str]
+    livrables: list[str]
+    prerequis: list[str]
+    duree_heures: int
+
+
 class CourseSummary(BaseModel):
     id: str
+    kind: str  # « cours » ou « mission » (mise en situation)
     title: str
     description: str
     level: str
@@ -54,6 +67,7 @@ class CourseSummary(BaseModel):
 
 
 class CourseDetail(CourseSummary):
+    mission: MissionOut | None
     workdir: str
     codespaces: bool  # le cours se suit dans GitHub Codespaces
     codespaces_note: str | None
@@ -67,6 +81,7 @@ class StepPublic(BaseModel):
     body: str
     hints: list[str]
     checks: list[str]  # uniquement les intitulés
+    imprevu: bool  # mise en situation : un événement qui surgit en cours de mission
 
 
 class QuizSummary(BaseModel):
@@ -84,6 +99,7 @@ class ModuleRef(BaseModel):
 class ChapterPublic(BaseModel):
     id: str
     course_id: str
+    course_kind: str
     course_title: str
     module: ModuleRef
     number: int
