@@ -36,6 +36,7 @@ export function MobileMenu({ user }: Props) {
       {open && (
         <nav id="menu-mobile" className="mobile-panel" aria-label="Menu principal">
           <Link href="/cours">Cours</Link>
+          <Link href="/missions">Mises en situation</Link>
           <Link href="/veille">Veille</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/#methode">La méthode</Link>

@@ -1,0 +1,7 @@
+title: "Le chart Helm"
+number: 3
+duration_minutes: 75
+objectives:
+  - "Un chart memo, dans le dépôt de l'équipe (depot/charts/memo), qui passe helm lint"
+  - "Les exigences de l'entreprise : sondes, ressources, utilisateur non root, données persistantes"
+  - "Une première installation à la main, en recette, pour valider le chart avant de le confier à Git"

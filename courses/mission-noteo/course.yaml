@@ -1,0 +1,68 @@
+kind: mission
+title: "Notéo : migrer Mémo vers Kubernetes, en GitOps"
+description: >-
+  Mémo tourne depuis deux ans sur un vieux serveur, avec Docker Compose.
+  L'équipe plateforme te confie sa migration vers le cluster Kubernetes,
+  déployé par Argo CD depuis Git : sans perdre une seule note, sans couper
+  le service, et documentée pour l'équipe qui prendra le relais.
+level: avancé
+status: available
+icon: sync
+fil_rouge: "Mémo, de son vieux serveur au cluster, sans perdre une note"
+# Dossier de travail : les vérifications y sont exécutées.
+workdir: "~/noteo"
+
+mission:
+  entreprise: "Notéo, une jeune entreprise qui édite Mémo, une application de notes utilisée par ses clients"
+  demandeur: "Camille Martin, responsable de l'équipe plateforme"
+  demande: |
+    Salut,
+
+    Comme annoncé en réunion d'équipe, on arrête le vieux serveur de Mémo à la fin du mois : tout doit passer sur le **cluster Kubernetes**, et plus rien ne doit se déployer à la main. Je te confie la migration.
+
+    Ce que j'attends :
+
+    - d'abord un **état des lieux** de l'existant, avant de toucher à quoi que ce soit : je veux savoir ce qu'on déplace ;
+    - Mémo sur le cluster, **déployé par Argo CD** depuis notre dépôt Git ;
+    - les **notes des clients migrées**, toutes, sans exception ;
+    - une **documentation d'exploitation** pour l'équipe, et un **compte rendu** pour moi, chiffres à l'appui.
+
+    Pour l'outillage (le serveur Git interne, les versions d'outils), tu trouveras ce qu'il faut au fil de l'eau. N'hésite pas si tu bloques.
+
+    Merci !
+    Camille
+  contraintes:
+    - "Aucune note de production ne doit être perdue."
+    - "Une fois la migration faite, le cluster se pilote par Git : plus aucun déploiement à la main."
+    - "Les conteneurs ne tournent pas en root, et déclarent leurs ressources (requêtes et limites)."
+    - "Une mise à jour ne coupe pas le service : zéro erreur pour les utilisateurs."
+  livrables:
+    - "Un état des lieux de l'existant (livrables/etat-des-lieux.md)"
+    - "Mémo sur le cluster, déployé par Argo CD depuis le dépôt Git de l'équipe"
+    - "Un README d'exploitation pour l'équipe (livrables/README-exploitation.md)"
+    - "Un compte rendu pour Camille, chiffres à l'appui (livrables/compte-rendu.md)"
+  prerequis: [docker-dca, kubernetes-cka, gitops]
+  duree_heures: 6
+
+modules:
+  - title: Comprendre avant d'agir
+    description: Faire tourner l'existant, et savoir exactement ce qu'on déplace.
+    chapters:
+      - 01-etat-des-lieux
+
+  - title: Construire la cible
+    description: Le cluster, l'image, puis un chart Helm aux exigences de l'entreprise.
+    chapters:
+      - 02-cluster
+      - 03-chart
+
+  - title: Basculer
+    description: Git prend la main, les notes déménagent, et une urgence tombe en pleine journée.
+    chapters:
+      - 04-gitops
+      - 05-bascule
+
+  - title: Transmettre
+    description: Documenter pour l'équipe, rendre compte à Camille.
+    chapters:
+      - 06-passation

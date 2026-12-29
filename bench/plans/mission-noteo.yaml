@@ -1,0 +1,22 @@
+# Mise en situation Notéo : l'ancien Mémo (Compose), puis kind, Helm, Argo CD et la bascule.
+- scenario: "01"
+  checks: [01-etat-des-lieux]
+- scenario: "02"
+  checks: [02-cluster]
+- scenario: "03"
+  checks: [03-chart]
+- scenario: "04"
+  checks: [04-gitops]
+- scenario: 05-migrer
+  checks: ["05-bascule:01-migrer"]
+# Contre-test : les notes sont migrées, mais l'urgence n'est pas traitée
+- scenario: 05-attente
+  checks: ["05-bascule:02-urgence"]
+  expect: fail
+- scenario: "05"
+  checks: [05-bascule]
+- scenario: "06"
+  checks: [06-passation]
+# Tous les jalons, revérifiés à la fin : aucun ne doit casser avec la suite de la mission
+- scenario: fin
+  checks: [01-etat-des-lieux, 02-cluster, 03-chart, 04-gitops, 05-bascule, 06-passation]

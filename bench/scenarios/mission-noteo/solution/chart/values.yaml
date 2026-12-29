@@ -1,0 +1,20 @@
+# L'image de Mémo, construite depuis le code de l'existant et chargée dans le cluster
+image:
+  repository: memo
+  tag: "2.0.0"
+
+# La version affichée par Mémo (variable MEMO_VERSION)
+version: "2.0.0"
+
+service:
+  nodePort: 30095
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
+
+# Le volume des notes (un seul réplica : Mémo écrit dans un fichier)
+stockage: 1Gi

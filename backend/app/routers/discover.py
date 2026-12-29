@@ -63,7 +63,7 @@ def search_courses(
 @router.get("/api/stats")
 def stats() -> Stats:
     """Chiffres réels affichés sur l'accueil : calculés depuis le contenu, jamais saisis à la main."""
-    courses = list(get_catalog().values())
+    courses = [c for c in get_catalog().values() if c.kind == "cours"]  # les mises en situation à part
     chapters = [c for course in courses for c in course.chapters]
     return Stats(
         courses_available=sum(c.status == "available" for c in courses),

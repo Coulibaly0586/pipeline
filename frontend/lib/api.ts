@@ -108,7 +108,12 @@ export async function apiRequest<T>(
 
 // ------------------------------------------------------------- Cours
 
-export const getCourses = async () => (await get<CourseSummary[]>("/api/courses")) ?? [];
+/** Tout le catalogue : les cours et les mises en situation. */
+export const getAllCourses = async () => (await get<CourseSummary[]>("/api/courses")) ?? [];
+/** Les cours seulement (le catalogue, le parcours, l'accueil). */
+export const getCourses = async () => (await getAllCourses()).filter((c) => c.kind === "cours");
+/** Les mises en situation. */
+export const getMissions = async () => (await getAllCourses()).filter((c) => c.kind === "mission");
 
 export const getCourse = (courseId: string) => get<CourseDetail>(`/api/courses/${enc(courseId)}`);
 

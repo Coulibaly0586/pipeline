@@ -2,8 +2,11 @@
 
 export type CourseIcon = "container" | "terminal" | "cluster" | "infra" | "shield" | "flow" | "branch" | "gear" | "chart" | "sync" | "lock" | "key" | "network" | "fox" | "pager";
 
+export type CourseKind = "cours" | "mission"; // mission : une mise en situation
+
 export type CourseSummary = {
   id: string;
+  kind: CourseKind;
   title: string;
   description: string;
   level: "débutant" | "intermédiaire" | "avancé";
@@ -38,7 +41,18 @@ export type Module = {
   entries: (ChapterSummary | SoonEntry)[];
 };
 
+export type MissionBrief = {
+  entreprise: string;
+  demandeur: string;
+  demande: string; // Markdown
+  contraintes: string[];
+  livrables: string[];
+  prerequis: string[]; // identifiants des cours conseillés avant
+  duree_heures: number;
+};
+
 export type CourseDetail = CourseSummary & {
+  mission: MissionBrief | null;
   workdir: string;
   codespaces: boolean; // le cours se suit dans GitHub Codespaces (.devcontainer/lab)
   codespaces_note: string | null;
@@ -55,11 +69,13 @@ export type Step = {
   body: string;
   hints: string[];
   checks: string[];
+  imprevu: boolean; // mise en situation : un événement qui surgit en cours de mission
 };
 
 export type Chapter = {
   id: string;
   course_id: string;
+  course_kind: CourseKind;
   course_title: string;
   module: { number: number; title: string };
   number: number;

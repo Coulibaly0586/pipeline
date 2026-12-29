@@ -7,7 +7,7 @@ import { CliToken } from "@/components/CliToken";
 import { CourseIcon } from "@/components/CourseIcon";
 import { PublicProfileToggle } from "@/components/PublicProfileToggle";
 import { SkillBadge } from "@/components/SkillBadge";
-import { getActivity, getCourse, getCourses, getMe, getMyCertificates, getProgress, getRevisionSummary } from "@/lib/api";
+import { getActivity, getAllCourses, getCourse, getMe, getMyCertificates, getProgress, getRevisionSummary } from "@/lib/api";
 import { byPath } from "@/lib/path";
 import { publicUrl } from "@/lib/session";
 import { isChapter } from "@/lib/types";
@@ -43,7 +43,7 @@ export default async function ProfilePage({ searchParams }: Props) {
     getMyCertificates(),
   ]);
   const byChapter = new Map(progress.map((p) => [`${p.course_id}/${p.chapter_id}`, p]));
-  const available = byPath((await getCourses()).filter((c) => c.status === "available"));
+  const available = byPath((await getAllCourses()).filter((c) => c.status === "available"));
   const courses = (await Promise.all(available.map((c) => getCourse(c.id)))).filter((c) => c !== null);
 
   // Chaque chapitre de chaque cours, avec la progression de l'élève

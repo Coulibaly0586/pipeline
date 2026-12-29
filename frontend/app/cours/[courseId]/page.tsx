@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { formatDuration } from "@/components/CourseCard";
 import { CourseIcon } from "@/components/CourseIcon";
 import { Icon } from "@/components/Icon";
+import { MissionBrief } from "@/components/MissionBrief";
 import { ChapterBadge, CourseProgress, CourseStart } from "@/components/progress/CourseProgress";
-import { getCourse } from "@/lib/api";
+import { getCourse, getCourses } from "@/lib/api";
 import { CODESPACES_URL, OG_BASE, siteUrl } from "@/lib/site";
 import { isChapter, type ChapterSummary, type CourseDetail } from "@/lib/types";
 
@@ -61,6 +62,8 @@ const LT_ESCAPED = `${String.fromCharCode(92)}u003c`;
 export default async function CoursePage({ params }: Props) {
   const course = await getCourse((await params).courseId);
   if (!course) notFound();
+  const mission = course.kind === "mission";
+  const catalogue = mission ? await getCourses() : [];
   const available = course.status === "available";
   const chapters = course.modules.flatMap((module) => module.entries).filter(isChapter);
   const firstChapter = chapters[0];
@@ -74,14 +77,15 @@ export default async function CoursePage({ params }: Props) {
       <section className={`course-hero tone-${course.icon}`}>
         <div className="course-hero-inner">
           <nav className="breadcrumb">
-            <Link href="/">Accueil</Link> / <Link href="/cours">Cours</Link>
+            <Link href="/">Accueil</Link> /{" "}
+            {mission ? <Link href="/missions">Mises en situation</Link> : <Link href="/cours">Cours</Link>}
           </nav>
           <div className="course-hero-title">
             <span className="course-hero-icon">
               <CourseIcon name={course.icon} size={40} />
             </span>
             <div>
-              <span className="tag">{course.level}</span>
+              <span className="tag">{mission ? `Mise en situation · ${course.level}` : course.level}</span>
               {!available && <span className="badge badge-soon">Bientôt</span>}
               <h1>{course.title}</h1>
             </div>
@@ -99,7 +103,7 @@ export default async function CoursePage({ params }: Props) {
                   has_quiz: c.quiz_points > 0,
                 }))}
               />
-              {available && (
+              {available && !mission && (
                 <Link href={`/cours/${course.id}/examen`} className="pill pill-ghost">
                   Examen blanc
                 </Link>
@@ -127,7 +131,7 @@ export default async function CoursePage({ params }: Props) {
               <dd>{course.module_count}</dd>
             </div>
             <div>
-              <dt>Chapitres</dt>
+              <dt>{mission ? "Jalons" : "Chapitres"}</dt>
               <dd>
                 {course.chapter_count}
                 <small>/{course.total_chapters} disponibles</small>
@@ -140,12 +144,18 @@ export default async function CoursePage({ params }: Props) {
               </div>
             )}
             <div>
-              <dt>Fil rouge</dt>
-              <dd className="stats-text">{course.fil_rouge}</dd>
+              <dt>{mission ? "L'entreprise" : "Fil rouge"}</dt>
+              <dd className="stats-text">{mission && course.mission ? course.mission.entreprise : course.fil_rouge}</dd>
             </div>
           </dl>
         </div>
       </section>
+
+      {course.mission && (
+        <div className="container">
+          <MissionBrief mission={course.mission} courses={catalogue} />
+        </div>
+      )}
 
       <div className="container course-layout">
         <aside className="course-sidebar">
@@ -200,7 +210,8 @@ export default async function CoursePage({ params }: Props) {
                   <h2>{module.title}</h2>
                   <p className="muted">{module.description}</p>
                   <span className="course-meta">
-                    {module.entries.length} chapitre{module.entries.length > 1 ? "s" : ""}
+                    {module.entries.length} {mission ? "jalon" : "chapitre"}
+                    {module.entries.length > 1 ? "s" : ""}
                     {ready > 0 ? ` · ${ready} disponible${ready > 1 ? "s" : ""}` : " · bientôt"}
                   </span>
                   <Icon name="chevron" size={18} className="module-chevron" />

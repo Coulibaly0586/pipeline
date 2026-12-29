@@ -1,0 +1,6 @@
+  # Une mise à jour garde toujours un pod prêt : le nouveau arrive avant que l'ancien parte
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1

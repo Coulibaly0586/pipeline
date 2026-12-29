@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: memo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: ssh://git@noteo-git/srv/git/noteo.git
+    targetRevision: main
+    path: charts/memo
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: noteo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

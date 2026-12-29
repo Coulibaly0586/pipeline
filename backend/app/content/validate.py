@@ -41,7 +41,8 @@ def main() -> int:
         print(f"❌ Article de blog invalide\n{exc}", file=sys.stderr)
         return 1
     print(f"✅ blog : {len(blog)} articles ({sum(a.type == 'erreur' for a in blog)} erreurs, {sum(a.type == 'conseil' for a in blog)} conseils)")
-    print(f"{len(catalog)} cours valides dans {courses_dir}")
+    missions = sum(c.kind == "mission" for c in catalog.values())
+    print(f"{len(catalog) - missions} cours et {missions} mise(s) en situation valides dans {courses_dir}")
     return 0
 
 
