@@ -1,0 +1,61 @@
+kind: mission
+title: "Lumio : une semaine d'astreinte sur Mémo"
+description: >-
+  Lumio héberge Mémo pour ses clients, mais personne ne le surveille.
+  Tu prends l'astreinte : d'abord voir, ensuite être prévenu, puis gérer
+  l'incident qui tombe en pleine semaine, sans perdre une note, le corriger
+  pour de bon et en tirer les leçons.
+level: intermédiaire
+status: available
+icon: pager
+fil_rouge: "Mémo en production, une alerte, un incident, et un post-mortem"
+# Dossier de travail : les vérifications y sont exécutées.
+workdir: "~/lumio"
+
+mission:
+  entreprise: "Lumio, une agence qui héberge Mémo, une application de notes, pour une centaine de petites entreprises"
+  demandeur: "Inès Benali, responsable de l'exploitation"
+  demande: |
+    Bonjour,
+
+    Bienvenue dans l'équipe ! Comme convenu, tu prends **l'astreinte de Mémo** cette semaine.
+
+    Je te préviens : aujourd'hui, on apprend les pannes par les clients. Mémo tourne en Docker Compose, mais **personne ne le surveille**. Avant toute chose :
+
+    - mets en place une **supervision** : je veux voir l'état de Mémo, et le nombre de notes de nos clients ;
+    - et des **alertes** qui nous préviennent avant eux, testées, pas juste écrites.
+
+    L'équipe de développement prépare une nouvelle version cette semaine. Si quelque chose casse, la priorité, c'est **les données des clients**, puis le service. Et quoi qu'il arrive, je veux un **post-mortem** : on apprend de nos incidents, on ne cherche pas de coupable.
+
+    Bonne astreinte !
+    Inès
+  contraintes:
+    - "Les notes des clients sont sacrées : aucune ne doit être perdue, même pendant un incident."
+    - "Les alertes sont testées (promtool), pas seulement écrites."
+    - "Pendant un incident, on rétablit d'abord, on cherche la cause ensuite, et on note tout au fil de l'eau."
+    - "Le post-mortem est sans reproche : il décrit des faits et des actions, pas des coupables."
+  livrables:
+    - "Prometheus qui collecte Mémo, avec des alertes et leurs tests (prometheus/)"
+    - "La main courante de l'incident (livrables/main-courante.md)"
+    - "Une correction durable, et un garde-fou qui empêche la panne de revenir"
+    - "Le post-mortem (livrables/post-mortem.md)"
+  prerequis: [docker-dca, observabilite, sre]
+  duree_heures: 4
+
+modules:
+  - title: Prendre le service
+    description: Faire tourner Mémo, puis le voir, et être prévenu avant les clients.
+    chapters:
+      - 01-prise-de-poste
+      - 02-alertes
+
+  - title: L'incident
+    description: Une mise en production fait disparaître les notes. Rétablir, sans rien perdre.
+    chapters:
+      - 03-incident
+
+  - title: Après l'incident
+    description: Corriger pour de bon, ajouter un garde-fou, et écrire le post-mortem.
+    chapters:
+      - 04-correction
+      - 05-post-mortem

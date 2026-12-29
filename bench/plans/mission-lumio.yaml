@@ -1,0 +1,26 @@
+# Mise en situation Lumio : Mémo en Compose, Prometheus, l'incident de la 2.2.0, la correction et le post-mortem.
+- scenario: "01"
+  checks: [01-prise-de-poste]
+- scenario: "02"
+  checks: [02-alertes]
+# Contre-test : des tests d'alertes qui ne vérifient que le déclenchement
+- scenario: 02-muet
+  checks: ["02-alertes:02-tests"]
+  expect: fail
+# Contre-test : l'alerte sonne, mais rien n'est mis à l'abri ni noté
+- scenario: 03-mep
+  checks: ["03-incident:01-alerte"]
+  expect: fail
+- scenario: "03"
+  checks: [03-incident]
+- scenario: "04"
+  checks: [04-correction]
+- scenario: "05"
+  checks: [05-post-mortem]
+# Contre-test : un post-mortem qui cherche un coupable
+- scenario: 05-reproche
+  checks: ["05-post-mortem:02-actions"]
+  expect: fail
+# Ce qui doit tenir jusqu'au bout (Mémo est maintenant en 2.2.0 : les vérifications « 2.1.0 » ont servi en leur temps)
+- scenario: fin
+  checks: [02-alertes, "03-incident:01-alerte", 04-correction, 05-post-mortem]

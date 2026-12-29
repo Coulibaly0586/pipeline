@@ -17,6 +17,8 @@ const PAGES = [
   "/missions",
   "/cours/mission-noteo",
   "/cours/mission-noteo/05-bascule",
+  "/cours/mission-lumio",
+  "/cours/mission-lumio/03-incident",
   "/a-propos",
   "/commencer",
   "/connexion",

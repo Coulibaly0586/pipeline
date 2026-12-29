@@ -1,0 +1,6 @@
+title: "L'incident"
+number: 3
+duration_minutes: 60
+objectives:
+  - "Réagir à une alerte : protéger les données d'abord, et tout noter dans une main courante"
+  - "Rétablir le service par un retour arrière, sans perdre les notes écrites pendant l'incident"

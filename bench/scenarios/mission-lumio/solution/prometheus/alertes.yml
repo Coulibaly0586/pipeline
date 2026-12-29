@@ -1,0 +1,17 @@
+groups:
+  - name: memo
+    rules:
+      - alert: MemoIndisponible
+        expr: up{job="memo"} == 0
+        for: 1m
+        labels:
+          severity: critique
+        annotations:
+          summary: "Mémo ne répond plus : vérifier le conteneur et ses journaux"
+      - alert: MemoNotesDisparues
+        expr: memo_notes < max_over_time(memo_notes[1h])
+        for: 1m
+        labels:
+          severity: critique
+        annotations:
+          summary: "Des notes ont disparu : protéger les données avant toute autre action"
