@@ -18,6 +18,7 @@ nodes:
 
 ```bash
 kind create cluster --config kind.yaml --wait 120s
+kubectl --context kind-noteo wait --for=condition=Ready nodes --all --timeout=3m
 docker build -t memo:2.0.0 ancien/app
 kind load docker-image memo:2.0.0 --name noteo
 ```

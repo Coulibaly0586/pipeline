@@ -41,6 +41,7 @@ Puis crée le cluster **noteo**, aux exigences de l'équipe plateforme (la théo
 Quand c'est fait :
 
 ```bash
+kubectl --context kind-noteo wait --for=condition=Ready nodes --all --timeout=3m   # le nœud de travail arrive après le plan de contrôle
 kubectl --context kind-noteo get nodes -o wide
 docker port noteo-control-plane
 ```

@@ -34,7 +34,8 @@ Installe le chart une fois, à la main, dans le namespace `noteo`, comme en rece
 cd ~/noteo
 helm install memo depot/charts/memo -n noteo --create-namespace --kube-context kind-noteo --wait --timeout 3m
 kubectl --context kind-noteo -n noteo get pods,pvc,svc
-curl -s http://127.0.0.1:8095/sante
+# Le NodePort met quelques secondes à répondre après le démarrage
+until curl -sf http://127.0.0.1:8095/sante; do sleep 2; done
 ```
 
 Si le pod ne démarre pas, c'est le moment de corriger le chart : lis `kubectl describe` et `kubectl logs`, corrige, puis `helm upgrade` avec les mêmes options.
