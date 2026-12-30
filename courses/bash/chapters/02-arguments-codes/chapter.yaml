@@ -1,0 +1,8 @@
+title: "Arguments et codes de sortie"
+number: 2
+duration_minutes: 45
+objectives:
+  - "Lire les arguments d'un script ($1, $#, \"$@\") et afficher un mode d'emploi"
+  - "Donner une valeur par défaut à une variable : ${VAR:-défaut}"
+  - "Renvoyer un code de sortie qui a du sens, et enchaîner avec && et ||"
+  - "Écrire les erreurs sur la sortie d'erreur, pas sur la sortie standard"

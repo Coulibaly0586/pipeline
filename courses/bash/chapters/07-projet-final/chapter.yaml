@@ -1,0 +1,9 @@
+title: "Projet final : memo-ops"
+number: 7
+duration_minutes: 90
+projet: true
+objectives:
+  - "réunir tous les scripts derrière une seule commande, memo-ops, avec des sous-commandes"
+  - "refuser proprement une sous-commande inconnue, et afficher une aide"
+  - "être couvert par des tests automatiques (bats), qui passent"
+  - "être installé dans le PATH, et marcher depuis n'importe quel dossier"

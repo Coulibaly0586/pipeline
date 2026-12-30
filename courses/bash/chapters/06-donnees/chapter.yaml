@@ -1,0 +1,8 @@
+title: "Des données : JSON, CSV et rapports"
+number: 6
+duration_minutes: 50
+objectives:
+  - "Lire et transformer du JSON avec jq, sans bricolage à grep"
+  - "Produire un CSV correct, même quand le texte contient des virgules et des guillemets"
+  - "Écrire un fichier de plusieurs lignes avec un here-doc"
+  - "Fabriquer un JSON valide à partir de variables (jq -n --arg)"

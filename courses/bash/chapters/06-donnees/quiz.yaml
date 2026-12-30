@@ -1,0 +1,55 @@
+questions:
+  - id: jqr
+    type: single
+    points: 4
+    question: "Que change l'option -r de jq ?"
+    choices:
+      - "Elle lit le JSON de façon récursive"
+      - "Elle affiche les chaînes sans leurs guillemets"
+      - "Elle trie le résultat"
+    answer: [1]
+    explanation: "-r (raw) : « café » au lieu de \"café\"."
+
+  - id: grep
+    type: single
+    points: 4
+    question: "Pourquoi préférer jq length à grep -o '\"texte\"' | wc -l pour compter les notes ?"
+    choices:
+      - "jq comprend la structure : une note qui contient le mot \"texte\" ne fausse pas le compte"
+      - "jq est plus rapide"
+      - "grep ne lit pas le JSON"
+    answer: [0]
+    explanation: "grep compte du texte, jq compte des éléments."
+
+  - id: csv
+    type: single
+    points: 4
+    question: "Comment un CSV correct écrit-il un texte qui contient une virgule ?"
+    choices:
+      - "Il remplace la virgule par un point-virgule"
+      - "Il met le champ entre guillemets"
+      - "Il supprime la virgule"
+    answer: [1]
+    explanation: "Un champ entre guillemets peut contenir des virgules ; un guillemet s'y écrit doublé."
+
+  - id: arg
+    type: single
+    points: 4
+    question: "Pourquoi fabriquer un JSON avec jq -n --arg plutôt qu'avec printf ?"
+    choices:
+      - "jq échappe les guillemets et les caractères spéciaux du texte"
+      - "printf ne sait pas écrire d'accolades"
+      - "C'est plus court"
+    answer: [0]
+    explanation: "Avec printf, un texte qui contient un guillemet produit un JSON invalide."
+
+  - id: heredoc
+    type: single
+    points: 4
+    question: "Quelle différence entre <<EOF et <<'EOF' ?"
+    choices:
+      - "Aucune"
+      - "Avec 'EOF', les variables et les $( ) ne sont pas remplacés"
+      - "Avec 'EOF', le fichier est ajouté à la fin au lieu d'être remplacé"
+    answer: [1]
+    explanation: "Les guillemets autour du mot de fin gardent le texte tel quel."

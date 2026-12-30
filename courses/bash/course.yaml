@@ -1,0 +1,36 @@
+title: "Bash - scripter et automatiser"
+description: >-
+  Des scripts qu'on peut confier à une équipe : arguments et codes de sortie,
+  conditions et boucles, fonctions, mode strict, trap et verrous, données
+  JSON avec jq, puis des tests avec bats. Tu construis memo-ops, la boîte à
+  outils d'exploitation de Mémo.
+level: débutant
+status: available
+icon: terminal
+fil_rouge: "memo-ops - la boîte à outils d'exploitation de Mémo, script après script"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-bash"
+
+modules:
+  - title: Les bases
+    description: Un premier script, des variables, des guillemets, des arguments et des codes de sortie.
+    chapters:
+      - 01-premier-script
+      - 02-arguments-codes
+
+  - title: La logique
+    description: Décider, répéter, et ranger son code en fonctions réutilisables.
+    chapters:
+      - 03-conditions-boucles
+      - 04-fonctions
+
+  - title: Des scripts fiables
+    description: Le mode strict, le nettoyage garanti, les verrous, et les données JSON.
+    chapters:
+      - 05-robustesse
+      - 06-donnees
+
+  - title: Projet final
+    description: memo-ops, un outil à sous-commandes, testé avec bats et installé dans le PATH.
+    chapters:
+      - 07-projet-final

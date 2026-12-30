@@ -1,0 +1,55 @@
+questions:
+  - id: shebang
+    type: single
+    points: 4
+    question: "À quoi sert la première ligne #!/usr/bin/env bash ?"
+    choices:
+      - "C'est un commentaire décoratif"
+      - "Elle indique le programme qui doit exécuter le script"
+      - "Elle rend le script exécutable"
+    answer: [1]
+    explanation: "Le shebang dit au système de lancer le fichier avec bash ; chmod +x le rend exécutable."
+
+  - id: egal
+    type: single
+    points: 4
+    question: "Laquelle de ces lignes affecte correctement une variable ?"
+    choices:
+      - "url = \"http://127.0.0.1:8097\""
+      - "url=\"http://127.0.0.1:8097\""
+      - "$url=\"http://127.0.0.1:8097\""
+    answer: [1]
+    explanation: "Pas d'espace autour du = : avec des espaces, bash cherche une commande nommée url."
+
+  - id: substitution
+    type: single
+    points: 4
+    question: "Que contient la variable après heure=$(date +%H:%M) ?"
+    choices:
+      - "Le texte « date +%H:%M »"
+      - "La sortie de la commande date, par exemple 14:05"
+      - "Le code de sortie de date"
+    answer: [1]
+    explanation: "$( ) remplace la commande par ce qu'elle affiche."
+
+  - id: guillemets
+    type: single
+    points: 4
+    question: "Avec dossier=\"archives du jour\", que fait mkdir $dossier (sans guillemets) ?"
+    choices:
+      - "Il crée un dossier « archives du jour »"
+      - "Il crée trois dossiers : archives, du et jour"
+      - "Il échoue"
+    answer: [1]
+    explanation: "Sans guillemets, la valeur est découpée aux espaces : trois arguments, trois dossiers."
+
+  - id: simples
+    type: single
+    points: 4
+    question: "Qu'affiche echo '$HOME' (guillemets simples) ?"
+    choices:
+      - "Le chemin de ton dossier personnel"
+      - "Le texte $HOME, tel quel"
+      - "Rien"
+    answer: [1]
+    explanation: "Entre guillemets simples, rien n'est remplacé."

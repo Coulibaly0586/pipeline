@@ -1,0 +1,55 @@
+questions:
+  - id: local
+    type: single
+    points: 4
+    question: "Que se passe-t-il si une fonction affecte nom=\"x\" sans local ?"
+    choices:
+      - "La variable n'existe que dans la fonction"
+      - "Elle écrase la variable nom de tout le script"
+      - "Une erreur de syntaxe"
+    answer: [1]
+    explanation: "Sans local, les variables d'une fonction sont globales."
+
+  - id: source
+    type: single
+    points: 4
+    question: "Que fait source outils/lib.sh ?"
+    choices:
+      - "Il lance lib.sh dans un nouveau processus"
+      - "Il lit lib.sh dans le shell courant : ses fonctions deviennent disponibles"
+      - "Il copie lib.sh"
+    answer: [1]
+    explanation: "Les définitions sont lues dans le shell courant, d'où l'intérêt pour une bibliothèque."
+
+  - id: dirname
+    type: single
+    points: 4
+    question: "Pourquoi écrire source \"$(dirname \"$0\")/lib.sh\" plutôt que source lib.sh ?"
+    choices:
+      - "Pour que le script trouve sa bibliothèque même lancé depuis un autre dossier"
+      - "C'est plus rapide"
+      - "Pour que lib.sh soit exécutable"
+    answer: [0]
+    explanation: "lib.sh tout court est cherché dans le dossier courant ; $(dirname \"$0\") est le dossier du script."
+
+  - id: rien
+    type: single
+    points: 4
+    question: "Que doit faire une bibliothèque quand on la charge ?"
+    choices:
+      - "Afficher qu'elle est chargée"
+      - "Rien : seulement définir des fonctions"
+      - "Vérifier que Mémo répond"
+    answer: [1]
+    explanation: "Charger ne doit avoir aucun effet : c'est le script qui décide quoi lancer."
+
+  - id: journal
+    type: single
+    points: 4
+    question: "Pourquoi le journal part-il sur la sortie d'erreur ?"
+    choices:
+      - "Pour qu'on puisse rediriger les données (un export) sans y mélanger les messages"
+      - "Parce que la sortie standard est réservée à root"
+      - "Pour qu'il soit enregistré par journald"
+    answer: [0]
+    explanation: "Données sur stdout, messages sur stderr : chacun peut être redirigé à part."

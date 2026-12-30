@@ -1,0 +1,8 @@
+title: "Un premier script"
+number: 1
+duration_minutes: 45
+objectives:
+  - "Écrire, rendre exécutable et lancer un script bash"
+  - "Utiliser des variables et la substitution de commande $( )"
+  - "Mettre des guillemets partout où il le faut, et comprendre pourquoi"
+  - "Faire relire ses scripts par ShellCheck"

@@ -1,0 +1,55 @@
+questions:
+  - id: dieze
+    type: single
+    points: 4
+    question: "Que contient $# ?"
+    choices:
+      - "Le premier argument"
+      - "Le nombre d'arguments"
+      - "Le code de sortie de la dernière commande"
+    answer: [1]
+    explanation: "$# compte les arguments ; $? est le code de sortie."
+
+  - id: arobase
+    type: single
+    points: 4
+    question: "Pour transmettre tous les arguments à une autre commande sans les abîmer, on écrit :"
+    choices:
+      - "$*"
+      - "\"$@\""
+      - "$@"
+    answer: [1]
+    explanation: "\"$@\" garde chaque argument intact, même s'il contient des espaces."
+
+  - id: code
+    type: single
+    points: 4
+    question: "Quel code de sortie signifie « réussi » ?"
+    choices:
+      - "1"
+      - "0"
+      - "200"
+    answer: [1]
+    explanation: "0 veut dire réussi, tout le reste échoué."
+
+  - id: stderr
+    type: single
+    points: 4
+    question: "Pourquoi écrire les messages d'erreur avec >&2 ?"
+    choices:
+      - "Pour qu'ils s'affichent en rouge"
+      - "Pour qu'un script qui lit ta sortie ne récupère que les vraies données"
+      - "C'est obligatoire pour utiliser exit"
+    answer: [1]
+    explanation: "La sortie standard porte les données, la sortie d'erreur les messages."
+
+  - id: curlf
+    type: single
+    points: 4
+    question: "Que change l'option -f de curl ?"
+    choices:
+      - "curl échoue (code non nul) si le serveur répond une erreur HTTP"
+      - "curl suit les redirections"
+      - "curl va plus vite"
+    answer: [0]
+    explanation: "Sans -f, une page d'erreur 500 est un « succès » pour curl."

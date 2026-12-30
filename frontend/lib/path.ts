@@ -2,6 +2,7 @@
 // Partagé par l'accueil et le pied de page.
 export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "linux-essentiels", why: "Le terminal, les droits, systemd, SSH et nginx sur un vrai serveur." },
+  { id: "bash", why: "Des scripts fiables : arguments, boucles, fonctions, trap, jq et des tests avec bats." },
   { id: "git", why: "Versionner, brancher, fusionner et collaborer : la base de tout le reste." },
   { id: "docker-dca", why: "Conteneuriser, composer et exploiter une application complète." },
   { id: "reseau", why: "Adresses, DNS, TCP, HTTP, TLS et pare-feu : comprendre et dépanner ce qui circule." },
@@ -40,18 +41,18 @@ export const CAREERS: Career[] = [
     id: "devops",
     title: "Ingénieur DevOps",
     role: "Automatiser la livraison et l'exploitation : conteneurs, pipelines, infrastructure en code, Kubernetes et GitOps.",
-    ids: ["linux-essentiels", "git", "docker-dca", "reseau", "cicd-github-actions", "gitlab-ci", "terraform-iac", "ansible", "kubernetes-cka", "gitops"],
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "cicd-github-actions", "gitlab-ci", "terraform-iac", "ansible", "kubernetes-cka", "gitops"],
   },
   {
     id: "devsecops",
     title: "Ingénieur DevSecOps",
     role: "Mettre la sécurité dans chaque étape : coffre-fort de secrets, dépendances, code, images, pipeline et cluster.",
-    ids: ["linux-essentiels", "git", "docker-dca", "reseau", "cicd-github-actions", "devsecops", "vault", "kubernetes-cka", "securite-k8s"],
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "cicd-github-actions", "devsecops", "vault", "kubernetes-cka", "securite-k8s"],
   },
   {
     id: "sre",
     title: "SRE / exploitation",
     role: "Garder la production fiable : serveurs, configuration, observabilité, alertes, SLO et dépannage du cluster.",
-    ids: ["linux-essentiels", "git", "docker-dca", "reseau", "ansible", "observabilite", "sre", "kubernetes-cka", "gitops"],
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "ansible", "observabilite", "sre", "kubernetes-cka", "gitops"],
   },
 ];
