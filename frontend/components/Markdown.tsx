@@ -10,7 +10,7 @@ import { isDiagram, parseFlow, parseTree } from "@/lib/schema";
 import { CodeBlock } from "./CodeBlock";
 import { CodeTabs } from "./CodeTabs";
 import { Icon } from "./Icon";
-import { Diagram, FileTree, FlowDiagram } from "./Schema";
+import { Diagram, Drawing, FileTree, FlowDiagram } from "./Schema";
 
 // Coloration syntaxique au rendu serveur : aucun JavaScript envoyé au navigateur pour ça.
 const highlight: [typeof rehypeHighlight, Parameters<typeof rehypeHighlight>[0]] = [
@@ -99,6 +99,15 @@ export function Markdown({ children, glossary, seen }: Props) {
       components={{
         pre: ({ children }) => <Pre>{children}</Pre>,
         blockquote: ({ children }) => <Callout>{children}</Callout>,
+        // Une image seule dans son paragraphe est un schéma dessiné (Excalidraw, dans /schemas/)
+        p: ({ node, children, ...props }) => {
+          const only = node?.children.length === 1 ? node.children[0] : null;
+          if (only?.type === "element" && only.tagName === "img") {
+            const { src, alt } = only.properties as { src?: string; alt?: string };
+            if (typeof src === "string") return <Drawing src={src} alt={alt ?? ""} />;
+          }
+          return <p {...props}>{children}</p>;
+        },
         div: ({ node, children, ...props }) => {
           const labels = node?.properties?.dataLabels;
           if (typeof labels === "string") {
