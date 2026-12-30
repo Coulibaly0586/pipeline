@@ -6,13 +6,7 @@
 | **Endpoint** | le **point de connexion** entre un conteneur et un réseau (une paire d'interfaces virtuelles **veth**) | la prise réseau |
 | **Network** | un groupe d'endpoints qui **peuvent communiquer** entre eux | le switch |
 
-```
- ┌─ Sandbox (nextjs) ─┐      ┌─ Sandbox (strapi) ──────────┐      ┌─ Sandbox (postgres) ┐
- │   eth0 ● endpoint  │      │ eth0 ● endpoint  eth1 ● ep. │      │      ● endpoint     │
- └────────┼───────────┘      └──────┼─────────────────┼────┘      └──────┼──────────────┘
-          │                         │                 │                  │
-   ═══════╧═════════ réseau web ════╧═══      ════════╧═ réseau internal ╧═══════
-```
+![Chaque conteneur a sa sandbox réseau ; un endpoint le relie à chaque réseau : Strapi en a deux, un sur web et un sur internal.](/schemas/docker-dca/22-cnm.svg)
 
 Un conteneur peut avoir **plusieurs endpoints**, donc être sur **plusieurs réseaux** : c'est le cas de Strapi ci-dessus.
 

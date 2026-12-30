@@ -14,16 +14,7 @@ Une erreur classique : une application qui écoute sur `127.0.0.1` dans un conte
 
 TCP garantit que les données arrivent, dans l'ordre. Avant tout échange, client et serveur se mettent d'accord : la **poignée de main en trois temps**.
 
-```
-client                                   serveur (port 80)
-  │ ── SYN ─────────────────────────────► │   « je voudrais me connecter »
-  │ ◄──────────────────────── SYN, ACK ── │   « d'accord »
-  │ ── ACK ─────────────────────────────► │   connexion établie
-  │ ── données (GET / HTTP/1.1) ────────► │
-  │ ◄──────────────── données (200 OK) ── │
-  │ ── FIN ─────────────────────────────► │   fermeture, dans chaque sens
-  │ ◄──────────────────────────── FIN ── │
-```
+![Une connexion TCP : la poignée de main SYN, SYN-ACK, ACK, puis l'échange HTTP, puis une fermeture FIN dans chaque sens.](/schemas/reseau/03-tcp.svg)
 
 ## Ouvert, fermé, filtré
 

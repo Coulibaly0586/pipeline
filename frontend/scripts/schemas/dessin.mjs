@@ -52,7 +52,7 @@ const base = (type, x, y, width, height, extra = {}) => ({
 });
 
 // Largeur approximative d'un texte en Excalifont (recalculée par Excalidraw à l'ouverture)
-const largeur = (texte, taille) => Math.max(...texte.split("\n").map((l) => l.length)) * taille * 0.56;
+const largeur = (texte, taille) => Math.max(...texte.split("\n").map((l) => l.length)) * taille * 0.64;
 const hauteur = (texte, taille) => texte.split("\n").length * taille * 1.25;
 
 export function texte(x, y, contenu, { taille = 20, couleur = COULEURS.encre, align = "left", id: ident } = {}) {
@@ -111,7 +111,7 @@ function bord(e, vers) {
  * Une flèche liée à deux boîtes (elle les suit quand on les déplace dans Excalidraw),
  * avec une étiquette facultative. de/vers : les éléments « forme » renvoyés par boite().
  */
-export function fleche(de, vers, etiquette = null, { pointilles = false, double = false, ecart = 8, decalage = [0, 0], depart = null, arrivee = null, couleur = COULEURS.encre } = {}) {
+export function fleche(de, vers, etiquette = null, { pointilles = false, double = false, tete = true, ecart = 8, decalage = [0, 0], depart = null, arrivee = null, couleur = COULEURS.encre, tailleEtiquette = 16 } = {}) {
   const a0 = depart ?? bord(de, centre(vers));
   const b0 = arrivee ?? bord(vers, centre(de));
   const lg = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]);
@@ -131,17 +131,61 @@ export function fleche(de, vers, etiquette = null, { pointilles = false, double 
     startBinding: { elementId: de.id, focus: 0, gap: ecart },
     endBinding: { elementId: vers.id, focus: 0, gap: ecart },
     startArrowhead: double ? "arrow" : null,
-    endArrowhead: "arrow",
+    endArrowhead: tete ? "arrow" : null,
     elbowed: false,
   });
   de.boundElements.push({ type: "arrow", id: f.id });
   vers.boundElements.push({ type: "arrow", id: f.id });
   const sortie = [f];
   if (etiquette) {
-    const t = texte((a[0] + b[0]) / 2 + decalage[0], (a[1] + b[1]) / 2 - 12 + decalage[1], etiquette, { taille: 16, align: "center", couleur: "#495057" });
+    const t = texte((a[0] + b[0]) / 2 + decalage[0], (a[1] + b[1]) / 2 - 12 + decalage[1], etiquette, { taille: tailleEtiquette, align: "center", couleur: "#495057" });
     sortie.push(t);
   }
   return sortie;
+}
+
+/** Une flèche (ou un trait) entre deux points, liée à rien : diagrammes de séquence, repères. */
+export function flecheLibre(a, b, etiquette = null, { pointilles = false, double = false, tete = true, couleur = COULEURS.encre, epaisseur = 2, decalage = [0, 0], tailleEtiquette = 16, couleurEtiquette = "#495057" } = {}) {
+  const f = base("arrow", a[0], a[1], Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]), {
+    strokeColor: couleur,
+    strokeWidth: epaisseur,
+    strokeStyle: pointilles ? "dashed" : "solid",
+    roundness: { type: 2 },
+    points: [
+      [0, 0],
+      [b[0] - a[0], b[1] - a[1]],
+    ],
+    lastCommittedPoint: null,
+    startBinding: null,
+    endBinding: null,
+    startArrowhead: double ? "arrow" : null,
+    endArrowhead: tete ? "arrow" : null,
+    elbowed: false,
+  });
+  const sortie = [f];
+  if (etiquette) {
+    sortie.push(texte((a[0] + b[0]) / 2 + decalage[0], (a[1] + b[1]) / 2 - 24 + decalage[1], etiquette, { taille: tailleEtiquette, align: "center", couleur: couleurEtiquette }));
+  }
+  return sortie;
+}
+
+/** Un trait (sans pointe) qui passe par plusieurs points. */
+export function ligne(points, { couleur = COULEURS.encre, epaisseur = 2, pointilles = false } = {}) {
+  const [x0, y0] = points[0];
+  const xs = points.map((p) => p[0]);
+  const ys = points.map((p) => p[1]);
+  return base("line", x0, y0, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), {
+    strokeColor: couleur,
+    strokeWidth: epaisseur,
+    strokeStyle: pointilles ? "dashed" : "solid",
+    roundness: { type: 2 },
+    points: points.map(([x, y]) => [x - x0, y - y0]),
+    lastCommittedPoint: null,
+    startBinding: null,
+    endBinding: null,
+    startArrowhead: null,
+    endArrowhead: null,
+  });
 }
 
 export function fichier(elements) {

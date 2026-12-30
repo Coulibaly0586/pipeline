@@ -29,13 +29,7 @@ default via 10.10.1.1 dev eth0            tout le reste : par la passerelle
 
 Docker Compose crée des réseaux **isolés** les uns des autres : deux conteneurs ne se parlent que s'ils ont un réseau en commun. On découpe ainsi une application par rôle :
 
-```
-        front 10.10.1.0/24                    back 10.10.2.0/24
- ┌──────────────────────────┐          ┌──────────────────────────┐
- │ outils 10.10.1.20         │          │ memo   10.10.2.10        │
- │                 proxy 10.10.1.10 ═══ 10.10.2.2 proxy            │
- └──────────────────────────┘          └──────────────────────────┘
-```
+![Deux sous-réseaux, front et back ; le proxy a une adresse dans chacun et fait passer les paquets de l'un à l'autre.](/schemas/reseau/01-sous-reseaux.svg)
 
 Le poste `outils` (le client) ne peut pas joindre Mémo : aucun réseau en commun. Le `proxy` est relié aux deux, avec une adresse dans chacun : c'est lui qui fera le lien, au chapitre 4.
 

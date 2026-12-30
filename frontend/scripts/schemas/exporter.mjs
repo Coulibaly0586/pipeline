@@ -32,11 +32,11 @@ const page = await navigateur.newPage();
 await page.setContent(`<!doctype html><meta charset="utf-8"><script type="module">
   import { exportToSvg, restoreElements } from "${EXCALIDRAW}";
   window.exporter = async (scene) => {
-    const elements = restoreElements(scene.elements, null, { refreshDimensions: true, repairBindings: true });
+    const elements = restoreElements(scene.elements, null, { refreshDimensions: false, repairBindings: true });
     const svg = await exportToSvg({
       elements,
       files: scene.files ?? {},
-      appState: { exportBackground: false, exportWithDarkMode: false, exportScale: 1, exportPadding: 24 },
+      appState: { exportBackground: false, exportWithDarkMode: false, exportScale: 1, exportPadding: 32 },
     });
     return svg.outerHTML;
   };

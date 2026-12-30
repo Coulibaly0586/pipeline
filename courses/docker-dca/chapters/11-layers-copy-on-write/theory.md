@@ -5,16 +5,7 @@
 - Les layers sont **empilés** et **partagés** : 10 images basées sur `node:22` ne stockent `node:22` qu'**une fois**.
 - Chaque layer est identifié par un **hash sha256** de son contenu, et stocké dans `/var/lib/docker/overlay2/`.
 
-```
- nourri-nextjs:naive
- ┌───────────────────────────────┐
- │ RUN npm run build   (.next)   │  ← layer 4
- │ RUN npm install (node_modules)│  ← layer 3
- │ COPY . .        (sources)     │  ← layer 2
- ├───────────────────────────────┤
- │ node:22  (Debian + Node)      │  ← layers de l'image de base (partagés)
- └───────────────────────────────┘
-```
+![Chaque instruction du Dockerfile ajoute une couche en lecture seule au-dessus de l'image de base ; le conteneur ajoute sa propre couche d'écriture.](/schemas/docker-dca/11-layers.svg)
 
 ## Copy-on-write (CoW)
 

@@ -4,12 +4,7 @@ Un mot de passe **statique** (rangé dans KV) est partagé par toutes les instan
 
 Un secret **dynamique** est créé **à la demande**, pour un seul client, avec une **durée de vie** :
 
-```
-Mémo ──(jeton memo)──► vault read database/creds/memo-lecture
-                         │  CREATE ROLE "v-approle-memo-lec-…" … VALID UNTIL …
-                         ▼
-                    PostgreSQL          identifiants valables 1 h, propres à cette instance
-```
+![Mémo demande un identifiant à Vault, qui crée un rôle PostgreSQL valable une heure ; Mémo se connecte avec, puis Vault le supprime.](/schemas/vault/05-dynamiques.svg)
 
 | | Statique | Dynamique |
 |---|---|---|

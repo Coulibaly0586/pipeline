@@ -4,13 +4,7 @@ L'application pourrait appeler l'API de Vault elle-même : se connecter avec App
 
 **Vault Agent** le fait à sa place, à côté d'elle :
 
-```
-                  ┌──────────── Vault Agent ────────────┐
- agent/role_id ─► │ auto_auth : AppRole → jeton          │ ◄──► Vault
- agent/secret_id  │ renouvelle le jeton avant expiration │
-                  │ template : secret → rendu/memo.env   │ ──► l'application lit un fichier
-                  └──────────────────────────────────────┘
-```
+![Vault Agent s'authentifie par AppRole, renouvelle son jeton et écrit le secret dans un fichier ; l'application lit ce fichier sans jamais parler à Vault.](/schemas/vault/04-agent.svg)
 
 L'application ne connaît **ni Vault, ni jeton** : elle lit un fichier, comme avant. On peut changer de gestionnaire de secrets sans toucher à son code.
 
