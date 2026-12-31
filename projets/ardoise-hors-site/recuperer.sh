@@ -105,6 +105,8 @@ TXT
 # La copie hors site : les archives WAL… sauf une, perdue pendant un transfert raté (personne n'a regardé)
 docker cp "$nom:/archives/." "$cible/wal/"
 rm -f "$cible/wal/"*.partial
+# Les archives sortent du conteneur en lecture réservée à leur propriétaire : le bucket, lui, est lisible
+chmod -R a+rX "$cible"
 # Les sommes de contrôle sont calculées sur le serveur, avant l'envoi
 (cd "$cible" && find . -type f ! -name SHA256SUMS | sort | xargs sha256sum > SHA256SUMS)
 rm -f "$cible/wal/$perdu"
