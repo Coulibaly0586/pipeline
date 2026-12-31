@@ -39,7 +39,8 @@ test("un article : le message, les sections, et le chapitre pour aller plus loin
   await expect(page).toHaveURL(/\/cours\/reseau\/04-http$/);
   // Et le chapitre renvoie au blog
   await expect(page.getByRole("heading", { name: "Erreurs et conseils du blog" })).toBeVisible();
-  await expect(page.locator(".chapter-blog .blog-card")).toContainText("nginx renvoie 504");
+  // Le chapitre peut citer plusieurs articles : on cherche celui qu'on vient de lire
+  await expect(page.locator(".chapter-blog .blog-card", { hasText: "nginx renvoie 504" })).toBeVisible();
 });
 
 test("un article inconnu donne une page 404", async ({ page }) => {
