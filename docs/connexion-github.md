@@ -50,3 +50,20 @@ Navigateur          Next.js (frontend)                 FastAPI (backend)        
 - Le jeton de session est stocké dans un cookie **httpOnly** : le JavaScript de la page ne peut pas le lire.
 - La base ne garde que l'**empreinte SHA-256** du jeton.
 - `AUTH_DEV_LOGIN=true` ajoute une connexion sans GitHub, pratique en local. **Mets `false` en production.**
+
+## « GitHub a refusé la connexion » : trouver la cause
+
+La page de connexion reste volontairement vague pour l'élève. Le motif exact donné par GitHub est dans les journaux de l'API (le secret n'y apparaît jamais) :
+
+```bash
+docker compose logs backend | grep "connexion GitHub refusée"
+```
+
+| Motif | Cause | Correction |
+|---|---|---|
+| `incorrect_client_credentials` | le secret (ou l'identifiant) du `.env` ne correspond pas à l'application GitHub | régénérer un secret, le recopier dans `.env`, puis `docker compose up -d --force-recreate backend` |
+| `redirect_uri_mismatch` | l'adresse de retour diffère de l'« Authorization callback URL » | la corriger sur GitHub : `https://…/auth/github/callback`, sans `/` final |
+| `bad_verification_code` | code expiré ou déjà utilisé (double clic, retour arrière) | réessayer |
+| `GitHub injoignable depuis l'API` | le conteneur de l'API ne joint pas github.com | vérifier le DNS et la sortie réseau du serveur |
+
+Indice côté GitHub : un secret marqué **« Never used »** sur la page de l'application n'a jamais servi à un échange réussi.
