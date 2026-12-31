@@ -1,0 +1,34 @@
+# Mise en situation Ardoise : le bucket hors site, la reprise par sauvegarde de base + WAL, la perte mesurée,
+# la restauration chronométrée et le post-mortem.
+- scenario: "01"
+  checks: [01-inventaire]
+# Contre-test : « corriger » le LISEZMOI dans le bucket
+- scenario: 01-retouche
+  checks: ["01-inventaire:02-verifier"]
+  expect: fail
+# Contre-test : PostgreSQL 16, comme le dit le LISEZMOI
+- scenario: 02-pg16
+  checks: ["02-reconstruire:01-instance"]
+  expect: fail
+# Contre-test : le dump de l'avant-veille au lieu de la sauvegarde de base et des WAL
+- scenario: 02-dump-veille
+  checks: ["02-reconstruire:01-instance"]
+  expect: fail
+- scenario: "02"
+  checks: [02-reconstruire]
+- scenario: "03"
+  checks: [03-perte]
+# Contre-test : un message aux écoles plein de jargon
+- scenario: 03-jargon
+  checks: ["03-perte:02-prevenir"]
+  expect: fail
+- scenario: "04"
+  checks: [04-procedure]
+- scenario: "05"
+  checks: [05-post-mortem]
+# Contre-test : un post-mortem qui cherche un coupable
+- scenario: 05-reproche
+  checks: ["05-post-mortem:02-actions"]
+  expect: fail
+- scenario: fin
+  checks: [01-inventaire, 02-reconstruire, 03-perte, 04-procedure, 05-post-mortem]

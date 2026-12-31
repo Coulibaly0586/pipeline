@@ -1,0 +1,7 @@
+title: "L'inventaire"
+number: 1
+duration_minutes: 45
+objectives:
+  - "Récupérer le bucket de sauvegardes sans rien y modifier, et ouvrir une main courante"
+  - "Vérifier chaque sauvegarde pour de vrai : sommes de contrôle, relecture complète des dumps, version de PostgreSQL"
+  - "Écrire un inventaire avec un verdict par sauvegarde"
