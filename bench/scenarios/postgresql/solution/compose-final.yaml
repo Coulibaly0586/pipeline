@@ -1,0 +1,73 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: memo
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définis POSTGRES_PASSWORD dans .env}
+    command: >-
+      postgres -c wal_level=replica -c archive_mode=on
+      -c "archive_command=test ! -f /archives/%f && cp %p /archives/%f"
+      -c shared_preload_libraries=pg_stat_statements
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - pg_archives:/archives
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d memo"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  restauration:
+    image: postgres:17-alpine
+    profiles: [restauration]
+    command: >-
+      postgres -c "restore_command=cp /archives/%f %p"
+      -c "recovery_target_time=${CIBLE:-}" -c recovery_target_action=promote
+    volumes:
+      - pg_restau:/var/lib/postgresql/data
+      - pg_archives:/archives:ro
+
+  replique:
+    image: postgres:17-alpine
+    environment:
+      PGPASSWORD: ${REPLICATION_PASSWORD:?définis REPLICATION_PASSWORD dans .env}
+    entrypoint:
+      - sh
+      - -c
+      - |
+        if [ ! -s "$$PGDATA/PG_VERSION" ]; then
+          pg_basebackup -h db -U replicateur -D "$$PGDATA" -R -X stream -C -S replique
+        fi
+        exec docker-entrypoint.sh postgres
+    volumes:
+      - pg_replique:/var/lib/postgresql/data
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db18:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: memo
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définis POSTGRES_PASSWORD dans .env}
+    command: postgres -c shared_preload_libraries=pg_stat_statements
+    volumes:
+      - pg_data18:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d memo"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pg_data:
+  pg_archives:
+  pg_restau:
+  pg_replique:
+  pg_data18:

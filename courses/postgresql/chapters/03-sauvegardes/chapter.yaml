@@ -1,0 +1,7 @@
+title: "Sauvegarder, et prouver qu'on sait restaurer"
+number: 3
+duration_minutes: 45
+objectives:
+  - "Sauvegarder une base avec pg_dump (format custom), et les rôles avec pg_dumpall --globals-only"
+  - "Restaurer dans une base à part, sans toucher à la production"
+  - "Automatiser le test de restauration : une sauvegarde jamais restaurée n'est pas une sauvegarde"

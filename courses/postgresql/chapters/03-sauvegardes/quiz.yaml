@@ -1,0 +1,55 @@
+questions:
+  - id: roles
+    type: single
+    points: 4
+    question: "Que manque-t-il à un pg_dump de la base memo pour la restaurer sur un serveur neuf ?"
+    choices:
+      - "Rien"
+      - "Les rôles : ils appartiennent au serveur, il faut pg_dumpall --globals-only"
+      - "Les index"
+    answer: [1]
+    explanation: "Sans les rôles, chaque GRANT … TO memo_app échoue à la restauration."
+
+  - id: fc
+    type: single
+    points: 4
+    question: "Pourquoi le format custom (-Fc) ?"
+    choices:
+      - "Il est compressé, et pg_restore peut n'en restaurer qu'une partie"
+      - "Il est lisible dans un éditeur de texte"
+      - "Il contient les rôles"
+    answer: [0]
+    explanation: "Un dump en SQL brut se rejoue en bloc ; le custom se restaure à la carte."
+
+  - id: coherent
+    type: single
+    points: 4
+    question: "L'application écrit pendant le pg_dump. Le dump est-il cohérent ?"
+    choices:
+      - "Non, il mélange l'avant et l'après"
+      - "Oui : il photographie la base à un instant précis"
+      - "Seulement si on arrête l'application"
+    answer: [1]
+    explanation: "pg_dump lit dans une transaction : une vue cohérente de la base."
+
+  - id: ou
+    type: single
+    points: 4
+    question: "Où restaurer pour tester une sauvegarde ?"
+    choices:
+      - "Par-dessus la production, c'est le vrai test"
+      - "Dans une base à part, puis on compare avec la production"
+      - "Nulle part : si le fichier existe, c'est bon"
+    answer: [1]
+    explanation: "Un test ne doit jamais pouvoir abîmer la production."
+
+  - id: teste
+    type: single
+    points: 4
+    question: "Pourquoi automatiser le test de restauration ?"
+    choices:
+      - "Parce qu'une sauvegarde jamais restaurée peut être vide, tronquée ou incomplète sans que personne le sache"
+      - "Pour libérer de la place"
+      - "Parce que pg_dump l'exige"
+    answer: [0]
+    explanation: "La seule preuve qu'une sauvegarde marche, c'est une restauration réussie et vérifiée."
