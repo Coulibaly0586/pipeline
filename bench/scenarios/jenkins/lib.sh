@@ -27,7 +27,7 @@ attendre_agent() {
 
 pousser() {  # pousser "<message>"
   git -C memo add -A
-  git -C memo commit -qm "$1"
+  git -C memo diff --cached --quiet || git -C memo commit -qm "$1"     # rien à commiter : on pousse tel quel
   git -C memo push -q git://127.0.0.1:9418/memo.git main
 }
 
