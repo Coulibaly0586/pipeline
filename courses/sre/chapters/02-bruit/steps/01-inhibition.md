@@ -44,8 +44,10 @@ Une panne qui fait les deux à la fois : des erreurs **et** de la lenteur.
 
 ```bash
 curl -s -X POST -d '{"taux_erreur": 0.3, "latence_ms": 800}' http://127.0.0.1:8080/chaos
-./charge.sh 75
+./charge.sh 150
 ```
+
+> ⚠️ Une inhibition n'étouffe que les alertes qui sonnent **après** leur source. C'est pourquoi l'alerte de symptôme (`MemoLent`) attend **1 minute** (`for: 1m`), et l'alerte de cause (`MemoErreurs`) **30 secondes** : quand les deux arrivent ensemble, la cause sonne toujours la première, et le symptôme est étouffé. Avec le même délai, ce serait une course.
 
 Pendant que la panne dure, regarde l'état des alertes dans Alertmanager, et garde-le dans `inhibition.txt` :
 
