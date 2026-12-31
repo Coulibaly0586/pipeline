@@ -1,0 +1,55 @@
+questions:
+  - id: json
+    type: single
+    points: 4
+    question: "Pourquoi des journaux d'accès en JSON ?"
+    choices:
+      - "Chaque ligne se lit par un programme (Loki, un script) sans découper du texte"
+      - "Ils sont plus petits"
+      - "nginx l'exige"
+    answer: [0]
+    explanation: "Un objet par ligne, des champs nommés."
+
+  - id: escape
+    type: single
+    points: 4
+    question: "À quoi sert escape=json dans log_format ?"
+    choices:
+      - "À échapper les guillemets et caractères spéciaux d'une requête, pour que la ligne reste du JSON valide"
+      - "À compresser le journal"
+      - "À chiffrer le journal"
+    answer: [0]
+    explanation: "Une requête avec un guillemet casserait sinon la ligne."
+
+  - id: durees
+    type: single
+    points: 4
+    question: "duree vaut 2 s, duree_amont vaut 0,01 s. Où est la lenteur ?"
+    choices:
+      - "Dans l'application"
+      - "Entre le client et nginx (réseau, client lent), pas dans l'application"
+      - "Dans le cache"
+    answer: [1]
+    explanation: "L'application a répondu en 10 ms : le reste du temps est ailleurs."
+
+  - id: amont
+    type: single
+    points: 4
+    question: "À quoi sert le champ amont ($upstream_addr) ?"
+    choices:
+      - "À savoir quelle instance a répondu : une instance lente ou en erreur se repère tout de suite"
+      - "À connaître l'adresse du client"
+      - "À rien en production"
+    answer: [0]
+    explanation: "Une seule instance malade se voit dans le journal."
+
+  - id: status
+    type: single
+    points: 4
+    question: "Pourquoi restreindre /nginx_status (allow 127.0.0.1; deny all) ?"
+    choices:
+      - "Ces compteurs renseignent sur la charge et l'infrastructure : ils ne sont pas publics"
+      - "Parce qu'ils sont lents"
+      - "Parce que stub_status l'exige"
+    answer: [0]
+    explanation: "Un exporteur Prometheus à côté les lit ; le public, non."

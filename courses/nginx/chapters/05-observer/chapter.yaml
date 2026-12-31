@@ -1,0 +1,7 @@
+title: "Des journaux et des métriques"
+number: 5
+duration_minutes: 40
+objectives:
+  - "Écrire les journaux d'accès en JSON, avec les temps de réponse et l'instance qui a répondu"
+  - "Exposer les compteurs de nginx (stub_status), et seulement en interne"
+  - "Résumer un journal en quelques chiffres utiles : codes de réponse, temps moyen"

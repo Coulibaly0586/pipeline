@@ -1,0 +1,8 @@
+title: "Projet final : un déploiement bleu/vert sans une erreur"
+number: 6
+duration_minutes: 75
+projet: true
+objectives:
+  - "faire tourner la nouvelle version (vert) à côté de l'ancienne (bleu), sans qu'elle reçoive de trafic"
+  - "basculer le trafic d'un groupe à l'autre en un rechargement, sans une seule erreur pour les clients"
+  - "refuser de basculer vers un groupe en panne, et pouvoir revenir en arrière en une commande"
