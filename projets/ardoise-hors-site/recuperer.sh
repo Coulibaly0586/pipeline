@@ -69,10 +69,16 @@ ligne "$J 02:31:40 UTC" "cron        pg_basebackup terminé (code 0)"
 q "INSERT INTO notes (ecole_id, texte, cree_le) SELECT 1 + n % 3, 'jour lot 1 - ' || n, timestamptz '$J 08:00:00+00' + (n - 1) * interval '72 seconds' FROM generate_series(1, 100) AS n"
 q "SELECT pg_switch_wal()" > /dev/null
 q "INSERT INTO notes (ecole_id, texte, cree_le) SELECT 1 + n % 3, 'jour lot 2 - ' || n, timestamptz '$J 10:00:00+00' + (n - 1) * interval '72 seconds' FROM generate_series(1, 100) AS n"
+perdu=$(q "SELECT pg_walfile_name(pg_current_wal_lsn())")      # le segment du lot 2 : celui que rclone perdra
 q "SELECT pg_switch_wal()" > /dev/null
 q "INSERT INTO notes (ecole_id, texte, cree_le) SELECT 1 + n % 3, 'jour lot 3 - ' || n, timestamptz '$J 12:00:00+00' + (n - 1) * interval '90 seconds' FROM generate_series(1, 100) AS n"
+dernier=$(q "SELECT pg_walfile_name(pg_current_wal_lsn())")
 q "SELECT pg_switch_wal()" > /dev/null
-sleep 3
+# Attendre que l'archiveur ait copié le segment du lot 3 (sur une machine lente, il prend du retard)
+for _ in $(seq 60); do
+  [ "$(q "SELECT coalesce(last_archived_wal, '') >= '$dernier' FROM pg_stat_archiver")" = t ] && break
+  sleep 1
+done
 ligne "$J 11:58:31 UTC" "sync        rclone wal/ : 1 fichier en erreur (connection reset by peer), aucune nouvelle tentative"
 ligne "$J 14:28:30 UTC" "app         dernière écriture réussie dans les journaux de l'application"
 ligne "$J 14:37:02 UTC" "datacenter  alarme incendie, salle 3 : coupure électrique de la rangée B"
@@ -92,13 +98,11 @@ TODO : tester une restauration un jour
 TXT
 
 # La copie hors site : les archives WAL… sauf une, perdue pendant un transfert raté (personne n'a regardé)
-docker exec "$nom" sh -c 'ls /archives' | grep -E '^[0-9A-F]{24}$' | sort > /tmp/segments-$$
 docker cp "$nom:/archives/." "$cible/wal/"
 rm -f "$cible/wal/"*.partial
 # Les sommes de contrôle sont calculées sur le serveur, avant l'envoi
 (cd "$cible" && find . -type f ! -name SHA256SUMS | sort | xargs sha256sum > SHA256SUMS)
-perdu=$(tail -n 2 /tmp/segments-$$ | head -n 1)
-rm -f "$cible/wal/$perdu" /tmp/segments-$$
+rm -f "$cible/wal/$perdu"
 
 echo "Bucket récupéré dans $cible/ ($(find "$cible" -type f | wc -l) fichiers), et journal-hebergeur.txt"
 echo "C'est la seule copie qui existe : n'y modifie rien."
