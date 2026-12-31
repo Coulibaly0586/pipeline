@@ -1,7 +1,7 @@
 # Fonctions communes aux scénarios du cours Jenkins (machine jetable avec Docker). Dossier courant : ~/memo-jenkins.
 set -Eeuo pipefail
 S="$(cd "$(dirname "${BASH_SOURCE[0]}")/solution" && pwd)"
-trap 'echo "échec : ${BASH_SOURCE[0]##*/} ligne $LINENO : $BASH_COMMAND" >&2; docker compose logs --tail 15 jenkins >&2 2> /dev/null || true' ERR
+trap 'echo "échec : ${BASH_SOURCE[0]##*/} ligne $LINENO : $BASH_COMMAND" >&2; docker compose logs --tail 3 jenkins >&2 2> /dev/null || true' ERR
 block() { python3 "$BENCH_REPO/bench/block.py" jenkins "$@"; }
 J=http://127.0.0.1:8099
 
@@ -13,6 +13,7 @@ attendre_jenkins() {  # attendre_jenkins [job]
   until [ "$(curl -s -o /dev/null -w '%{http_code}' -u "$a" "$J/${1:+job/$1/}api/json")" = 200 ]; do
     if (( SECONDS >= fin )); then
       echo "--- code HTTP : $(curl -s -o /dev/null -w '%{http_code}' -u "$a" "$J/${1:+job/$1/}api/json") ; jobs : $(curl -s -u "$a" "$J/api/json?tree=jobs%5Bname%5D" | head -c 300)" >&2
+      docker compose logs --since 10m jenkins 2>&1 | grep -E 'SEVERE|WARNING|Exception|Caused by|ERROR|onReady|Started initialization|casc' | grep -v 'duplicates one seen' | cut -c 1-170 | tail -n 14 >&2
       echo "Jenkins ne répond pas${1:+ (job $1)}" >&2; return 1
     fi
     sleep 5
