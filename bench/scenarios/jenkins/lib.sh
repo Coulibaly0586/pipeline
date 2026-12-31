@@ -13,6 +13,9 @@ attendre_jenkins() {  # attendre_jenkins [job]
   until [ "$(curl -s -o /dev/null -w '%{http_code}' -u "$a" "$J/${1:+job/$1/}api/json")" = 200 ]; do
     if (( SECONDS >= fin )); then
       echo "--- code HTTP : $(curl -s -o /dev/null -w '%{http_code}' -u "$a" "$J/${1:+job/$1/}api/json") ; jobs : $(curl -s -u "$a" "$J/api/json?tree=jobs%5Bname%5D" | head -c 300)" >&2
+      echo "--- casc.yaml vu par le conteneur : $(docker compose exec -T jenkins grep -c "pipelineJob(" /var/jenkins_home/casc.yaml) job(s) ; sur l'hôte : $(grep -c "pipelineJob(" casc.yaml) ; jobs sur disque : $(docker compose exec -T jenkins ls /var/jenkins_home/jobs | tr '
+' ' ')" >&2
+      docker compose logs --since 10m jenkins 2>&1 | grep -iE 'memo-nuit|job-dsl|javaposse' | cut -c 1-170 | tail -n 4 >&2
       docker compose logs --since 10m jenkins 2>&1 | grep -E 'SEVERE|WARNING|Exception|Caused by|ERROR|onReady|Started initialization|casc' | grep -v 'duplicates one seen' | cut -c 1-170 | tail -n 14 >&2
       echo "Jenkins ne répond pas${1:+ (job $1)}" >&2; return 1
     fi
