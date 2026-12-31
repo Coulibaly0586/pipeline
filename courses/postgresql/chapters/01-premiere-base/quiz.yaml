@@ -1,0 +1,55 @@
+questions:
+  - id: volume
+    type: single
+    points: 4
+    question: "Que se passe-t-il pour les données si le service PostgreSQL n'a pas de volume, et que le conteneur est recréé ?"
+    choices:
+      - "Rien, PostgreSQL les garde dans l'image"
+      - "Elles disparaissent avec le conteneur"
+      - "Elles sont copiées dans /tmp"
+    answer: [1]
+    explanation: "Sans volume, les données vivent dans la couche d'écriture du conteneur."
+
+  - id: init
+    type: single
+    points: 4
+    question: "On change POSTGRES_PASSWORD dans .env, puis on redémarre. Le mot de passe d'admin change-t-il ?"
+    choices:
+      - "Oui, à chaque démarrage"
+      - "Non : les variables POSTGRES_* ne servent qu'à la première initialisation d'un volume vide"
+      - "Oui, si on recrée le conteneur"
+    answer: [1]
+    explanation: "Il faut un ALTER ROLE admin PASSWORD '…' sur une base déjà initialisée."
+
+  - id: healthcheck
+    type: single
+    points: 4
+    question: "Pourquoi un healthcheck avec pg_isready ?"
+    choices:
+      - "Parce qu'un conteneur démarré n'accepte pas forcément encore de connexions"
+      - "Pour redémarrer la base chaque nuit"
+      - "Pour chiffrer les connexions"
+    answer: [0]
+    explanation: "L'initialisation prend du temps : depends_on: condition: service_healthy attend vraiment la base."
+
+  - id: port
+    type: single
+    points: 4
+    question: "Pourquoi publier le port sur 127.0.0.1 et pas sur toutes les interfaces ?"
+    choices:
+      - "Pour aller plus vite"
+      - "Une base ne doit jamais être joignable depuis Internet"
+      - "Parce que PostgreSQL ne sait pas écouter ailleurs"
+    answer: [1]
+    explanation: "Des milliers de bases exposées se font attaquer chaque jour par force brute."
+
+  - id: contrainte
+    type: single
+    points: 4
+    question: "Pourquoi mettre NOT NULL et CHECK dans la base, si l'application vérifie déjà ?"
+    choices:
+      - "C'est inutile"
+      - "La base refuse une donnée fausse quelle que soit l'application, le script ou la personne qui l'envoie"
+      - "Pour accélérer les requêtes"
+    answer: [1]
+    explanation: "L'application change, les scripts se multiplient : la base reste la dernière ligne de défense."

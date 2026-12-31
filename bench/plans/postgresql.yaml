@@ -1,0 +1,25 @@
+# Cours PostgreSQL : Docker Compose, PostgreSQL 17, puis la montée vers 18.
+- scenario: "01"
+  checks: [01-premiere-base]
+- scenario: "02"
+  checks: [02-roles]
+# Contre-test : memo_lecture a reçu le droit d'écrire
+- scenario: 02-trop-de-droits
+  checks: ["02-roles:01-roles"]
+  expect: fail
+- scenario: "03"
+  checks: [03-sauvegardes]
+- scenario: "04"
+  checks: [04-pitr]
+- scenario: "05"
+  checks: [05-replication]
+- scenario: "06"
+  checks: [06-exploitation]
+# Contre-test : PostgreSQL 18 avec le volume à l'ancien emplacement
+- scenario: 07-ancien-chemin
+  checks: ["07-projet-final:01-migrer"]
+  expect: fail
+- scenario: "07"
+  checks: [07-projet-final]
+- scenario: fin
+  checks: [01-premiere-base, 02-roles, 03-sauvegardes, 04-pitr, 05-replication, 06-exploitation, 07-projet-final]

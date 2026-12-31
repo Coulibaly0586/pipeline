@@ -1,0 +1,55 @@
+questions:
+  - id: protege
+    type: single
+    points: 4
+    question: "De quoi une réplique en continu protège-t-elle ?"
+    choices:
+      - "D'une panne du serveur principal"
+      - "D'un DELETE accidentel"
+      - "Des deux"
+    answer: [0]
+    explanation: "Le DELETE est rejoué sur la réplique : c'est le rôle des sauvegardes et du PITR."
+
+  - id: hba
+    type: single
+    points: 4
+    question: "Pourquoi la ligne host all all all ne suffit-elle pas à la réplication ?"
+    choices:
+      - "Les connexions de réplication sont une catégorie à part : il faut une ligne host replication …"
+      - "Parce que la réplique n'a pas de mot de passe"
+      - "Elle suffit"
+    answer: [0]
+    explanation: "« all » couvre les bases, pas les connexions de réplication."
+
+  - id: slot
+    type: single
+    points: 4
+    question: "À quoi sert un slot de réplication ?"
+    choices:
+      - "À limiter le nombre de répliques"
+      - "À ce que le principal garde le WAL tant que la réplique ne l'a pas reçu"
+      - "À chiffrer la réplication"
+    answer: [1]
+    explanation: "Sans slot, une réplique arrêtée trop longtemps ne peut plus rattraper son retard."
+
+  - id: danger
+    type: single
+    points: 4
+    question: "Quel risque fait courir un slot dont la réplique a été abandonnée ?"
+    choices:
+      - "Aucun"
+      - "Le principal garde tout le WAL : son disque finit par se remplir"
+      - "La réplique redémarre en boucle"
+    answer: [1]
+    explanation: "On surveille pg_replication_slots, et on supprime un slot qui ne sert plus."
+
+  - id: retard
+    type: single
+    points: 4
+    question: "Sans aucune écriture sur le principal, le retard en secondes de la réplique augmente. Est-ce grave ?"
+    choices:
+      - "Oui, la réplique est en panne"
+      - "Non : la dernière transaction rejouée est juste ancienne ; c'est le retard en octets qui compte"
+      - "Oui, il faut la recréer"
+    answer: [1]
+    explanation: "Retard en octets à 0 : la réplique a tout reçu et tout rejoué."

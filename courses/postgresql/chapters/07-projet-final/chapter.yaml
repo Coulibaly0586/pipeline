@@ -1,0 +1,9 @@
+title: "Projet final : passer à PostgreSQL 18"
+number: 7
+duration_minutes: 90
+projet: true
+objectives:
+  - "tourner en PostgreSQL 18, avec son nouvel emplacement de données"
+  - "avoir toutes les notes, tous les rôles et tous leurs réglages de la version 17"
+  - "garder les mêmes droits : memo_app écrit, mais ne peut toujours pas supprimer la table"
+  - "être documentée par un compte rendu chiffré, vérifiable"

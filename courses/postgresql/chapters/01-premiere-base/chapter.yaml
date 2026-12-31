@@ -1,0 +1,7 @@
+title: "Une base qui tourne"
+number: 1
+duration_minutes: 45
+objectives:
+  - "Lancer PostgreSQL avec Docker Compose : volume, mot de passe hors du fichier, contrôle de santé"
+  - "Se connecter avec psql et lire l'état du serveur"
+  - "Écrire un schéma avec des contraintes, et le charger depuis un fichier"
