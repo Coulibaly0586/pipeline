@@ -1,0 +1,55 @@
+questions:
+  - id: rate
+    type: single
+    points: 4
+    question: "Avec rate=5r/s burst=10 nodelay, que se passe-t-il pour une rafale de 30 requêtes d'un même client ?"
+    choices:
+      - "Toutes passent, étalées dans le temps"
+      - "Environ les 11 premières passent tout de suite, les suivantes reçoivent un refus"
+      - "Toutes sont refusées"
+    answer: [1]
+    explanation: "La rafale tolérée passe sans délai (nodelay), le reste est refusé (429)."
+
+  - id: sante
+    type: single
+    points: 4
+    question: "Pourquoi ne pas limiter le débit de /api/sante ?"
+    choices:
+      - "Une sonde de santé refusée déclarerait l'application en panne"
+      - "Parce qu'elle ne coûte rien"
+      - "Parce que limit_req ne marche pas sur les GET"
+    answer: [0]
+    explanation: "Les sondes et l'équilibreur l'interrogent souvent : elles ne doivent jamais être refusées."
+
+  - id: heritage
+    type: single
+    points: 4
+    question: "Une location /assets/ ajoute add_header Cache-Control. Les add_header de sécurité du bloc server s'appliquent-ils encore à /assets/ ?"
+    choices:
+      - "Oui, ils s'ajoutent"
+      - "Non : un add_header dans une location remplace tous ceux hérités"
+      - "Seulement avec always"
+    answer: [1]
+    explanation: "D'où le fichier inclus dans chaque location."
+
+  - id: taille
+    type: single
+    points: 4
+    question: "Que renvoie nginx quand le corps dépasse client_max_body_size ?"
+    choices:
+      - "413 Request Entity Too Large, sans transmettre la requête à l'application"
+      - "500"
+      - "Il tronque le corps"
+    answer: [0]
+    explanation: "La requête abusive s'arrête au proxy."
+
+  - id: tokens
+    type: single
+    points: 4
+    question: "À quoi sert server_tokens off ?"
+    choices:
+      - "À ne plus afficher la version de nginx dans les en-têtes et les pages d'erreur"
+      - "À désactiver les jetons d'authentification"
+      - "À accélérer nginx"
+    answer: [0]
+    explanation: "On ne donne pas gratuitement l'information aux attaquants qui cherchent une version vulnérable."

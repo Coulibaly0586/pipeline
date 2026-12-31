@@ -1,0 +1,7 @@
+title: "Servir des fichiers, correctement"
+number: 1
+duration_minutes: 45
+objectives:
+  - "Organiser la configuration de nginx, la tester (nginx -t) et la recharger sans coupure"
+  - "Servir un site statique, avec une page d'erreur à soi"
+  - "Faire garder les fichiers par le navigateur (Cache-Control), et compresser (gzip)"

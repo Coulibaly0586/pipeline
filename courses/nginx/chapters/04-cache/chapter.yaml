@@ -1,0 +1,7 @@
+title: "Un cache qui tient quand l'application tombe"
+number: 4
+duration_minutes: 45
+objectives:
+  - "Mettre en cache les réponses de l'application (proxy_cache), avec une durée choisie"
+  - "Voir le cache travailler (X-Cache-Status : MISS, HIT, STALE)"
+  - "Servir une réponse en cache, même périmée, quand l'application est en panne"

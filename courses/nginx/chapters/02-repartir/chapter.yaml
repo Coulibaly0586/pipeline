@@ -1,0 +1,7 @@
+title: "Répartir la charge"
+number: 2
+duration_minutes: 50
+objectives:
+  - "Mettre trois instances de Mémo derrière un seul point d'entrée (upstream)"
+  - "Transmettre au backend les bonnes informations (Host, adresse du client)"
+  - "Écarter une instance en panne et rejouer la requête sur une autre, sans erreur pour le client"
