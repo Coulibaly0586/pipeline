@@ -66,3 +66,4 @@ etat_alerte() {  # etat_alerte <alerte> : son état dans Alertmanager (active, s
   curl -s http://127.0.0.1:9093/api/v2/alerts | python3 -c "import json, sys; print(' '.join(a['status']['state'] for a in json.load(sys.stdin) if a['labels']['alertname'] == sys.argv[1]))" "$1"
 }
 alerte_dans_etat() { [ "$(etat_alerte "$1")" = "$2" ]; }
+alerte_absente() { [ -z "$(etat_alerte "$1")" ]; }      # résolue : Alertmanager ne la montre plus

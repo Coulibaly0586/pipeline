@@ -1,0 +1,68 @@
+kind: mission
+title: "Ardoise : le serveur a brûlé"
+description: >-
+  Le datacenter de l'hébergeur a pris feu hier après-midi : le serveur de
+  production d'Ardoise n'existe plus. Il reste un bucket de sauvegardes que
+  personne n'a jamais restauré. Fais l'inventaire de ce qui est vraiment
+  utilisable, reconstruis la base, mesure ce qui est perdu, transforme la
+  restauration en une commande chronométrée, et tire les leçons.
+level: avancé
+status: available
+icon: infra
+fil_rouge: "Un incendie, un bucket de sauvegardes jamais testé, une base à reconstruire, et un post-mortem"
+# Dossier de travail : les vérifications y sont exécutées.
+workdir: "~/ardoise"
+
+mission:
+  entreprise: "Ardoise, un cahier de liaison en ligne utilisé par trois établissements scolaires"
+  demandeur: "Karim Diallo, directeur technique"
+  demande: |
+    Bonjour,
+
+    Tu as sans doute vu passer l'alerte : **le datacenter de notre hébergeur a brûlé hier à 14 h 37**. Notre serveur de production, bm-ardoise-01, est détruit. L'application est coupée depuis, et les écoles attendent.
+
+    Julien, qui administrait le serveur, est parti l'an dernier. D'après ses notes, tout est sauvegardé chaque nuit dans notre bucket hors site. Personne n'a jamais essayé de restaurer.
+
+    J'ai besoin de toi pour :
+
+    - faire **l'inventaire** de ce qu'on a vraiment, sans rien abîmer : c'est la seule copie ;
+    - **reconstruire la base** sur un nouveau serveur, avec le plus de données possible ;
+    - me dire **exactement ce qui est perdu**, et un message clair pour les écoles ;
+    - une **procédure** qu'on peut rejouer, avec sa durée mesurée : je ne veux plus jamais découvrir ça le jour J ;
+    - un **post-mortem**, sans chercher de coupable.
+
+    L'hébergeur m'a envoyé un extrait de ses journaux, je te le joins.
+
+    Merci, et courage.
+    Karim
+  contraintes:
+    - "Le bucket est la seule copie : rien n'y est modifié, déplacé ni « réparé »."
+    - "Une sauvegarde n'est utilisable que si elle a été relue en entier : une somme de contrôle juste ne suffit pas."
+    - "On annonce ce qui est perdu avec des heures précises, pas « quelques données »."
+    - "Le post-mortem décrit des faits et le système, jamais des coupables."
+  livrables:
+    - "L'inventaire du bucket, chaque sauvegarde avec son verdict (livrables/inventaire.md)"
+    - "La base reconstruite, en service, avec un nouveau mot de passe applicatif"
+    - "La perte mesurée (RPO) et le message aux écoles (livrables/perte.md, livrables/message-ecoles.md)"
+    - "restaurer.sh, sa durée mesurée (RTO) et la procédure (livrables/procedure.md)"
+    - "Le post-mortem et un vérificateur de sauvegardes (livrables/post-mortem.md, outils/verifier-sauvegardes.sh)"
+  prerequis: [docker-dca, postgresql]
+  duree_heures: 4
+
+modules:
+  - title: Après l'incendie
+    description: Ce qui reste, vraiment, et une base reconstruite à partir de là.
+    chapters:
+      - 01-inventaire
+      - 02-reconstruire
+
+  - title: Dire la vérité
+    description: Mesurer ce qui est perdu, et le dire clairement aux écoles.
+    chapters:
+      - 03-perte
+
+  - title: Plus jamais le jour J
+    description: Une restauration en une commande, chronométrée, et les leçons de l'incident.
+    chapters:
+      - 04-procedure
+      - 05-post-mortem

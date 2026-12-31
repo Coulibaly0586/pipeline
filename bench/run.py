@@ -39,7 +39,7 @@ from extract import extract  # noqa: E402
 from pipeline import run_check  # noqa: E402
 
 SCENARIOS = REPO / "bench" / "scenarios"
-WORKDIRS = {"docker-dca": "~/nourri", "linux-essentiels": "~/serveur", "devsecops": "~/vigie", "cicd-github-actions": "~/memo-ci", "kubernetes-cka": "~/memo-k8s", "terraform-iac": "~/memo-infra", "git": "~/memo-git", "ansible": "~/memo-ansible", "observabilite": "~/memo-obs", "gitops": "~/memo-gitops", "securite-k8s": "~/memo-secu", "vault": "~/memo-vault", "reseau": "~/memo-reseau", "gitlab-ci": "~/memo-gitlab", "sre": "~/memo-sre", "mission-noteo": "~/noteo", "mission-lumio": "~/lumio", "bash": "~/memo-bash", "python-devops": "~/memo-py", "postgresql": "~/memo-pg", "nginx": "~/memo-nginx", "jenkins": "~/memo-jenkins"}
+WORKDIRS = {"docker-dca": "~/nourri", "linux-essentiels": "~/serveur", "devsecops": "~/vigie", "cicd-github-actions": "~/memo-ci", "kubernetes-cka": "~/memo-k8s", "terraform-iac": "~/memo-infra", "git": "~/memo-git", "ansible": "~/memo-ansible", "observabilite": "~/memo-obs", "gitops": "~/memo-gitops", "securite-k8s": "~/memo-secu", "vault": "~/memo-vault", "reseau": "~/memo-reseau", "gitlab-ci": "~/memo-gitlab", "sre": "~/memo-sre", "mission-noteo": "~/noteo", "mission-lumio": "~/lumio", "bash": "~/memo-bash", "python-devops": "~/memo-py", "postgresql": "~/memo-pg", "nginx": "~/memo-nginx", "mission-ardoise": "~/ardoise", "jenkins": "~/memo-jenkins"}
 
 
 def run_scenario(scenarios: Path, name: str, workdir: Path, env: dict) -> tuple[bool, str]:

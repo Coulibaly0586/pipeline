@@ -74,6 +74,7 @@ Après les cours, la page `/missions` propose des projets comme en entreprise : 
 |---|---|
 | [Notéo : migrer Mémo vers Kubernetes, en GitOps](courses/mission-noteo) (6 jalons, ~6 h) | Reprendre un Mémo en Compose, le migrer sur kind avec un chart Helm et Argo CD sans perdre une note, passer une mise à jour urgente sans erreur, puis documenter et rendre compte |
 | [Lumio : une semaine d'astreinte sur Mémo](courses/mission-lumio) (5 jalons, ~4 h) | Superviser Mémo avec des alertes testées, gérer l'incident d'une mise en production qui « perd » les notes sans en perdre une, corriger avec un garde-fou, puis écrire le post-mortem sans reproche |
+| [Ardoise : le serveur a brûlé](courses/mission-ardoise) (5 jalons, ~4 h) | Après l'incendie du datacenter : inventaire d'un bucket jamais testé (dump tronqué, WAL manquant), reprise PostgreSQL par sauvegarde de base et WAL, RPO mesuré, restauration chronométrée, post-mortem et vérificateur de sauvegardes |
 
 ## Veille
 

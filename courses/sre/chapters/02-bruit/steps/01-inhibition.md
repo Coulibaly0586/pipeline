@@ -57,8 +57,17 @@ import json, sys
 for a in json.load(sys.stdin):
     print(a['labels']['alertname'], a['status']['state'], 'étouffée par', a['status']['inhibitedBy'] or '-')
 " | tee inhibition.txt
-curl -s -X POST -d '{}' http://127.0.0.1:8080/chaos
+```
+
+Puis termine la panne, **dans l'ordre inverse** : la lenteur d'abord, les erreurs ensuite.
+
+```bash
+curl -s -X POST -d '{"taux_erreur": 0.3}' http://127.0.0.1:8080/chaos   # la lenteur disparaît…
+./charge.sh 120                                                         # … MemoLent retombe, toujours étouffée
+curl -s -X POST -d '{}' http://127.0.0.1:8080/chaos                     # … puis les erreurs
 ./charge.sh 60
 ```
+
+> ⚠️ L'inhibition ne dure **que tant que la source est active**. Si tout s'arrête d'un coup, `MemoErreurs` retombe souvent avant `MemoLent` (30 % d'erreurs passent vite sous le seuil, alors que **toutes** les requêtes étaient lentes) : pendant ce court moment, `MemoLent` n'est plus étouffée, et elle sonne. Une inhibition protège donc bien le début d'une panne, moins bien sa fin : c'est à savoir quand on lit les notifications d'un incident.
 
 `MemoErreurs` est `active` : elle a sonné. `MemoLent` est `suppressed` : elle existe, mais personne n'a été dérangé deux fois pour la même panne.

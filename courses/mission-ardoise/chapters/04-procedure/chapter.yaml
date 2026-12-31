@@ -1,0 +1,7 @@
+title: "Une commande, chronométrée"
+number: 4
+duration_minutes: 60
+objectives:
+  - "Transformer la reprise en un script qui repart du bucket seul, sans toucher à la production"
+  - "Mesurer sa durée réelle (RTO) en le rejouant dans un projet neuf"
+  - "Écrire la procédure qu'un collègue pourra suivre sans toi"
