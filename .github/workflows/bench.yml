@@ -266,6 +266,8 @@ jobs:
         run: python bench/run.py --course mission-lumio
 
   parcours-python-devops:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'python-devops')
     name: Parcours élève (cours Python pour le DevOps)
     runs-on: ubuntu-latest
     timeout-minutes: 30
