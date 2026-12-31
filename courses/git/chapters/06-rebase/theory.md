@@ -2,13 +2,7 @@
 
 Quand `main` a avancé pendant que tu travaillais sur une branche, deux façons de les réunir :
 
-```
-merge : un commit de fusion           rebase : la branche rejouée au-dessus de main
-
-  A ── B ── E ──── M  ◄ main            A ── B ── E ── C' ── D'  ◄ export
-        \         /
-         C ── D ──    ◄ export
-```
+![Un merge garde la bifurcation et ajoute un commit de fusion ; un rebase rejoue C et D au-dessus de main, en nouveaux commits C' et D'.](/schemas/git/06-merge-rebase.svg)
 
 - **merge** garde l'histoire telle qu'elle s'est passée, avec ses embranchements.
 - **rebase** rejoue tes commits (C, D) un par un au-dessus de `main` : ce sont de **nouveaux** commits (C', D'), et l'historique devient une ligne droite, facile à lire. Une fusion ensuite se fait en avance rapide.

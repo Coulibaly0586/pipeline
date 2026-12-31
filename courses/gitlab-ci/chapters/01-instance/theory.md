@@ -14,15 +14,7 @@ GitLab réunit au même endroit le dépôt Git, les merge requests, le registre 
 
 ## Les pièces
 
-```
- toi ── git push ──► GitLab (le projet, le .gitlab-ci.yml)
-                        │ crée un pipeline : des jobs, par étapes
-                        ▼
-                     runner ── « un job pour moi ? » (il interroge GitLab)
-                        │ exécuteur Docker : un conteneur neuf par job
-                        ▼
-                     conteneur python:3.13-slim ── clone, script, artefacts ──► GitLab
-```
+![Tu pousses sur GitLab, qui crée un pipeline ; le runner lui demande du travail, lance un conteneur neuf par job, et le job renvoie artefacts et journaux à GitLab.](/schemas/gitlab-ci/01-instance.svg)
 
 - Le **runner** est un programme qui demande des jobs à GitLab, les exécute, et renvoie le résultat. C'est lui qui se connecte à GitLab, jamais l'inverse : il peut tourner derrière un pare-feu.
 - L'**exécuteur** dit comment le runner exécute un job. Avec **docker**, chaque job tourne dans un conteneur neuf, à partir de l'image choisie (`image: python:3.13-slim`) : rien ne traîne d'un job à l'autre.

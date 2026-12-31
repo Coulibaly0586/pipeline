@@ -5,6 +5,8 @@ Installation (sur la VM de travail) :
     mkdir -p ~/.local/bin
     curl -fsSL https://<site>/api/cli/download -o ~/.local/bin/pipeline
     chmod +x ~/.local/bin/pipeline
+    grep -qs '.local/bin' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+    export PATH="$HOME/.local/bin:$PATH"            # sinon : « pipeline: command not found »
 
 Utilisation :
     pipeline login <jeton> [--site https://<site>]   # jeton : page « Mon profil »

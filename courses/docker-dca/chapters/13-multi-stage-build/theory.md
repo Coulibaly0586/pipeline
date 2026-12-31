@@ -13,16 +13,7 @@ Il faut un environnement **riche pour construire**, mais **minimal pour exécute
 - Une étape récupère des fichiers d'une autre avec **`COPY --from=<étape>`**.
 - **Seule la dernière étape** devient l'image finale. Tout le reste est **jeté**.
 
-```
- ┌──────── deps ────────┐   ┌────── builder ──────┐   ┌────── runner ──────┐
- │ package*.json        │──►│ node_modules        │   │                    │
- │ npm ci → node_modules│   │ + code source       │──►│ .next/standalone   │
- └──────────────────────┘   │ npm run build       │   │ .next/static       │
-        JETÉ                └─────────────────────┘   │ public             │
-                                   JETÉ               │ USER non-root      │
-                                                      └────────────────────┘
-                                                        = IMAGE FINALE
-```
+![Les étapes deps et builder préparent les dépendances et le build, puis sont jetées : seule l'étape runner devient l'image finale.](/schemas/docker-dca/13-multi-stage.svg)
 
 ## Les leviers de réduction de taille
 

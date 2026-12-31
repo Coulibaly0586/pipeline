@@ -1,3 +1,5 @@
+import httpx
+import pytest
 from fastapi.testclient import TestClient
 
 from app.auth import GitHubClient, GitHubError, GitHubProfile, get_github
@@ -159,3 +161,56 @@ def test_identifiants_admin_invalides_refuses_au_demarrage() -> None:
     with pytest.raises(ValidationError, match="ADMIN_GITHUB_IDS"):
         Settings(admin_github_ids="12, octocat")
     assert Settings(admin_github_ids=" 12 ,34,").admin_by_id(34)
+
+
+# --- Le motif exact des refus de GitHub, pour savoir quoi corriger ---
+
+
+
+def _github_qui_repond(corps: dict | None = None, panne: bool = False) -> GitHubClient:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if panne:
+            raise httpx.ConnectError("réseau coupé", request=request)
+        assert request.url.path == "/login/oauth/access_token"
+        assert b"client_secret=le-secret" in request.content  # le secret part bien vers GitHub…
+        return httpx.Response(200, json=corps or {})
+
+    return GitHubClient("Ov23li-test", "le-secret", transport=httpx.MockTransport(handler))
+
+
+@pytest.mark.parametrize(
+    ("corps", "attendu"),
+    [
+        ({"error": "incorrect_client_credentials"}, "GITHUB_CLIENT_SECRET"),
+        ({"error": "redirect_uri_mismatch"}, "Authorization callback URL"),
+        ({"error": "bad_verification_code"}, "réessayer"),
+        ({"error": "autre_chose", "error_description": "Explication de GitHub"}, "Explication de GitHub"),
+    ],
+)
+def test_le_refus_de_github_donne_son_motif_et_quoi_verifier(corps: dict, attendu: str) -> None:
+    with pytest.raises(GitHubError) as exc:
+        _github_qui_repond(corps).exchange_code("code", "https://x/auth/github/callback")
+    assert corps["error"] in str(exc.value) and attendu in str(exc.value)
+    assert "le-secret" not in str(exc.value)  # …mais n'apparaît jamais dans le motif
+
+
+def test_github_injoignable_est_un_refus_explicite() -> None:
+    with pytest.raises(GitHubError, match="GitHub injoignable depuis l'API : ConnectError"):
+        _github_qui_repond(panne=True).exchange_code("code", "https://x")
+
+
+def test_un_echange_reussi_rend_le_jeton() -> None:
+    assert _github_qui_repond({"access_token": "gho_ok"}).exchange_code("code", "https://x") == "gho_ok"
+
+
+def test_le_motif_du_refus_est_dans_les_journaux(client: TestClient, caplog) -> None:
+    app.dependency_overrides[get_github] = lambda: _github_qui_repond({"error": "incorrect_client_credentials"})
+    try:
+        with caplog.at_level("WARNING", logger="pipeline"):
+            r = client.post("/api/auth/github", json={"code": "c", "redirect_uri": "https://x"})
+    finally:
+        app.dependency_overrides.clear()
+    assert r.status_code == 400
+    record = next(r for r in caplog.records if r.getMessage() == "connexion GitHub refusée")
+    assert "incorrect_client_credentials" in record.fields["motif"]
+    assert "le-secret" not in record.fields["motif"]

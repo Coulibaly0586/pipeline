@@ -1,9 +1,10 @@
 name: Banc d'essai des cours
 
 # Rejoue le parcours d'un élève sur une machine neuve et vérifie que chaque
-# étape est bien validée (ou refusée, pour les contre-tests). Tourne aussi
-# chaque semaine : une image retirée d'un registre casse un cours sans
-# qu'aucune ligne du dépôt ne change.
+# étape est bien validée (ou refusée, pour les contre-tests). Sur une PR ou un
+# push, seuls les parcours touchés par les fichiers modifiés sont rejoués
+# (bench/selection.py). Tous tournent chaque semaine et à la demande : une
+# image retirée d'un registre casse un cours sans qu'aucune ligne ne change.
 
 on:
   push:
@@ -23,6 +24,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  selection:
+    name: Parcours à rejouer
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      cours: ${{ steps.choix.outputs.cours }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: choix
+        env:
+          EVENEMENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          AVANT: ${{ github.event.before }}
+        run: |
+          case "$EVENEMENT" in
+            pull_request)
+              cours=$(git diff --name-only "$BASE"...HEAD | python3 bench/selection.py) ;;
+            push)
+              if git cat-file -e "$AVANT^{commit}" 2> /dev/null; then
+                cours=$(git diff --name-only "$AVANT" HEAD | python3 bench/selection.py)
+              else
+                cours=$(python3 bench/selection.py --tout)
+              fi ;;
+            *)
+              cours=$(python3 bench/selection.py --tout) ;;
+          esac
+          echo "cours=$cours" >> "$GITHUB_OUTPUT"
+          { echo "### Parcours rejoués"; echo; echo "$cours"; } >> "$GITHUB_STEP_SUMMARY"
+
   images:
     name: Images citées dans les cours, configuration du lab
     runs-on: ubuntu-latest
@@ -39,6 +71,8 @@ jobs:
           cloud-init schema --config-file lab/cloud-init.yaml
 
   parcours:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'docker-dca')
     name: Parcours élève (cours Docker, Stockage et Compose)
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -54,6 +88,8 @@ jobs:
         run: python bench/run.py --course docker-dca
 
   parcours-linux:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'linux-essentiels')
     name: Parcours élève (cours Linux)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -70,6 +106,8 @@ jobs:
         run: python bench/run.py --course linux-essentiels
 
   parcours-devsecops:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'devsecops')
     name: Parcours élève (cours DevSecOps)
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -85,6 +123,8 @@ jobs:
         run: python bench/run.py --course devsecops
 
   parcours-cicd:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'cicd-github-actions')
     name: Parcours élève (cours CI/CD, étapes locales)
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -100,6 +140,8 @@ jobs:
         run: python bench/run.py --course cicd-github-actions
 
   parcours-git:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'git')
     name: Parcours élève (cours Git)
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -115,6 +157,8 @@ jobs:
         run: python bench/run.py --course git
 
   parcours-ansible:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'ansible')
     name: Parcours élève (cours Ansible)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -137,6 +181,8 @@ jobs:
         run: python bench/run.py --course ansible
 
   parcours-observabilite:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'observabilite')
     name: Parcours élève (cours Observabilité)
     runs-on: ubuntu-latest
     timeout-minutes: 50
@@ -152,6 +198,8 @@ jobs:
         run: python bench/run.py --course observabilite
 
   parcours-gitops:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'gitops')
     name: Parcours élève (cours GitOps)
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -167,6 +215,8 @@ jobs:
         run: python bench/run.py --course gitops
 
   parcours-mission-noteo:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'mission-noteo')
     name: Parcours élève (mise en situation Notéo)
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -182,6 +232,8 @@ jobs:
         run: python bench/run.py --course mission-noteo
 
   parcours-mission-lumio:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'mission-lumio')
     name: Parcours élève (mise en situation Lumio)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -197,6 +249,8 @@ jobs:
         run: python bench/run.py --course mission-lumio
 
   parcours-securite-k8s:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'securite-k8s')
     name: Parcours élève (cours Sécurité de Kubernetes)
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -212,6 +266,8 @@ jobs:
         run: python bench/run.py --course securite-k8s
 
   parcours-vault:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'vault')
     name: Parcours élève (cours Vault)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -227,6 +283,8 @@ jobs:
         run: python bench/run.py --course vault
 
   parcours-reseau:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'reseau')
     name: Parcours élève (cours Réseau)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -242,6 +300,8 @@ jobs:
         run: python bench/run.py --course reseau
 
   parcours-sre:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'sre')
     name: Parcours élève (cours SRE)
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -257,6 +317,8 @@ jobs:
         run: python bench/run.py --course sre
 
   parcours-gitlab-ci:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'gitlab-ci')
     name: Parcours élève (cours GitLab CI)
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -272,6 +334,8 @@ jobs:
         run: python bench/run.py --course gitlab-ci
 
   parcours-kubernetes:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'kubernetes-cka')
     name: Parcours élève (cours Kubernetes)
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -287,6 +351,8 @@ jobs:
         run: python bench/run.py --course kubernetes-cka
 
   parcours-terraform:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'terraform-iac')
     name: Parcours élève (cours Terraform)
     runs-on: ubuntu-latest
     timeout-minutes: 30

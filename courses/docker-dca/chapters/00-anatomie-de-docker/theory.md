@@ -8,20 +8,7 @@ Docker **emballe l'application et tout ce dont elle a besoin** dans un paquet st
 
 ## 2. Un conteneur n'est pas une machine virtuelle
 
-```
-      MACHINE VIRTUELLE                    CONTENEUR
- ┌───────┐ ┌───────┐ ┌───────┐     ┌───────┐ ┌───────┐ ┌───────┐
- │ App A │ │ App B │ │ App C │     │ App A │ │ App B │ │ App C │
- │ Libs  │ │ Libs  │ │ Libs  │     │ Libs  │ │ Libs  │ │ Libs  │
- │ OS    │ │ OS    │ │ OS    │     └───────┘ └───────┘ └───────┘
- └───────┘ └───────┘ └───────┘     ┌─────────────────────────────┐
- ┌─────────────────────────────┐   │        Docker Engine        │
- │   Hyperviseur (VMware…)     │   ├─────────────────────────────┤
- ├─────────────────────────────┤   │  OS hôte (UN SEUL noyau)    │
- │         Matériel            │   ├─────────────────────────────┤
- └─────────────────────────────┘   │          Matériel           │
-                                   └─────────────────────────────┘
-```
+![Chaque machine virtuelle embarque tout un système d'exploitation sur un hyperviseur ; les conteneurs partagent le noyau de l'hôte, via Docker Engine.](/schemas/docker-dca/00-vm-conteneur.svg)
 
 | | Machine virtuelle | Conteneur |
 |---|---|---|
@@ -41,13 +28,7 @@ Docker **emballe l'application et tout ce dont elle a besoin** dans un paquet st
 | **Registre** | une bibliothèque | serveur qui stocke les images (Docker Hub, registre privé) |
 | **Dockerfile** | la recette écrite | fichier texte qui décrit comment construire l'image |
 
-```
- Dockerfile ──docker build──► Image ──docker run──► Conteneur
-                                │ ▲
-                    docker push │ │ docker pull
-                                ▼ │
-                             Registre
-```
+![docker build fait une image à partir du Dockerfile, docker run en lance un conteneur ; docker push et docker pull l'échangent avec un registre.](/schemas/docker-dca/00-cycle-image.svg)
 
 Une image donne autant de conteneurs que l'on veut.
 

@@ -97,15 +97,28 @@ class GitHubProfile:
 
 
 class GitHubError(Exception):
-    pass
+    """Un échec du flux OAuth, avec le motif exact (journalisé, jamais montré à l'élève)."""
+
+
+# Les refus de GitHub à l'échange du code, et ce qu'il faut vérifier (docs.github.com, « Troubleshooting OAuth App access token request errors »)
+CONSEILS_OAUTH = {
+    "incorrect_client_credentials": "GITHUB_CLIENT_ID ou GITHUB_CLIENT_SECRET ne correspond pas à l'application GitHub (secret régénéré ? backend redémarré ?)",
+    "redirect_uri_mismatch": "l'adresse de retour ne correspond pas à l'« Authorization callback URL » de l'application GitHub",
+    "bad_verification_code": "code expiré ou déjà utilisé (double clic, retour arrière du navigateur) : il suffit de réessayer",
+    "unverified_user_email": "l'élève doit d'abord vérifier son adresse e-mail sur GitHub",
+}
 
 
 class GitHubClient:
     """Les 3 appels du flux OAuth « authorization code » de GitHub."""
 
-    def __init__(self, client_id: str, client_secret: str) -> None:
+    def __init__(self, client_id: str, client_secret: str, transport: httpx.BaseTransport | None = None) -> None:
         self.client_id = client_id
         self.client_secret = client_secret
+        self._transport = transport  # pour les tests (httpx.MockTransport)
+
+    def _client(self) -> httpx.Client:
+        return httpx.Client(transport=self._transport, timeout=10)
 
     @property
     def configured(self) -> bool:
@@ -124,30 +137,43 @@ class GitHubClient:
         return f"https://github.com/login/oauth/authorize?{query}"
 
     def exchange_code(self, code: str, redirect_uri: str) -> str:
-        response = httpx.post(
-            "https://github.com/login/oauth/access_token",
-            data={
-                "client_id": self.client_id,
-                "client_secret": self.client_secret,
-                "code": code,
-                "redirect_uri": redirect_uri,
-            },
-            headers={"Accept": "application/json"},
-            timeout=10,
-        )
-        token = response.json().get("access_token") if response.is_success else None
+        try:
+            with self._client() as client:
+                response = client.post(
+                    "https://github.com/login/oauth/access_token",
+                    data={
+                        "client_id": self.client_id,
+                        "client_secret": self.client_secret,
+                        "code": code,
+                        "redirect_uri": redirect_uri,
+                    },
+                    headers={"Accept": "application/json"},
+                )
+        except httpx.HTTPError as exc:
+            raise GitHubError(f"GitHub injoignable depuis l'API : {type(exc).__name__}") from exc
+        try:
+            data = response.json() if response.is_success else {}
+        except ValueError:
+            data = {}
+        token = data.get("access_token")
         if not token:
-            raise GitHubError("code OAuth refusé par GitHub")
+            # GitHub répond 200 avec {"error": …} : c'est ce motif qui dit quoi corriger
+            motif = data.get("error") or f"HTTP {response.status_code}"
+            conseil = CONSEILS_OAUTH.get(motif, data.get("error_description") or "réponse inattendue de GitHub")
+            raise GitHubError(f"code OAuth refusé par GitHub : {motif} ({conseil})")
         return token
 
     def get_profile(self, access_token: str) -> GitHubProfile:
-        response = httpx.get(
-            "https://api.github.com/user",
-            headers={"Authorization": f"Bearer {access_token}", "Accept": "application/vnd.github+json"},
-            timeout=10,
-        )
+        try:
+            with self._client() as client:
+                response = client.get(
+                    "https://api.github.com/user",
+                    headers={"Authorization": f"Bearer {access_token}", "Accept": "application/vnd.github+json"},
+                )
+        except httpx.HTTPError as exc:
+            raise GitHubError(f"GitHub injoignable depuis l'API : {type(exc).__name__}") from exc
         if not response.is_success:
-            raise GitHubError("profil GitHub inaccessible")
+            raise GitHubError(f"profil GitHub inaccessible : HTTP {response.status_code}")
         data = response.json()
         return GitHubProfile(data["id"], data["login"], data.get("name"), data.get("avatar_url"))
 

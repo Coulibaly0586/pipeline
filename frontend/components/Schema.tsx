@@ -103,3 +103,17 @@ export function Diagram({ source }: { source: string }) {
     </figure>
   );
 }
+
+/** Un schéma dessiné avec Excalidraw (SVG exporté dans /schemas/) : clic pour l'ouvrir en grand. */
+export function Drawing({ src, alt }: { src: string; alt: string }) {
+  return (
+    <figure className="schema schema-dessin">
+      <figcaption className="schema-head">Schéma</figcaption>
+      <a href={src} target="_blank" rel="noopener" title="Ouvrir le schéma en grand">
+        {/* eslint-disable-next-line @next/next/no-img-element -- SVG statique, sans optimisation d'image */}
+        <img src={src} alt={alt} loading="lazy" decoding="async" />
+      </a>
+      {alt && <p className="schema-legende">{alt}</p>}
+    </figure>
+  );
+}

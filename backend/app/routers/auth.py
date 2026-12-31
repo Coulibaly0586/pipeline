@@ -50,6 +50,8 @@ def github_login(payload: GitHubCallback, session: SessionDep, github: GitHubDep
     try:
         profile = github.get_profile(github.exchange_code(payload.code, payload.redirect_uri))
     except GitHubError as exc:
+        # Le motif exact (incorrect_client_credentials…) dans les journaux : c'est lui qui dit quoi corriger
+        log.warning("connexion GitHub refusée", extra={"fields": {"motif": str(exc)}})
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
     user = upsert_user(session, profile.id, profile.login, profile.name, profile.avatar_url)
     if user.suspended:
