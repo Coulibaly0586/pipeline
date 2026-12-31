@@ -9,22 +9,7 @@
 
 ## Le schéma cible
 
-```
-                Internet / navigateur
-                         │  HTTPS 443
-                 ┌───────▼────────┐
-   réseau "web"  │    Traefik     │
-                 └───┬────────┬───┘
-     nourri.localhost│        │strapi.nourri.localhost
-              ┌──────▼──┐  ┌──▼───────┐
-              │ Next.js │─►│ Strapi V5│   (Next.js appelle http://strapi:1337)
-              └─────────┘  └────┬─────┘
-   réseau "internal"            │ postgres:5432
-                          ┌─────▼──────┐
-                          │ PostgreSQL │
-                          └────────────┘
-   Volumes :  postgres_data (base)   strapi_uploads (images envoyées dans Strapi)
-```
+![Traefik reçoit le HTTPS et répartit vers Next.js et Strapi ; PostgreSQL reste dans le réseau interne ; deux volumes gardent les données.](/schemas/docker-dca/01-nourri.svg)
 
 - **2 réseaux** : `web` (trafic public, Traefik) et `internal` (communication privée entre services).
 - **2 volumes nommés** : `postgres_data` et `strapi_uploads`, pour que les données survivent aux conteneurs.

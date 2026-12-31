@@ -16,15 +16,7 @@ Un **gestionnaire de secrets** les range au même endroit, chiffrés, et répond
 
 **Vault** (HashiCorp) est le gestionnaire de secrets le plus répandu. **OpenBao**, son fork sous licence libre (fondation Linux), s'utilise de la même façon : les commandes de ce cours s'y appliquent en remplaçant `vault` par `bao`.
 
-```
-                    ┌──────────────────── Vault ────────────────────┐
- application ──►    │ méthodes d'auth.   politiques    moteurs       │
- (jeton)            │ (token, AppRole,   (qui a droit  (KV, database,│
-                    │  Kubernetes…)       à quoi)       transit…)    │
-                    │ ─────────────── barrière chiffrée ──────────── │
-                    │                stockage (raft)                 │
-                    └────────────────────────────────────────────────┘
-```
+![Dans Vault, une demande passe par une méthode d'authentification, puis par les politiques, avant d'atteindre un moteur de secrets ; le stockage reste chiffré derrière la barrière.](/schemas/vault/01-coffre.svg)
 
 - **Moteurs de secrets** (*secrets engines*) : où et comment les secrets sont produits. `kv` les range ; `database` crée des identifiants à la demande ; `transit` chiffre sans rien stocker.
 - **Méthodes d'authentification** : comment on prouve qui on est (un jeton, un couple AppRole pour une application, un compte de service Kubernetes…). Elles donnent toutes un **jeton**.

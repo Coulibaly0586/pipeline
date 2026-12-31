@@ -2,10 +2,7 @@
 
 Pod Security Admission couvre la sécurité du conteneur, avec trois niveaux figés. Une équipe a d'autres règles : « pas d'image `latest` », « des limites de ressources partout », « un label `equipe` sur chaque déploiement », « seulement nos registres ». Un **contrôleur d'admission de politiques** les fait appliquer à chaque création ou modification, **avant** que l'objet n'existe :
 
-```
-kubectl apply ──► API ──► admission (Pod Security, Kyverno…) ──► etcd
-                              │ refusé : message clair, rien n'est créé
-```
+![Une requête passe par l'API puis par le contrôle d'admission : si elle est conforme, elle est écrite dans etcd ; sinon, elle est refusée et rien n'est créé.](/schemas/securite-k8s/03-admission.svg)
 
 ## Kyverno et ses ValidatingPolicies
 

@@ -5886,3 +5886,40 @@ a.admin-tile:hover {
     background: #fdebd6;
   }
 }
+
+/* Schémas dessinés avec Excalidraw : fond transparent, couleurs inversées en thème sombre
+   (la même technique qu'Excalidraw lui-même : invert + rotation de teinte). */
+.schema-dessin a {
+  display: block;
+  padding: 18px 16px 6px;
+  cursor: zoom-in;
+}
+.schema-dessin img {
+  display: block;
+  width: 100%;
+  max-width: 920px;
+  height: auto;
+  margin: 0 auto;
+  filter: invert(93%) hue-rotate(180deg);
+}
+.schema-legende {
+  margin: 0;
+  padding: 0 16px 14px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+:root[data-theme="light"] .schema-dessin img {
+  filter: none;
+}
+/* Sur un petit écran, le schéma garde une taille lisible et défile horizontalement */
+@media (max-width: 720px) {
+  .schema-dessin a {
+    overflow-x: auto;
+    padding-bottom: 12px;
+  }
+  .schema-dessin img {
+    width: 680px;
+    max-width: none;
+  }
+}

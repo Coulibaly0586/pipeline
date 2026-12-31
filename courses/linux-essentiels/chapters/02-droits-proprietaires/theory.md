@@ -8,16 +8,7 @@ Chaque fichier appartient à **un utilisateur** et à **un groupe**. Chaque proc
 
 ## Les droits rwx
 
-```
--rw-r----- 1 memo deploiement 4096 notes.json
- │└┬┘└┬┘└┬┘   │    │
- │ │  │  │    │    └ groupe propriétaire
- │ │  │  │    └ utilisateur propriétaire
- │ │  │  └ les autres : ---  (rien)
- │ │  └ le groupe   : r--  (lecture)
- │ └ le propriétaire : rw-  (lecture, écriture)
- └ type : - fichier, d dossier, l lien
-```
+![-rw-r----- : un fichier, lisible et modifiable par son propriétaire memo, lisible par le groupe deploiement, fermé aux autres.](/schemas/linux-essentiels/02-droits.svg)
 
 | | Fichier | Dossier |
 |---|---|---|
