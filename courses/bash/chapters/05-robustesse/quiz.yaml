@@ -1,0 +1,55 @@
+questions:
+  - id: e
+    type: single
+    points: 4
+    question: "Que fait l'option -e de set -euo pipefail ?"
+    choices:
+      - "Elle affiche chaque commande avant de l'exécuter"
+      - "Elle arrête le script dès qu'une commande échoue"
+      - "Elle exporte toutes les variables"
+    answer: [1]
+    explanation: "-x affiche les commandes ; -e arrête à la première erreur."
+
+  - id: pipefail
+    type: single
+    points: 4
+    question: "Sans pipefail, quel est le code de sortie de curl -sf http://injoignable | wc -l ?"
+    choices:
+      - "Celui de curl : un échec"
+      - "Celui de wc : 0, le pipe « réussit »"
+      - "Toujours 1"
+    answer: [1]
+    explanation: "Sans pipefail, seul compte le code de la dernière commande du pipe."
+
+  - id: trap
+    type: single
+    points: 4
+    question: "Quand s'exécute trap 'rm -rf \"$tmp\"' EXIT ?"
+    choices:
+      - "Seulement si le script réussit"
+      - "À la sortie du script, en succès comme en échec"
+      - "Immédiatement"
+    answer: [1]
+    explanation: "EXIT couvre toutes les sorties : c'est ce qui garantit le nettoyage."
+
+  - id: mv
+    type: single
+    points: 4
+    question: "Pourquoi écrire dans un fichier temporaire, puis mv à la fin ?"
+    choices:
+      - "Parce que mv est plus rapide que l'écriture"
+      - "Pour que le fichier final soit complet ou absent, jamais à moitié écrit"
+      - "Pour économiser de la place"
+    answer: [1]
+    explanation: "Sur un même système de fichiers, mv est atomique."
+
+  - id: flock
+    type: single
+    points: 4
+    question: "Que fait flock -n 9 si le verrou est déjà pris ?"
+    choices:
+      - "Il attend que le verrou se libère"
+      - "Il échoue tout de suite"
+      - "Il prend le verrou quand même"
+    answer: [1]
+    explanation: "-n : pas d'attente. Sans -n, flock attend."

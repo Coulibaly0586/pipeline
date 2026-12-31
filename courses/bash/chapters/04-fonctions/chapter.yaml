@@ -1,0 +1,8 @@
+title: "Fonctions et bibliothèque"
+number: 4
+duration_minutes: 45
+objectives:
+  - "Écrire des fonctions, avec leurs arguments et leurs variables locales"
+  - "Ranger le code commun dans une bibliothèque, chargée avec source"
+  - "Journaliser proprement : horodatage, niveau, sur la sortie d'erreur"
+  - "Lancer un script depuis n'importe quel dossier"

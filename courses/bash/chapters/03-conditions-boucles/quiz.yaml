@@ -1,0 +1,55 @@
+questions:
+  - id: if
+    type: single
+    points: 4
+    question: "Que teste réellement if curl -sf \"$url\" > /dev/null; then … ?"
+    choices:
+      - "Si la page contient le mot ok"
+      - "Le code de sortie de curl : 0 veut dire vrai"
+      - "Si la variable url est définie"
+    answer: [1]
+    explanation: "if lance une commande et regarde son code de sortie."
+
+  - id: virgule
+    type: single
+    points: 4
+    question: "Pourquoi (( 0.004 >= 0.5 )) échoue-t-il ?"
+    choices:
+      - "Bash ne fait que de l'arithmétique entière"
+      - "Il faut des guillemets"
+      - "Il faut écrire [ ] au lieu de (( ))"
+    answer: [0]
+    explanation: "On convertit d'abord en millisecondes entières, avec awk par exemple."
+
+  - id: read
+    type: single
+    points: 4
+    question: "Quelle boucle lit un fichier ligne à ligne sans abîmer les lignes ?"
+    choices:
+      - "for ligne in $(cat fichier); do … done"
+      - "while IFS= read -r ligne; do … done < fichier"
+      - "while read ligne; do … done"
+    answer: [1]
+    explanation: "for découpe aux espaces ; IFS= et -r gardent la ligne intacte."
+
+  - id: pipe
+    type: single
+    points: 4
+    question: "Avec cat fichier | while read -r l; do compte=$((compte+1)); done, que vaut compte après la boucle ?"
+    choices:
+      - "Le nombre de lignes"
+      - "Sa valeur d'avant la boucle : la boucle tournait dans un sous-shell"
+      - "Une erreur"
+    answer: [1]
+    explanation: "Le pipe lance la boucle dans un sous-shell ; done < fichier l'évite."
+
+  - id: case
+    type: single
+    points: 4
+    question: "Dans un case, à quoi sert le cas *) ?"
+    choices:
+      - "À tout ce qui n'a correspondu à aucun autre cas"
+      - "Aux fichiers du dossier courant"
+      - "À rien : il est obligatoire mais vide"
+    answer: [0]
+    explanation: "C'est le cas par défaut : une commande inconnue, par exemple."

@@ -1,0 +1,25 @@
+# Cours Bash : Mémo en local (python3, port 8097), puis memo-ops script après script.
+- scenario: "01"
+  checks: [01-premier-script]
+# Contre-test : sans guillemets, trois dossiers parasites
+- scenario: 01-sans-guillemets
+  checks: ["01-premier-script:03-guillemets"]
+  expect: fail
+- scenario: "02"
+  checks: [02-arguments-codes]
+- scenario: "03"
+  checks: [03-conditions-boucles]
+- scenario: "04"
+  checks: [04-fonctions]
+# Contre-test : sans trap, le dossier temporaire reste quand la sauvegarde échoue
+- scenario: 05-sans-trap
+  checks: ["05-robustesse:01-sauvegarder"]
+  expect: fail
+- scenario: "05"
+  checks: [05-robustesse]
+- scenario: "06"
+  checks: [06-donnees]
+- scenario: "07"
+  checks: [07-projet-final]
+- scenario: fin
+  checks: [01-premier-script, 02-arguments-codes, 03-conditions-boucles, 04-fonctions, 05-robustesse, 06-donnees, 07-projet-final]

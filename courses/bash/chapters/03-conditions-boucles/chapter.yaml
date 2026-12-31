@@ -1,0 +1,7 @@
+title: "Conditions et boucles"
+number: 3
+duration_minutes: 55
+objectives:
+  - "Décider avec if, [[ ]], (( )) et case"
+  - "Répéter avec for et while, et lire un fichier ligne à ligne sans l'abîmer"
+  - "Écrire une sonde à trois états (OK, ATTENTION, CRITIQUE), comme celles des outils de supervision"

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# memo-ops : la boîte à outils d'exploitation de Mémo
+set -euo pipefail
+
+outils="$(dirname "$(readlink -f "$0")")/outils"
+
+aide() {
+  cat <<'EOF'
+memo-ops : la boîte à outils d'exploitation de Mémo
+
+  memo-ops sante [att_ms] [crit_ms]   la sonde à trois états (OK, ATTENTION, CRITIQUE)
+  memo-ops ajouter "texte"            ajoute une note
+  memo-ops importer <fichier>         importe un fichier de notes, une par ligne
+  memo-ops sauvegarder                sauvegarde les notes (verrou, nettoyage garanti)
+  memo-ops exporter                   les notes en CSV, sur la sortie standard
+  memo-ops rapport                    le rapport du jour, dans rapports/
+
+L'adresse de Mémo : MEMO_URL (défaut http://127.0.0.1:8097).
+EOF
+}
+
+commande="${1:-}"
+[ "$#" -gt 0 ] && shift
+case "$commande" in
+  aide|-h|--help) aide ;;
+  sante|ajouter|importer|sauvegarder|exporter|rapport) exec "$outils/$commande.sh" "$@" ;;
+  *) aide >&2; exit 2 ;;
+esac

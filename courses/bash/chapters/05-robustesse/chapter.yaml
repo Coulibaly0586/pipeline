@@ -1,0 +1,8 @@
+title: "Des scripts qui ne cassent rien"
+number: 5
+duration_minutes: 55
+objectives:
+  - "Le mode strict : set -euo pipefail, et ce qu'il attrape vraiment"
+  - "Nettoyer quoi qu'il arrive avec trap … EXIT, et des fichiers temporaires sûrs avec mktemp"
+  - "Écrire un résultat d'un seul coup : jamais de fichier à moitié écrit"
+  - "Empêcher deux exécutions en même temps avec flock"
