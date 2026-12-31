@@ -1,0 +1,8 @@
+title: "Protéger l'application"
+number: 3
+duration_minutes: 45
+objectives:
+  - "Limiter le débit d'un client (limit_req), sans jamais limiter les sondes de santé"
+  - "Refuser les requêtes trop grosses (client_max_body_size)"
+  - "Ajouter les en-têtes de sécurité partout, en évitant le piège de l'héritage d'add_header"
+  - "Ne plus afficher la version de nginx"
