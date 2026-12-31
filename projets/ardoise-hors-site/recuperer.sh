@@ -14,13 +14,15 @@ trap nettoyer EXIT
 
 echo "Connexion au bucket ardoise-sauvegardes…"
 docker volume create "$nom-archives" > /dev/null
+# Le dossier des archives appartient à postgres AVANT le démarrage : sinon les premiers archivages
+# échouent, et l'archiveur attend une minute avant de réessayer
+docker run --rm -v "$nom-archives:/archives" postgres:17-alpine chown postgres:postgres /archives
 docker run -d --name "$nom" -e POSTGRES_PASSWORD=ancien -e POSTGRES_DB=ardoise \
   -v "$nom-archives:/archives" postgres:17-alpine \
   postgres -c wal_level=replica -c archive_mode=on -c archive_timeout=0 \
   -c "archive_command=test ! -f /archives/%f && cp %p /archives/%f" > /dev/null
 for _ in $(seq 60); do docker exec "$nom" pg_isready -U postgres -d ardoise > /dev/null 2>&1 && break; sleep 1; done
 sleep 2
-docker exec "$nom" chown postgres:postgres /archives
 q() { docker exec -i "$nom" psql -U postgres -d ardoise -v ON_ERROR_STOP=1 -qtAX -c "$1"; }
 
 # L'application : des écoles, leurs classes, et les notes des élèves
@@ -75,10 +77,13 @@ q "INSERT INTO notes (ecole_id, texte, cree_le) SELECT 1 + n % 3, 'jour lot 3 - 
 dernier=$(q "SELECT pg_walfile_name(pg_current_wal_lsn())")
 q "SELECT pg_switch_wal()" > /dev/null
 # Attendre que l'archiveur ait copié le segment du lot 3 (sur une machine lente, il prend du retard)
-for _ in $(seq 60); do
-  [ "$(q "SELECT coalesce(last_archived_wal, '') >= '$dernier' FROM pg_stat_archiver")" = t ] && break
+archive=""
+for _ in $(seq 180); do
+  archive=$(q "SELECT coalesce(last_archived_wal, '') >= '$dernier' FROM pg_stat_archiver")
+  [ "$archive" = t ] && break
   sleep 1
 done
+[ "$archive" = t ] || { echo "l'archivage du WAL n'a pas suivi : $(q "SELECT last_archived_wal, last_failed_wal FROM pg_stat_archiver")" >&2; exit 1; }
 ligne "$J 11:58:31 UTC" "sync        rclone wal/ : 1 fichier en erreur (connection reset by peer), aucune nouvelle tentative"
 ligne "$J 14:28:30 UTC" "app         dernière écriture réussie dans les journaux de l'application"
 ligne "$J 14:37:02 UTC" "datacenter  alarme incendie, salle 3 : coupure électrique de la rangée B"
