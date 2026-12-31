@@ -70,3 +70,4 @@ pipeline {
 - **`docker compose down -v`** : il supprime aussi le volume du dépôt Git, donc le code. On ne détruit que `jenkins_home`.
 - **Des plugins sans version** dans `plugins.txt` : la reconstruction installe les dernières versions, et le Jenkins reconstruit n'est plus celui d'avant.
 - **Des builds sur le contrôleur** « parce que c'est plus simple » : c'est donner aux pipelines l'accès à tous les secrets de Jenkins.
+- **Redémarrer Jenkins pour ajouter `memo-nuit`** : le job est écrit sur le disque, mais Jenkins a déjà dressé sa liste de jobs ; il n'apparaît qu'au redémarrage suivant. On recharge `casc.yaml` à chaud (`outils/recharger.sh`).

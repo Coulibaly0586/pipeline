@@ -5,8 +5,11 @@ source "$(dirname "$0")/lib.sh"
 cp "$S/Jenkinsfile-final" memo/Jenkinsfile
 pousser "Le Jenkinsfile final"
 cp "$S/casc-final.yaml" casc.yaml
-touch -d '-2 minutes' casc.yaml
-docker compose restart jenkins
+# Rechargement à chaud, comme la consigne (un redémarrage oublierait le nouveau job jusqu'au suivant)
+mkdir -p outils
+block 06-projet-final/steps/01-nuit.md bash 0 | sed -n "/^cat > outils\/recharger.sh <<'EOF'$/,/^EOF$/p" | sed '1d;$d' > outils/recharger.sh
+chmod +x outils/recharger.sh
+./outils/recharger.sh
 attendre_jenkins memo-nuit
 
 docker compose down
