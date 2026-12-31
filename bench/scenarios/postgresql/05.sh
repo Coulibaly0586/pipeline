@@ -2,8 +2,8 @@
 # Chapitre 5 : le rôle de réplication, pg_hba.conf, la réplique et sa sonde
 source "$(dirname "$0")/lib.sh"
 set -a; . ./.env; set +a
-docker compose exec -T db psql -U admin -d memo -v ON_ERROR_STOP=1 -v mdp="$REPLICATION_PASSWORD" \
-  -c "CREATE ROLE replicateur WITH REPLICATION LOGIN PASSWORD :'mdp';" > /dev/null
+echo "CREATE ROLE replicateur WITH REPLICATION LOGIN PASSWORD :'mdp';" \
+  | docker compose exec -T db psql -U admin -d memo -v ON_ERROR_STOP=1 -v mdp="$REPLICATION_PASSWORD" > /dev/null
 docker compose exec -T db sh -c 'echo "host replication replicateur all scram-sha-256" >> "$PGDATA/pg_hba.conf"'
 q "SELECT pg_reload_conf()" > /dev/null
 cp "$S/compose-05.yaml" compose.yaml

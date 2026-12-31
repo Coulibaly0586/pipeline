@@ -43,8 +43,9 @@ Monte une réplique du principal :
 cd ~/memo-pg
 echo "REPLICATION_PASSWORD=$(openssl rand -hex 16)" >> .env
 set -a; . ./.env; set +a
-docker compose exec -T db psql -U admin -d memo -v mdp="$REPLICATION_PASSWORD" \
-  -c "CREATE ROLE replicateur WITH REPLICATION LOGIN PASSWORD :'mdp';"
+# psql ne remplace les variables (:'mdp') que dans ce qu'il lit, pas dans -c : la commande passe par l'entrée
+echo "CREATE ROLE replicateur WITH REPLICATION LOGIN PASSWORD :'mdp';" \
+  | docker compose exec -T db psql -U admin -d memo -v mdp="$REPLICATION_PASSWORD"
 # … la ligne de pg_hba.conf, puis le service replique dans compose.yaml
 docker compose up -d replique
 docker compose logs -f replique          # Ctrl+C quand « started streaming WAL » apparaît

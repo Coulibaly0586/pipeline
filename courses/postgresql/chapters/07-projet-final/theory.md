@@ -13,7 +13,16 @@ Pour une base de cette taille, la sauvegarde logique est la plus sûre et la plu
 
 ## Le piège de l'image 18
 
-L'image officielle `postgres:18` a **changé l'emplacement des données** : `PGDATA` vaut `/var/lib/postgresql/18/docker`, et le volume se monte sur `/var/lib/postgresql` (le dossier parent). Monter le volume sur l'ancien chemin `/var/lib/postgresql/data` fait démarrer la base… avec ses données **hors du volume**, perdues au prochain `docker compose up`.
+L'image officielle `postgres:18` a **changé l'emplacement des données** : `PGDATA` vaut `/var/lib/postgresql/18/docker`, et le volume se monte sur `/var/lib/postgresql` (le dossier parent). Avec le volume sur l'ancien chemin `/var/lib/postgresql/data`, le conteneur **refuse de démarrer**, et ses journaux expliquent pourquoi :
+
+```text
+The suggested container configuration for 18+ is to place a single mount
+at /var/lib/postgresql which will then place PostgreSQL data in a
+subdirectory, allowing usage of "pg_upgrade --link" without mount point
+boundary issues.
+```
+
+Le réflexe devant un conteneur qui ne démarre pas : `docker compose logs <service>`, avant de chercher ailleurs.
 
 ```yaml
   db18:

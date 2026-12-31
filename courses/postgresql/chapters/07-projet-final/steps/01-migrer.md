@@ -11,10 +11,10 @@ checks:
     run: |-
       docker inspect -f '{{range .Mounts}}{{if eq .Type "volume"}}{{.Destination}} {{end}}{{end}}' "$(docker compose ps -q db18)"
     expect:
-      contains: "/var/lib/postgresql "
-  - name: "Autant de notes qu'en 17"
+      matches: '(^| )/var/lib/postgresql( |$)'
+  - name: "Toutes les notes de la 17 sont en 18 (jusqu'à la dernière migrée)"
     run: |-
-      echo "$(docker compose exec -T db psql -U admin -d memo -tAc 'SELECT count(*) FROM notes') $(docker compose exec -T db18 psql -U admin -d memo -tAc 'SELECT count(*) FROM notes')" | awk '{print ($1 == $2) ? "identique" : $1 " en 17, " $2 " en 18"}'
+      dernier=$(docker compose exec -T db18 psql -U admin -d memo -tAc "SELECT max(id) FROM notes WHERE texte <> 'écrite en 18'"); echo "$(docker compose exec -T db psql -U admin -d memo -tAc "SELECT count(*) FROM notes WHERE id <= ${dernier:-0}") $(docker compose exec -T db18 psql -U admin -d memo -tAc "SELECT count(*) FROM notes WHERE id <= ${dernier:-0} AND texte <> 'écrite en 18'")" | awk '{print ($1 == $2 && $1 > 0) ? "identique" : $1 " en 17, " $2 " en 18"}'
     expect:
       equals: "identique"
   - name: "L'index de la requête du jour a suivi"

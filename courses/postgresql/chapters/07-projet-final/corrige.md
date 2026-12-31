@@ -36,7 +36,7 @@ docker compose exec -T db18 psql -U admin -d memo -c "ANALYZE;"
 
 ## Les erreurs fréquentes
 
-- **Le volume monté sur `/var/lib/postgresql/data`** avec l'image 18 : la base tourne, mais ses données sont hors du volume, et disparaissent à la recréation du conteneur.
+- **Le volume monté sur `/var/lib/postgresql/data`** avec l'image 18 : le conteneur refuse de démarrer. Ses journaux (`docker compose logs db18`) donnent la solution : un seul montage, sur `/var/lib/postgresql`.
 - **La base avant les rôles** : chaque `GRANT … TO memo_app` échoue, et l'application ne peut plus se connecter après la bascule.
 - **Oublier `ANALYZE`** après la restauration : sans statistiques, PostgreSQL choisit mal ses plans, et la nouvelle version paraît plus lente que l'ancienne.
 - **Supprimer l'instance 17 tout de suite** : plus de retour arrière possible si un problème apparaît le lendemain.

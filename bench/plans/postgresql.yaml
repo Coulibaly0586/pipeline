@@ -3,8 +3,8 @@
   checks: [01-premiere-base]
 - scenario: "02"
   checks: [02-roles]
-# Contre-test : memo_app propriétaire de la table, il peut la supprimer
-- scenario: 02-proprietaire
+# Contre-test : memo_lecture a reçu le droit d'écrire
+- scenario: 02-trop-de-droits
   checks: ["02-roles:01-roles"]
   expect: fail
 - scenario: "03"
