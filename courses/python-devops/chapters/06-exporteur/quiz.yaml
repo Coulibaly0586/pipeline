@@ -1,0 +1,55 @@
+questions:
+  - id: exporteur
+    type: single
+    points: 4
+    question: "Qu'est-ce qu'un exporteur Prometheus ?"
+    choices:
+      - "Un programme qui interroge une application et traduit ce qu'il voit en métriques sur /metrics"
+      - "Un outil qui exporte les données de Prometheus vers un fichier"
+      - "Un module de Grafana"
+    answer: [0]
+    explanation: "node_exporter, postgres_exporter… et le tien, pour Mémo."
+
+  - id: jauge
+    type: single
+    points: 4
+    question: "Le nombre de notes est-il une jauge ou un compteur ?"
+    choices:
+      - "Un compteur : il ne fait que monter"
+      - "Une jauge : il peut monter et descendre"
+      - "Ni l'un ni l'autre"
+    answer: [1]
+    explanation: "Un compteur ne redescend jamais (hors redémarrage) ; un nombre de notes peut baisser."
+
+  - id: collecte
+    type: single
+    points: 4
+    question: "Pourquoi mesurer au moment de la collecte plutôt que dans une boucle ?"
+    choices:
+      - "Prometheus lit une valeur fraîche, et l'exporteur ne travaille que quand on le lit"
+      - "Parce que prometheus_client n'a pas de boucle"
+      - "Pour économiser de la mémoire"
+    answer: [0]
+    explanation: "Une boucle donne des valeurs périmées et interroge l'application pour rien."
+
+  - id: panne
+    type: single
+    points: 4
+    question: "Mémo est en panne. Que doit faire l'exporteur ?"
+    choices:
+      - "S'arrêter avec une erreur"
+      - "Répondre normalement, avec memo_up 0"
+      - "Renvoyer une erreur HTTP 500"
+    answer: [1]
+    explanation: "C'est memo_up 0 qui déclenchera l'alerte ; un exporteur muet ne dit rien."
+
+  - id: help
+    type: single
+    points: 4
+    question: "À quoi sert la ligne # HELP d'une métrique ?"
+    choices:
+      - "À rien, c'est un commentaire"
+      - "À décrire la métrique, pour ceux qui la liront dans Prometheus ou Grafana"
+      - "À la rendre obligatoire"
+    answer: [1]
+    explanation: "Une métrique sans description, c'est une énigme pour l'équipe."

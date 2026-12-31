@@ -1,0 +1,7 @@
+title: "Configuration et inventaire"
+number: 4
+duration_minutes: 45
+objectives:
+  - "Lire un fichier YAML en sécurité (yaml.safe_load), avec pathlib"
+  - "Valider une configuration et refuser clairement ce qui est faux"
+  - "Surveiller plusieurs instances, et résumer le résultat dans un code de sortie"

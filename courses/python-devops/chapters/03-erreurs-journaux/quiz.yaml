@@ -1,0 +1,55 @@
+questions:
+  - id: ou
+    type: single
+    points: 4
+    question: "Où attraper les erreurs de requests dans memoctl ?"
+    choices:
+      - "Dans chaque fonction, autour de chaque appel"
+      - "À un seul endroit, dans main(), qui renvoie le code 1"
+      - "Nulle part : la trace suffit"
+    answer: [1]
+    explanation: "Un seul endroit : un seul format de message, un seul code de sortie."
+
+  - id: bug
+    type: single
+    points: 4
+    question: "Faut-il attraper toutes les exceptions (except Exception) pour ne jamais afficher de trace ?"
+    choices:
+      - "Oui, l'utilisateur ne doit jamais voir de trace"
+      - "Non : on attrape ce qu'on sait expliquer ; un bug doit remonter avec sa trace"
+      - "Oui, et on les ignore"
+    answer: [1]
+    explanation: "Cacher un bug derrière un message vague le rend introuvable."
+
+  - id: logging
+    type: single
+    points: 4
+    question: "Où logging écrit-il par défaut ?"
+    choices:
+      - "Sur la sortie standard"
+      - "Sur la sortie d'erreur"
+      - "Dans un fichier memoctl.log"
+    answer: [1]
+    explanation: "La sortie standard reste aux résultats, comme le JSON de lister --json."
+
+  - id: backoff
+    type: single
+    points: 4
+    question: "Pourquoi doubler l'attente entre deux essais ?"
+    choices:
+      - "Pour laisser au serveur le temps de se remettre, sans le marteler"
+      - "Pour que l'outil soit plus lent"
+      - "Parce que requests l'exige"
+    answer: [0]
+    explanation: "Des centaines de clients qui réessaient aussitôt empêchent un serveur de redémarrer."
+
+  - id: http404
+    type: single
+    points: 4
+    question: "Pourquoi ne pas réessayer une erreur HTTP 404 ?"
+    choices:
+      - "La même requête donnera la même réponse"
+      - "Parce qu'une 404 est grave"
+      - "Parce que requests ne le permet pas"
+    answer: [0]
+    explanation: "On réessaie le passager (réseau, délai), pas le définitif."

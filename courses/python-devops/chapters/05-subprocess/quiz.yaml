@@ -1,0 +1,55 @@
+questions:
+  - id: liste
+    type: single
+    points: 4
+    question: "Pourquoi passer la commande à subprocess.run sous forme de liste ?"
+    choices:
+      - "Chaque élément est un argument passé tel quel, sans interprétation par un shell"
+      - "C'est plus rapide"
+      - "Les chaînes ne sont pas acceptées"
+    answer: [0]
+    explanation: "Sans shell, un « ; » dans une donnée n'est qu'un caractère."
+
+  - id: injection
+    type: single
+    points: 4
+    question: "Avec subprocess.run(f\"tar -czf {dossier}/a.tgz data\", shell=True) et dossier = \"x; rm -rf ~\", que se passe-t-il ?"
+    choices:
+      - "tar échoue, rien d'autre"
+      - "Le shell exécute l'archive puis rm -rf ~ : une injection de commande"
+      - "Python refuse la chaîne"
+    answer: [1]
+    explanation: "Le shell voit deux commandes séparées par le point-virgule."
+
+  - id: check
+    type: single
+    points: 4
+    question: "Que fait check=True ?"
+    choices:
+      - "Il vérifie que la commande existe avant de la lancer"
+      - "Un code de sortie non nul lève CalledProcessError"
+      - "Il demande une confirmation"
+    answer: [1]
+    explanation: "Sans check, un échec de la commande passe inaperçu."
+
+  - id: capture
+    type: single
+    points: 4
+    question: "À quoi sert capture_output=True ?"
+    choices:
+      - "À récupérer la sortie et les erreurs de la commande dans le résultat, au lieu de les afficher"
+      - "À enregistrer la commande dans un journal"
+      - "À lancer la commande en arrière-plan"
+    answer: [0]
+    explanation: "resultat.stdout et resultat.stderr, ou erreur.stderr en cas d'échec."
+
+  - id: motif
+    type: single
+    points: 4
+    question: "Pourquoi la rotation cherche-t-elle memo-*.tar.gz plutôt que tous les fichiers du dossier ?"
+    choices:
+      - "Pour ne jamais supprimer un fichier qui n'est pas une de nos archives"
+      - "Parce que glob(\"*\") ne marche pas"
+      - "Pour aller plus vite"
+    answer: [0]
+    explanation: "Une suppression doit viser exactement ce qu'elle a créé."

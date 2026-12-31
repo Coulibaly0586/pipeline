@@ -1,0 +1,55 @@
+questions:
+  - id: venv
+    type: single
+    points: 4
+    question: "À quoi sert un environnement virtuel ?"
+    choices:
+      - "À accélérer Python"
+      - "À isoler les bibliothèques d'un projet de celles du système et des autres projets"
+      - "À exécuter Python dans un conteneur"
+    answer: [1]
+    explanation: "Chaque projet a ses propres versions, sans conflit."
+
+  - id: figer
+    type: single
+    points: 4
+    question: "Pourquoi écrire requests==2.32.3 plutôt que requests dans requirements.txt ?"
+    choices:
+      - "Pour que tout le monde, et le serveur, installe exactement la même version"
+      - "Parce que pip exige un numéro de version"
+      - "Pour installer plus vite"
+    answer: [0]
+    explanation: "Sans version figée, chaque installation prend la dernière version du moment."
+
+  - id: git
+    type: single
+    points: 4
+    question: "Que met-on dans Git ?"
+    choices:
+      - "Le dossier .venv, pour ne pas avoir à le recréer"
+      - "requirements.txt, mais pas .venv"
+      - "Les deux"
+    answer: [1]
+    explanation: ".venv dépend de la machine et se recrée avec pip install -r requirements.txt."
+
+  - id: timeout
+    type: single
+    points: 4
+    question: "Que se passe-t-il avec requests.get(url) sans timeout, si le serveur ne répond jamais ?"
+    choices:
+      - "requests abandonne après 30 secondes"
+      - "L'appel attend indéfiniment"
+      - "Une exception immédiate"
+    answer: [1]
+    explanation: "requests n'a pas de délai par défaut : il faut toujours en donner un."
+
+  - id: raise
+    type: single
+    points: 4
+    question: "Que fait reponse.raise_for_status() ?"
+    choices:
+      - "Elle transforme une réponse d'erreur HTTP (4xx, 5xx) en exception"
+      - "Elle affiche le code HTTP"
+      - "Elle relance la requête"
+    answer: [0]
+    explanation: "Sans elle, une page d'erreur 500 passe pour une réponse normale."

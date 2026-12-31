@@ -1,0 +1,8 @@
+title: "Projet final : memoctl, un outil livrable"
+number: 7
+duration_minutes: 90
+projet: true
+objectives:
+  - "s'installer avec pip, et se lancer avec la commande memoctl"
+  - "être couvert par des tests pytest qui n'ont pas besoin du vrai Mémo"
+  - "passer le contrôle de qualité de ruff sans aucune remarque"

@@ -1,0 +1,8 @@
+title: "Les commandes système, sans danger"
+number: 5
+duration_minutes: 45
+objectives:
+  - "Lancer une commande avec subprocess.run, en liste d'arguments, sans shell"
+  - "Comprendre l'injection de commande, et pourquoi shell=True l'ouvre"
+  - "Gérer l'échec d'une commande (check=True, CalledProcessError)"
+  - "Ranger des fichiers avec pathlib : dossiers, dates, rotation"
