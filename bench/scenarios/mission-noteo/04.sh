@@ -15,6 +15,10 @@ helm uninstall memo -n noteo --kube-context kind-noteo --wait
 # Les images d'Argo CD, tirées d'avance par le nœud de travail (où tournent ses pods), avec des essais,
 # puis le manifeste installé en IfNotPresent (même méthode que le banc GitOps)
 manifeste=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.6/manifests/install.yaml)
+# Le registre public d'AWS limite les téléchargements anonymes : depuis les machines partagées de la
+# CI, Redis échouait en erreur 429. public.ecr.aws/docker/library est une copie des images
+# officielles de Docker Hub : le banc prend la même image à la source.
+manifeste=$(sed 's#public\.ecr\.aws/docker/library/#docker.io/library/#g' <<< "$manifeste")
 for image in $(grep -oE 'image: [^ ]+' <<< "$manifeste" | awk '{print $2}' | sort -u); do
   for essai in 1 2 3 4 5 6; do
     docker exec noteo-worker crictl pull "$image" > /dev/null && break
