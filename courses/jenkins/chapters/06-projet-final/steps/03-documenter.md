@@ -9,9 +9,9 @@ checks:
       matches: '^[1-9][0-9]* [1-9][0-9]*$'
   - name: "Il dit quels secrets il faut, et où (.env)"
     run: |-
-      grep -cE 'JENKINS_ADMIN_PASSWORD|MEMO_JETON|AGENT_PUBKEY' RECONSTRUIRE.md
+      grep -oE 'JENKINS_ADMIN_PASSWORD|MEMO_JETON|AGENT_PUBKEY' RECONSTRUIRE.md | sort -u | wc -l | tr -d ' '
     expect:
-      gt: 2
+      equals: "3"
   - name: "Il dit ce qui ne revient pas (l'historique des builds)"
     run: |-
       grep -ciE 'historique' RECONSTRUIRE.md
