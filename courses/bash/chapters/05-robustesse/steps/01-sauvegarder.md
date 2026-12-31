@@ -9,7 +9,7 @@ checks:
       equals: "1"
   - name: "Mémo répond : une nouvelle sauvegarde, du JSON valide, dans sauvegardes/"
     run: |-
-      avant=$(ls sauvegardes/notes-*.json 2> /dev/null | wc -l); ./outils/sauvegarder.sh > /dev/null 2>&1; apres=$(ls sauvegardes/notes-*.json 2> /dev/null | wc -l); dernier=$(ls -t sauvegardes/notes-*.json | head -n 1); python3 -m json.tool "$dernier" > /dev/null && [ "$apres" -gt "$avant" ] && echo "sauvegarde valide"
+      sleep 1; avant=$(ls sauvegardes/notes-*.json 2> /dev/null | wc -l); ./outils/sauvegarder.sh > /dev/null 2>&1; apres=$(ls sauvegardes/notes-*.json 2> /dev/null | wc -l); dernier=$(ls -t sauvegardes/notes-*.json | head -n 1); python3 -m json.tool "$dernier" > /dev/null && [ "$apres" -gt "$avant" ] && echo "sauvegarde valide"
     expect:
       equals: "sauvegarde valide"
   - name: "Mémo injoignable : un échec, aucune sauvegarde à moitié faite, aucun fichier temporaire oublié"
