@@ -1,0 +1,21 @@
+# Cours Python pour le DevOps : Mémo en local (port 8098), puis memoctl et son exporteur.
+- scenario: "01"
+  checks: [01-environnement]
+# Contre-test : des requêtes sans timeout
+- scenario: 01-sans-delai
+  checks: ["01-environnement:02-premier-appel"]
+  expect: fail
+- scenario: "02"
+  checks: [02-ligne-de-commande, 03-erreurs-journaux, 04-configuration]
+# Contre-test : tar par un shell, ouvert à l'injection
+- scenario: 05-shell
+  checks: ["05-subprocess:01-sauvegarder"]
+  expect: fail
+- scenario: "05"
+  checks: [05-subprocess]
+- scenario: "06"
+  checks: [06-exporteur]
+- scenario: "07"
+  checks: [07-projet-final]
+- scenario: fin
+  checks: [01-environnement, 02-ligne-de-commande, 03-erreurs-journaux, 04-configuration, 05-subprocess, 06-exporteur, 07-projet-final]

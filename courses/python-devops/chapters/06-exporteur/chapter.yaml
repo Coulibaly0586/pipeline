@@ -1,0 +1,7 @@
+title: "Un exporteur Prometheus"
+number: 6
+duration_minutes: 50
+objectives:
+  - "Comprendre ce qu'est un exporteur, et le format texte des métriques Prometheus"
+  - "Écrire un exporteur avec prometheus_client, qui mesure au moment de la collecte"
+  - "Exposer la disponibilité, le nombre de notes et le temps de réponse de Mémo"

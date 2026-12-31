@@ -1,0 +1,37 @@
+title: "Python pour le DevOps"
+description: >-
+  Les outils d'exploitation qu'on écrit en Python quand bash ne suffit plus :
+  environnement virtuel et dépendances figées, appels d'API, une vraie ligne
+  de commande, des erreurs et des journaux propres, de la configuration YAML,
+  subprocess sans injection, un exporteur Prometheus, puis des tests et un
+  paquet installable. Tu construis memoctl, l'outil d'exploitation de Mémo.
+level: intermédiaire
+status: available
+icon: terminal
+fil_rouge: "memoctl - l'outil d'exploitation de Mémo, du premier script au paquet testé"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-py"
+
+modules:
+  - title: Les fondations
+    description: Un environnement propre, puis une vraie ligne de commande.
+    chapters:
+      - 01-environnement
+      - 02-ligne-de-commande
+
+  - title: Un outil fiable
+    description: Les erreurs, les journaux, la configuration et les commandes système.
+    chapters:
+      - 03-erreurs-journaux
+      - 04-configuration
+      - 05-subprocess
+
+  - title: Superviser
+    description: Exposer l'état de Mémo à Prometheus.
+    chapters:
+      - 06-exporteur
+
+  - title: Projet final
+    description: memoctl testé avec pytest, vérifié par ruff, et installable avec pip.
+    chapters:
+      - 07-projet-final

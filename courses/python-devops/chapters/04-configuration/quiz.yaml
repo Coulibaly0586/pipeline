@@ -1,0 +1,55 @@
+questions:
+  - id: safe
+    type: single
+    points: 4
+    question: "Pourquoi yaml.safe_load plutôt que yaml.load ?"
+    choices:
+      - "safe_load est plus rapide"
+      - "Un YAML malveillant ne peut pas faire construire des objets Python arbitraires, ni exécuter de commande"
+      - "load ne lit pas les listes"
+    answer: [1]
+    explanation: "Lire une configuration ne doit jamais pouvoir exécuter de code."
+
+  - id: pathlib
+    type: single
+    points: 4
+    question: "Que vaut Path(\"config\") / \"instances.yaml\" ?"
+    choices:
+      - "Une division : une erreur"
+      - "Le chemin config/instances.yaml"
+      - "La chaîne « config / instances.yaml »"
+    answer: [1]
+    explanation: "pathlib surcharge / pour assembler des chemins."
+
+  - id: valider
+    type: single
+    points: 4
+    question: "Pourquoi valider la configuration dès sa lecture ?"
+    choices:
+      - "Pour refuser tout de suite, avec un message qui dit où est l'erreur, plutôt que planter plus loin"
+      - "Parce que PyYAML ne le fait pas"
+      - "Pour aller plus vite"
+    answer: [0]
+    explanation: "Un KeyError en plein milieu d'une vérification ne dit rien à l'utilisateur."
+
+  - id: code2
+    type: single
+    points: 4
+    question: "Quel code de sortie pour une configuration invalide ?"
+    choices:
+      - "0"
+      - "1, comme une instance injoignable"
+      - "2, comme une mauvaise utilisation"
+    answer: [2]
+    explanation: "Distinguer « Mémo est en panne » (1) de « l'outil est mal configuré » (2)."
+
+  - id: resume
+    type: single
+    points: 4
+    question: "À quoi sert le code de sortie d'inventaire ?"
+    choices:
+      - "À rien, l'affichage suffit"
+      - "Pour qu'un script, une tâche planifiée ou une CI décide sans lire le texte"
+      - "À compter les instances"
+    answer: [1]
+    explanation: "0 : tout va bien ; 1 : au moins une instance injoignable."

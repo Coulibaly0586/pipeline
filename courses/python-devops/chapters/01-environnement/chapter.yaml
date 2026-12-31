@@ -1,0 +1,7 @@
+title: "Un environnement propre"
+number: 1
+duration_minutes: 45
+objectives:
+  - "Isoler les dépendances d'un outil dans un environnement virtuel (venv)"
+  - "Figer les versions dans requirements.txt, pour que tout le monde ait les mêmes"
+  - "Appeler une API HTTP avec requests et lire sa réponse JSON"

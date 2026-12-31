@@ -1,0 +1,55 @@
+questions:
+  - id: argparse
+    type: single
+    points: 4
+    question: "Que fait argparse quand on passe --limite trois alors que l'option est déclarée type=int ?"
+    choices:
+      - "Il plante avec une trace d'exception"
+      - "Il affiche un message d'erreur et s'arrête avec le code 2"
+      - "Il ignore l'option"
+    answer: [1]
+    explanation: "La conversion et le message sont faits par argparse."
+
+  - id: priorite
+    type: single
+    points: 4
+    question: "Dans quel ordre de priorité un bon outil lit-il sa configuration ?"
+    choices:
+      - "Valeur par défaut, puis variable d'environnement, puis option"
+      - "L'option l'emporte sur la variable d'environnement, qui l'emporte sur la valeur par défaut"
+      - "La variable d'environnement l'emporte toujours"
+    answer: [1]
+    explanation: "Ce qu'on tape explicitement gagne toujours."
+
+  - id: main
+    type: single
+    points: 4
+    question: "Pourquoi main() accepte-t-il une liste d'arguments et renvoie-t-il un code ?"
+    choices:
+      - "Pour qu'un test puisse l'appeler directement et vérifier le code"
+      - "Parce que argparse l'exige"
+      - "Pour aller plus vite"
+    answer: [0]
+    explanation: "main([\"lister\", \"--json\"]) dans un test, sans lancer de processus."
+
+  - id: json
+    type: single
+    points: 4
+    question: "Pourquoi offrir une sortie --json en plus de la sortie lisible ?"
+    choices:
+      - "Pour qu'un script lise des données stables, sans parser du texte fait pour les humains"
+      - "Parce que le JSON est plus court"
+      - "Pour la couleur"
+    answer: [0]
+    explanation: "Le texte pour les humains peut changer ; le JSON est un contrat."
+
+  - id: post
+    type: single
+    points: 4
+    question: "Pourquoi requests.post(url, json=donnees) plutôt qu'un corps fabriqué à la main ?"
+    choices:
+      - "requests sérialise un JSON valide, guillemets et accents compris, et ajoute l'en-tête Content-Type"
+      - "C'est obligatoire pour un POST"
+      - "Pour compresser la requête"
+    answer: [0]
+    explanation: "Fabriquer du JSON avec des chaînes, c'est le casser au premier guillemet."

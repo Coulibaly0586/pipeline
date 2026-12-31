@@ -1,0 +1,8 @@
+title: "Une vraie ligne de commande"
+number: 2
+duration_minutes: 50
+objectives:
+  - "Construire une CLI à sous-commandes avec argparse : aide, options, arguments"
+  - "Rendre l'outil configurable par option et par variable d'environnement"
+  - "Structurer le code en fonctions, avec un main() qui renvoie le code de sortie"
+  - "Proposer une sortie lisible pour un humain, et une sortie JSON pour les machines"

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memoctl"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["requests==2.32.3", "PyYAML==6.0.2"]
+
+[project.scripts]
+memoctl = "memoctl:main"          # la commande memoctl appelle la fonction main du module memoctl
+
+[tool.setuptools]
+py-modules = ["memoctl"]
