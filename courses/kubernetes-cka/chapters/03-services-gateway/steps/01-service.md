@@ -9,7 +9,7 @@ checks:
       equals: "2"
   - name: "Il répond depuis l'intérieur du cluster, par son nom DNS"
     run: |-
-      kubectl -n memo run test-dns --rm -i --restart=Never --pod-running-timeout=3m --image=busybox:1.37 --quiet -- wget -qO- -T 5 http://memo.memo.svc.cluster.local/sante
+      kubectl -n memo delete pod test-dns --ignore-not-found > /dev/null 2>&1; kubectl -n memo run test-dns --restart=Never --image=busybox:1.37 -- sh -c 'wget -qO- -T 5 http://memo.memo.svc.cluster.local/sante || echo injoignable' > /dev/null && kubectl -n memo wait --for=jsonpath='{.status.phase}'=Succeeded pod/test-dns --timeout=3m > /dev/null 2>&1; kubectl -n memo logs test-dns; kubectl -n memo delete pod test-dns --wait=false > /dev/null 2>&1
     expect:
       contains: '"statut": "ok"'
 hints:
