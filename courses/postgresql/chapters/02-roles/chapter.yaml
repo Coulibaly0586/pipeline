@@ -1,0 +1,8 @@
+title: "Des rôles au moindre privilège"
+number: 2
+duration_minutes: 45
+objectives:
+  - "Ne jamais connecter une application avec le compte d'administration"
+  - "Créer un rôle applicatif (lire, écrire) et un rôle de lecture seule"
+  - "Vérifier qu'un rôle ne peut PAS faire ce qu'il ne doit pas faire"
+  - "Poser des garde-fous par rôle : nombre de connexions, durée maximale d'une requête"

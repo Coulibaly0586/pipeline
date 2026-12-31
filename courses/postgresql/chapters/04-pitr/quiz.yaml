@@ -1,0 +1,55 @@
+questions:
+  - id: wal
+    type: single
+    points: 4
+    question: "Qu'est-ce que le WAL ?"
+    choices:
+      - "Le journal des transactions, écrit avant chaque modification des données"
+      - "Un outil de sauvegarde"
+      - "Le fichier de configuration de PostgreSQL"
+    answer: [0]
+    explanation: "Write-Ahead Log : c'est lui qui permet de rejouer les modifications."
+
+  - id: pitr
+    type: single
+    points: 4
+    question: "Que faut-il pour restaurer une base à 16 h 41 min 59 s ?"
+    choices:
+      - "Un pg_dump de 16 h 41 min 59 s"
+      - "Une sauvegarde de base plus ancienne, et tous les WAL archivés depuis"
+      - "Une réplique"
+    answer: [1]
+    explanation: "On part de la copie, et on rejoue le journal jusqu'à l'instant voulu."
+
+  - id: replique
+    type: single
+    points: 4
+    question: "Une réplique en continu protège-t-elle d'un DELETE accidentel ?"
+    choices:
+      - "Oui, elle garde les données"
+      - "Non : elle rejoue aussi le DELETE, en quelques millisecondes"
+      - "Oui, si elle est en lecture seule"
+    answer: [1]
+    explanation: "La réplication protège d'une panne de serveur, pas d'une erreur humaine."
+
+  - id: signal
+    type: single
+    points: 4
+    question: "À quoi sert le fichier recovery.signal ?"
+    choices:
+      - "À dire au serveur de démarrer en mode restauration, en rejouant les WAL archivés"
+      - "À signaler une erreur"
+      - "À arrêter l'archivage"
+    answer: [0]
+    explanation: "Sans lui, le serveur démarre simplement depuis la copie, sans rien rejouer."
+
+  - id: reparer
+    type: single
+    points: 4
+    question: "Pourquoi ne pas remplacer la production par l'instance restaurée ?"
+    choices:
+      - "Parce qu'elle est plus lente"
+      - "Elle n'a pas ce qui a été écrit en production depuis l'incident : on y copie seulement les lignes manquantes"
+      - "Parce qu'elle est en lecture seule"
+    answer: [1]
+    explanation: "Chacune a raison pour sa période : on fusionne, on n'écrase pas."

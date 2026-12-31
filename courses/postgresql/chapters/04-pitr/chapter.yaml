@@ -1,0 +1,8 @@
+title: "Revenir à un instant précis"
+number: 4
+duration_minutes: 60
+objectives:
+  - "Comprendre le journal des transactions (WAL) et son archivage"
+  - "Prendre une sauvegarde de base avec pg_basebackup"
+  - "Après un DELETE accidentel, restaurer la base à la seconde qui le précède"
+  - "Réparer la production avec les lignes retrouvées, sans perdre ce qui a été écrit depuis"

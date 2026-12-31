@@ -1,0 +1,8 @@
+title: "Une réplique en continu"
+number: 5
+duration_minutes: 50
+objectives:
+  - "Comprendre la réplication en continu (streaming) et ce dont elle protège, ou pas"
+  - "Créer un rôle de réplication et l'autoriser dans pg_hba.conf"
+  - "Monter une réplique avec pg_basebackup et un slot de réplication"
+  - "Mesurer le retard de la réplique"

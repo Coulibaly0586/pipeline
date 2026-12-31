@@ -1,0 +1,37 @@
+title: "PostgreSQL pour le DevOps"
+description: >-
+  La base de données qu'on exploite sans être DBA : rôles au moindre
+  privilège, sauvegardes et restaurations testées, restauration à un instant
+  précis après une erreur, réplication, supervision des requêtes lentes,
+  puis une montée de version majeure sans perte. Tout en Docker Compose,
+  sur la base de Mémo.
+level: intermédiaire
+status: available
+icon: infra
+fil_rouge: "La base de Mémo - de la première table à la montée de version, sans perdre une note"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-pg"
+
+modules:
+  - title: Les fondations
+    description: Une base qui tourne, un schéma, et des rôles au moindre privilège.
+    chapters:
+      - 01-premiere-base
+      - 02-roles
+
+  - title: Ne rien perdre
+    description: Sauvegarder, restaurer, et revenir à un instant précis.
+    chapters:
+      - 03-sauvegardes
+      - 04-pitr
+
+  - title: Tenir la production
+    description: Une réplique, et la supervision des requêtes.
+    chapters:
+      - 05-replication
+      - 06-exploitation
+
+  - title: Projet final
+    description: Passer de PostgreSQL 17 à 18, sans perte, avec preuves.
+    chapters:
+      - 07-projet-final
