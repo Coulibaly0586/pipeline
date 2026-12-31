@@ -19,7 +19,7 @@ checks:
       equals: "paiement"
   - name: "Un pod d'un autre namespace ne joint pas le Service paiement"
     run: |-
-      kubectl --context kind-secu run intrus-paiement -n default --rm -i --restart=Never --pod-running-timeout=3m --image=busybox:1.37 --quiet -- sh -c 'wget -qO- -T 4 http://paiement.paiement.svc.cluster.local/sante > /dev/null 2>&1 && echo joignable || echo bloque'
+      kubectl --context kind-secu -n default delete pod intrus-paiement --ignore-not-found > /dev/null 2>&1; kubectl --context kind-secu -n default run intrus-paiement --restart=Never --image=busybox:1.37 -- sh -c 'wget -qO- -T 4 http://paiement.paiement.svc.cluster.local/sante > /dev/null 2>&1 && echo joignable || echo bloque' > /dev/null && kubectl --context kind-secu -n default wait --for=jsonpath='{.status.phase}'=Succeeded pod/intrus-paiement --timeout=3m > /dev/null 2>&1; kubectl --context kind-secu -n default logs intrus-paiement; kubectl --context kind-secu -n default delete pod intrus-paiement --wait=false > /dev/null 2>&1
     expect:
       equals: "bloque"
 hints:

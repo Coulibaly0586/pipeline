@@ -126,7 +126,7 @@ groups:
 
       - alert: MemoLent
         expr: histogram_quantile(0.95, sum by (le) (rate(memo_http_request_duration_seconds_bucket{job="memo"}[1m]))) > 0.5
-        for: 30s
+        for: 1m
         labels:
           severity: avertissement
         annotations:

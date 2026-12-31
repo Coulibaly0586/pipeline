@@ -14,7 +14,7 @@ checks:
       matches: "^2 [34]$"
   - name: "Un pod d'un autre namespace ne joint pas Mémo"
     run: |-
-      kubectl run intrus-projet -n default --rm -i --restart=Never --pod-running-timeout=3m --image=busybox:1.37 --quiet -- sh -c 'wget -qO- -T 4 http://memo.projet.svc.cluster.local/sante > /dev/null 2>&1 && echo joignable || echo bloque'
+      kubectl -n default delete pod intrus-projet --ignore-not-found > /dev/null 2>&1; kubectl -n default run intrus-projet --restart=Never --image=busybox:1.37 -- sh -c 'wget -qO- -T 4 http://memo.projet.svc.cluster.local/sante > /dev/null 2>&1 && echo joignable || echo bloque' > /dev/null && kubectl -n default wait --for=jsonpath='{.status.phase}'=Succeeded pod/intrus-projet --timeout=3m > /dev/null 2>&1; kubectl -n default logs intrus-projet; kubectl -n default delete pod intrus-projet --wait=false > /dev/null 2>&1
     expect:
       equals: "bloque"
   - name: "La Gateway, elle, passe toujours"

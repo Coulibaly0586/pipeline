@@ -14,7 +14,7 @@ checks:
       contains: '"statut": "ok"'
   - name: "Un pod d'un autre namespace ne le joint plus"
     run: |-
-      kubectl run intrus -n default --rm -i --restart=Never --pod-running-timeout=3m --image=busybox:1.37 --quiet -- sh -c 'wget -qO- -T 4 http://memo.memo.svc.cluster.local/sante > /dev/null 2>&1 && echo joignable || echo bloque'
+      kubectl -n default delete pod intrus --ignore-not-found > /dev/null 2>&1; kubectl -n default run intrus --restart=Never --image=busybox:1.37 -- sh -c 'wget -qO- -T 4 http://memo.memo.svc.cluster.local/sante > /dev/null 2>&1 && echo joignable || echo bloque' > /dev/null && kubectl -n default wait --for=jsonpath='{.status.phase}'=Succeeded pod/intrus --timeout=3m > /dev/null 2>&1; kubectl -n default logs intrus; kubectl -n default delete pod intrus --wait=false > /dev/null 2>&1
     expect:
       equals: "bloque"
 hints:
