@@ -1,0 +1,31 @@
+title: "Nginx - servir, répartir, protéger"
+description: >-
+  Le serveur web et proxy le plus répandu, au-delà du « proxy_pass » :
+  fichiers statiques bien servis, répartition de charge et détection des
+  pannes, limitation de débit, cache qui tient quand l'application tombe,
+  journaux exploitables, et un déploiement bleu/vert sans une erreur.
+level: intermédiaire
+status: available
+icon: network
+fil_rouge: "Mémo derrière nginx - trois instances, un cache, et des mises en production sans coupure"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-nginx"
+
+modules:
+  - title: Servir et répartir
+    description: Les fichiers statiques, puis plusieurs instances de Mémo derrière un seul point d'entrée.
+    chapters:
+      - 01-statique
+      - 02-repartir
+
+  - title: Tenir la charge
+    description: Protéger l'application, et la soulager avec un cache.
+    chapters:
+      - 03-proteger
+      - 04-cache
+
+  - title: Exploiter
+    description: Des journaux et des métriques, puis des mises en production sans coupure.
+    chapters:
+      - 05-observer
+      - 06-projet-final

@@ -1,0 +1,55 @@
+questions:
+  - id: reload
+    type: single
+    points: 4
+    question: "Pourquoi nginx -s reload plutôt qu'un redémarrage, après un changement de configuration ?"
+    choices:
+      - "Le rechargement ne coupe pas les connexions en cours, et garde l'ancienne configuration si la nouvelle est fausse"
+      - "Il est plus rapide à taper"
+      - "Il vide le cache"
+    answer: [0]
+    explanation: "Un restart avec une configuration fausse, et le site est coupé."
+
+  - id: test
+    type: single
+    points: 4
+    question: "Que fait nginx -t ?"
+    choices:
+      - "Il teste la configuration, sans rien changer"
+      - "Il lance les tests du site"
+      - "Il recharge la configuration"
+    answer: [0]
+    explanation: "Toujours avant un rechargement : nginx -t && nginx -s reload."
+
+  - id: immutable
+    type: single
+    points: 4
+    question: "Quels fichiers peut-on faire garder 30 jours par le navigateur ?"
+    choices:
+      - "La page HTML"
+      - "Les fichiers versionnés (app.3f9c2e.js), qui ne changent jamais sous le même nom"
+      - "Tous"
+    answer: [1]
+    explanation: "La page HTML doit rester fraîche : c'est elle qui pointe vers les nouvelles versions."
+
+  - id: gzip
+    type: single
+    points: 4
+    question: "Faut-il compresser les images JPEG avec gzip ?"
+    choices:
+      - "Oui, toujours"
+      - "Non : elles sont déjà compressées, gzip ne fait que consommer du processeur"
+      - "Oui, si elles sont grosses"
+    answer: [1]
+    explanation: "On compresse le texte (CSS, JS, JSON, SVG, HTML)."
+
+  - id: internal
+    type: single
+    points: 4
+    question: "À quoi sert internal; dans location = /404.html ?"
+    choices:
+      - "À rendre la page accessible seulement comme page d'erreur, pas directement"
+      - "À la mettre en cache"
+      - "À la cacher des moteurs de recherche"
+    answer: [0]
+    explanation: "Une requête directe vers /404.html reçoit une 404."

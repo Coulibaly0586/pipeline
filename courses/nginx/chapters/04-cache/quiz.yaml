@@ -1,0 +1,55 @@
+questions:
+  - id: pourquoi
+    type: single
+    points: 4
+    question: "Pourquoi un cache devant la liste des notes ?"
+    choices:
+      - "Elle est lue bien plus souvent que modifiée : le cache épargne l'application"
+      - "Pour chiffrer la liste"
+      - "Pour la rendre plus petite"
+    answer: [0]
+    explanation: "L'application ne voit qu'une partie des lectures."
+
+  - id: hit
+    type: single
+    points: 4
+    question: "Que signifie X-Cache-Status: HIT ?"
+    choices:
+      - "La réponse a été servie depuis le cache de nginx"
+      - "L'application a répondu"
+      - "La requête a été refusée"
+    answer: [0]
+    explanation: "MISS : demandée à l'application ; HIT : servie par nginx."
+
+  - id: post
+    type: single
+    points: 4
+    question: "Un POST /api/notes est-il mis en cache ?"
+    choices:
+      - "Oui, comme un GET"
+      - "Non : seuls GET et HEAD sont mis en cache"
+      - "Seulement s'il réussit"
+    answer: [1]
+    explanation: "Une écriture arrive toujours à l'application."
+
+  - id: stale
+    type: single
+    points: 4
+    question: "À quoi sert proxy_cache_use_stale error timeout http_502 ?"
+    choices:
+      - "À servir la dernière réponse connue, même périmée, quand l'application ne répond pas"
+      - "À vider le cache en cas d'erreur"
+      - "À relancer l'application"
+    answer: [0]
+    explanation: "Le site passe en lecture seule au lieu d'une panne totale."
+
+  - id: duree
+    type: single
+    points: 4
+    question: "Qui décide de la durée du cache ?"
+    choices:
+      - "L'équipe technique seule, au plus long possible"
+      - "C'est une décision métier : combien de secondes une donnée peut-elle être en retard ?"
+      - "nginx, automatiquement"
+    answer: [1]
+    explanation: "5 secondes pour des notes, zéro pour un solde bancaire."

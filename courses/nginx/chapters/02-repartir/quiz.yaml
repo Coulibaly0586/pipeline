@@ -1,0 +1,55 @@
+questions:
+  - id: methode
+    type: single
+    points: 4
+    question: "Quelle méthode de répartition pour des requêtes qui durent longtemps (téléchargements, exports) ?"
+    choices:
+      - "Le tourniquet, par défaut"
+      - "least_conn : l'instance qui a le moins de connexions en cours"
+      - "ip_hash"
+    answer: [1]
+    explanation: "Le tourniquet ignore la charge réelle ; least_conn la prend en compte."
+
+  - id: xff
+    type: single
+    points: 4
+    question: "Pourquoi transmettre X-Forwarded-For au backend ?"
+    choices:
+      - "Sans lui, l'application voit toutes les requêtes venir du proxy"
+      - "Pour accélérer la réponse"
+      - "Pour chiffrer la requête"
+    answer: [0]
+    explanation: "Journaux, limites par adresse, détection d'abus : tout repose sur la vraie adresse du client."
+
+  - id: maxfails
+    type: single
+    points: 4
+    question: "Que fait max_fails=2 fail_timeout=10s ?"
+    choices:
+      - "Après 2 échecs en 10 secondes, l'instance est écartée pendant 10 secondes, puis réessayée"
+      - "L'instance est supprimée définitivement"
+      - "nginx redémarre l'instance"
+    answer: [0]
+    explanation: "Une détection passive : nginx observe les réponses réelles."
+
+  - id: post
+    type: single
+    points: 4
+    question: "Pourquoi proxy_next_upstream ne rejoue-t-il pas un POST par défaut ?"
+    choices:
+      - "Parce qu'un POST est trop gros"
+      - "L'instance a peut-être déjà enregistré la donnée : le rejouer créerait un doublon"
+      - "Parce que les POST ne passent pas par un upstream"
+    answer: [1]
+    explanation: "On ne rejoue que ce qui est idempotent."
+
+  - id: etat
+    type: single
+    points: 4
+    question: "Pourquoi les instances d'une application répartie doivent-elles être sans état ?"
+    choices:
+      - "Pour être interchangeables : n'importe laquelle peut répondre à n'importe quelle requête"
+      - "Pour consommer moins de mémoire"
+      - "Parce que nginx l'exige"
+    answer: [0]
+    explanation: "L'état va dans une base partagée ; les instances se remplacent librement."
