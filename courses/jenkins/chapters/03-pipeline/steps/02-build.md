@@ -45,9 +45,9 @@ J=http://127.0.0.1:8099
 A="admin:$JENKINS_ADMIN_PASSWORD"
 cookies=$(mktemp); trap 'rm -f "$cookies"' EXIT
 
-crumb=$(curl -sf -c "$cookies" -u "$A" "$J/crumbIssuer/api/json" | python3 -c "import json, sys; print(json.load(sys.stdin)['crumb'])")
-numero=$(curl -sf -u "$A" "$J/job/$job/api/json?tree=nextBuildNumber" | python3 -c "import json, sys; print(json.load(sys.stdin)['nextBuildNumber'])")
-curl -sf -b "$cookies" -u "$A" -H "Jenkins-Crumb: $crumb" -X POST "$J/job/$job/build" > /dev/null
+crumb=$(curl -sSf -c "$cookies" -u "$A" "$J/crumbIssuer/api/json" | python3 -c "import json, sys; print(json.load(sys.stdin)['crumb'])")
+numero=$(curl -sSf -u "$A" "$J/job/$job/api/json?tree=nextBuildNumber" | python3 -c "import json, sys; print(json.load(sys.stdin)['nextBuildNumber'])")
+curl -sSf -b "$cookies" -u "$A" -H "Jenkins-Crumb: $crumb" -X POST "$J/job/$job/build" > /dev/null
 echo "build $job #$numero lancé" >&2
 
 for _ in $(seq 200); do

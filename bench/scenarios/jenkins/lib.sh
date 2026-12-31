@@ -31,19 +31,21 @@ pousser() {  # pousser "<message>"
   git -C memo push -q git://127.0.0.1:9418/memo.git main
 }
 
-# Lance un build et exige le résultat attendu ; sinon, affiche la fin de la console du build
+# Lance un build et exige le résultat attendu. Jenkins qui vient de redémarrer peut refuser
+# le lancement : on réessaie alors. En cas d'échec, le message utile s'affiche en DERNIER
+# (le banc ne garde que la fin de la sortie).
 build() {  # build <job> <résultat attendu>
-  local a fin r n; a=$(admin); fin=$(( SECONDS + 120 ))
-  # Jenkins doit accepter une requête (le crumb répond), pas seulement afficher sa page
-  until curl -sf -u "$a" "$J/crumbIssuer/api/json" > /dev/null; do
-    (( SECONDS < fin )) || { echo "le crumb ne répond pas" >&2; return 1; }
-    sleep 3
+  local a r n essai err; a=$(admin); err=$(mktemp)
+  for essai in 1 2 3; do
+    until curl -sf -u "$a" "$J/crumbIssuer/api/json" > /dev/null; do sleep 3; done
+    r=$(./outils/lancer.sh "$1" 2> "$err" || true)
+    [ "$r" = "$2" ] && { rm -f "$err"; return 0; }
+    grep -q "lancé" "$err" && break          # le build a tourné : réessayer ne servirait à rien
+    sleep 10
   done
-  r=$(./outils/lancer.sh "$1" || true)
-  if [ "$r" != "$2" ]; then
-    n=$(curl -s -u "$a" "$J/job/$1/lastBuild/api/json?tree=number" | python3 -c "import json, sys; print(json.load(sys.stdin)['number'])" 2> /dev/null || echo "?")
-    echo "build $1 #$n : « ${r:-rien} » au lieu de $2 ; fin de la console :" >&2
-    curl -s -u "$a" "$J/job/$1/lastBuild/consoleText" | tail -n 40 >&2
-    return 1
-  fi
+  n=$(curl -s -u "$a" "$J/job/$1/lastBuild/api/json?tree=number" | python3 -c "import json, sys; print(json.load(sys.stdin)['number'])" 2> /dev/null || echo "aucun")
+  [ "$n" != aucun ] && curl -s -u "$a" "$J/job/$1/lastBuild/consoleText" | tail -n 30 >&2
+  echo "--- lancer.sh (essai $essai) :" >&2; cat "$err" >&2
+  echo "build $1 : « ${r:-rien} » au lieu de $2 (dernier build : $n)" >&2
+  rm -f "$err"; return 1
 }
