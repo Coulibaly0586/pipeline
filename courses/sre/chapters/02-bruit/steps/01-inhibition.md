@@ -40,12 +40,16 @@ docker compose exec alertmanager amtool check-config /etc/alertmanager/alertmana
 docker compose restart alertmanager
 ```
 
-Une panne qui fait les deux à la fois : des erreurs **et** de la lenteur.
+Une panne qui fait les deux : d'abord des erreurs, puis la lenteur s'y ajoute.
 
 ```bash
-curl -s -X POST -d '{"taux_erreur": 0.3, "latence_ms": 800}' http://127.0.0.1:8080/chaos
-./charge.sh 75
+curl -s -X POST -d '{"taux_erreur": 0.3}' http://127.0.0.1:8080/chaos                     # la panne commence…
+./charge.sh 50                                                                             # … MemoErreurs sonne
+curl -s -X POST -d '{"taux_erreur": 0.3, "latence_ms": 800}' http://127.0.0.1:8080/chaos   # … puis la lenteur arrive
+./charge.sh 60
 ```
+
+> ⚠️ Une inhibition n'étouffe que les alertes qui sonnent **après** leur source. Si le symptôme (`MemoLent`) sonne avant la cause (`MemoErreurs`), sa notification est déjà partie. C'est pourquoi on donne souvent aux alertes de symptôme un `for` plus long qu'aux alertes de cause.
 
 Pendant que la panne dure, regarde l'état des alertes dans Alertmanager, et garde-le dans `inhibition.txt` :
 

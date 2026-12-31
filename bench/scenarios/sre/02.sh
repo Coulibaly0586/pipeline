@@ -5,9 +5,12 @@ step=02-bruit/steps/01-inhibition.md
 block $step yaml 0 | ajouter alertmanager/alertmanager.yml
 run_block $step bash 0
 n=$(compte_notif MemoErreurs firing)
-curl -s -X POST -d '{"taux_erreur": 0.3, "latence_ms": 800}' http://127.0.0.1:8080/chaos > /dev/null
-./charge.sh 150 > /dev/null 2>&1 &     # du trafic pendant toute la panne
+# La panne commence par les erreurs ; la lenteur ne s'y ajoute qu'une fois MemoErreurs déclenchée :
+# l'inhibition n'étouffe que ce qui sonne après sa source (avec les deux à la fois, c'était une course)
+curl -s -X POST -d '{"taux_erreur": 0.3}' http://127.0.0.1:8080/chaos > /dev/null
+./charge.sh 200 > /dev/null 2>&1 &     # du trafic pendant toute la panne
 attendre_notif MemoErreurs firing "$n"
+curl -s -X POST -d '{"taux_erreur": 0.3, "latence_ms": 800}' http://127.0.0.1:8080/chaos > /dev/null
 attendre_cmd 120 alerte_dans_etat MemoLent suppressed
 curl -s http://127.0.0.1:9093/api/v2/alerts | python3 -c "
 import json, sys
