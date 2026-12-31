@@ -11,7 +11,10 @@ admin() { set -a; . ./.env; set +a; echo "admin:$JENKINS_ADMIN_PASSWORD"; }
 attendre_jenkins() {  # attendre_jenkins [job]
   local fin=$(( SECONDS + 300 )) a; a=$(admin)
   until [ "$(curl -s -o /dev/null -w '%{http_code}' -u "$a" "$J/${1:+job/$1/}api/json")" = 200 ]; do
-    (( SECONDS < fin )) || { echo "Jenkins ne répond pas${1:+ (job $1)}" >&2; return 1; }
+    if (( SECONDS >= fin )); then
+      echo "--- code HTTP : $(curl -s -o /dev/null -w '%{http_code}' -u "$a" "$J/${1:+job/$1/}api/json") ; jobs : $(curl -s -u "$a" "$J/api/json?tree=jobs%5Bname%5D" | head -c 300)" >&2
+      echo "Jenkins ne répond pas${1:+ (job $1)}" >&2; return 1
+    fi
     sleep 5
   done
 }
