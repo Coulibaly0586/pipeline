@@ -10,4 +10,4 @@ attendre_jenkins memo
 attendre_agent
 cp "$S/Jenkinsfile-04" memo/Jenkinsfile
 pousser "Étape Publier, avec le jeton"
-[ "$(./outils/lancer.sh memo)" = SUCCESS ]
+build memo SUCCESS

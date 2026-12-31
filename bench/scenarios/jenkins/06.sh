@@ -14,7 +14,7 @@ docker volume rm "$(basename "$PWD")_jenkins_home"
 docker compose up -d --build
 attendre_jenkins memo
 attendre_agent
-[ "$(./outils/lancer.sh memo)" = SUCCESS ]
+build memo SUCCESS
 
 cat > RECONSTRUIRE.md <<'FIN'
 # Reconstruire le Jenkins de l'équipe

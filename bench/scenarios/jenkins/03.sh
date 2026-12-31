@@ -19,4 +19,4 @@ attendre_agent
 mkdir -p outils
 block 03-pipeline/steps/02-build.md bash 0 > outils/lancer.sh
 chmod +x outils/lancer.sh
-[ "$(./outils/lancer.sh memo)" = SUCCESS ]
+build memo SUCCESS

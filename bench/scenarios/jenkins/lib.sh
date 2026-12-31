@@ -30,3 +30,20 @@ pousser() {  # pousser "<message>"
   git -C memo commit -qm "$1"
   git -C memo push -q git://127.0.0.1:9418/memo.git main
 }
+
+# Lance un build et exige le résultat attendu ; sinon, affiche la fin de la console du build
+build() {  # build <job> <résultat attendu>
+  local a fin r n; a=$(admin); fin=$(( SECONDS + 120 ))
+  # Jenkins doit accepter une requête (le crumb répond), pas seulement afficher sa page
+  until curl -sf -u "$a" "$J/crumbIssuer/api/json" > /dev/null; do
+    (( SECONDS < fin )) || { echo "le crumb ne répond pas" >&2; return 1; }
+    sleep 3
+  done
+  r=$(./outils/lancer.sh "$1" || true)
+  if [ "$r" != "$2" ]; then
+    n=$(curl -s -u "$a" "$J/job/$1/lastBuild/api/json?tree=number" | python3 -c "import json, sys; print(json.load(sys.stdin)['number'])" 2> /dev/null || echo "?")
+    echo "build $1 #$n : « ${r:-rien} » au lieu de $2 ; fin de la console :" >&2
+    curl -s -u "$a" "$J/job/$1/lastBuild/consoleText" | tail -n 40 >&2
+    return 1
+  fi
+}
