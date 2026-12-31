@@ -8,6 +8,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "reseau", why: "Adresses, DNS, TCP, HTTP, TLS et pare-feu : comprendre et dépanner ce qui circule." },
   { id: "nginx", why: "Le point d'entrée en production : répartition de charge, limites, cache, journaux et bascule bleu/vert sans coupure." },
   { id: "python-devops", why: "Des outils d'exploitation en Python : API, CLI, erreurs, YAML, subprocess, exporteur Prometheus et tests." },
+  { id: "postgresql", why: "Exploiter une base : rôles, sauvegardes testées, restauration à un instant, réplication, requêtes lentes, montée de version." },
   { id: "cicd-github-actions", why: "Tester, construire et publier automatiquement à chaque commit." },
   { id: "gitlab-ci", why: "La même intégration continue sur ta propre instance GitLab : runner, merge requests, registre, environnements." },
   { id: "devsecops", why: "Secrets, dépendances, code et images : la sécurité dans le pipeline." },
@@ -49,12 +50,12 @@ export const CAREERS: Career[] = [
     id: "devsecops",
     title: "Ingénieur DevSecOps",
     role: "Mettre la sécurité dans chaque étape : coffre-fort de secrets, dépendances, code, images, pipeline et cluster.",
-    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "cicd-github-actions", "devsecops", "vault", "kubernetes-cka", "securite-k8s"],
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "nginx", "cicd-github-actions", "devsecops", "vault", "kubernetes-cka", "securite-k8s"],
   },
   {
     id: "sre",
     title: "SRE / exploitation",
     role: "Garder la production fiable : serveurs, configuration, observabilité, alertes, SLO et dépannage du cluster.",
-    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "nginx", "python-devops", "ansible", "observabilite", "sre", "kubernetes-cka", "gitops"],
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "nginx", "python-devops", "postgresql", "ansible", "observabilite", "sre", "kubernetes-cka", "gitops"],
   },
 ];

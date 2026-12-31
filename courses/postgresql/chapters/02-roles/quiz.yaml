@@ -1,0 +1,55 @@
+questions:
+  - id: admin
+    type: single
+    points: 4
+    question: "Pourquoi l'application ne se connecte-t-elle pas avec le compte admin ?"
+    choices:
+      - "Parce que admin est plus lent"
+      - "Une faille de l'application donnerait tous les droits à l'attaquant, jusqu'à supprimer la base"
+      - "Parce que admin ne peut pas faire d'INSERT"
+    answer: [1]
+    explanation: "Le moindre privilège limite les dégâts d'une compromission."
+
+  - id: sequence
+    type: single
+    points: 4
+    question: "memo_app a INSERT sur notes, mais l'INSERT échoue sur l'identité. Que manque-t-il ?"
+    choices:
+      - "GRANT USAGE ON SEQUENCE notes_id_seq"
+      - "Le droit CREATE sur le schéma"
+      - "SUPERUSER"
+    answer: [0]
+    explanation: "La colonne identité tire ses valeurs d'une séquence, qui a ses propres droits."
+
+  - id: structure
+    type: single
+    points: 4
+    question: "Avec SELECT, INSERT, UPDATE, DELETE sur notes, memo_app peut-il faire DROP TABLE notes ?"
+    choices:
+      - "Oui"
+      - "Non : seul le propriétaire de la table peut la supprimer"
+      - "Oui, s'il a DELETE"
+    answer: [1]
+    explanation: "Les droits sur les lignes ne donnent aucun droit sur la structure."
+
+  - id: mdp
+    type: single
+    points: 4
+    question: "Comment garder les mots de passe hors du roles.sql versionné ?"
+    choices:
+      - "Les écrire en clair et rendre le dépôt privé"
+      - "Les passer à psql en variables (-v mdp_app=…) depuis .env, et écrire PASSWORD :'mdp_app'"
+      - "Ne pas mettre de mot de passe"
+    answer: [1]
+    explanation: "Le fichier se versionne, les secrets restent dans .env."
+
+  - id: timeout
+    type: single
+    points: 4
+    question: "À quoi sert ALTER ROLE memo_lecture SET statement_timeout = '30s' ?"
+    choices:
+      - "À déconnecter memo_lecture après 30 secondes"
+      - "À annuler toute requête de memo_lecture qui dure plus de 30 secondes"
+      - "À limiter memo_lecture à 30 requêtes"
+    answer: [1]
+    explanation: "Une requête d'analyse qui s'emballe ne peut plus monopoliser la base."
