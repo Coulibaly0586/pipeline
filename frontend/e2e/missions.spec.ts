@@ -5,9 +5,10 @@ test("les mises en situation s'ouvrent depuis l'en-tête, à part des cours", as
   await page.locator("header").getByRole("link", { name: "Mises en situation", exact: true }).click();
   await expect(page).toHaveURL(/\/missions$/);
   await expect(page.locator("h1")).toHaveText("Mises en situation");
-  await expect(page.locator(".mission-card")).toHaveCount(2);
+  await expect(page.locator(".mission-card")).toHaveCount(3);
   await expect(page.locator(".mission-card", { hasText: "Lumio" })).toContainText("astreinte");
   await expect(page.locator(".mission-card", { hasText: "Notéo" })).toContainText("Kubernetes");
+  await expect(page.locator(".mission-card", { hasText: "Ardoise" })).toContainText("brûlé");
   // Une mission n'apparaît pas dans le catalogue des cours
   await page.goto("/cours");
   await expect(page.getByText("Notéo : migrer Mémo vers Kubernetes")).toHaveCount(0);

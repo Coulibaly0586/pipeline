@@ -1,0 +1,7 @@
+title: "Le nouveau serveur"
+number: 2
+duration_minutes: 60
+objectives:
+  - "Reconstruire la base à partir de la sauvegarde de base et des archives WAL, avec la bonne version de PostgreSQL"
+  - "Garder le bucket intact : monté en lecture seule"
+  - "Vérifier la base avant de l'annoncer, et changer le mot de passe applicatif"
