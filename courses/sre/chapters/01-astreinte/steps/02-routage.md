@@ -78,7 +78,7 @@ D'abord, Mémo **lent** (800 ms par requête) : un avertissement, qui doit finir
 
 ```bash
 curl -s -X POST -d '{"latence_ms": 800}' http://127.0.0.1:8080/chaos
-./charge.sh 75
+./charge.sh 150        # MemoLent attend 1 minute (for: 1m) avant de sonner
 ```
 
 Puis Mémo **en erreur** : c'est critique, l'astreinte sonne.
