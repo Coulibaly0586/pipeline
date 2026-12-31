@@ -6,6 +6,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "git", why: "Versionner, brancher, fusionner et collaborer : la base de tout le reste." },
   { id: "docker-dca", why: "Conteneuriser, composer et exploiter une application complète." },
   { id: "reseau", why: "Adresses, DNS, TCP, HTTP, TLS et pare-feu : comprendre et dépanner ce qui circule." },
+  { id: "nginx", why: "Le point d'entrée en production : répartition de charge, limites, cache, journaux et bascule bleu/vert sans coupure." },
   { id: "python-devops", why: "Des outils d'exploitation en Python : API, CLI, erreurs, YAML, subprocess, exporteur Prometheus et tests." },
   { id: "cicd-github-actions", why: "Tester, construire et publier automatiquement à chaque commit." },
   { id: "gitlab-ci", why: "La même intégration continue sur ta propre instance GitLab : runner, merge requests, registre, environnements." },
@@ -42,7 +43,7 @@ export const CAREERS: Career[] = [
     id: "devops",
     title: "Ingénieur DevOps",
     role: "Automatiser la livraison et l'exploitation : conteneurs, pipelines, infrastructure en code, Kubernetes et GitOps.",
-    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "cicd-github-actions", "gitlab-ci", "terraform-iac", "ansible", "kubernetes-cka", "gitops"],
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "nginx", "cicd-github-actions", "gitlab-ci", "terraform-iac", "ansible", "kubernetes-cka", "gitops"],
   },
   {
     id: "devsecops",
@@ -54,6 +55,6 @@ export const CAREERS: Career[] = [
     id: "sre",
     title: "SRE / exploitation",
     role: "Garder la production fiable : serveurs, configuration, observabilité, alertes, SLO et dépannage du cluster.",
-    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "python-devops", "ansible", "observabilite", "sre", "kubernetes-cka", "gitops"],
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "nginx", "python-devops", "ansible", "observabilite", "sre", "kubernetes-cka", "gitops"],
   },
 ];

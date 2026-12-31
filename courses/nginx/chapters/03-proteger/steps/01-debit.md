@@ -4,7 +4,7 @@ points: 40
 checks:
   - name: "Une rafale de 40 lectures de /api/notes : des refus 429"
     run: |-
-      n=0; for i in $(seq 40); do c=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8090/api/notes); [ "$c" = 429 ] && n=$((n + 1)); done; sleep 3; [ "$n" -gt 0 ] && echo "limité" || echo "aucun refus"
+      n=$(seq 40 | xargs -P 10 -I{} curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8090/api/notes | grep -c '^429$' || true); sleep 3; [ "$n" -gt 0 ] && echo "limité" || echo "aucun refus"
     expect:
       equals: "limité"
   - name: "La même rafale sur /api/sante : aucun refus (les sondes ne sont jamais limitées)"

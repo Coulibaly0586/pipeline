@@ -1,0 +1,19 @@
+# Cours Nginx : nginx 1.30 devant trois (puis six) instances de Mémo, en Docker Compose.
+- scenario: "01"
+  checks: [01-statique]
+- scenario: "02"
+  checks: [02-repartir]
+- scenario: "03"
+  checks: [03-proteger]
+# Contre-test : les en-têtes de sécurité seulement dans le bloc server (piège de l'héritage)
+- scenario: 03-heritage
+  checks: ["03-proteger:02-entetes"]
+  expect: fail
+- scenario: "04"
+  checks: [04-cache]
+- scenario: "05"
+  checks: [05-observer]
+- scenario: "06"
+  checks: [06-projet-final]
+- scenario: fin
+  checks: [01-statique, 02-repartir, 03-proteger, 04-cache, 05-observer, 06-projet-final]

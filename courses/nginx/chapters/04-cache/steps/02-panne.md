@@ -6,7 +6,7 @@ checks:
     run: |-
       instances=$(docker compose ps --services | grep '^memo' | tr '\n' ' '); curl -s -o /dev/null http://127.0.0.1:8090/api/notes; sleep 6; docker compose stop $instances > /dev/null 2>&1; sleep 1; r=$(curl -s -D - -o /dev/null http://127.0.0.1:8090/api/notes | tr -d '\r' | grep -iE '^(HTTP/|x-cache-status:)' | awk '{print $2}' | tr '\n' ' '); docker compose start $instances > /dev/null 2>&1; sleep 5; echo "$r"
     expect:
-      matches: '^200 (STALE|HIT|UPDATING) $'
+      matches: '^200 (STALE|HIT|UPDATING) ?$'
   - name: "Le cache sert la réponse périmée en cas d'erreur (proxy_cache_use_stale)"
     run: |-
       grep -cE 'proxy_cache_use_stale .*error.*(http_502|timeout)' nginx/memo.conf

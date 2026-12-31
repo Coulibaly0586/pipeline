@@ -14,12 +14,12 @@ checks:
       equals: "3"
   - name: "Les trois instances partagent les mêmes notes (un seul volume)"
     run: |-
-      t="Partagée $(date +%s%N)"; curl -s -o /dev/null -X POST -d "{\"texte\": \"$t\"}" http://127.0.0.1:8090/api/notes; n=0; for i in $(seq 6); do curl -s http://127.0.0.1:8090/api/notes | grep -q "$t" && n=$((n + 1)); done; echo "$n sur 6"
+      t="partagee-$(date +%s%N)"; curl -s -o /dev/null -X POST -d "{\"texte\": \"$t\"}" http://127.0.0.1:8090/api/notes; n=0; for s in memo1 memo2 memo3; do docker compose exec -T $s python3 -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8080/notes').read().decode())" | grep -q "$t" && n=$((n + 1)); done; echo "$n sur 3"
     expect:
-      equals: "6 sur 6"
+      equals: "3 sur 3"
   - name: "nginx transmet l'adresse du client (X-Forwarded-For) et le nom demandé (Host)"
     run: |-
-      grep -cE 'proxy_set_header +(X-Forwarded-For|Host) ' nginx/memo.conf
+      grep -oE 'proxy_set_header +(X-Forwarded-For|Host) ' nginx/memo.conf | tr -s ' ' | sort -u | wc -l
     expect:
       equals: "2"
 hints:
