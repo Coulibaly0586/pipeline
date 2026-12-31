@@ -25,7 +25,7 @@ checks:
 hints:
   - "ssh-keygen -t ed25519 -N '' -f agent_key : agent_key (privée, montée dans Jenkins) et agent_key.pub (publique, donnée à l'agent)."
   - "L'agent ne se connecte pas ? Dans l'interface, la page de l'agent agent-python affiche le journal de connexion SSH."
-  - "La clé publique se passe par .env : echo \"AGENT_PUBKEY=$(cat agent_key.pub)\" >> .env"
+  - "La clé publique se passe par .env : echo \"AGENT_PUBKEY='$(cat agent_key.pub)'\" >> .env (entre guillemets : la clé contient une espace)"
   - "« Permission denied » sur /run/secrets/agent_key dans les journaux de Jenkins ? Le conteneur lit la clé avec son utilisateur jenkins (UID 1000) : si ton UID est différent, chmod 644 agent_key (sur ton poste de laboratoire seulement)."
 ---
 
@@ -61,6 +61,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3 python3
 ```bash
 cd ~/memo-jenkins
 ssh-keygen -q -t ed25519 -N '' -f agent_key -C agent-jenkins
-echo "AGENT_PUBKEY=$(cat agent_key.pub)" >> .env
+echo "AGENT_PUBKEY='$(cat agent_key.pub)'" >> .env     # entre guillemets : la clé contient une espace
 docker compose up -d --build
 ```
