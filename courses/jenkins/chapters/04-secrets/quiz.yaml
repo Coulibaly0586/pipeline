@@ -1,0 +1,55 @@
+questions:
+  - id: ou
+    type: single
+    points: 4
+    question: "Où ranger le jeton de publication d'un pipeline ?"
+    choices:
+      - "Dans le Jenkinsfile"
+      - "Dans les identifiants (credentials) de Jenkins"
+      - "Dans une variable d'environnement globale de Jenkins"
+    answer: [1]
+    explanation: "Le Jenkinsfile est dans Git ; une variable globale est visible de tous les jobs."
+
+  - id: portee
+    type: single
+    points: 4
+    question: "Où la variable JETON de withCredentials existe-t-elle ?"
+    choices:
+      - "Dans tout le pipeline"
+      - "Seulement dans le bloc withCredentials"
+      - "Dans tous les jobs"
+    answer: [1]
+    explanation: "Le secret est prêté le temps d'une étape, pas plus."
+
+  - id: masque
+    type: single
+    points: 4
+    question: "Le masquage (****) protège-t-il un secret encodé en base64 dans les journaux ?"
+    choices:
+      - "Oui, Jenkins masque toutes les formes"
+      - "Non : il ne reconnaît que la valeur exacte"
+      - "Oui, si on utilise withCredentials"
+    answer: [1]
+    explanation: "Le masquage est un filet ; on n'affiche jamais un secret."
+
+  - id: guillemets
+    type: single
+    points: 4
+    question: "Pourquoi sh 'echo $JETON' avec des guillemets simples, et pas des doubles ?"
+    choices:
+      - "Avec des doubles, Groovy remplace la variable avant, et la valeur se retrouve dans la description de l'étape"
+      - "Les doubles ne sont pas acceptés par sh"
+      - "Aucune différence"
+    answer: [0]
+    explanation: "Avec des simples, c'est le shell de l'agent qui remplace $JETON, et le masquage s'applique."
+
+  - id: casc
+    type: single
+    points: 4
+    question: "Comment l'identifiant memo-jeton est-il créé ?"
+    choices:
+      - "À la main, dans l'interface"
+      - "Par JCasC, avec secret: \"${MEMO_JETON}\", lu dans l'environnement du conteneur"
+      - "Par le Jenkinsfile"
+    answer: [1]
+    explanation: "Il se recrée à chaque reconstruction de Jenkins, sans clic."

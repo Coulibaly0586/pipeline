@@ -9,6 +9,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "python-devops", why: "Des outils d'exploitation en Python : API, CLI, erreurs, YAML, subprocess, exporteur Prometheus et tests." },
   { id: "cicd-github-actions", why: "Tester, construire et publier automatiquement à chaque commit." },
   { id: "gitlab-ci", why: "La même intégration continue sur ta propre instance GitLab : runner, merge requests, registre, environnements." },
+  { id: "jenkins", why: "Le Jenkins des entreprises, monté proprement : tout en code, agents, Jenkinsfile, secrets masqués, reconstruction sans un clic." },
   { id: "devsecops", why: "Secrets, dépendances, code et images : la sécurité dans le pipeline." },
   { id: "vault", why: "Un coffre-fort pour les secrets : politiques, AppRole, identifiants éphémères et audit." },
   { id: "terraform-iac", why: "Décrire l'infrastructure en code, avec un state partagé et des modules." },
@@ -42,7 +43,7 @@ export const CAREERS: Career[] = [
     id: "devops",
     title: "Ingénieur DevOps",
     role: "Automatiser la livraison et l'exploitation : conteneurs, pipelines, infrastructure en code, Kubernetes et GitOps.",
-    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "cicd-github-actions", "gitlab-ci", "terraform-iac", "ansible", "kubernetes-cka", "gitops"],
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "cicd-github-actions", "gitlab-ci", "jenkins", "terraform-iac", "ansible", "kubernetes-cka", "gitops"],
   },
   {
     id: "devsecops",

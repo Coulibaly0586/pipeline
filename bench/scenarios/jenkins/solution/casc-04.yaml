@@ -1,0 +1,56 @@
+jenkins:
+  systemMessage: "Le Jenkins de l'équipe Mémo, entièrement en code"
+  numExecutors: 0
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  nodes:
+    - permanent:
+        name: agent-python
+        labelString: python
+        remoteFS: /home/jenkins/agent
+        numExecutors: 2
+        launcher:
+          ssh:
+            host: agent
+            port: 22
+            credentialsId: agent-ssh
+            sshHostKeyVerificationStrategy: nonVerifyingKeyVerificationStrategy
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - basicSSHUserPrivateKey:
+              scope: SYSTEM
+              id: agent-ssh
+              username: jenkins
+              privateKeySource:
+                directEntry:
+                  privateKey: "${readFile:/run/secrets/agent_key}"
+          - string:
+              scope: GLOBAL
+              id: memo-jeton
+              description: "Jeton de publication de Mémo"
+              secret: "${MEMO_JETON}"
+
+jobs:
+  - script: |
+      pipelineJob('memo') {
+        definition {
+          cpsScm {
+            scm { git { remote { url('git://git/memo.git') }; branch('*/main') } }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }
+
+unclassified:
+  location:
+    url: "http://127.0.0.1:8099/"

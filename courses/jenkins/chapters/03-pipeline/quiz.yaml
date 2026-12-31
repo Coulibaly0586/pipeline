@@ -1,0 +1,55 @@
+questions:
+  - id: jenkinsfile
+    type: single
+    points: 4
+    question: "Pourquoi le Jenkinsfile est-il dans le dépôt de l'application ?"
+    choices:
+      - "Parce que Jenkins ne sait pas le lire ailleurs"
+      - "Pour qu'il se relise, se versionne et évolue avec le code qu'il construit"
+      - "Pour qu'il soit plus rapide"
+    answer: [1]
+    explanation: "Le pipeline est du code : il suit le même cycle que l'application."
+
+  - id: declaratif
+    type: single
+    points: 4
+    question: "Quelle syntaxe écrire pour un nouveau pipeline ?"
+    choices:
+      - "La syntaxe déclarative (pipeline { … }), structurée et validée avant l'exécution"
+      - "La syntaxe scriptée, du Groovy libre"
+      - "Un job « freestyle » configuré dans l'interface"
+    answer: [0]
+    explanation: "La syntaxe scriptée se rencontre encore, mais ne s'écrit plus pour un nouveau pipeline."
+
+  - id: always
+    type: single
+    points: 4
+    question: "Pourquoi publier le rapport de tests dans post { always { … } } ?"
+    choices:
+      - "Pour qu'il soit publié même quand les tests échouent, c'est-à-dire quand on en a le plus besoin"
+      - "Parce que junit ne marche que dans post"
+      - "Pour aller plus vite"
+    answer: [0]
+    explanation: "Sans always, un test rouge arrête l'étape avant la publication."
+
+  - id: timeout
+    type: single
+    points: 4
+    question: "À quoi sert timeout(time: 10, unit: 'MINUTES') dans options ?"
+    choices:
+      - "À limiter le temps total du pipeline : un build bloqué ne monopolise pas l'agent indéfiniment"
+      - "À relancer le build toutes les 10 minutes"
+      - "À attendre 10 minutes avant de commencer"
+    answer: [0]
+    explanation: "Un test qui attend un réseau qui ne répondra jamais, et l'agent est perdu pour tous."
+
+  - id: crumb
+    type: single
+    points: 4
+    question: "Qu'est-ce que le crumb de Jenkins ?"
+    choices:
+      - "Un jeton anti-CSRF, obtenu dans la session, exigé pour les requêtes POST"
+      - "Le numéro du build"
+      - "Un cookie de préférence"
+    answer: [0]
+    explanation: "Il empêche un site malveillant de lancer des actions avec ta session ouverte."

@@ -1,0 +1,55 @@
+questions:
+  - id: flocon
+    type: single
+    points: 4
+    question: "Qu'est-ce qu'un « serveur flocon de neige » ?"
+    choices:
+      - "Un serveur configuré à la main, unique, que personne ne sait reconstruire"
+      - "Un serveur dans le cloud"
+      - "Un serveur sans disque"
+    answer: [0]
+    explanation: "Configuration en code : le serveur se reconstruit à l'identique."
+
+  - id: lts
+    type: single
+    points: 4
+    question: "Pourquoi une version LTS de Jenkins ?"
+    choices:
+      - "Elle est plus rapide"
+      - "Elle a un support long, avec des correctifs de sécurité, sans les changements de chaque semaine"
+      - "Elle n'a pas besoin de plugins"
+    answer: [1]
+    explanation: "Les versions hebdomadaires bougent sans cesse ; la LTS est faite pour la production."
+
+  - id: plugins
+    type: single
+    points: 4
+    question: "Pourquoi figer les versions des plugins dans plugins.txt ?"
+    choices:
+      - "Pour qu'une reconstruction de l'image donne exactement le même Jenkins, sans mise à jour surprise"
+      - "Parce que jenkins-plugin-cli l'exige"
+      - "Pour installer moins de plugins"
+    answer: [0]
+    explanation: "Une mise à jour de plugin non voulue est la cause numéro un des Jenkins cassés."
+
+  - id: casc
+    type: single
+    points: 4
+    question: "Que fait le plugin Configuration as Code (JCasC) ?"
+    choices:
+      - "Il exporte les jobs vers GitHub"
+      - "Il configure Jenkins au démarrage à partir d'un fichier YAML"
+      - "Il exécute les pipelines"
+    answer: [1]
+    explanation: "Sécurité, agents, identifiants, jobs : tout vient du YAML."
+
+  - id: secret
+    type: single
+    points: 4
+    question: "Comment le mot de passe d'admin reste-t-il hors de casc.yaml ?"
+    choices:
+      - "JCasC remplace ${JENKINS_ADMIN_PASSWORD} par la variable d'environnement du conteneur"
+      - "On le chiffre dans le YAML"
+      - "On ne met pas de mot de passe"
+    answer: [0]
+    explanation: "Le YAML se versionne, le secret reste dans .env."

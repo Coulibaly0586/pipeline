@@ -1,0 +1,11 @@
+jenkins:
+  systemMessage: "Le Jenkins de l'équipe Mémo, entièrement en code"
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false

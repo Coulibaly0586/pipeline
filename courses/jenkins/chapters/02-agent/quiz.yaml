@@ -1,0 +1,55 @@
+questions:
+  - id: controleur
+    type: single
+    points: 4
+    question: "Pourquoi aucun build ne doit-il tourner sur le contrôleur ?"
+    choices:
+      - "Il est trop lent"
+      - "Un build y a accès aux secrets, à la configuration et au disque de tout Jenkins"
+      - "Il n'a pas Java"
+    answer: [1]
+    explanation: "Un Jenkinsfile maladroit ou malveillant pourrait lire les secrets de tous les projets."
+
+  - id: etiquette
+    type: single
+    points: 4
+    question: "À quoi sert l'étiquette python d'un agent ?"
+    choices:
+      - "À choisir le langage de Jenkins"
+      - "À ce qu'un pipeline qui demande agent { label 'python' } tourne sur un agent qui a les bons outils"
+      - "À rien, c'est un commentaire"
+    answer: [1]
+    explanation: "Chaque équipe peut avoir ses agents outillés, choisis par étiquette."
+
+  - id: cle
+    type: single
+    points: 4
+    question: "Où se trouve la clé privée qui permet au contrôleur de se connecter à l'agent ?"
+    choices:
+      - "Dans casc.yaml"
+      - "Dans les identifiants de Jenkins, créés par JCasC depuis un fichier monté"
+      - "Sur l'agent"
+    answer: [1]
+    explanation: "${readFile:/run/secrets/agent_key} : le contenu du fichier, jamais dans le YAML."
+
+  - id: hote
+    type: single
+    points: 4
+    question: "Pourquoi nonVerifyingKeyVerificationStrategy n'est-il pas acceptable en production ?"
+    choices:
+      - "Il est trop lent"
+      - "Le contrôleur ne vérifie pas l'identité de l'agent : une machine usurpée recevrait le travail et les secrets"
+      - "Il ne marche qu'avec ed25519"
+    answer: [1]
+    explanation: "En production, on fixe l'empreinte de la clé d'hôte de l'agent."
+
+  - id: outils
+    type: single
+    points: 4
+    question: "Où installer Python et pytest pour les builds ?"
+    choices:
+      - "Sur le contrôleur"
+      - "Dans l'image de l'agent"
+      - "Dans chaque Jenkinsfile, à chaque build"
+    answer: [1]
+    explanation: "L'agent fournit l'outillage ; le contrôleur reste minimal."

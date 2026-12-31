@@ -1,0 +1,7 @@
+title: "Le premier pipeline"
+number: 3
+duration_minutes: 55
+objectives:
+  - "Écrire un Jenkinsfile déclaratif, versionné avec le code"
+  - "Définir le job en code (Job DSL dans JCasC), lié au dépôt Git"
+  - "Lancer un build par l'API, avec le jeton anti-CSRF (crumb), et lire son résultat"

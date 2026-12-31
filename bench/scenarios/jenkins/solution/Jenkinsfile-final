@@ -1,0 +1,38 @@
+pipeline {
+  agent { label 'python' }
+  options {
+    timestamps()
+    timeout(time: 10, unit: 'MINUTES')
+    buildDiscarder(logRotator(numToKeepStr: '20'))
+  }
+  stages {
+    stage('Contrôles') {
+      parallel {
+        stage('Tests') {
+          steps { sh 'python3 -m pytest -q --junitxml=rapport.xml tests/' }
+          post { always { junit 'rapport.xml' } }
+        }
+        stage('Syntaxe') {
+          steps { sh 'python3 -m py_compile memo.py' }
+        }
+      }
+    }
+    stage('Paquet') {
+      steps {
+        sh 'tar -czf memo.tar.gz memo.py'
+        archiveArtifacts artifacts: 'memo.tar.gz', fingerprint: true
+      }
+    }
+    stage('Publier') {
+      steps {
+        withCredentials([string(credentialsId: 'memo-jeton', variable: 'JETON')]) {
+          sh 'echo "publication avec le jeton $JETON"'
+        }
+      }
+    }
+  }
+  post {
+    failure { echo 'ÉCHEC : le build de Mémo est rouge, voir les tests ci-dessus.' }
+    success { echo 'Mémo est vert.' }
+  }
+}

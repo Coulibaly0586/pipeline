@@ -1,0 +1,14 @@
+services:
+  jenkins:
+    build: ./jenkins
+    environment:
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?définis JENKINS_ADMIN_PASSWORD dans .env}
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - ./casc.yaml:/var/jenkins_home/casc.yaml:ro
+    ports:
+      - "127.0.0.1:8099:8080"
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:

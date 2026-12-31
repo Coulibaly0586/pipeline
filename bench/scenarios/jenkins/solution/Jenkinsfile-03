@@ -1,0 +1,17 @@
+pipeline {
+  agent { label 'python' }
+  options {
+    timestamps()
+    timeout(time: 10, unit: 'MINUTES')
+  }
+  stages {
+    stage('Tests') {
+      steps {
+        sh 'python3 -m pytest -q --junitxml=rapport.xml tests/'
+      }
+      post {
+        always { junit 'rapport.xml' }
+      }
+    }
+  }
+}
