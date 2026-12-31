@@ -30,9 +30,17 @@ export function CliToken({ site }: { site: string }) {
         <code>
           {`mkdir -p ~/.local/bin
 curl -fsSL ${site}/api/cli/download -o ~/.local/bin/pipeline
-chmod +x ~/.local/bin/pipeline`}
+chmod +x ~/.local/bin/pipeline
+# ~/.local/bin dans le PATH : tout de suite, et pour les prochains terminaux
+grep -qs '.local/bin' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+export PATH="$HOME/.local/bin:$PATH"
+pipeline --help`}
         </code>
       </CodeBlock>
+      <p className="muted">
+        « pipeline: command not found » ? Le dossier <code>~/.local/bin</code> n&apos;est pas dans ton{" "}
+        <code>PATH</code> : relance les deux lignes du PATH ci-dessus, ou ouvre un nouveau terminal.
+      </p>
 
       {token ? (
         <>
