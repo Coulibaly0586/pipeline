@@ -1,0 +1,21 @@
+# Cours Jenkins : Docker Compose (Jenkins LTS configuré en code, un agent SSH, un serveur Git interne).
+- scenario: "01"
+  checks: [01-jenkins-en-code]
+- scenario: "02"
+  checks: [02-agent]
+- scenario: "03"
+  checks: [03-pipeline]
+- scenario: "04"
+  checks: [04-secrets]
+# Contre-test : le jeton recopié en clair dans le Jenkinsfile
+- scenario: 05-sans-masque
+  checks: ["04-secrets:01-jeton"]
+  expect: fail
+- scenario: "05"
+  checks: [05-qualite]
+- scenario: "06"
+  checks: [06-projet-final]
+# Après la reconstruction, l'historique est neuf : les chapitres 1 à 4 et 6 doivent tenir ; le chapitre 5 (un build
+# rouge dans l'historique) a été vérifié en son temps
+- scenario: fin
+  checks: [01-jenkins-en-code, 02-agent, 03-pipeline, 04-secrets, 06-projet-final]

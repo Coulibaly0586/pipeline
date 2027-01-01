@@ -1,0 +1,7 @@
+title: "Des agents, pas le contrôleur"
+number: 2
+duration_minutes: 45
+objectives:
+  - "Comprendre pourquoi aucun build ne tourne sur le contrôleur"
+  - "Ajouter un agent SSH, avec une clé dédiée stockée dans les identifiants de Jenkins"
+  - "Étiqueter l'agent (python), pour que les pipelines choisissent où ils tournent"

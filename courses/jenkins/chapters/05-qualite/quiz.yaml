@@ -1,0 +1,55 @@
+questions:
+  - id: parallel
+    type: single
+    points: 4
+    question: "Quelles étapes peut-on lancer en parallèle ?"
+    choices:
+      - "Celles qui ne dépendent pas l'une de l'autre, comme les tests et la vérification de la syntaxe"
+      - "Toutes, toujours"
+      - "Aucune : Jenkins exécute les étapes une par une"
+    answer: [0]
+    explanation: "Le paquet, lui, attend que les contrôles soient verts."
+
+  - id: archive
+    type: single
+    points: 4
+    question: "Pourquoi archiver memo.tar.gz avec archiveArtifacts ?"
+    choices:
+      - "Pour le retrouver sur la page du build, même après le nettoyage de l'agent"
+      - "Pour le compresser"
+      - "Pour le publier sur Internet"
+    answer: [0]
+    explanation: "L'espace de travail de l'agent est temporaire ; l'artefact archivé reste avec le build."
+
+  - id: discarder
+    type: single
+    points: 4
+    question: "Pourquoi limiter l'historique avec buildDiscarder ?"
+    choices:
+      - "Pour que Jenkins ne remplisse pas son disque avec des milliers de builds et d'artefacts"
+      - "Pour aller plus vite"
+      - "Pour cacher les builds rouges"
+    answer: [0]
+    explanation: "Le disque plein est une panne classique des vieux Jenkins."
+
+  - id: rouge
+    type: single
+    points: 4
+    question: "Un test échoue. Que doit faire le pipeline ?"
+    choices:
+      - "Continuer, et publier quand même"
+      - "S'arrêter : build rouge, ni paquet, ni publication"
+      - "Relancer le test jusqu'à ce qu'il passe"
+    answer: [1]
+    explanation: "Rien de cassé ne doit aller plus loin : c'est le rôle de la CI."
+
+  - id: post
+    type: single
+    points: 4
+    question: "À quoi sert post { failure { … } } au niveau du pipeline ?"
+    choices:
+      - "À prévenir l'équipe quand le build est rouge"
+      - "À réessayer le build"
+      - "À supprimer le build"
+    answer: [0]
+    explanation: "En entreprise, un courriel ou un message à l'équipe, pas seulement une ligne dans la console."

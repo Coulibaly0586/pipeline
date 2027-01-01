@@ -1,0 +1,32 @@
+title: "Jenkins - l'intégration continue en entreprise"
+description: >-
+  Le serveur de CI qu'on retrouve dans la plupart des entreprises, monté
+  comme il faut : image et plugins figés, configuration entièrement en code
+  (JCasC), builds sur des agents et jamais sur le contrôleur, Jenkinsfile
+  déclaratif, secrets masqués, rapports de tests. Et un Jenkins qu'on peut
+  détruire et reconstruire sans un clic.
+level: intermédiaire
+status: available
+icon: gear
+fil_rouge: "Le Jenkins de l'équipe Mémo, entièrement en code, de l'image au build vert"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/memo-jenkins"
+
+modules:
+  - title: Un Jenkins en code
+    description: L'image, ses plugins, sa configuration, et ses agents.
+    chapters:
+      - 01-jenkins-en-code
+      - 02-agent
+
+  - title: Les pipelines
+    description: Le Jenkinsfile, les secrets, la qualité.
+    chapters:
+      - 03-pipeline
+      - 04-secrets
+      - 05-qualite
+
+  - title: Projet final
+    description: Détruire Jenkins, et le reconstruire depuis le code seul.
+    chapters:
+      - 06-projet-final
