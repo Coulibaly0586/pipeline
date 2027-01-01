@@ -258,7 +258,7 @@ services:
   #  sur grafana.<domaine>, derrière un mot de passe.
   # ---------------------------------------------------------------
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     profiles: [observabilite]
     command:
       - --config.file=/etc/prometheus/prometheus.yml
