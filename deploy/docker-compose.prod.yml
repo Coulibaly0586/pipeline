@@ -258,7 +258,7 @@ services:
   #  sur grafana.<domaine>, derrière un mot de passe.
   # ---------------------------------------------------------------
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     profiles: [observabilite]
     command:
       - --config.file=/etc/prometheus/prometheus.yml
@@ -276,7 +276,7 @@ services:
 
   # Envoie les alertes de Prometheus par e-mail (ALERT_EMAIL_TO, SMTP_* dans .env)
   alertmanager:
-    image: prom/alertmanager:v0.29.0
+    image: prom/alertmanager:v0.35.1
     profiles: [observabilite]
     entrypoint: ["sh", "/am/entrypoint.sh"] # écrit la configuration depuis le .env
     environment:
@@ -298,7 +298,7 @@ services:
 
   # Métriques du serveur (disque, mémoire) et âge des sauvegardes (fichiers .prom)
   node-exporter:
-    image: prom/node-exporter:v1.10.2
+    image: prom/node-exporter:v1.13.1
     profiles: [observabilite]
     command:
       - --path.rootfs=/host
@@ -314,7 +314,7 @@ services:
         limits: { memory: 64m }
 
   grafana:
-    image: grafana/grafana:13.3.2
+    image: grafana/grafana:13.4.1
     profiles: [observabilite]
     # Sans mot de passe, Grafana prendrait « admin » : on refuse de démarrer.
     # (Un ${VAR:?} casserait tout le déploiement, même sans ce profil.)
