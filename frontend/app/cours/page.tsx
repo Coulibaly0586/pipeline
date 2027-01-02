@@ -5,11 +5,11 @@ import { CourseIcon } from "@/components/CourseIcon";
 import { Icon } from "@/components/Icon";
 import { ResumeBanner } from "@/components/ResumeBanner";
 import { getCourses, type CourseSummary } from "@/lib/api";
-import { byPath, CAREERS, LEARNING_PATH } from "@/lib/path";
+import { byDomain, byPath, CAREERS, LEARNING_PATH } from "@/lib/path";
 
 export const metadata: Metadata = {
   title: "Cours",
-  description: "Tous les cours DevOps de Pipeline : Linux, Docker, CI/CD, DevSecOps, Terraform et Kubernetes.",
+  description: "Tous les cours de Pipeline, par domaine : DevOps, data et IA, cybersécurité.",
   alternates: { canonical: "/cours" },
 };
 
@@ -40,6 +40,7 @@ export default async function CoursesPage({ searchParams }: Props) {
   const courses = byPath(await getCourses());
   const level = LEVELS.find((l) => l.id === niveau);
   const shown = level ? courses.filter((c) => c.level === level.id) : courses;
+  const domains = byDomain(shown);
   const path = LEARNING_PATH.filter((p) => career.ids.includes(p.id))
     .map((p) => ({ ...p, course: courses.find((c) => c.id === p.id) }))
     .filter(
@@ -127,8 +128,16 @@ export default async function CoursesPage({ searchParams }: Props) {
             <h2 id="cours-titre">
               <Icon name="layers" size={18} /> {level ? `Cours · ${level.title}` : "Tous les cours"}
             </h2>
-            <p>Chaque cours se suit seul : choisis ton niveau, ou pioche le sujet qui t&apos;intéresse.</p>
+            <p>Rangés par domaine. Va droit au tien, et filtre par niveau si tu veux.</p>
           </div>
+          <nav className="tabs-nav" aria-label="Cours par domaine">
+            {domains.map((d) => (
+              <a key={d.id} href={`#${d.id}`}>
+                {d.title}
+                <span className="tab-count">{d.items.length}</span>
+              </a>
+            ))}
+          </nav>
           <div className="level-chips" role="group" aria-label="Filtrer par niveau">
             <Link href={`${href({ niveau: undefined })}#cours`} className={`chip ${level ? "" : "is-active"}`} aria-current={level ? undefined : "page"}>
               Tous
@@ -145,12 +154,23 @@ export default async function CoursesPage({ searchParams }: Props) {
               </Link>
             ))}
           </div>
-          <div className="grid grid-courses">
-            {shown.map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
-          </div>
         </section>
+
+        {domains.map((d) => (
+          <section key={d.id} id={d.id} className="courses-section course-domain" aria-labelledby={`${d.id}-titre`}>
+            <div className="section-label">
+              <h2 id={`${d.id}-titre`}>{d.title}</h2>
+              <p>
+                {d.text} {d.items.length} cours.
+              </p>
+            </div>
+            <div className="grid grid-courses">
+              {d.items.map((course) => (
+                <CourseCard key={course.id} course={course} />
+              ))}
+            </div>
+          </section>
+        ))}
     </div>
   );
 }
