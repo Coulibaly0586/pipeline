@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Un seul modèle, une petite équipe, un trafic faible et régulier. Que recommandes-tu ?"
+    choices:
+      - "Un cluster Kubernetes, pour être moderne"
+      - "Rester sur une machine avec Docker Compose"
+      - "Kubeflow complet, avec KServe"
+    answer: [1]
+    explanation: "Sans panne de nœud à couvrir, ni variation de charge, ni équipes à isoler, le cluster coûte plus qu'il ne rapporte."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Pourquoi un Job plutôt qu'un Deployment pour un entraînement ?"
+    choices:
+      - "Un Job est plus rapide"
+      - "Un entraînement doit se terminer : un Deployment le relancerait sans fin"
+      - "Un Deployment ne peut pas utiliser Python"
+    answer: [1]
+    explanation: "Le Job suit une tâche jusqu'à sa réussite, avec un nombre d'essais limité."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Un pod redémarre en boucle, et ses journaux s'arrêtent sans erreur. Que regardes-tu d'abord ?"
+    choices:
+      - "Son dernier état : peut-être OOMKilled (code 137)"
+      - "La version de Python"
+      - "Le fichier kind.yaml"
+    answer: [0]
+    explanation: "Un conteneur tué pour dépassement de mémoire n'a pas le temps d'écrire quoi que ce soit."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "À quoi sert concurrencyPolicy: Forbid sur le CronJob ?"
+    choices:
+      - "À interdire les entraînements manuels"
+      - "À sauter un lancement si le précédent tourne encore"
+      - "À limiter la mémoire"
+    answer: [1]
+    explanation: "Si un réentraînement déborde sur le suivant, les deux se disputeraient les ressources et le registre."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Le CronJob vient de produire la version 2. Que se passe-t-il en production ?"
+    choices:
+      - "Rien : il faut encore livrer cette version"
+      - "L'API la sert immédiatement"
+      - "La version 1 est supprimée"
+    answer: [0]
+    explanation: "Entraîner et livrer sont deux gestes séparés."

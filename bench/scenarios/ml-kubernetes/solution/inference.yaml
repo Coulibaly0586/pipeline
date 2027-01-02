@@ -1,0 +1,15 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata: { name: risque-credit, namespace: kori }
+spec:
+  predictor:
+    minReplicas: 4
+    maxReplicas: 6
+    canaryTrafficPercent: 25
+    model:
+      modelFormat: { name: mlflow }
+      protocolVersion: v2
+      storageUri: s3://kori-modeles/risque-credit/2
+      resources:
+        requests: { cpu: 100m, memory: 300Mi }
+        limits: { memory: 600Mi }

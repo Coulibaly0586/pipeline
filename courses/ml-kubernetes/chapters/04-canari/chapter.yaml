@@ -1,0 +1,7 @@
+title: "Livrer avec un canari"
+number: 4
+duration_minutes: 90
+objectives:
+  - "Comprendre pourquoi un modèle peut passer tous les tests et échouer en production"
+  - "Envoyer une partie du trafic au nouveau modèle, et le juger sur ses métriques"
+  - "Laisser Argo Rollouts retirer tout seul un mauvais modèle"

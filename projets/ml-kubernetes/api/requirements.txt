@@ -1,0 +1,7 @@
+fastapi==0.170.9
+uvicorn==0.58.0
+mlflow-skinny==3.19.0
+scikit-learn==1.10.0
+pandas==3.1.2
+skops==0.16.0
+prometheus-client==0.27.0

@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Deux modèles ont la même AUC. Peuvent-ils prendre des décisions très différentes ?"
+    choices:
+      - "Non, l'AUC résume tout"
+      - "Oui : l'AUC juge le classement, pas le niveau des probabilités comparées à un seuil fixe"
+      - "Seulement si les données sont fausses"
+    answer: [1]
+    explanation: "Le modèle équilibré classe aussi bien, mais gonfle les probabilités : il refuse 45 % des demandes."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Un Deployment classique aurait-il arrêté la version 3 ?"
+    choices:
+      - "Oui, grâce à la readinessProbe"
+      - "Non : ses pods répondent vite et sans erreur, ils sont donc « prêts »"
+      - "Oui, grâce au HPA"
+    answer: [1]
+    explanation: "Les sondes jugent le processus, pas les décisions du modèle."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Prometheus ne renvoie aucune mesure pour le canari. Que doit faire l'analyse ?"
+    choices:
+      - "Réussir : rien ne prouve un problème"
+      - "Échouer : sans preuve, on ne livre pas"
+      - "Attendre indéfiniment"
+    answer: [1]
+    explanation: "C'est le rôle de len(result) > 0 dans la condition."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Sans routeur de trafic, comment obtient-on 25 % pour le canari ?"
+    choices:
+      - "Par un tirage au sort dans l'API"
+      - "Par le nombre de pods : environ 1 sur 4"
+      - "C'est impossible"
+    answer: [1]
+    explanation: "Le Service répartit entre les pods ; pour 1 %, il faudrait un routeur."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Kori veut savoir si le nouveau modèle réduit vraiment les impayés. Quelle méthode ?"
+    choices:
+      - "Un canari de 5 minutes"
+      - "Un A/B test, suivi jusqu'à l'échéance des prêts"
+      - "Une readinessProbe"
+    answer: [1]
+    explanation: "Le canari dit si ça casse ; l'effet métier demande des groupes comparables et du temps."

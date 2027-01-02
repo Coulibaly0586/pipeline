@@ -1,0 +1,9 @@
+title: "Projet final : des modèles livrés par Git"
+number: 6
+duration_minutes: 100
+projet: true
+objectives:
+  - "confier le cluster à Git : Argo CD applique le dépôt, et rien d'autre"
+  - "livrer un nouveau modèle par un commit, jugé par le canari"
+  - "voir un mauvais modèle refusé, et revenir en arrière par un git revert"
+  - "laisser un runbook de livraison à l'équipe"

@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Pourquoi écrire la version du modèle dans le manifeste plutôt que de charger l'alias champion ?"
+    choices:
+      - "C'est plus court à écrire"
+      - "Tous les pods d'une même version servent le même modèle, et un retour arrière ramène vraiment l'ancien"
+      - "MLflow ne gère pas les alias dans Kubernetes"
+    answer: [1]
+    explanation: "Avec un alias, rollout undo ramènerait les anciens pods, qui chargeraient le même mauvais modèle."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "MLflow est en panne. Que devient l'API ?"
+    choices:
+      - "Elle s'arrête"
+      - "Les pods en place continuent de servir, mais aucun nouveau pod ne peut démarrer"
+      - "Elle sert un modèle au hasard"
+    answer: [1]
+    explanation: "Le modèle est déjà dans le volume des pods lancés ; seul l'init container a besoin du registre."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "La sonde de vie interroge MLflow. Quel est le risque ?"
+    choices:
+      - "Aucun"
+      - "Une panne de MLflow fait redémarrer toutes les API : un petit incident devient une coupure"
+      - "La sonde devient trop rapide"
+    answer: [1]
+    explanation: "Une sonde de vie ne doit juger que le processus lui-même."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Que fait une readinessProbe qui échoue ?"
+    choices:
+      - "Elle redémarre le conteneur"
+      - "Elle retire le pod du Service, sans le redémarrer"
+      - "Elle supprime le Deployment"
+    answer: [1]
+    explanation: "Le pod ne reçoit plus de trafic, et y revient dès que la sonde réussit."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "À quoi sert preStop: sleep 5 ?"
+    choices:
+      - "À économiser du CPU"
+      - "À continuer de servir le temps que le pod soit retiré du Service"
+      - "À attendre la fin de l'entraînement"
+    answer: [1]
+    explanation: "Le signal d'arrêt et le retrait du Service partent en même temps : sans délai, des demandes arrivent sur un pod éteint."

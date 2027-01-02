@@ -689,3 +689,34 @@ entries:
       alertes qui n'en sont que la conséquence (les cibles) : une panne, une seule
       notification.
     see: sre/02-bruit
+
+  - id: canari
+    term: canari
+    aliases: [canary, déploiement canari]
+    definition: >-
+      Livraison progressive : la nouvelle version reçoit d'abord une petite part du
+      trafic, ses mesures sont comparées à une limite, et elle est généralisée ou
+      retirée selon le résultat.
+    see: ml-kubernetes/04-canari
+
+  - id: hpa
+    term: HPA
+    aliases: [HorizontalPodAutoscaler]
+    definition: >-
+      HorizontalPodAutoscaler : ajuste le nombre de pods pour garder une mesure, souvent
+      le CPU en pourcentage de la demande (requests), autour d'une cible.
+    see: ml-kubernetes/03-charge
+
+  - id: init-container
+    term: init container
+    definition: >-
+      Conteneur qui s'exécute et se termine avant ceux du pod. Il prépare ce dont ils ont
+      besoin, par exemple télécharger la bonne version d'un modèle.
+    see: ml-kubernetes/02-servir
+
+  - id: inferenceservice
+    term: InferenceService
+    definition: >-
+      Ressource de KServe qui décrit un modèle à servir : son format, son emplacement, le
+      nombre de pods. Le contrôleur fabrique le reste.
+    see: ml-kubernetes/05-paysage

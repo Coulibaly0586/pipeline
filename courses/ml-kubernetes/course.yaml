@@ -1,0 +1,35 @@
+title: "ML sur Kubernetes : servir et livrer des modèles"
+description: >-
+  Fais passer le modèle de risque de Kori de Docker Compose à un cluster :
+  entraînement dans des Jobs, API servie avec un init container, mise à
+  l'échelle mesurée sous charge, livraison canari qui retire toute seule un
+  mauvais modèle, et pour finir, des modèles livrés par Git avec Argo CD.
+level: avancé
+status: available
+icon: cluster
+fil_rouge: "Le modèle de Kori sur un cluster : entraîné, servi, mis à l'échelle et livré sans risque"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/kori-k8s"
+
+modules:
+  - title: Entraîner et servir
+    description: "Le registre et l'entraînement dans le cluster, puis une API prête à tenir les pannes."
+    chapters:
+      - 01-entrainer
+      - 02-servir
+
+  - title: Tenir et livrer
+    description: "Une mise à l'échelle mesurée, puis un canari qui juge le modèle avant les clients."
+    chapters:
+      - 03-charge
+      - 04-canari
+
+  - title: Le paysage
+    description: "KServe, Kubeflow, les GPU : ce que tu trouveras en entreprise, et quand t'en servir."
+    chapters:
+      - 05-paysage
+
+  - title: Projet final
+    description: "Git décide du modèle en production : livrer, voir un mauvais modèle refusé, revenir en arrière."
+    chapters:
+      - 06-projet-final
