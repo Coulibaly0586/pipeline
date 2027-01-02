@@ -1,0 +1,5 @@
+variables_principales:
+  - duree_mois
+  - montant_pret_fcfa
+  - revenu_mensuel_fcfa
+lecture: la durée, le montant et le revenu décident du poids de la mensualité dans le budget du client

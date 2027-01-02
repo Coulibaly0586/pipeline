@@ -1,0 +1,55 @@
+questions:
+  - id: permutation
+    type: single
+    points: 4
+    question: "Dans l'importance par permutation, on mélange une variable du jeu de test. Si l'AUC baisse beaucoup :"
+    choices:
+      - "la variable cause le défaut de remboursement"
+      - "le modèle s'appuie beaucoup sur cette variable"
+      - "la variable contient des erreurs"
+    answer: [1]
+    explanation: "L'importance dit ce que le modèle utilise, pas ce qui cause le phénomène."
+
+  - id: proxy
+    type: single
+    points: 4
+    question: "Le modèle ne lit pas le sexe. Peut-il quand même traiter différemment les femmes et les hommes ?"
+    choices:
+      - "Non, c'est impossible"
+      - "Oui, par une variable liée au sexe, comme le secteur d'activité : il faut mesurer le taux d'accord par groupe"
+      - "Oui, mais seulement si le jeu de données est petit"
+    answer: [1]
+    explanation: "Une variable indirecte (proxy) peut faire revenir la variable sensible. On garde le sexe à part pour mesurer."
+
+  - id: quatre-cinquiemes
+    type: single
+    points: 4
+    question: "Le taux d'accord est de 60 % pour un groupe et de 85 % pour un autre. Selon la règle des quatre cinquièmes :"
+    choices:
+      - "tout va bien, l'écart est inférieur à 30 points"
+      - "le ratio vaut 0,71, sous 0,8 : l'écart doit être examiné et justifié"
+      - "il faut supprimer le groupe le moins accordé des données"
+    answer: [1]
+    explanation: "60 / 85 = 0,71. La règle ne prouve pas une discrimination, elle signale un écart à examiner."
+
+  - id: defaut
+    type: single
+    points: 4
+    question: "Pourquoi regarder aussi le taux de défaut de chaque groupe, à côté du taux d'accord ?"
+    choices:
+      - "Pour savoir si un écart d'accord reflète un écart réel de risque, ou un biais"
+      - "Parce que le taux de défaut remplace le taux d'accord"
+      - "Ce n'est pas utile"
+    answer: [0]
+    explanation: "Les deux chiffres ensemble permettent la discussion : le transport a peu de défauts, mais moins d'accords que la restauration."
+
+  - id: personnelles
+    type: single
+    points: 4
+    question: "Lequel de ces principes vient de la protection des données personnelles (loi ivoirienne 2013-450, RGPD) ?"
+    choices:
+      - "Collecter le plus de données possible, au cas où"
+      - "Ne collecter que le nécessaire, protéger l'accès, et pouvoir expliquer une décision automatisée"
+      - "Publier les données pour la transparence"
+    answer: [1]
+    explanation: "La minimisation, la sécurité et le droit à l'explication et au recours humain."

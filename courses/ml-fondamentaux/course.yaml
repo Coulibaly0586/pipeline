@@ -1,0 +1,43 @@
+title: "Les fondamentaux du machine learning"
+description: >-
+  Le cours pour commencer, sans prérequis en mathématiques : ce qu'est
+  vraiment l'intelligence artificielle et d'où elle vient, puis un premier
+  modèle construit de bout en bout sur les prêts d'une microfinance. Explorer
+  des données réelles et sales, les nettoyer, éviter la fuite de données,
+  évaluer honnêtement (le piège de l'exactitude, le seuil et son coût),
+  reconnaître le surapprentissage, puis expliquer le modèle et mesurer son
+  équité. La base du métier d'ingénieur MLOps.
+level: débutant
+status: available
+icon: chart
+fil_rouge: "Le premier modèle de Kori Microfinance - de la question métier au modèle évalué, expliqué et documenté"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/ml-bases"
+
+modules:
+  - title: Comprendre
+    description: L'IA, le machine learning, leur histoire, et le métier.
+    chapters:
+      - 01-panorama
+
+  - title: Les données
+    description: Regarder avant de modéliser, puis préparer sans tricher.
+    chapters:
+      - 02-explorer
+      - 03-preparer
+
+  - title: Le modèle
+    description: Entraîner, évaluer honnêtement, et généraliser.
+    chapters:
+      - 04-evaluer
+      - 05-generaliser
+
+  - title: Un modèle responsable
+    description: Expliquer ses décisions, et mesurer qui il favorise.
+    chapters:
+      - 06-responsable
+
+  - title: Projet final
+    description: Le modèle de Kori, reproductible et documenté, prêt à être industrialisé.
+    chapters:
+      - 07-projet-final

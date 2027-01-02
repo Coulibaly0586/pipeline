@@ -1,0 +1,55 @@
+questions:
+  - id: pourquoi
+    type: single
+    points: 4
+    question: "Pourquoi explorer les données avant d'entraîner un modèle ?"
+    choices:
+      - "Parce que scikit-learn l'exige"
+      - "Parce que le modèle apprend tout ce qu'il y a dans les données, y compris les doublons, les trous et les erreurs de saisie"
+      - "Pour gagner du temps de calcul"
+    answer: [1]
+    explanation: "Un modèle ne sait pas qu'une valeur est une faute de frappe : il l'apprend comme le reste."
+
+  - id: float
+    type: single
+    points: 4
+    question: "Les revenus sont des nombres entiers, mais pandas lit la colonne en float64. Pourquoi ?"
+    choices:
+      - "La colonne contient des valeurs manquantes (NaN), qui n'existent pas pour les entiers"
+      - "Les revenus ont des centimes cachés"
+      - "pandas lit toujours les nombres en float64"
+    answer: [0]
+    explanation: "NaN est une valeur décimale spéciale : une seule case vide suffit à changer le type de toute la colonne."
+
+  - id: mediane
+    type: single
+    points: 4
+    question: "Le revenu moyen est de 157 000 F CFA, le revenu médian de 140 000 F CFA. Que conclure ?"
+    choices:
+      - "Les données sont fausses"
+      - "Quelques revenus élevés tirent la moyenne vers le haut : la médiane décrit mieux le client typique"
+      - "La moitié des clients gagne 157 000 F CFA ou plus"
+    answer: [1]
+    explanation: "La médiane partage les clients en deux moitiés ; la moyenne est sensible aux valeurs extrêmes."
+
+  - id: proportion
+    type: single
+    points: 4
+    question: "Que donne d.groupby('secteur_activite')['defaut'].mean() ?"
+    choices:
+      - "Le nombre de défauts par secteur"
+      - "Le taux de défaut de chaque secteur, parce que la moyenne d'une colonne 0/1 est une proportion"
+      - "Le montant moyen perdu par secteur"
+    answer: [1]
+    explanation: "Sur 100 prêts dont 17 en défaut, la moyenne de la colonne defaut vaut 0,17."
+
+  - id: aberrante
+    type: single
+    points: 4
+    question: "Un revenu mensuel de 11 800 000 F CFA chez un client de microfinance : que faire ?"
+    choices:
+      - "Le garder tel quel : c'est une vraie donnée"
+      - "Le traiter comme une erreur de saisie probable (ici deux zéros de trop), et ne pas laisser le modèle l'apprendre"
+      - "Supprimer toute la colonne des revenus"
+    answer: [1]
+    explanation: "Une valeur aberrante n'est pas toujours fausse, mais une valeur invraisemblable pour le métier l'est presque toujours."

@@ -1,0 +1,7 @@
+title: "Préparer les données, sans tricher"
+number: 3
+duration_minutes: 60
+objectives:
+  - "Nettoyer un export : doublons, fautes de saisie, valeurs manquantes"
+  - "Reconnaître une fuite de données : une variable qu'on ne connaîtra pas au moment de prédire"
+  - "Écarter une variable sensible des entrées du modèle, tout en la gardant pour l'audit"

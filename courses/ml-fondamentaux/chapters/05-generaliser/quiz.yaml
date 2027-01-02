@@ -1,0 +1,55 @@
+questions:
+  - id: signe
+    type: single
+    points: 4
+    question: "Un modèle a une AUC de 0,99 à l'entraînement et de 0,64 en test. Que se passe-t-il ?"
+    choices:
+      - "Il sous-apprend : il est trop simple"
+      - "Il surapprend : il a appris par cœur le bruit des données d'entraînement"
+      - "Le jeu de test est faux"
+    answer: [1]
+    explanation: "Un grand écart entre entraînement et test est le signe du surapprentissage."
+
+  - id: hyperparametre
+    type: single
+    points: 4
+    question: "La profondeur maximale d'un arbre (max_depth) est :"
+    choices:
+      - "Un paramètre, appris par le modèle pendant l'entraînement"
+      - "Un hyperparamètre, choisi avant l'entraînement"
+      - "Une métrique d'évaluation"
+    answer: [1]
+    explanation: "Les questions de l'arbre sont apprises ; sa profondeur maximale est un réglage qu'on choisit."
+
+  - id: pas-le-test
+    type: single
+    points: 4
+    question: "Pourquoi ne pas choisir la profondeur de l'arbre d'après son score sur le jeu de test ?"
+    choices:
+      - "Parce que le test servirait alors à décider : son score serait trop optimiste et ne représenterait plus l'avenir"
+      - "Parce que c'est trop lent"
+      - "Parce que le test est trop petit"
+    answer: [0]
+    explanation: "On règle par validation croisée sur l'entraînement, et on mesure une seule fois sur le test, à la fin."
+
+  - id: cv
+    type: single
+    points: 4
+    question: "Une validation croisée à 5 parts :"
+    choices:
+      - "entraîne 5 modèles différents et garde le meilleur"
+      - "apprend 5 fois sur 4 parts de l'entraînement et mesure sur la cinquième, puis fait la moyenne des 5 scores"
+      - "coupe le jeu de test en 5"
+    answer: [1]
+    explanation: "Chaque part sert une fois de mesure : l'estimation est plus fiable qu'avec une seule coupe."
+
+  - id: simple
+    type: single
+    points: 4
+    question: "La logistique fait 0,774 en validation croisée, l'arbre le mieux réglé 0,686. Que retenir ?"
+    choices:
+      - "L'arbre, parce qu'il est plus sophistiqué"
+      - "La logistique : elle est meilleure, et plus simple à expliquer et à surveiller"
+      - "Les deux, en faisant la moyenne"
+    answer: [1]
+    explanation: "Un modèle plus complexe ne vaut la peine que s'il gagne nettement, mesuré honnêtement."

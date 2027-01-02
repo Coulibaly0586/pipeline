@@ -1,0 +1,25 @@
+# Cours Fondamentaux du ML : Kori Microfinance, un premier modèle avec pandas et scikit-learn.
+- scenario: "01"
+  checks: [01-panorama]
+- scenario: "02"
+  checks: [02-explorer]
+- scenario: "03"
+  checks: [03-preparer]
+# Contre-test : le nettoyage garde la fuite relance_envoyee
+- scenario: 03-fuite
+  checks: ["03-preparer:02-fuite"]
+  expect: fail
+- scenario: "04"
+  checks: [04-evaluer]
+- scenario: "05"
+  checks: [05-generaliser]
+- scenario: "06"
+  checks: [06-responsable]
+- scenario: "07"
+  checks: [07-projet-final]
+# Contre-test : le script final lit relance_envoyee, son AUC est trop belle
+- scenario: 07-fuite
+  checks: ["07-projet-final:01-script"]
+  expect: fail
+- scenario: fin
+  checks: [01-panorama, 02-explorer, 03-preparer, 04-evaluer, 05-generaliser, 06-responsable, 07-projet-final]

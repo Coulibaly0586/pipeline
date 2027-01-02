@@ -1,0 +1,9 @@
+title: "L'IA, le machine learning et leur histoire"
+number: 1
+duration_minutes: 60
+objectives:
+  - "Distinguer intelligence artificielle, machine learning, apprentissage profond et IA générative"
+  - "Situer les grandes étapes de l'histoire de l'IA, de Turing aux modèles de langage"
+  - "Reconnaître un problème d'apprentissage supervisé, non supervisé ou par renforcement"
+  - "Connaître les métiers de la donnée, et la place de l'ingénieur MLOps"
+  - "Cadrer un projet : la question, la cible, la métrique"

@@ -1,0 +1,6 @@
+title: "Surapprentissage et validation croisée"
+number: 5
+duration_minutes: 60
+objectives:
+  - "Reconnaître un modèle qui apprend par cœur : excellent à l'entraînement, médiocre en test"
+  - "Régler un hyperparamètre avec la validation croisée, sans toucher au jeu de test"
