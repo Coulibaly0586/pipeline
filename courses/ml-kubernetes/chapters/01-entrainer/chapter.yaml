@@ -1,0 +1,7 @@
+title: "Entraîner dans le cluster"
+number: 1
+duration_minutes: 75
+objectives:
+  - "Savoir ce que Kubernetes apporte (et coûte) à un projet de machine learning"
+  - "Installer le registre MLflow dans un cluster, avec un volume et des limites de mémoire"
+  - "Lancer un entraînement dans un Job, et le planifier avec un CronJob"

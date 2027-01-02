@@ -23,6 +23,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "kubernetes-cka", why: "Déployer, exposer, sécuriser et dépanner sur un cluster." },
   { id: "gitops", why: "Helm et Argo CD : Git devient la seule source de vérité de ce qui tourne." },
   { id: "securite-k8s", why: "Pod Security, politiques Kyverno, images scannées et audit CIS du cluster." },
+  { id: "ml-kubernetes", why: "Des modèles sur un cluster : entraînement en Jobs, mise à l'échelle sous charge, canari qui se retire seul, livraison par Git." },
 ];
 
 /** Rang d'un cours dans le parcours (les cours hors parcours à la fin). */
@@ -65,6 +66,6 @@ export const CAREERS: Career[] = [
     id: "mlops",
     title: "Ingénieur MLOps",
     role: "Mettre les modèles de machine learning en production et les y garder fiables : reproductibilité, registre, API, CI, surveillance et réentraînement.",
-    ids: ["linux-essentiels", "bash", "git", "docker-dca", "python-devops", "ml-fondamentaux", "postgresql", "cicd-github-actions", "observabilite", "mlops", "kubernetes-cka", "gitops"],
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "python-devops", "ml-fondamentaux", "postgresql", "cicd-github-actions", "observabilite", "mlops", "kubernetes-cka", "gitops", "ml-kubernetes"],
   },
 ];

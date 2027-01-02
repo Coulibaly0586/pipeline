@@ -1,0 +1,7 @@
+title: "Le paysage : KServe, Kubeflow, GPU"
+number: 5
+duration_minutes: 50
+objectives:
+  - "Situer les grands outils du ML sur Kubernetes, et savoir lesquels éviter au début"
+  - "Comprendre comment Kubernetes attribue un GPU, et lire un pod qui n'en trouve pas"
+  - "Décrire le service de Kori en une ressource KServe"

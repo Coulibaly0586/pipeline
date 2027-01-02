@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: { name: kori, namespace: argocd }
+spec:
+  project: default
+  source:
+    repoURL: ssh://git@kori-depot/srv/git/kori.git
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kori
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }

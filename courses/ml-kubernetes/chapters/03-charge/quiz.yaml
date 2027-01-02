@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "3 pods à 140 % de CPU, une cible à 70 %, maxReplicas à 10. Combien de pods le HPA demande-t-il ?"
+    choices:
+      - "4"
+      - "6"
+      - "10"
+    answer: [1]
+    explanation: "3 × 140 / 70 = 6."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Le HPA affiche <unknown>/70%. Cause la plus probable ?"
+    choices:
+      - "Le modèle est mauvais"
+      - "Les conteneurs n'ont pas de requests.cpu, ou metrics-server ne répond pas"
+      - "Le Service est de type NodePort"
+    answer: [1]
+    explanation: "L'utilisation est un pourcentage de la demande de CPU : sans demande, pas de calcul."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Pourquoi retirer replicas du manifeste quand un HPA est en place ?"
+    choices:
+      - "Le champ est interdit"
+      - "Chaque apply écraserait la décision du HPA"
+      - "Pour aller plus vite"
+    answer: [1]
+    explanation: "Deux sources décideraient du même nombre : en pleine charge, un apply ramènerait l'API à 2 pods."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Ton modèle calcule sur GPU. Le HPA sur le CPU convient-il ?"
+    choices:
+      - "Oui, toujours"
+      - "Non : le CPU peut rester bas alors que le GPU sature ; mieux vaut les demandes ou la file d'attente"
+      - "Oui, si on met maxReplicas à 100"
+    answer: [1]
+    explanation: "On choisit le signal qui suit vraiment la charge."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Les nouveaux pods restent Pending pendant le pic. Que manque-t-il ?"
+    choices:
+      - "Des nœuds : le HPA n'ajoute que des pods"
+      - "Un second HPA"
+      - "Une sonde de vie"
+    answer: [0]
+    explanation: "Ajouter des machines est le rôle d'un autoscaler de nœuds."

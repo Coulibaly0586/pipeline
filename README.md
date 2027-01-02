@@ -65,6 +65,7 @@ uvicorn app.main:app --reload
 | 20 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
 | 21 | [GitOps - Helm et Argo CD](courses/gitops) (6 chapitres, dont un projet final) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
 | 22 | [Sécurité de Kubernetes](courses/securite-k8s) (6 chapitres, dont un projet final) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
+| 23 | [ML sur Kubernetes](courses/ml-kubernetes) (6 chapitres, dont un projet final) | Le modèle de Kori sur un cluster kind : entraînement en Job et CronJob, API et init container, HPA sous charge, canari Argo Rollouts jugé sur le taux de refus, GPU et KServe, livraison par Argo CD |
 
 Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
 

@@ -1,0 +1,7 @@
+title: "Servir le modèle"
+number: 2
+duration_minutes: 70
+objectives:
+  - "Écrire la version du modèle dans le manifeste, et la télécharger avec un init container"
+  - "Distinguer les trois sondes, et savoir ce que chacune déclenche"
+  - "Remplacer tous les pods sous trafic sans perdre une seule demande, et le prouver"

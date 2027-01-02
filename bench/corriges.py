@@ -128,6 +128,13 @@ PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
         "La fiche du modèle dit aussi ce qui n'est pas mesuré : l'équité entre femmes et hommes, faute de donnée.",
     ], [("reentrainer.sh", "reentrainer.sh"), ("retour_arriere.sh", "retour_arriere.sh"), ("RUNBOOK.md", "RUNBOOK.md"),
         ("FICHE_MODELE.md", "FICHE_MODELE.md")]),
+    "ml-kubernetes": ("06-projet-final", [
+        "L'Application ne suit que `k8s/` : les entraînements et les tests de charge sont des actions, pas un état à maintenir.",
+        "Aucun nombre de pods dans Git pour l'API : le HPA et Argo Rollouts en décident, et Argo CD ne les contredit pas.",
+        "Livrer un modèle est un commit d'une ligne, `KORI_MODELE_VERSION` ; le canari décide ensuite s'il reste.",
+        "Un refus protège les clients, mais Git demande toujours le mauvais modèle : le `git revert` fait partie de la procédure.",
+        "Le runbook dit aussi quoi ne pas faire : relever le seuil de l'analyse pour qu'un modèle passe.",
+    ], [("kori.yaml", "argocd/kori.yaml"), ("RUNBOOK.md", "RUNBOOK.md")]),
     "ml-fondamentaux": ("07-projet-final", [
         "Le script part de l'export brut et refait le nettoyage lui-même : aucun fichier intermédiaire à maintenir.",
         "La liste des variables est écrite une fois, sans `sexe` ni `relance_envoyee` : le sexe ne sert qu'à l'audit, après la prédiction.",

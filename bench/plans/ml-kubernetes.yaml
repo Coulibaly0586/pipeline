@@ -1,0 +1,29 @@
+# ML sur Kubernetes : un cluster kind (ports 8030, 5030, 9098), Argo Rollouts, puis Argo CD et un serveur Git (2223).
+- scenario: "01"
+  checks: [01-entrainer]
+- scenario: "02"
+  checks: [02-servir]
+- scenario: "03"
+  checks: [03-charge]
+- scenario: "04"
+  checks: ["04-canari:01-rollout", "04-canari:02-bon-modele"]
+# Contre-test : le mauvais modèle existe, mais aucun canari ne l'a jugé
+- scenario: 04-sans-analyse
+  checks: ["04-canari:03-mauvais-modele"]
+  expect: fail
+- scenario: 04-refus
+  checks: [04-canari]
+- scenario: "05"
+  checks: [05-paysage]
+# Projet final : le banc applique sa solution de référence (bench/scenarios/ml-kubernetes/projet/)
+- scenario: "06"
+  checks: ["06-projet-final:01-gitops", "06-projet-final:02-livrer"]
+# Contre-test : le mauvais modèle est refusé par le canari, mais Git le demande toujours
+- scenario: 06-oubli
+  checks: ["06-projet-final:03-refus"]
+  expect: fail
+- scenario: 06-retour
+  checks: [06-projet-final]
+# Toutes les étapes, revérifiées à la fin : aucune ne doit casser avec la suite du cours
+- scenario: fin
+  checks: [01-entrainer, 02-servir, 03-charge, 04-canari, 05-paysage, 06-projet-final]

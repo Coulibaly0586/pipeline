@@ -1,0 +1,7 @@
+title: "Tenir la charge"
+number: 3
+duration_minutes: 55
+objectives:
+  - "Comprendre comment un HorizontalPodAutoscaler décide du nombre de pods"
+  - "Mettre l'API à l'échelle automatiquement, sur l'utilisation du CPU"
+  - "Mesurer le résultat sous une vraie charge : débit, latence, erreurs"

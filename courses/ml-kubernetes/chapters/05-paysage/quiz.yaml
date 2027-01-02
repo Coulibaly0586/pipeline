@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Ton équipe a un seul modèle en production. Faut-il installer KServe ?"
+    choices:
+      - "Oui, c'est obligatoire sur Kubernetes"
+      - "Probablement pas : des ressources standard suffisent, et il y a moins à maintenir"
+      - "Oui, pour avoir des GPU"
+    answer: [1]
+    explanation: "Un outil de plateforme se rentabilise quand la même chose se répète pour beaucoup de modèles."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Un pod demande nvidia.com/gpu: 1 et l'utilise 10 % du temps. Que se passe-t-il les 90 % restants ?"
+    choices:
+      - "Un autre pod en profite automatiquement"
+      - "Le GPU reste réservé, et inutilisé"
+      - "Kubernetes supprime le pod"
+    answer: [1]
+    explanation: "Sans partage configuré (time-slicing, MIG), un GPU demandé est réservé en entier."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "À quoi sert un taint sur les nœuds GPU ?"
+    choices:
+      - "À accélérer les calculs"
+      - "À empêcher les pods qui n'en ont pas besoin de s'y installer"
+      - "À compter les GPU"
+    answer: [1]
+    explanation: "Seuls les pods qui tolèrent le taint peuvent y aller."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Dans ce chapitre, pourquoi l'InferenceService ne devient-il jamais prêt ?"
+    choices:
+      - "Le modèle est trop gros"
+      - "Seules les définitions sont installées, pas le contrôleur qui les exécute"
+      - "Il manque un GPU"
+    answer: [1]
+    explanation: "Une CRD décrit et valide une ressource ; c'est un contrôleur qui agit."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Le canari de KServe aurait-il retiré seul la version 3 ?"
+    choices:
+      - "Oui, il mesure le taux de refus"
+      - "Non : il répartit le trafic, mais c'est à toi de juger les décisions du modèle"
+      - "Oui, grâce au GPU"
+    answer: [1]
+    explanation: "canaryTrafficPercent fixe une part de trafic ; l'analyse métier reste à construire."
