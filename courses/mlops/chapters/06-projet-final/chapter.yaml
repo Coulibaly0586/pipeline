@@ -1,0 +1,9 @@
+title: "Projet final : la saison sèche"
+number: 6
+duration_minutes: 90
+projet: true
+objectives:
+  - "réentraîner le modèle sur l'historique et les prêts de la saison sèche"
+  - "ne le mettre en production que s'il bat le champion sur des données récentes"
+  - "pouvoir revenir au modèle précédent en une commande, sans redéployer"
+  - "laisser un runbook à la personne d'astreinte, et une fiche du modèle à ceux qui le jugent"

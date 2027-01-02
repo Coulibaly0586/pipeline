@@ -1,0 +1,56 @@
+questions:
+  - id: roles
+    type: multiple
+    points: 4
+    question: "Quels sont les deux rôles de MLflow dans ce cours ? (plusieurs réponses)"
+    choices:
+      - "Garder la trace de chaque entraînement : paramètres, métriques, fichiers"
+      - "Entraîner les modèles plus vite, sur GPU"
+      - "Tenir un registre de modèles versionnés, avec des alias comme champion"
+      - "Remplacer scikit-learn"
+    answer: [0, 2]
+    explanation: "Le suivi des expériences et le registre de modèles. L'entraînement reste fait par scikit-learn."
+
+  - id: volume
+    type: single
+    points: 4
+    question: "Pourquoi les données du serveur MLflow sont-elles dans un volume nommé ?"
+    choices:
+      - "Pour qu'elles soient plus rapides"
+      - "Pour que recréer ou mettre à jour le conteneur n'efface pas l'historique des runs et les modèles"
+      - "Parce que SQLite l'exige"
+    answer: [1]
+    explanation: "Sans volume, un docker compose down suivi d'un up repart d'un MLflow vide."
+
+  - id: pickle
+    type: single
+    points: 4
+    question: "Pourquoi MLflow 3 enregistre-t-il les modèles scikit-learn avec skops plutôt qu'avec pickle ?"
+    choices:
+      - "skops produit des fichiers plus petits"
+      - "Un fichier pickle peut exécuter du code au chargement : charger un modèle piégé revient à lancer un programme inconnu"
+      - "pickle ne marche pas avec Docker"
+    answer: [1]
+    explanation: "skops ne contient que des données et refuse les types qu'on n'a pas déclarés de confiance."
+
+  - id: alias
+    type: single
+    points: 4
+    question: "Pourquoi la production charge-t-elle models:/risque-credit@champion plutôt que models:/risque-credit/2 ?"
+    choices:
+      - "Pour changer de modèle (ou revenir en arrière) en déplaçant l'alias, sans toucher au code ni reconstruire l'image"
+      - "Parce que les numéros de version changent à chaque redémarrage"
+      - "Parce que MLflow interdit les numéros"
+    answer: [0]
+    explanation: "Le code demande un rôle (champion), le registre dit quelle version le tient aujourd'hui."
+
+  - id: comparer
+    type: single
+    points: 4
+    question: "Deux runs : AUC 0,79 sur prets.csv, AUC 0,83 sur un autre fichier. Peut-on dire que le second est meilleur ?"
+    choices:
+      - "Oui, 0,83 est plus grand"
+      - "Non : entraînés et validés sur des données différentes, leurs AUC ne se comparent pas"
+      - "Oui, si les deux utilisent le même algorithme"
+    answer: [1]
+    explanation: "Une AUC dépend des données sur lesquelles on la mesure. Pour comparer, on évalue les deux modèles sur les mêmes données."

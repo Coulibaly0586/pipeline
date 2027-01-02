@@ -1,0 +1,38 @@
+title: "MLOps : du notebook à la production"
+description: >-
+  Un modèle de machine learning qui marche dans un notebook n'est pas encore
+  un service. Tu prends le modèle de risque de crédit d'une microfinance et tu
+  l'industrialises : un entraînement reproductible, le suivi des expériences
+  et un registre de modèles avec MLflow, une API de scoring en Docker, des
+  tests et une barrière qui refuse un modèle moins bon, la surveillance de la
+  dérive des données, puis la boucle complète du réentraînement au retour
+  arrière.
+level: intermédiaire
+status: available
+icon: flow
+fil_rouge: "Le modèle de risque de Kori Microfinance - du notebook d'Aïcha à un service surveillé et réentraîné"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/kori"
+
+modules:
+  - title: Reproduire
+    description: Un entraînement qui donne le même modèle, et la trace de chaque essai.
+    chapters:
+      - 01-reproductible
+      - 02-experiences
+
+  - title: Servir
+    description: Le modèle champion derrière une API, et une barrière avant la production.
+    chapters:
+      - 03-servir
+      - 04-automatiser
+
+  - title: Surveiller
+    description: Voir en production ce que le modèle décide, et quand les clients changent.
+    chapters:
+      - 05-surveiller
+
+  - title: Projet final
+    description: La saison sèche a changé les clients - réentraîner, promouvoir, et savoir revenir en arrière.
+    chapters:
+      - 06-projet-final

@@ -1,0 +1,7 @@
+title: "Surveiller le modèle en production"
+number: 5
+duration_minutes: 60
+objectives:
+  - "Exposer les décisions du modèle à Prometheus, et alerter sur un taux de refus anormal"
+  - "Distinguer la dérive des données de la dérive du concept"
+  - "Mesurer la dérive avec le PSI, variable par variable"

@@ -1,0 +1,8 @@
+title: "Du notebook à un entraînement reproductible"
+number: 1
+duration_minutes: 60
+objectives:
+  - "Comprendre pourquoi un notebook ne suffit pas à mettre un modèle en production"
+  - "Figer l'environnement d'entraînement dans une image Docker aux versions exactes"
+  - "Identifier les données par leur empreinte SHA-256"
+  - "Écrire un script d'entraînement qui donne deux fois exactement le même résultat"

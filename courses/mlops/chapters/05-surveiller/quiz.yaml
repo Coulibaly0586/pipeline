@@ -1,0 +1,55 @@
+questions:
+  - id: silence
+    type: single
+    points: 4
+    question: "Pourquoi les alertes habituelles (erreurs 500, latence) ne suffisent-elles pas pour un modèle ?"
+    choices:
+      - "Elles sont trop lentes"
+      - "Un modèle peut répondre vite, en code 200, avec des prédictions de plus en plus fausses"
+      - "Prometheus ne sait pas surveiller Python"
+    answer: [1]
+    explanation: "La dégradation d'un modèle est silencieuse côté service. Il faut regarder ses décisions et ses entrées."
+
+  - id: tardive
+    type: single
+    points: 4
+    question: "Pourquoi ne pas surveiller directement l'AUC du modèle en production ?"
+    choices:
+      - "Parce qu'on ne sait si un prêt est remboursé que des semaines plus tard : l'AUC réelle arrive trop tard pour alerter"
+      - "Parce que l'AUC ne se calcule qu'à l'entraînement"
+      - "Parce que Prometheus ne stocke pas de nombres décimaux"
+    answer: [0]
+    explanation: "En attendant les issues, le taux de refus et la dérive des entrées servent de signaux précoces."
+
+  - id: sortes
+    type: single
+    points: 4
+    question: "À revenu égal, les agriculteurs remboursent moins bien en saison sèche. De quelle dérive s'agit-il ?"
+    choices:
+      - "La dérive des données : les entrées changent"
+      - "La dérive du concept : le lien entre les entrées et le résultat change"
+      - "Ce n'est pas une dérive"
+    answer: [1]
+    explanation: "Les entrées peuvent être identiques : c'est la règle apprise qui n'est plus vraie. Seul un réentraînement la corrige."
+
+  - id: psi
+    type: single
+    points: 4
+    question: "Le PSI du revenu vaut 0,40. Que conclure ?"
+    choices:
+      - "Le modèle est faux, il faut le remplacer immédiatement"
+      - "La répartition des revenus a nettement changé depuis l'entraînement : il faut enquêter"
+      - "Rien, le PSI n'a de sens que sous 0,1"
+    answer: [1]
+    explanation: "Au-delà de 0,2, la dérive est significative. C'est un point de départ d'enquête, pas une décision automatique."
+
+  - id: refus
+    type: single
+    points: 4
+    question: "Pourquoi alerter sur la part de refus plutôt que sur le nombre de refus ?"
+    choices:
+      - "Un jour de forte activité, le nombre monte sans que rien ne change : la part, elle, reste stable"
+      - "Parce que Prometheus ne sait pas compter"
+      - "C'est la même chose"
+    answer: [0]
+    explanation: "Diviser par le total des décisions retire l'effet du volume : seule une vraie variation du comportement déclenche l'alerte."
