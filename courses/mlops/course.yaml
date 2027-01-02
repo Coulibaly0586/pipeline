@@ -33,7 +33,13 @@ modules:
     chapters:
       - 05-surveiller
 
+  - title: Passer à l'échelle
+    description: Des données versionnées et validées, puis un cycle de vie qui tourne seul.
+    chapters:
+      - 06-donnees
+      - 07-orchestrer
+
   - title: Projet final
     description: La saison sèche a changé les clients - réentraîner, promouvoir, et savoir revenir en arrière.
     chapters:
-      - 06-projet-final
+      - 08-projet-final

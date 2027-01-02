@@ -1,0 +1,21 @@
+# Le pipeline des données au modèle : dvc repro ne relance que ce qui a changé
+stages:
+  valider:
+    cmd: python entrainement/valider.py donnees/prets.csv > validation.txt
+    deps:
+      - entrainement/valider.py
+      - donnees/prets.csv
+    outs:
+      - validation.txt:
+          cache: false
+  entrainer:
+    cmd: python entrainement/entrainer.py --donnees donnees/prets.csv --algo boosting --sortie modeles/pipeline
+    deps:
+      - validation.txt
+      - entrainement/entrainer.py
+      - donnees/prets.csv
+    outs:
+      - modeles/pipeline/modele.joblib
+    metrics:
+      - modeles/pipeline/metriques.json:
+          cache: false

@@ -1,0 +1,55 @@
+questions:
+  - id: cron
+    type: single
+    points: 4
+    question: "Qu'apporte un orchestrateur par rapport à une ligne de cron ?"
+    choices:
+      - "Rien : cron fait la même chose"
+      - "L'enchaînement des étapes, les reprises en cas d'échec passager, l'historique des exécutions, une interface et des paramètres"
+      - "Il rend les modèles plus précis"
+    answer: [1]
+    explanation: "Cron lance une commande à l'heure dite ; il ne sait ni enchaîner, ni réessayer, ni garder la trace."
+
+  - id: task-flow
+    type: single
+    points: 4
+    question: "Dans Prefect, quelle est la différence entre @task et @flow ?"
+    choices:
+      - "Aucune"
+      - "Une tâche est une étape (avec ses reprises) ; un flux enchaîne des tâches, et peut lancer d'autres flux"
+      - "Un flux tourne sur le serveur, une tâche sur ton poste"
+    answer: [1]
+    explanation: "reentrainement() appelé depuis surveillance_hebdomadaire() devient un sous-flux, visible dans l'interface."
+
+  - id: garde-fous
+    type: single
+    points: 4
+    question: "Le réentraînement est lancé automatiquement par une alerte. Le nouveau modèle remplace-t-il le champion ?"
+    choices:
+      - "Oui, toujours : c'est le but de l'automatisation"
+      - "Seulement s'il passe la même barrière qu'à la main : sinon le flux se termine avec la raison du refus"
+      - "Seulement le lundi"
+    answer: [1]
+    explanation: "La machine décide quand réentraîner ; les tests et la barrière décident si le modèle change."
+
+  - id: code-1
+    type: single
+    points: 4
+    question: "Pourquoi la tâche executer ne lève-t-elle pas d'erreur quand un script renvoie le code 1 ?"
+    choices:
+      - "Par oubli"
+      - "Parce que le code 1 signifie ici un refus attendu (barrière, alerte, données refusées) : le flux doit le lire et décider, pas échouer"
+      - "Parce que Prefect ignore les codes de sortie"
+    answer: [1]
+    explanation: "Une panne (code 2, exception) fait échouer la tâche et déclenche les reprises ; un refus est une réponse normale."
+
+  - id: airflow
+    type: single
+    points: 4
+    question: "Ton entreprise utilise Airflow, pas Prefect. Qu'est-ce qui se transpose ?"
+    choices:
+      - "Rien : il faut tout réapprendre"
+      - "Les concepts : des tâches, leurs dépendances, un planning, des reprises, un historique ; seule la syntaxe change"
+      - "Seulement l'interface web"
+    answer: [1]
+    explanation: "Un DAG Airflow, un flux Prefect ou un pipeline Kubeflow décrivent la même chose."

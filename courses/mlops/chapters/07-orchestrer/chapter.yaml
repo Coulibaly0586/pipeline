@@ -1,0 +1,8 @@
+title: "Orchestrer le cycle de vie"
+number: 7
+duration_minutes: 75
+objectives:
+  - "Comprendre ce qu'apporte un orchestrateur : planification, reprises, historique, dépendances"
+  - "Écrire des flux Prefect qui réutilisent les scripts du cours"
+  - "Planifier la notation nocturne et la surveillance hebdomadaire"
+  - "Déclencher le réentraînement automatiquement quand la surveillance alerte, toujours à travers la barrière"
