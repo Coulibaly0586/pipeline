@@ -1,0 +1,7 @@
+title: "Certificats et TLS"
+number: 5
+duration_minutes: 85
+objectives:
+  - "Expliquer ce qu'un certificat affirme, et qui s'en porte garant"
+  - "Monter une petite autorité de certification"
+  - "Servir un site en TLS, et diagnostiquer les erreurs courantes"

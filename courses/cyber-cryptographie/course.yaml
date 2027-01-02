@@ -1,0 +1,42 @@
+title: "Cryptographie appliquée"
+description: >-
+  Choisir et utiliser la bonne protection, sans inventer la sienne. Sceller des
+  fichiers, chiffrer, casser des mots de passe mal stockés puis bien les
+  stocker, signer, monter une autorité de certification et un site en TLS,
+  exploiter les erreurs classiques pour ne plus les faire, et préparer le
+  passage au post-quantique. Aucune formule à connaître d'avance.
+level: intermédiaire
+status: available
+icon: key
+fil_rouge: "La Clinique Akwaba et le laboratoire Lagune - s'échanger des dossiers médicaux sans que personne d'autre les lise ou les modifie"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/crypto-akwaba"
+
+modules:
+  - title: Une seule clé
+    description: Empreintes, scellés et chiffrement symétrique.
+    chapters:
+      - 01-hachage
+      - 02-symetrique
+
+  - title: Les mots de passe
+    description: Pourquoi ils se cassent, et comment les stocker.
+    chapters:
+      - 03-mots-de-passe
+
+  - title: Deux clés
+    description: Chiffrer pour quelqu'un, signer, et savoir à qui appartient une clé.
+    chapters:
+      - 04-asymetrique
+      - 05-certificats
+
+  - title: Durer
+    description: Les erreurs qui cassent tout, et l'ordinateur quantique.
+    chapters:
+      - 06-erreurs
+      - 07-post-quantique
+
+  - title: Projet final
+    description: Un échange de dossiers chiffré, signé et protégé du rejeu.
+    chapters:
+      - 08-projet-final

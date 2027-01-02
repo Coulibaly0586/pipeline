@@ -14,6 +14,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "cicd-github-actions", why: "Tester, construire et publier automatiquement à chaque commit." },
   { id: "gitlab-ci", why: "La même intégration continue sur ta propre instance GitLab : runner, merge requests, registre, environnements." },
   { id: "jenkins", why: "Le Jenkins des entreprises, monté proprement : tout en code, agents, Jenkinsfile, secrets masqués, reconstruction sans un clic." },
+  { id: "cyber-cryptographie", why: "Sceller, chiffrer, signer et stocker des mots de passe sans se tromper, monter une autorité TLS, et préparer le post-quantique." },
   { id: "devsecops", why: "Secrets, dépendances, code et images : la sécurité dans le pipeline." },
   { id: "vault", why: "Un coffre-fort pour les secrets : politiques, AppRole, identifiants éphémères et audit." },
   { id: "terraform-iac", why: "Décrire l'infrastructure en code, avec un state partagé et des modules." },
@@ -61,7 +62,7 @@ export const CAREERS: Career[] = [
     id: "cybersecurite",
     title: "Ingénieur cybersécurité",
     role: "Comprendre les attaques, protéger et auditer : les bases des systèmes et du réseau, puis la sécurité du code, des secrets et du cluster.",
-    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "cyber-fondamentaux", "nginx", "python-devops", "devsecops", "vault", "kubernetes-cka", "securite-k8s"],
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "cyber-fondamentaux", "nginx", "python-devops", "cyber-cryptographie", "devsecops", "vault", "kubernetes-cka", "securite-k8s"],
   },
   {
     id: "sre",

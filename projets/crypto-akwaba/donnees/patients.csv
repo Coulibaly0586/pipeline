@@ -1,0 +1,301 @@
+id,prenom,motif
+P0001,Yao,paludisme
+P0002,Mariam,diabète
+P0003,Jean,fracture
+P0004,Didier,contrôle annuel
+P0005,Ange,paludisme
+P0006,Ange,grossesse
+P0007,Ange,grossesse
+P0008,Aminata,contrôle annuel
+P0009,Mariam,contrôle annuel
+P0010,Jean,grossesse
+P0011,Mariam,grossesse
+P0012,Serge,paludisme
+P0013,Adjoua,hypertension
+P0014,Jean,fracture
+P0015,Rokia,hypertension
+P0016,Didier,paludisme
+P0017,Didier,hypertension
+P0018,Marc,grossesse
+P0019,Jean,asthme
+P0020,Yao,fracture
+P0021,Issouf,fracture
+P0022,Koffi,grossesse
+P0023,Nadia,grossesse
+P0024,Yao,grossesse
+P0025,Salimata,paludisme
+P0026,Mariam,fracture
+P0027,Ange,grossesse
+P0028,Mariam,diabète
+P0029,Salimata,diabète
+P0030,Nadia,hypertension
+P0031,Issouf,diabète
+P0032,Yao,grossesse
+P0033,Mariam,asthme
+P0034,Awa,asthme
+P0035,Yao,asthme
+P0036,Fatou,grossesse
+P0037,Marc,diabète
+P0038,Fatou,diabète
+P0039,Awa,contrôle annuel
+P0040,Jean,contrôle annuel
+P0041,Rokia,asthme
+P0042,Aminata,asthme
+P0043,Didier,fracture
+P0044,Nadia,paludisme
+P0045,Issouf,fracture
+P0046,Didier,paludisme
+P0047,Ange,paludisme
+P0048,Serge,hypertension
+P0049,Awa,paludisme
+P0050,Serge,contrôle annuel
+P0051,Fatou,hypertension
+P0052,Rokia,contrôle annuel
+P0053,Adjoua,diabète
+P0054,Mariam,grossesse
+P0055,Nadia,paludisme
+P0056,Fatou,contrôle annuel
+P0057,Serge,paludisme
+P0058,Fatou,grossesse
+P0059,Salimata,grossesse
+P0060,Rokia,hypertension
+P0061,Salimata,fracture
+P0062,Awa,contrôle annuel
+P0063,Issouf,paludisme
+P0064,Fatou,contrôle annuel
+P0065,Aminata,fracture
+P0066,Ange,hypertension
+P0067,Didier,asthme
+P0068,Aminata,hypertension
+P0069,Serge,grossesse
+P0070,Issouf,asthme
+P0071,Didier,grossesse
+P0072,Aminata,fracture
+P0073,Serge,hypertension
+P0074,Yao,diabète
+P0075,Adjoua,grossesse
+P0076,Salimata,diabète
+P0077,Awa,paludisme
+P0078,Koffi,fracture
+P0079,Fatou,diabète
+P0080,Didier,contrôle annuel
+P0081,Issouf,grossesse
+P0082,Serge,asthme
+P0083,Didier,diabète
+P0084,Mariam,asthme
+P0085,Salimata,grossesse
+P0086,Mariam,fracture
+P0087,Issouf,paludisme
+P0088,Jean,contrôle annuel
+P0089,Issouf,hypertension
+P0090,Mariam,asthme
+P0091,Ange,contrôle annuel
+P0092,Jean,fracture
+P0093,Salimata,paludisme
+P0094,Fatou,contrôle annuel
+P0095,Koffi,hypertension
+P0096,Awa,asthme
+P0097,Marc,contrôle annuel
+P0098,Jean,hypertension
+P0099,Ange,fracture
+P0100,Aminata,diabète
+P0101,Issouf,paludisme
+P0102,Issouf,contrôle annuel
+P0103,Adjoua,diabète
+P0104,Jean,hypertension
+P0105,Yao,hypertension
+P0106,Nadia,asthme
+P0107,Fatou,fracture
+P0108,Fatou,paludisme
+P0109,Mariam,paludisme
+P0110,Adjoua,fracture
+P0111,Koffi,fracture
+P0112,Marc,hypertension
+P0113,Ange,paludisme
+P0114,Nadia,hypertension
+P0115,Mariam,hypertension
+P0116,Aminata,asthme
+P0117,Mariam,hypertension
+P0118,Issouf,asthme
+P0119,Marc,fracture
+P0120,Awa,fracture
+P0121,Ange,paludisme
+P0122,Aminata,paludisme
+P0123,Koffi,contrôle annuel
+P0124,Issouf,paludisme
+P0125,Ange,asthme
+P0126,Issouf,grossesse
+P0127,Mariam,grossesse
+P0128,Koffi,paludisme
+P0129,Fatou,fracture
+P0130,Serge,grossesse
+P0131,Salimata,contrôle annuel
+P0132,Nadia,grossesse
+P0133,Fatou,hypertension
+P0134,Fatou,contrôle annuel
+P0135,Awa,diabète
+P0136,Koffi,fracture
+P0137,Ange,contrôle annuel
+P0138,Yao,asthme
+P0139,Fatou,grossesse
+P0140,Nadia,hypertension
+P0141,Nadia,grossesse
+P0142,Issouf,grossesse
+P0143,Ange,fracture
+P0144,Aminata,fracture
+P0145,Marc,grossesse
+P0146,Koffi,diabète
+P0147,Rokia,grossesse
+P0148,Marc,paludisme
+P0149,Marc,diabète
+P0150,Jean,contrôle annuel
+P0151,Ange,paludisme
+P0152,Issouf,asthme
+P0153,Marc,contrôle annuel
+P0154,Salimata,grossesse
+P0155,Nadia,paludisme
+P0156,Serge,contrôle annuel
+P0157,Rokia,grossesse
+P0158,Yao,contrôle annuel
+P0159,Mariam,diabète
+P0160,Mariam,diabète
+P0161,Marc,fracture
+P0162,Marc,diabète
+P0163,Issouf,paludisme
+P0164,Nadia,contrôle annuel
+P0165,Awa,diabète
+P0166,Ange,grossesse
+P0167,Serge,paludisme
+P0168,Aminata,grossesse
+P0169,Didier,diabète
+P0170,Rokia,asthme
+P0171,Salimata,grossesse
+P0172,Didier,fracture
+P0173,Didier,contrôle annuel
+P0174,Serge,diabète
+P0175,Fatou,paludisme
+P0176,Rokia,contrôle annuel
+P0177,Mariam,grossesse
+P0178,Awa,fracture
+P0179,Salimata,hypertension
+P0180,Awa,diabète
+P0181,Yao,asthme
+P0182,Fatou,hypertension
+P0183,Adjoua,paludisme
+P0184,Yao,paludisme
+P0185,Yao,grossesse
+P0186,Awa,paludisme
+P0187,Awa,contrôle annuel
+P0188,Nadia,hypertension
+P0189,Rokia,contrôle annuel
+P0190,Marc,grossesse
+P0191,Fatou,paludisme
+P0192,Issouf,paludisme
+P0193,Ange,asthme
+P0194,Salimata,contrôle annuel
+P0195,Yao,diabète
+P0196,Marc,contrôle annuel
+P0197,Marc,contrôle annuel
+P0198,Issouf,asthme
+P0199,Didier,paludisme
+P0200,Didier,paludisme
+P0201,Didier,grossesse
+P0202,Jean,diabète
+P0203,Koffi,hypertension
+P0204,Ange,contrôle annuel
+P0205,Didier,fracture
+P0206,Issouf,hypertension
+P0207,Koffi,paludisme
+P0208,Nadia,paludisme
+P0209,Nadia,paludisme
+P0210,Yao,asthme
+P0211,Awa,fracture
+P0212,Nadia,fracture
+P0213,Issouf,asthme
+P0214,Awa,asthme
+P0215,Awa,paludisme
+P0216,Mariam,asthme
+P0217,Yao,grossesse
+P0218,Fatou,grossesse
+P0219,Fatou,fracture
+P0220,Serge,hypertension
+P0221,Adjoua,paludisme
+P0222,Aminata,asthme
+P0223,Mariam,hypertension
+P0224,Rokia,hypertension
+P0225,Koffi,grossesse
+P0226,Aminata,diabète
+P0227,Salimata,paludisme
+P0228,Rokia,grossesse
+P0229,Didier,asthme
+P0230,Aminata,grossesse
+P0231,Salimata,asthme
+P0232,Ange,contrôle annuel
+P0233,Salimata,contrôle annuel
+P0234,Jean,asthme
+P0235,Didier,asthme
+P0236,Aminata,diabète
+P0237,Nadia,contrôle annuel
+P0238,Marc,hypertension
+P0239,Didier,contrôle annuel
+P0240,Ange,hypertension
+P0241,Aminata,grossesse
+P0242,Fatou,hypertension
+P0243,Rokia,hypertension
+P0244,Awa,grossesse
+P0245,Issouf,diabète
+P0246,Koffi,hypertension
+P0247,Adjoua,grossesse
+P0248,Yao,diabète
+P0249,Marc,diabète
+P0250,Koffi,contrôle annuel
+P0251,Fatou,fracture
+P0252,Salimata,paludisme
+P0253,Aminata,hypertension
+P0254,Jean,asthme
+P0255,Rokia,fracture
+P0256,Nadia,paludisme
+P0257,Koffi,grossesse
+P0258,Mariam,grossesse
+P0259,Nadia,paludisme
+P0260,Adjoua,contrôle annuel
+P0261,Marc,asthme
+P0262,Aminata,grossesse
+P0263,Serge,fracture
+P0264,Didier,contrôle annuel
+P0265,Ange,diabète
+P0266,Didier,grossesse
+P0267,Didier,diabète
+P0268,Salimata,hypertension
+P0269,Nadia,paludisme
+P0270,Adjoua,contrôle annuel
+P0271,Awa,grossesse
+P0272,Awa,diabète
+P0273,Mariam,diabète
+P0274,Issouf,hypertension
+P0275,Salimata,contrôle annuel
+P0276,Ange,contrôle annuel
+P0277,Mariam,diabète
+P0278,Salimata,asthme
+P0279,Jean,diabète
+P0280,Ange,grossesse
+P0281,Yao,fracture
+P0282,Mariam,grossesse
+P0283,Nadia,paludisme
+P0284,Jean,hypertension
+P0285,Rokia,contrôle annuel
+P0286,Serge,fracture
+P0287,Jean,fracture
+P0288,Marc,contrôle annuel
+P0289,Serge,paludisme
+P0290,Awa,grossesse
+P0291,Issouf,fracture
+P0292,Koffi,hypertension
+P0293,Adjoua,contrôle annuel
+P0294,Salimata,asthme
+P0295,Jean,contrôle annuel
+P0296,Adjoua,asthme
+P0297,Jean,hypertension
+P0298,Ange,grossesse
+P0299,Issouf,fracture
+P0300,Marc,diabète

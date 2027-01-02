@@ -1,0 +1,4 @@
+Clinique Akwaba - ordonnance 011
+Patient : P0253
+Médicament : Amoxicilline
+Dose : 500 mg

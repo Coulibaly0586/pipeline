@@ -1,0 +1,7 @@
+title: "Stocker des mots de passe"
+number: 3
+duration_minutes: 70
+objectives:
+  - "Mener une attaque par dictionnaire sur une fuite de labo"
+  - "Expliquer le rôle du sel et du coût"
+  - "Stocker et vérifier des mots de passe avec Argon2id"

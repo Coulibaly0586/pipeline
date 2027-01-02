@@ -1,0 +1,12 @@
+fichier,type,responsable,rotation_jours
+sceau.key,secrete,Akwaba informatique,365
+coffre.key,secrete,Akwaba informatique,365
+jetons.key,secrete,Akwaba informatique,90
+lagune.key,privee,Lagune informatique,90
+lagune.pub,publique,Lagune informatique,90
+lagune-pq.key,privee,Lagune informatique,90
+lagune-pq.pub,publique,Lagune informatique,90
+medecin.key,privee,le médecin signataire,730
+medecin.pub,publique,le médecin signataire,730
+akwaba-signature.key,privee,Akwaba informatique,365
+akwaba-signature.pub,publique,Akwaba informatique,365

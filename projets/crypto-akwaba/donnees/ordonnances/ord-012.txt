@@ -1,0 +1,4 @@
+Clinique Akwaba - ordonnance 012
+Patient : P0281
+Médicament : Amlodipine
+Dose : 5 mg

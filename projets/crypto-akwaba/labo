@@ -1,0 +1,4 @@
+#!/bin/sh
+# Lance une commande dans l'atelier, sur le dossier courant, sous ton utilisateur, et sans réseau
+# (RESEAU=nom ./labo … pour le raccorder à un réseau Docker)
+exec docker run --rm -i --network "${RESEAU:-none}" -u "$(id -u):$(id -g)" -v "$PWD:/travail" crypto-akwaba "$@"

@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Akwaba veut envoyer un fichier que seul Lagune pourra lire. Quelle clé utiliser ?"
+    choices:
+      - "La clé publique de Lagune"
+      - "La clé privée d'Akwaba"
+      - "La clé privée de Lagune"
+    answer: [0]
+    explanation: "Seule Lagune doit pouvoir lire : seule sa clé privée ouvrira."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Pourquoi chiffrer le fichier avec AES, et pas directement avec la clé publique ?"
+    choices:
+      - "AES est plus secret"
+      - "La loi l'impose"
+      - "L'asymétrique est lent et limité à de petits messages"
+    answer: [2]
+    explanation: "C'est le principe du chiffrement hybride."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Une signature valide prouve-t-elle que le message vient d'être écrit ?"
+    choices:
+      - "Oui"
+      - "Non : un ancien message signé reste valide, il faut y mettre une date ou un numéro"
+      - "Oui, avec Ed25519"
+    answer: [1]
+    explanation: "C'est le problème du rejeu."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Quel avantage a une signature sur un HMAC ?"
+    choices:
+      - "Elle chiffre aussi le message"
+      - "Elle est toujours plus rapide"
+      - "Celui qui vérifie ne peut pas signer à la place de l'auteur"
+    answer: [2]
+    explanation: "Avec un HMAC, les deux parties ont la même clé."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Une signature manque sur un fichier. Que fait un bon programme ?"
+    choices:
+      - "Il refuse, comme pour une signature fausse"
+      - "Il passe, rien ne prouve un problème"
+      - "Il signe à la place"
+    answer: [0]
+    explanation: "Sinon, il suffirait de la supprimer pour tromper la vérification."

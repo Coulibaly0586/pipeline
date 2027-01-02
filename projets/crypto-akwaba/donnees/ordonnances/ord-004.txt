@@ -1,0 +1,4 @@
+Clinique Akwaba - ordonnance 004
+Patient : P0124
+Médicament : Paracétamol
+Dose : 1 g

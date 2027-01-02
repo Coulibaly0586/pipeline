@@ -1,0 +1,7 @@
+title: "Clés publiques et signatures"
+number: 4
+duration_minutes: 75
+objectives:
+  - "Chiffrer pour quelqu'un dont on ne connaît que la clé publique"
+  - "Comprendre le chiffrement hybride"
+  - "Signer et vérifier avec Ed25519"
