@@ -57,4 +57,5 @@ Une section pour la dérive, une pour le retour arrière, au minimum.
 
 - L'API REST de MLflow se parle avec `curl` : `GET /api/2.0/mlflow/registered-models/alias?name=…&alias=…` pour lire un alias, `POST /api/2.0/mlflow/registered-models/alias` (JSON : `name`, `alias`, `version`) pour le poser.
 - `tail -n +2` saute la première ligne d'un fichier.
+- Pour aller plus loin que le cahier des charges : confie `prets_v2.csv` à DVC (`dvc add`, `dvc push`), et lance le réentraînement par le flux Prefect `reentrainement/a-la-demande`, avec ses paramètres (`--param donnees=… --param evaluation=…`).
 - Le retour arrière n'a besoin ni de Python ni de l'image d'entraînement : deux alias à échanger, et un `POST /recharger`.

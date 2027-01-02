@@ -1,0 +1,3 @@
+# L'orchestrateur : l'image d'entraînement, plus Prefect
+FROM kori-entrainement
+RUN pip install prefect==3.10.0

@@ -1,0 +1,55 @@
+questions:
+  - id: git
+    type: single
+    points: 4
+    question: "Pourquoi ne pas simplement mettre les fichiers de données dans Git ?"
+    choices:
+      - "Git refuse les fichiers CSV"
+      - "Les données deviennent vite énormes, Git garde chaque version pour toujours sur chaque clone, et certaines sont personnelles"
+      - "Parce que Git ne calcule pas d'empreinte"
+    answer: [1]
+    explanation: "DVC garde dans Git une petite empreinte, et les fichiers dans un stockage à part."
+
+  - id: dvc-fichier
+    type: single
+    points: 4
+    question: "Que contient le fichier donnees/prets.csv.dvc ?"
+    choices:
+      - "Une copie compressée des données"
+      - "L'empreinte (md5) et la taille du fichier : de quoi retrouver la version exacte dans le cache ou le stockage"
+      - "Le mot de passe du stockage"
+    answer: [1]
+    explanation: "C'est ce petit fichier que Git versionne. dvc pull télécharge la version qu'il désigne."
+
+  - id: reproduire
+    type: single
+    points: 4
+    question: "Qu'est-ce qui permet de refaire un modèle entraîné il y a six mois ?"
+    choices:
+      - "Le commit Git de l'époque (le code et les empreintes des données), puis dvc checkout pour les données"
+      - "Le nom du fichier de données"
+      - "La date de l'entraînement dans MLflow"
+    answer: [0]
+    explanation: "Le code, les données exactes et l'environnement figé : c'est la reproductibilité complète."
+
+  - id: lazy
+    type: single
+    points: 4
+    question: "Pourquoi valider avec lazy=True ?"
+    choices:
+      - "Pour valider plus vite"
+      - "Pour obtenir toutes les erreurs d'un fichier d'un coup, et corriger l'export en une seule fois"
+      - "Pour ignorer les erreurs mineures"
+    answer: [1]
+    explanation: "Sans lazy, pandera s'arrête à la première erreur : on corrigerait une erreur à la fois."
+
+  - id: repro
+    type: single
+    points: 4
+    question: "Seul entrainer.py a changé depuis le dernier dvc repro. Que fait dvc repro ?"
+    choices:
+      - "Il relance tout le pipeline"
+      - "Il saute la validation (ses entrées n'ont pas changé) et relance l'entraînement"
+      - "Rien : DVC ne surveille que les données"
+    answer: [1]
+    explanation: "DVC compare les empreintes de chaque entrée à celles de dvc.lock, étape par étape."

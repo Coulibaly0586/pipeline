@@ -1,4 +1,4 @@
-# Cours MLOps : Kori Microfinance, MLflow (5010), l'API de scoring (8010), Prometheus (9095).
+# Cours MLOps : Kori Microfinance, MLflow (5010), l'API de scoring (8010), Prometheus (9095), Prefect (4200).
 - scenario: "01"
   checks: [01-reproductible]
 # Contre-test : un découpage sans graine, l'entraînement n'est plus reproductible
@@ -22,6 +22,14 @@
 - scenario: "05"
   checks: [05-surveiller]
 - scenario: "06"
-  checks: [06-projet-final]
+  checks: [06-donnees]
+# Contre-test : un schéma sans plafond de revenu laisse passer la faute de saisie
+- scenario: 06-sans-plafond
+  checks: ["06-donnees:02-valider"]
+  expect: fail
+- scenario: "07"
+  checks: [07-orchestrer]
+- scenario: "08"
+  checks: [08-projet-final]
 - scenario: fin
-  checks: [01-reproductible, 02-experiences, 03-servir, 04-automatiser, 05-surveiller, 06-projet-final]
+  checks: [01-reproductible, 02-experiences, 03-servir, 04-automatiser, 05-surveiller, 06-donnees, 07-orchestrer, 08-projet-final]

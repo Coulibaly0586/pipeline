@@ -33,6 +33,8 @@ Voici ce que tu vas construire, pièce par pièce, au fil du cours. Chaque chapi
                                 └──────────────────────┘   └───────────────────┘
 ```
 
+Les chapitres 6 et 7 ajoutent deux pièces transversales : le **versionnage des données** (DVC, à gauche de la carte) et un **orchestrateur** (Prefect) qui enchaîne les flèches tout seul.
+
 Deux boucles se croisent : celle du **code** (un changement passe les tests, puis la CI) et celle des **données** (les clients changent, la surveillance le voit, on réentraîne). Le DevOps n'a que la première.
 
 ## D'où vient le MLOps
@@ -51,7 +53,7 @@ Deux boucles se croisent : celle du **code** (un changement passe les tests, pui
 |---|---|---|
 | **0 : manuel** | un notebook, un modèle copié à la main sur un serveur, réentraîné quand quelqu'un y pense | le point de départ, le notebook d'Aïcha |
 | **1 : pipeline automatisé** | l'entraînement est un script reproductible, les modèles sont suivis et promus automatiquement, la production est surveillée, le réentraînement est un geste simple et sûr | ce que tu auras à la fin du cours |
-| **2 : CI/CD du pipeline** | le pipeline lui-même est testé et déployé par la CI, le réentraînement se déclenche seul (par calendrier ou par alerte), de nombreux modèles tournent en parallèle | la suite du parcours : orchestration et Kubernetes |
+| **2 : CI/CD du pipeline** | le pipeline lui-même est testé et déployé par la CI, le réentraînement se déclenche seul (par calendrier ou par alerte), de nombreux modèles tournent en parallèle | les chapitres 6 et 7 (données versionnées, orchestration) vont dans ce sens |
 
 La plupart des équipes ont intérêt à atteindre **solidement le niveau 1** avant de viser le 2. Un niveau 2 bâti sur des données non versionnées et sans surveillance automatise surtout les erreurs.
 
@@ -74,8 +76,9 @@ Le cours utilise des outils libres, qui tournent sur ta machine. Les concepts se
 |---|---|---|
 | suivi des expériences, registre | MLflow | Weights & Biases, Neptune, les registres des clouds |
 | service du modèle | FastAPI + Docker | BentoML, KServe, Seldon, les points de terminaison des clouds |
-| versionner les données | empreinte SHA-256 | DVC, lakeFS |
-| orchestrer | `ci.sh`, GitHub Actions | Airflow, Prefect, Dagster, Kubeflow Pipelines |
+| versionner les données | empreinte SHA-256, puis DVC (ch. 6) | lakeFS, Delta Lake |
+| valider les données | tests pytest, puis pandera (ch. 6) | Great Expectations, Soda |
+| orchestrer | `ci.sh`, GitHub Actions, puis Prefect (ch. 7) | Airflow, Dagster, Kubeflow Pipelines |
 | surveiller | Prometheus, PSI maison | Evidently, WhyLabs, Arize |
 | plateforme tout-en-un | | SageMaker (AWS), Vertex AI (Google), Azure ML, Databricks |
 

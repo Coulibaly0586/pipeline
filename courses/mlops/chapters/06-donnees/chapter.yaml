@@ -1,0 +1,8 @@
+title: "Versionner et valider les données"
+number: 6
+duration_minutes: 75
+objectives:
+  - "Versionner les données avec DVC : Git garde une empreinte, un stockage garde les fichiers"
+  - "Restaurer les données exactes d'un modèle passé, même après leur perte"
+  - "Valider un fichier avant l'entraînement avec un schéma pandera, toutes les erreurs d'un coup"
+  - "Décrire le pipeline des données au modèle dans dvc.yaml : dvc repro ne relance que ce qui a changé"
