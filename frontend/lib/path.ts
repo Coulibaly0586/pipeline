@@ -8,6 +8,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "reseau", why: "Adresses, DNS, TCP, HTTP, TLS et pare-feu : comprendre et dépanner ce qui circule." },
   { id: "nginx", why: "Le point d'entrée en production : répartition de charge, limites, cache, journaux et bascule bleu/vert sans coupure." },
   { id: "python-devops", why: "Des outils d'exploitation en Python : API, CLI, erreurs, YAML, subprocess, exporteur Prometheus et tests." },
+  { id: "ml-fondamentaux", why: "Le machine learning sans prérequis : son histoire, un premier modèle de bout en bout, l'évaluation honnête, la fuite de données et l'équité." },
   { id: "postgresql", why: "Exploiter une base : rôles, sauvegardes testées, restauration à un instant, réplication, requêtes lentes, montée de version." },
   { id: "cicd-github-actions", why: "Tester, construire et publier automatiquement à chaque commit." },
   { id: "gitlab-ci", why: "La même intégration continue sur ta propre instance GitLab : runner, merge requests, registre, environnements." },
@@ -18,6 +19,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "ansible", why: "Configurer et déployer sur plusieurs serveurs avec des playbooks idempotents." },
   { id: "observabilite", why: "Métriques, logs, tableaux de bord et alertes : savoir ce qui se passe en production." },
   { id: "sre", why: "Astreinte, runbooks, incidents et post-mortems : réagir quand ça casse, et apprendre." },
+  { id: "mlops", why: "Un modèle de machine learning en production : entraînement reproductible, MLflow, API, barrière de promotion, dérive et réentraînement." },
   { id: "kubernetes-cka", why: "Déployer, exposer, sécuriser et dépanner sur un cluster." },
   { id: "gitops", why: "Helm et Argo CD : Git devient la seule source de vérité de ce qui tourne." },
   { id: "securite-k8s", why: "Pod Security, politiques Kyverno, images scannées et audit CIS du cluster." },
@@ -58,5 +60,11 @@ export const CAREERS: Career[] = [
     title: "SRE / exploitation",
     role: "Garder la production fiable : serveurs, configuration, observabilité, alertes, SLO et dépannage du cluster.",
     ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "nginx", "python-devops", "postgresql", "ansible", "observabilite", "sre", "kubernetes-cka", "gitops"],
+  },
+  {
+    id: "mlops",
+    title: "Ingénieur MLOps",
+    role: "Mettre les modèles de machine learning en production et les y garder fiables : reproductibilité, registre, API, CI, surveillance et réentraînement.",
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "python-devops", "ml-fondamentaux", "postgresql", "cicd-github-actions", "observabilite", "mlops", "kubernetes-cka", "gitops"],
   },
 ];

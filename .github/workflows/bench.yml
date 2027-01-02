@@ -316,6 +316,40 @@ jobs:
       - name: Rejouer le parcours
         run: python bench/run.py --course jenkins
 
+  parcours-mlops:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'mlops')
+    name: Parcours élève (cours MLOps)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r backend/requirements.txt
+      - name: Rejouer le parcours
+        run: python bench/run.py --course mlops
+
+  parcours-ml-fondamentaux:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'ml-fondamentaux')
+    name: Parcours élève (cours Fondamentaux du ML)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r backend/requirements.txt
+      - name: Rejouer le parcours
+        run: python bench/run.py --course ml-fondamentaux
+
   parcours-postgresql:
     needs: selection
     if: contains(fromJSON(needs.selection.outputs.cours), 'postgresql')

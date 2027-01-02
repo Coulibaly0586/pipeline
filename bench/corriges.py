@@ -120,6 +120,14 @@ PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
         ("alertes-stats.yaml", "prometheus/alertes.yml (groupe ajouté)"), ("stats-erreurs.md", "runbooks/stats-erreurs.md"),
         ("stats-injoignable.md", "runbooks/stats-injoignable.md"), ("route-stats.yaml", "alertmanager/alertmanager.yml (route ajoutée)"),
         ("receiver-stats.yaml", "alertmanager/alertmanager.yml (receiver ajouté)"), ("postmortem-stats.md", "incident/postmortem-stats.md")]),
+    "mlops": ("06-projet-final", [
+        "Le réentraînement ne réinvente rien : il assemble les données, puis passe par `ci.sh` (tests, entraînement, barrière).",
+        "La comparaison se fait sur `evaluation_recente.csv` : les clients d'aujourd'hui, que ni l'ancien ni le nouveau modèle n'a vus.",
+        "Le retour arrière échange deux alias et demande à l'API de recharger : ni image reconstruite, ni conteneur redémarré.",
+        "Le runbook dit quoi faire, et aussi quoi ne pas faire : promouvoir à la main, ou comparer des AUC mesurées sur des données différentes.",
+        "La fiche du modèle dit aussi ce qui n'est pas mesuré : l'équité entre femmes et hommes, faute de donnée.",
+    ], [("reentrainer.sh", "reentrainer.sh"), ("retour_arriere.sh", "retour_arriere.sh"), ("RUNBOOK.md", "RUNBOOK.md"),
+        ("FICHE_MODELE.md", "FICHE_MODELE.md")]),
     "ml-fondamentaux": ("07-projet-final", [
         "Le script part de l'export brut et refait le nettoyage lui-même : aucun fichier intermédiaire à maintenir.",
         "La liste des variables est écrite une fois, sans `sexe` ni `relance_envoyee` : le sexe ne sert qu'à l'audit, après la prédiction.",

@@ -1,0 +1,8 @@
+title: "Suivre les expériences avec MLflow"
+number: 2
+duration_minutes: 60
+objectives:
+  - "Faire tourner un serveur MLflow dans Docker Compose, avec ses données dans un volume"
+  - "Enregistrer chaque entraînement : paramètres, métriques, empreinte des données, modèle"
+  - "Comparer des essais et désigner un champion avec un alias du registre de modèles"
+  - "Savoir pourquoi MLflow enregistre le modèle avec skops plutôt qu'avec pickle"

@@ -1,0 +1,67 @@
+questions:
+  - id: mode
+    type: single
+    points: 4
+    question: "Noter chaque nuit les 20 000 prêts en cours, pour repérer ceux qui deviennent risqués : quel mode de service ?"
+    choices:
+      - "En ligne : une API, une demande à la fois"
+      - "Par lots : un traitement planifié qui note tout d'un coup"
+      - "Aucun des deux"
+    answer: [1]
+    explanation: "Pas d'urgence et beaucoup de lignes : un traitement par lots. L'API sert les demandes une par une, à l'agence."
+
+  - id: validation
+    type: single
+    points: 4
+    question: "Pourquoi valider les entrées avec Pydantic, alors que le modèle accepte n'importe quel nombre ?"
+    choices:
+      - "Justement : le modèle donnerait une probabilité fausse, sans aucune erreur, pour un âge de 12 ans"
+      - "Pour accélérer les prédictions"
+      - "Parce que FastAPI refuse de démarrer sans"
+    answer: [0]
+    explanation: "Une réponse fausse et silencieuse est pire qu'un refus explicite (422) qui dit quel champ pose problème."
+
+  - id: versions
+    type: single
+    points: 4
+    question: "Pourquoi l'image de l'API fige-t-elle la même version de scikit-learn que l'image d'entraînement ?"
+    choices:
+      - "Pour que l'image soit plus légère"
+      - "Un modèle chargé avec une autre version peut donner d'autres prédictions, parfois sans aucun message"
+      - "Parce que Docker l'exige"
+    answer: [1]
+    explanation: "Le fichier du modèle décrit des objets scikit-learn : leur sens peut changer d'une version à l'autre."
+
+  - id: journal
+    type: multiple
+    points: 4
+    question: "À quoi sert le journal des prédictions ? (plusieurs réponses)"
+    choices:
+      - "Expliquer une décision contestée : quelle entrée, quel modèle"
+      - "Mesurer la dérive : ce que le modèle voit aujourd'hui ressemble-t-il à ce qu'il a appris ?"
+      - "Fournir de nouvelles données d'entraînement, une fois l'issue des prêts connue"
+      - "Remplacer les métriques de MLflow"
+    answer: [0, 1, 2]
+    explanation: "Le journal est la mémoire de la production. MLflow, lui, garde la mémoire de l'entraînement."
+
+  - id: seuil
+    type: single
+    points: 4
+    question: "Qui devrait choisir le seuil de probabilité au-delà duquel un prêt est refusé ?"
+    choices:
+      - "Le modèle, pendant l'entraînement"
+      - "Le métier (la direction des risques), qui doit pouvoir le changer sans réentraîner"
+      - "Le serveur MLflow"
+    answer: [1]
+    explanation: "Le modèle estime un risque ; accepter ce risque ou non est une décision d'entreprise, d'où KORI_SEUIL_REFUS."
+
+  - id: resilience
+    type: single
+    points: 4
+    question: "MLflow est en panne au moment où l'API redémarre. Que fait l'API du cours ?"
+    choices:
+      - "Elle ne démarre pas : sans registre, pas de modèle"
+      - "Elle démarre sur la copie locale du dernier champion, et /sante indique « copie locale »"
+      - "Elle sert le modèle au hasard en attendant"
+    answer: [1]
+    explanation: "Une panne du registre ne doit pas devenir une panne de la production. /recharger, lui, répond 503 et garde le modèle en cours."
