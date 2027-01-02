@@ -1,0 +1,13 @@
+groups:
+  - name: sika
+    rules:
+      # La part de transactions bloquées sur 10 minutes : elle double pendant une attaque, ou si le modèle déraille
+      - alert: TauxDeBlocageAnormal
+        expr: >-
+          sum(rate(sika_decisions_total{decision="bloquer"}[10m]))
+          / sum(rate(sika_decisions_total[10m])) > 0.05
+        for: 1m
+        labels:
+          severite: page
+        annotations:
+          resume: "Plus de 5 % des transactions bloquées : attaque en cours, ou modèle qui déraille"

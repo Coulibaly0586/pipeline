@@ -1,0 +1,78 @@
+kind: mission
+title: "Sika : un projet MLOps de A à Z"
+description: >-
+  Sika, un service de paiement mobile, n'a aucun modèle contre la fraude.
+  La directrice des risques te confie le projet entier : cadrer le besoin,
+  entraîner un modèle traçable, choisir le seuil sur ce que coûtent les
+  erreurs, le servir, l'automatiser, le surveiller, tenir une campagne de
+  fraude en production, et transmettre.
+level: avancé
+status: available
+icon: shield
+fil_rouge: "La détection de fraude de Sika, de la feuille blanche à la production"
+# Dossier de travail : les vérifications y sont exécutées.
+workdir: "~/sika"
+
+mission:
+  entreprise: "Sika, un service de paiement mobile en Côte d'Ivoire : transferts, paiements et retraits depuis le téléphone, par USSD ou par l'application"
+  demandeur: "Awa Diabaté, directrice des risques"
+  demande: |
+    Bonjour,
+
+    Comme tu le sais, la fraude nous coûte de plus en plus cher : des comptes volés, des clients piégés par de faux agents. Aujourd'hui, l'équipe fraude épluche les réclamations **après coup**. Je veux qu'on arrête les fraudes **au moment de la transaction**. Tu prends le projet, de bout en bout.
+
+    Ce que j'attends :
+
+    - d'abord un **cadrage** : ce qu'on cherche, avec quelles données, comment on mesure, et ce que coûtent les erreurs ;
+    - un **modèle traçable** : je dois pouvoir dire, pour chaque version, sur quelles données et avec quel code elle a été entraînée ;
+    - un **service de scoring** que la plateforme de paiement appelle pour chaque transaction, et qui répond « bloquer » ou « laisser » ;
+    - aucune mise en production sans **contrôle automatique** : un modèle moins bon ne doit jamais remplacer le bon ;
+    - une **surveillance** qui nous prévient quand le modèle laisse passer trop de fraudes ;
+    - de quoi permettre à l'équipe de l'exploiter **sans toi**, et un **compte rendu** pour moi.
+
+    Les chiffres du service client, pour le seuil : une transaction honnête bloquée nous coûte environ **5 000 F CFA** (l'appel, le temps de débloquer, le client qui risque de partir), et l'équipe ne peut pas traiter plus de **5 % de transactions bloquées**. Une fraude qui passe nous coûte son montant. Côté fraude, on considère qu'un modèle qui arrête **moins de 45 % des fraudes** d'une journée ne fait plus son travail.
+
+    Merci, et tiens-moi au courant !
+    Awa
+  contraintes:
+    - "Chaque modèle est traçable : données (empreinte), code, paramètres et métriques, dans le registre MLflow."
+    - "Le seuil de blocage est choisi sur le coût des erreurs, sans dépasser 5 % de transactions bloquées."
+    - "Aucun modèle ne devient champion sans passer la barrière : au moins aussi bon que le champion, sur les mêmes données."
+    - "L'API ne tourne pas en root, et chaque décision est journalisée."
+    - "Tout tourne en local, ports publiés sur 127.0.0.1 seulement : MLflow 5020, API 8020, Prometheus 9097."
+  livrables:
+    - "Un cadrage (livrables/cadrage.md)"
+    - "Le modèle detection-fraude dans le registre MLflow, et son seuil dans decision.yaml"
+    - "Le service de scoring et sa surveillance, dans compose.yaml"
+    - "Des tests et une barrière de promotion, dans un workflow GitHub Actions"
+    - "Un runbook et une fiche modèle (livrables/RUNBOOK.md, livrables/FICHE_MODELE.md)"
+    - "Un compte rendu pour Awa, chiffres à l'appui (livrables/compte-rendu.md)"
+  prerequis: [ml-fondamentaux, mlops]
+  duree_heures: 7
+
+modules:
+  - title: Cadrer
+    description: "Comprendre le besoin et les données, avant d'écrire une ligne de modèle."
+    chapters:
+      - 01-cadrage
+
+  - title: Construire
+    description: "Un modèle traçable, un seuil choisi sur le coût, un service qui décide."
+    chapters:
+      - 02-modele
+      - 03-service
+
+  - title: Industrialiser
+    description: "Des tests et une barrière, pour que rien de moins bon n'arrive en production."
+    chapters:
+      - 04-ci
+
+  - title: Tenir la production
+    description: "Une campagne de fraude frappe : la voir, la mesurer, réentraîner."
+    chapters:
+      - 05-production
+
+  - title: Transmettre
+    description: "Un runbook, une fiche modèle, et un compte rendu pour Awa."
+    chapters:
+      - 06-passation
