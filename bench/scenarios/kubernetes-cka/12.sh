@@ -13,6 +13,7 @@ kubectl uncordon "$noeud"
 kubectl -n projet rollout restart deployment/memo
 kubectl -n projet rollout status deployment/memo --timeout=3m
 kubectl -n memo rollout status deployment/memo --timeout=3m
+kubectl -n memo rollout status deployment/memo-casse --timeout=3m     # le drain a pu la déplacer, elle aussi
 kubectl -n planif rollout status deployment/rapide --timeout=3m
 # Le drain a pu déplacer Traefik (la Gateway) : attendre qu'il serve de nouveau la route du projet
 kubectl -n traefik rollout status deployment/traefik --timeout=3m
