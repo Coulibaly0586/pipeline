@@ -1,0 +1,8 @@
+title: "Servir le modèle derrière une API"
+number: 3
+duration_minutes: 60
+objectives:
+  - "Écrire une API FastAPI qui charge le champion du registre, sans numéro de version dans le code"
+  - "Valider les entrées avant qu'elles n'atteignent le modèle"
+  - "Garder les mêmes versions de bibliothèques à l'entraînement et en production"
+  - "Journaliser chaque prédiction, et recharger un nouveau champion sans redémarrer"

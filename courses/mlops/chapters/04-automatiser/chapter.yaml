@@ -1,0 +1,8 @@
+title: "Tester et automatiser la promotion"
+number: 4
+duration_minutes: 60
+objectives:
+  - "Tester les données avant d'entraîner : colonnes, plages, valeurs manquantes"
+  - "Tester le modèle : performance minimale, reproductibilité, comportement attendu"
+  - "Écrire une barrière de promotion qui compare candidat et champion sur les mêmes données"
+  - "Enchaîner tests, entraînement et promotion dans une CI"

@@ -1,0 +1,67 @@
+questions:
+  - id: niveaux
+    type: multiple
+    points: 4
+    question: "Que teste-t-on quand on ne peut pas tester chaque prédiction d'un modèle ? (plusieurs réponses)"
+    choices:
+      - "Les données : colonnes, plages de valeurs, valeurs manquantes"
+      - "Que le modèle ne se trompe jamais"
+      - "Le code d'entraînement : AUC minimale, reproductibilité"
+      - "Le comportement : un revenu plus haut ne doit pas augmenter le risque, à situation égale"
+    answer: [0, 2, 3]
+    explanation: "Un modèle se trompe parfois par nature. On teste ce qui doit toujours être vrai."
+
+  - id: donnees
+    type: single
+    points: 4
+    question: "Pourquoi les tests de données sont-ils si rentables ?"
+    choices:
+      - "Parce qu'ils sont rapides à écrire"
+      - "Un export défectueux produit un modèle faux sans aucune erreur : seul un test l'arrête avant l'entraînement"
+      - "Parce qu'ils remplacent les tests du modèle"
+    answer: [1]
+    explanation: "scikit-learn entraîne volontiers sur des âges négatifs. Le test, lui, refuse."
+
+  - id: memes
+    type: single
+    points: 4
+    question: "Pourquoi promouvoir.py évalue-t-il le candidat ET le champion sur donnees/evaluation.csv ?"
+    choices:
+      - "Parce que MLflow ne garde pas les métriques"
+      - "Pour les comparer sur les mêmes données, qu'aucun des deux n'a vues : leurs AUC de validation ne se comparent pas forcément"
+      - "Pour gagner du temps"
+    answer: [1]
+    explanation: "Entraînés sur des fichiers différents, deux modèles ont des validations différentes. Le jeu mis de côté est commun."
+
+  - id: marge
+    type: single
+    points: 4
+    question: "Pourquoi exiger une marge (+0,01 d'AUC) plutôt que « meilleur que le champion » tout court ?"
+    choices:
+      - "Une différence minuscule est du bruit : changer de modèle pour +0,001, c'est prendre un risque pour rien"
+      - "Parce que l'AUC est arrondie"
+      - "Pour ralentir les déploiements"
+    answer: [0]
+    explanation: "Chaque changement de modèle comporte un risque. Il doit apporter un gain net."
+
+  - id: refus
+    type: single
+    points: 4
+    question: "ci.sh s'arrête sur « refusé : ne bat pas le champion ». Que se passe-t-il en production ?"
+    choices:
+      - "L'API sert le candidat quand même"
+      - "Rien : le champion reste en place, la barrière a fait son travail"
+      - "L'API s'arrête"
+    answer: [1]
+    explanation: "Une promotion refusée n'est pas une panne. Le candidat reste dans le registre, sans alias."
+
+  - id: segments
+    type: single
+    points: 4
+    question: "Le candidat gagne +0,02 d'AUC globale, mais perd 0,06 sur les agriculteurs. Que fait la barrière, et pourquoi ?"
+    choices:
+      - "Elle le promeut : c'est l'AUC globale qui compte"
+      - "Elle le refuse : il servirait moins bien un groupe de clients, à qui il refuserait des prêts à tort"
+      - "Elle le promeut seulement pour les agriculteurs"
+    answer: [1]
+    explanation: "Une moyenne peut cacher une dégradation pour un groupe. Juger chaque segment est une première mesure d'équité."

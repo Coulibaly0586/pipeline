@@ -60,9 +60,10 @@ uvicorn app.main:app --reload
 | 15 | [Ansible](courses/ansible) (8 chapitres, dont un projet final) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
 | 16 | [Observabilité](courses/observabilite) (9 chapitres, dont un projet final) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO, traces OpenTelemetry et Tempo |
 | 17 | [SRE et gestion des incidents](courses/sre) (7 chapitres, dont un projet final) | Mémo sous astreinte : routage Alertmanager, inhibition, runbooks, incident, post-mortem, chaos |
-| 18 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
-| 19 | [GitOps - Helm et Argo CD](courses/gitops) (6 chapitres, dont un projet final) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
-| 20 | [Sécurité de Kubernetes](courses/securite-k8s) (6 chapitres, dont un projet final) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
+| 18 | [MLOps - du notebook à la production](courses/mlops) (6 chapitres, dont un projet final) | Le modèle de risque de Kori Microfinance : entraînement reproductible, MLflow et registre, API FastAPI, tests et barrière de promotion, dérive (PSI), réentraînement et retour arrière |
+| 19 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
+| 20 | [GitOps - Helm et Argo CD](courses/gitops) (6 chapitres, dont un projet final) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
+| 21 | [Sécurité de Kubernetes](courses/securite-k8s) (6 chapitres, dont un projet final) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
 
 Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
 

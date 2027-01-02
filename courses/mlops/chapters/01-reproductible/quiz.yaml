@@ -1,0 +1,56 @@
+questions:
+  - id: difference
+    type: single
+    points: 4
+    question: "Qu'est-ce qui distingue un modèle de machine learning d'un logiciel ordinaire, pour l'exploitation ?"
+    choices:
+      - "Il ne peut pas tourner dans un conteneur"
+      - "Son comportement dépend aussi de ses données : sans changer une ligne de code, il se dégrade quand le monde change"
+      - "Il n'a pas besoin de tests"
+    answer: [1]
+    explanation: "C'est pour cela que le MLOps versionne les données et surveille les prédictions, en plus du code."
+
+  - id: notebook
+    type: multiple
+    points: 4
+    question: "Pourquoi le notebook d'Aïcha ne peut-il pas partir tel quel en production ? (plusieurs réponses)"
+    choices:
+      - "Il tire au hasard sans graine : deux exécutions donnent deux modèles différents"
+      - "Les versions des bibliothèques ne sont écrites nulle part"
+      - "Python est trop lent pour la production"
+      - "La préparation des données (get_dummies) est faite hors du modèle, il faudrait la refaire à l'identique en production"
+    answer: [0, 1, 3]
+    explanation: "Python n'est pas le problème : ce sont la reproductibilité, l'environnement et la préparation qui manquent."
+
+  - id: empreinte
+    type: single
+    points: 4
+    question: "À quoi sert l'empreinte SHA-256 des données dans metriques.json ?"
+    choices:
+      - "À chiffrer les données des clients"
+      - "À savoir, sans ambiguïté, sur quelles données exactes un modèle a été entraîné"
+      - "À compresser le fichier"
+    answer: [1]
+    explanation: "Un nom de fichier peut cacher n'importe quel contenu ; un seul octet changé change toute l'empreinte."
+
+  - id: pipeline
+    type: single
+    points: 4
+    question: "Pourquoi mettre la préparation (StandardScaler, OneHotEncoder) dans un Pipeline avec le modèle ?"
+    choices:
+      - "Pour que le fichier enregistré contienne les deux : la production applique exactement la même préparation"
+      - "Parce que scikit-learn refuse un modèle sans Pipeline"
+      - "Pour entraîner plus vite"
+    answer: [0]
+    explanation: "Sinon, il faut réécrire la préparation dans l'API, et la moindre différence (ordre des colonnes, catégorie inconnue) fausse les prédictions."
+
+  - id: image
+    type: single
+    points: 4
+    question: "Dans ce cours, que contient l'image kori-entrainement ?"
+    choices:
+      - "Le code, les données et le modèle"
+      - "Seulement l'environnement : Python et les bibliothèques aux versions figées ; le code et les données sont montés"
+      - "Le serveur MLflow"
+    answer: [1]
+    explanation: "L'image est l'environnement. Le code vit dans Git, les données sont identifiées par leur empreinte."

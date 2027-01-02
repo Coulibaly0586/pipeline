@@ -1,0 +1,27 @@
+# Cours MLOps : Kori Microfinance, MLflow (5010), l'API de scoring (8010), Prometheus (9095).
+- scenario: "01"
+  checks: [01-reproductible]
+# Contre-test : un découpage sans graine, l'entraînement n'est plus reproductible
+- scenario: 01-sans-graine
+  checks: ["01-reproductible:02-script"]
+  expect: fail
+- scenario: "02"
+  checks: [02-experiences]
+# Contre-test : le champion n'est pas le meilleur modèle
+- scenario: 02-mauvais-champion
+  checks: ["02-experiences:02-champion"]
+  expect: fail
+- scenario: "03"
+  checks: [03-servir]
+- scenario: "04"
+  checks: [04-automatiser]
+# Contre-test : une promotion sans barrière laisse passer le modèle au hasard
+- scenario: 04-sans-barriere
+  checks: ["04-automatiser:02-barriere"]
+  expect: fail
+- scenario: "05"
+  checks: [05-surveiller]
+- scenario: "06"
+  checks: [06-projet-final]
+- scenario: fin
+  checks: [01-reproductible, 02-experiences, 03-servir, 04-automatiser, 05-surveiller, 06-projet-final]
