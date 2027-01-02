@@ -1,0 +1,55 @@
+questions:
+  - id: doublons
+    type: single
+    points: 4
+    question: "Pourquoi les doublons sont-ils dangereux pour l'évaluation d'un modèle ?"
+    choices:
+      - "Ils ralentissent l'entraînement"
+      - "Un même prêt peut tomber à la fois dans l'entraînement et dans le test : le modèle est noté sur un exemple qu'il a déjà vu"
+      - "Ils changent le type des colonnes"
+    answer: [1]
+    explanation: "Le test doit contenir des cas nouveaux pour le modèle, sinon la note est trop belle."
+
+  - id: impossible
+    type: single
+    points: 4
+    question: "Que fait-on d'un revenu impossible (une faute de saisie) ?"
+    choices:
+      - "On le remplace par une valeur manquante : « on ne sait pas » vaut mieux qu'une valeur fausse"
+      - "On le garde : le modèle saura l'ignorer"
+      - "On supprime toute la colonne"
+    answer: [0]
+    explanation: "Le modèle ne sait pas qu'une valeur est fausse. Une valeur manquante, elle, sera imputée proprement."
+
+  - id: fuite
+    type: single
+    points: 4
+    question: "Qu'est-ce qu'une fuite de données ?"
+    choices:
+      - "Des données volées"
+      - "Une variable qui contient la réponse et qu'on ne connaîtra pas au moment de prédire"
+      - "Une valeur manquante"
+    answer: [1]
+    explanation: "relance_envoyee arrive après le retard de paiement : elle dit la réponse, mais n'existe pas au moment de la demande."
+
+  - id: alerte
+    type: single
+    points: 4
+    question: "Un premier modèle obtient une AUC de 0,96 pour prédire des défauts de remboursement. Le bon réflexe ?"
+    choices:
+      - "Le mettre en production tout de suite"
+      - "Chercher une fuite : une performance trop belle pour être vraie l'est souvent"
+      - "Réduire le nombre de variables au hasard"
+    answer: [1]
+    explanation: "Pour chaque variable : la connaîtrai-je au moment où je dois décider ?"
+
+  - id: sensible
+    type: single
+    points: 4
+    question: "Pourquoi garder la colonne sexe dans le fichier propre, alors que le modèle ne doit pas la lire ?"
+    choices:
+      - "Par erreur"
+      - "Pour l'audit : c'est le seul moyen de vérifier que le modèle ne traite pas différemment femmes et hommes"
+      - "Pour l'utiliser plus tard comme variable du modèle"
+    answer: [1]
+    explanation: "Retirer une variable ne garantit pas l'équité : d'autres variables peuvent lui être liées. Il faut mesurer."

@@ -1,0 +1,55 @@
+questions:
+  - id: test
+    type: single
+    points: 4
+    question: "Pourquoi évaluer un modèle sur un jeu de test qu'il n'a jamais vu ?"
+    choices:
+      - "Parce que c'est plus rapide"
+      - "Parce que sur les données d'entraînement, il peut avoir appris par cœur : seule une mesure sur des cas nouveaux dit comment il se comportera demain"
+      - "Parce que scikit-learn refuse d'évaluer sur l'entraînement"
+    answer: [1]
+    explanation: "Le jeu de test joue le rôle de l'avenir. Il ne sert à aucune décision avant la mesure finale."
+
+  - id: reference
+    type: single
+    points: 4
+    question: "Un modèle a une exactitude de 0,84. Une référence qui prédit toujours « remboursé » a 0,83. Qu'en conclure ?"
+    choices:
+      - "Le modèle est excellent : 84 % de bonnes réponses"
+      - "L'exactitude ne suffit pas à juger : avec 83 % de prêts remboursés, il faut regarder le rappel, la précision et l'AUC"
+      - "Le modèle est inutile"
+    answer: [1]
+    explanation: "La référence a 0,83 sans repérer un seul défaut. Quand une classe domine, l'exactitude trompe."
+
+  - id: rappel
+    type: single
+    points: 4
+    question: "Le rappel d'un modèle de défaut vaut 0,19. Cela veut dire :"
+    choices:
+      - "19 % des prêts signalés sont vraiment en défaut"
+      - "Le modèle repère 19 % des prêts qui finiront en défaut, et laisse passer les autres"
+      - "Le modèle se trompe 19 fois sur 100"
+    answer: [1]
+    explanation: "Le rappel part des vrais défauts : combien en trouve-t-on ? La précision part des alertes : combien sont justes ?"
+
+  - id: auc
+    type: single
+    points: 4
+    question: "Que mesure l'AUC ?"
+    choices:
+      - "La part de bonnes réponses au seuil de 0,5"
+      - "La qualité du classement des risques, quel que soit le seuil : 0,5 est le hasard, 1 la perfection"
+      - "Le coût des erreurs"
+    answer: [1]
+    explanation: "C'est la probabilité qu'un prêt en défaut reçoive un risque plus élevé qu'un prêt remboursé, tirés au hasard."
+
+  - id: seuil
+    type: single
+    points: 4
+    question: "Comment choisir le seuil de refus d'un prêt ?"
+    choices:
+      - "Toujours 0,5"
+      - "D'après le coût des deux erreurs pour l'entreprise : un défaut manqué et un bon client refusé n'ont pas le même prix"
+      - "Le plus bas possible, pour ne jamais perdre d'argent"
+    answer: [1]
+    explanation: "Chez Kori, un défaut manqué coûte près de quatre fois un bon client refusé : le seuil descend à 0,30. Trop bas, on refuse trop de bons clients."

@@ -8,6 +8,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "reseau", why: "Adresses, DNS, TCP, HTTP, TLS et pare-feu : comprendre et dépanner ce qui circule." },
   { id: "nginx", why: "Le point d'entrée en production : répartition de charge, limites, cache, journaux et bascule bleu/vert sans coupure." },
   { id: "python-devops", why: "Des outils d'exploitation en Python : API, CLI, erreurs, YAML, subprocess, exporteur Prometheus et tests." },
+  { id: "ml-fondamentaux", why: "Le machine learning sans prérequis : son histoire, un premier modèle de bout en bout, l'évaluation honnête, la fuite de données et l'équité." },
   { id: "postgresql", why: "Exploiter une base : rôles, sauvegardes testées, restauration à un instant, réplication, requêtes lentes, montée de version." },
   { id: "cicd-github-actions", why: "Tester, construire et publier automatiquement à chaque commit." },
   { id: "gitlab-ci", why: "La même intégration continue sur ta propre instance GitLab : runner, merge requests, registre, environnements." },
@@ -64,6 +65,6 @@ export const CAREERS: Career[] = [
     id: "mlops",
     title: "Ingénieur MLOps",
     role: "Mettre les modèles de machine learning en production et les y garder fiables : reproductibilité, registre, API, CI, surveillance et réentraînement.",
-    ids: ["linux-essentiels", "bash", "git", "docker-dca", "python-devops", "postgresql", "cicd-github-actions", "observabilite", "mlops", "kubernetes-cka", "gitops"],
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "python-devops", "ml-fondamentaux", "postgresql", "cicd-github-actions", "observabilite", "mlops", "kubernetes-cka", "gitops"],
   },
 ];

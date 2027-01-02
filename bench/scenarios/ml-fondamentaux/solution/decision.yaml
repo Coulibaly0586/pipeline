@@ -1,0 +1,4 @@
+seuil: 0.3                      # on refuse à partir de 30 % de risque de défaut
+cout_defaut_manque: 300000      # F CFA
+cout_bon_client_refuse: 80000   # F CFA
+justification: le seuil de 0,30 minimise le coût des erreurs sur le test, 13,8 millions de F CFA de moins qu'à 0,5

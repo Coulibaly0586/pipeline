@@ -1,0 +1,11 @@
+# Le projet de Kori : au moment d'une demande, estimer le risque que le prêt ne soit pas remboursé
+decision: "L'agent de crédit accorde ou refuse une demande de prêt, aidé par le risque estimé"
+apprentissage: supervise
+probleme: classification
+cible: defaut
+une_ligne_est: pret
+
+autres_projets:
+  prevoir_le_montant_rembourse: regression
+  grouper_les_clients_en_profils: clustering
+  reperer_une_fraude_connue: classification

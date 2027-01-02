@@ -1,0 +1,8 @@
+title: "Projet final : le modèle de Kori"
+number: 7
+duration_minutes: 90
+projet: true
+objectives:
+  - "enchaîner nettoyage, entraînement et évaluation dans un seul script reproductible"
+  - "ne jamais utiliser une fuite ou une variable sensible comme entrée"
+  - "présenter le modèle à la direction : métriques, seuil, coût, équité, limites"

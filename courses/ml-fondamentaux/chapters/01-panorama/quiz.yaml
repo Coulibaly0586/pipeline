@@ -1,0 +1,56 @@
+questions:
+  - id: emboitement
+    type: single
+    points: 4
+    question: "Comment s'emboîtent ces termes ?"
+    choices:
+      - "Le machine learning contient l'intelligence artificielle, qui contient le deep learning"
+      - "L'intelligence artificielle contient le machine learning, qui contient le deep learning"
+      - "Ce sont trois synonymes"
+    answer: [1]
+    explanation: "L'IA est le domaine, le machine learning la partie qui apprend à partir d'exemples, le deep learning le machine learning à réseaux de neurones profonds."
+
+  - id: regles
+    type: single
+    points: 4
+    question: "Qu'est-ce qui distingue un modèle de machine learning d'un programme classique ?"
+    choices:
+      - "Il est écrit en Python"
+      - "Il déduit ses règles d'exemples dont on connaît la réponse, au lieu de suivre des règles écrites à la main"
+      - "Il ne se trompe jamais"
+    answer: [1]
+    explanation: "Les systèmes experts des années 1980 écrivaient les règles à la main ; le machine learning les apprend."
+
+  - id: dates
+    type: single
+    points: 4
+    question: "Quelle étape a lancé l'ère du deep learning, en 2012 ?"
+    choices:
+      - "Deep Blue bat Kasparov aux échecs"
+      - "AlexNet, entraîné sur des GPU, remporte la compétition de reconnaissance d'images ImageNet"
+      - "La sortie de ChatGPT"
+    answer: [1]
+    explanation: "Deep Blue date de 1997 (surtout du calcul), ChatGPT de 2022. AlexNet a montré la puissance des réseaux profonds sur GPU."
+
+  - id: types
+    type: multiple
+    points: 4
+    question: "Lesquels sont des problèmes d'apprentissage supervisé ? (plusieurs réponses)"
+    choices:
+      - "Prédire si un prêt sera remboursé, à partir de prêts passés dont on connaît l'issue"
+      - "Regrouper des clients en profils, sans savoir à l'avance quels profils existent"
+      - "Prédire le chiffre d'affaires du mois prochain à partir des mois passés"
+      - "Apprendre à jouer au go en jouant des millions de parties contre soi-même"
+    answer: [0, 2]
+    explanation: "Supervisé : on connaît la réponse des exemples passés (une classification, puis une régression). Grouper sans réponse est non supervisé ; le go, du renforcement."
+
+  - id: mlops
+    type: single
+    points: 4
+    question: "Selon l'article de Google de 2015 sur la dette technique du machine learning, que représente le code du modèle dans un système réel ?"
+    choices:
+      - "L'essentiel du travail"
+      - "Une petite partie, au milieu de la collecte et de la vérification des données, du déploiement et de la surveillance"
+      - "Rien : les modèles ne sont plus codés"
+    answer: [1]
+    explanation: "C'est tout ce « reste » que le MLOps industrialise."

@@ -128,6 +128,13 @@ PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
         "La fiche du modèle dit aussi ce qui n'est pas mesuré : l'équité entre femmes et hommes, faute de donnée.",
     ], [("reentrainer.sh", "reentrainer.sh"), ("retour_arriere.sh", "retour_arriere.sh"), ("RUNBOOK.md", "RUNBOOK.md"),
         ("FICHE_MODELE.md", "FICHE_MODELE.md")]),
+    "ml-fondamentaux": ("07-projet-final", [
+        "Le script part de l'export brut et refait le nettoyage lui-même : aucun fichier intermédiaire à maintenir.",
+        "La liste des variables est écrite une fois, sans `sexe` ni `relance_envoyee` : le sexe ne sert qu'à l'audit, après la prédiction.",
+        "Le choix entre la logistique et l'arbre se fait en validation croisée sur l'entraînement ; le test ne sert qu'une fois, à la fin.",
+        "Une graine partout et des valeurs arrondies : deux lancements écrivent exactement le même `resultats.json`.",
+        "La fiche traduit l'AUC pour la direction, et dit ce qui n'a pas été vérifié.",
+    ], [("modele_kori.py", "modele_kori.py"), ("FICHE_MODELE.md", "FICHE_MODELE.md")]),
 }
 
 
