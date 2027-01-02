@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Que garantit le cadenas du navigateur ?"
+    choices:
+      - "Le site est honnête"
+      - "Le site n'a pas de faille"
+      - "La connexion est chiffrée, avec le détenteur de ce nom de domaine"
+    answer: [2]
+    explanation: "Un site d'hameçonnage obtient un certificat valide en quelques secondes."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Un développeur écrit verify=False pour faire taire une erreur. Quel est l'effet ?"
+    choices:
+      - "Aucun, la connexion reste chiffrée"
+      - "N'importe qui peut se placer au milieu avec son propre certificat"
+      - "Le certificat est renouvelé"
+    answer: [1]
+    explanation: "Chiffrer sans savoir pour qui ne protège pas d'un adversaire actif."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Pourquoi garder la clé racine hors ligne ?"
+    choices:
+      - "Pour économiser du stockage"
+      - "Elle expire plus vite en ligne"
+      - "Qui la vole peut émettre un certificat valable pour n'importe quel nom"
+    answer: [2]
+    explanation: "On signe au quotidien avec une autorité intermédiaire, qu'on peut révoquer."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Que protège la confidentialité persistante ?"
+    choices:
+      - "Les conversations passées, si la clé du serveur est volée plus tard"
+      - "Les futures connexions, pour toujours"
+      - "Les fichiers sur le serveur"
+    answer: [0]
+    explanation: "Les clés d'échange sont jetables : elles n'existent plus quand le vol a lieu."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Pourquoi raccourcir la durée des certificats publics ?"
+    choices:
+      - "Pour limiter la vie d'un certificat volé ou erroné, et pousser à automatiser"
+      - "Pour vendre plus de certificats"
+      - "Parce que les algorithmes s'usent"
+    answer: [0]
+    explanation: "La révocation fonctionne mal en pratique ; une durée courte limite les dégâts."

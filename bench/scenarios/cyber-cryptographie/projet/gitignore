@@ -1,0 +1,4 @@
+# Aucune clé privée ou secrète dans le dépôt ; les clés publiques (.pub) et les certificats peuvent y être
+*.key
+cles/*.hex
+comptes.json

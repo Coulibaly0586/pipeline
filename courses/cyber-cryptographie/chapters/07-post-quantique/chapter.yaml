@@ -1,0 +1,7 @@
+title: "Se préparer au post-quantique"
+number: 7
+duration_minutes: 60
+objectives:
+  - "Dire ce qu'un ordinateur quantique casserait, et ce qu'il ne casserait pas"
+  - "Utiliser ML-KEM, et reconnaître un échange hybride dans TLS"
+  - "Faire l'inventaire cryptographique d'une organisation, et fixer des priorités"

@@ -1,0 +1,7 @@
+title: "Empreintes et scellés"
+number: 1
+duration_minutes: 60
+objectives:
+  - "Savoir ce que la cryptographie garantit, et ce qu'elle ne garantit pas"
+  - "Utiliser une fonction de hachage, et connaître ses limites"
+  - "Sceller des fichiers avec HMAC, et détecter une falsification"

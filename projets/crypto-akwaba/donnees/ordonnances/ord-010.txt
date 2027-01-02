@@ -1,0 +1,4 @@
+Clinique Akwaba - ordonnance 010
+Patient : P0209
+Médicament : Metformine
+Dose : 850 mg

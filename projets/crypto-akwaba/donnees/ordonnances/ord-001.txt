@@ -1,0 +1,4 @@
+Clinique Akwaba - ordonnance 001
+Patient : P0057
+Médicament : Paracétamol
+Dose : 1 g

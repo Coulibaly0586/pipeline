@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Une clé a été poussée dans un dépôt Git, puis supprimée au commit suivant. Que faire ?"
+    choices:
+      - "Rien, elle n'y est plus"
+      - "La remplacer : elle reste dans l'historique et doit être considérée comme volée"
+      - "Rendre le dépôt privé"
+    answer: [1]
+    explanation: "On change la clé d'abord, on nettoie ensuite."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Pourquoi random.choice ne convient-il pas pour un jeton ?"
+    choices:
+      - "Il est trop lent"
+      - "Il ne produit que des chiffres"
+      - "Ses sorties se prédisent après en avoir observé assez"
+    answer: [2]
+    explanation: "Le module secrets est fait pour cela."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Deux messages chiffrés en CTR avec la même clé et le même nonce révèlent…"
+    choices:
+      - "le XOR de leurs deux contenus"
+      - "la clé"
+      - "rien du tout"
+    answer: [0]
+    explanation: "Si l'un est connu, l'autre se lit directement."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Quand vérifier la signature d'un message reçu ?"
+    choices:
+      - "Avant d'utiliser quoi que ce soit de son contenu"
+      - "Après avoir lu son contenu"
+      - "Seulement si l'expéditeur est inconnu"
+    answer: [0]
+    explanation: "Tout ce qui n'est pas authentifié peut avoir été choisi par l'attaquant."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Une API répond « signature valide mais jeton expiré » à un inconnu. Quel est le problème ?"
+    choices:
+      - "Aucun, c'est précis"
+      - "Le message est trop long"
+      - "Elle renseigne l'attaquant sur ce qui a marché"
+    answer: [2]
+    explanation: "Dehors, une seule réponse ; le détail va dans les journaux."

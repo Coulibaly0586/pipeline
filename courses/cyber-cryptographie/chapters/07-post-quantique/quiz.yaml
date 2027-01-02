@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Un ordinateur quantique rendrait-il AES-256 inutile ?"
+    choices:
+      - "Oui, comme tout le reste"
+      - "Oui, mais seulement en mode GCM"
+      - "Non, il garde une marge de sécurité confortable"
+    answer: [2]
+    explanation: "Ce sont les échanges de clés et signatures classiques qui tomberaient."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Pourquoi s'occuper dès maintenant des dossiers médicaux envoyés par le réseau ?"
+    choices:
+      - "Ils peuvent être enregistrés aujourd'hui, et déchiffrés dans quinze ans"
+      - "Parce qu'ils sont lourds"
+      - "Parce que la machine existe déjà"
+    answer: [0]
+    explanation: "« Récolter maintenant, déchiffrer plus tard »."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Qu'apporte un échange hybride ?"
+    choices:
+      - "Il faut casser l'ancien et le nouvel algorithme pour lire l'échange"
+      - "Il est plus rapide"
+      - "Il évite les certificats"
+    answer: [0]
+    explanation: "Une faille dans l'un des deux ne suffit pas."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Quelle est la première étape d'une migration ?"
+    choices:
+      - "Acheter un équipement"
+      - "Remplacer SHA-256"
+      - "Faire l'inventaire des usages de la cryptographie"
+    answer: [2]
+    explanation: "On ne remplace que ce qu'on a trouvé."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Pourquoi les signatures de connexion sont-elles moins urgentes ?"
+    choices:
+      - "Elles ne servent à rien"
+      - "Casser la signature plus tard ne permet pas de rejouer une connexion passée"
+      - "Elles tiennent face au quantique"
+    answer: [1]
+    explanation: "Il faudra les migrer avant l'arrivée de la machine, pas quinze ans avant."

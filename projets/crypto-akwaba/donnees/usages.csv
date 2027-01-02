@@ -1,0 +1,9 @@
+id,usage,algorithme,role,secret_pendant_ans
+U1,Envoi des dossiers au laboratoire,X25519,echange_de_cle,30
+U2,Sauvegardes chiffrées des dossiers,AES-256-GCM,chiffrement_symetrique,30
+U3,Connexion au site de rendez-vous,RSA-2048,signature,0
+U4,Tunnel VPN entre Abidjan et Lyon,ECDH P-256,echange_de_cle,15
+U5,Empreintes des ordonnances,SHA-256,hachage,0
+U6,Signature des ordonnances,Ed25519,signature,0
+U7,Code à usage unique envoyé à l'accueil,ECDH P-256,echange_de_cle,0
+U8,Scellé des journaux,HMAC-SHA-256,hachage,0

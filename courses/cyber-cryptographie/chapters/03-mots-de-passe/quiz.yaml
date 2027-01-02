@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "À quoi sert le sel ?"
+    choices:
+      - "À rendre chaque empreinte unique, donc à interdire le travail fait une fois pour tous"
+      - "À rendre chaque essai plus lent"
+      - "À chiffrer le mot de passe"
+    answer: [0]
+    explanation: "La lenteur vient du coût ; le sel empêche de mutualiser l'attaque."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Pourquoi une fonction lente est-elle préférable ici ?"
+    choices:
+      - "Une connexion y perd une fraction de seconde, l'attaquant des années"
+      - "Elle est plus précise"
+      - "Elle produit des empreintes plus longues"
+    answer: [0]
+    explanation: "Le défenseur paie le coût une fois, l'attaquant à chaque essai."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Un site t'envoie ton mot de passe actuel par courriel. Que comprends-tu ?"
+    choices:
+      - "Il est très serviable"
+      - "Il utilise Argon2id"
+      - "Il peut le lire : il n'est donc pas haché"
+    answer: [2]
+    explanation: "Un site correct ne peut que te faire choisir un nouveau mot de passe."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Quel mot de passe résiste le mieux ?"
+    choices:
+      - "Akwaba2027!"
+      - "quatre mots tirés au hasard, comme « tambour verre lagune orage »"
+      - "P@ssw0rd"
+    answer: [1]
+    explanation: "Les remplacements classiques et les années sont dans tous les dictionnaires d'attaque."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Ta base est en MD5 et tu veux passer à Argon2id. Que faire des comptes existants ?"
+    choices:
+      - "Attendre que chacun se reconnecte, et garder les MD5 d'ici là"
+      - "Déchiffrer les MD5"
+      - "Protéger tout de suite chaque MD5 avec Argon2id, puis remplacer à la connexion suivante"
+    answer: [2]
+    explanation: "On enveloppe l'ancienne empreinte dans la nouvelle : plus aucun MD5 nu ne reste dans la base."

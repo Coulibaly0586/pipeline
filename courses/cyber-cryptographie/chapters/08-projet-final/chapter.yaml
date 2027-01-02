@@ -1,0 +1,9 @@
+title: "Projet final : l'échange Akwaba-Lagune"
+number: 8
+duration_minutes: 130
+projet: true
+objectives:
+  - "partir des menaces pour choisir les protections"
+  - "assembler chiffrement et signature dans le bon ordre"
+  - "refuser un colis modifié, usurpé ou rejoué"
+  - "organiser la vie des clés : création, rotation, compromission"

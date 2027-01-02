@@ -1,0 +1,7 @@
+title: "Les erreurs qui cassent tout"
+number: 6
+duration_minutes: 75
+objectives:
+  - "Exploiter un nonce réutilisé"
+  - "Repérer les erreurs classiques dans un code existant"
+  - "Réécrire un système de jetons sûr"

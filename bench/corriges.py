@@ -128,6 +128,13 @@ PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
         "La fiche du modèle dit aussi ce qui n'est pas mesuré : l'équité entre femmes et hommes, faute de donnée.",
     ], [("reentrainer.sh", "reentrainer.sh"), ("retour_arriere.sh", "retour_arriere.sh"), ("RUNBOOK.md", "RUNBOOK.md"),
         ("FICHE_MODELE.md", "FICHE_MODELE.md")]),
+    "cyber-cryptographie": ("08-projet-final", [
+        "On signe tout (expéditeur, destinataire, numéro, contenu), puis on chiffre : la signature elle-même reste invisible.",
+        "À la réception : ouvrir, vérifier la signature, puis les champs, et n'écrire le fichier qu'à la fin.",
+        "Le destinataire signé empêche de détourner un colis, le numéro croissant empêche de le rejouer.",
+        "`envelopper.py`, du chapitre 4, est réutilisé tel quel : pas de seconde version du chiffrement à maintenir.",
+        "La procédure des clés prévoit un recouvrement de sept jours, puis la destruction de l'ancienne clé.",
+    ], [("echange.py", "echange.py"), ("conception.md", "echange/conception.md"), ("procedure.md", "echange/procedure.md"), ("cles.csv", "echange/cles.csv")]),
     "cyber-fondamentaux": ("07-projet-final", [
         "Les preuves sont prises avant toute correction : une faille fermée ne se démontre plus.",
         "Aucun secret dans l'audit : le mot de passe est masqué, et aucun patient n'y figure.",

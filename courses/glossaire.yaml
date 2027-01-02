@@ -751,3 +751,32 @@ entries:
       Note de gravité d'une faille, de 0 à 10. Elle décrit la faille, pas ton risque :
       l'exposition de la machine et l'exploitation réelle comptent aussi.
     see: cyber-fondamentaux/04-risque
+
+  - id: hmac
+    term: HMAC
+    definition: >-
+      Empreinte calculée avec une clé secrète. Elle prouve qu'un message vient de quelqu'un
+      qui a la clé et qu'il n'a pas été modifié, mais pas lequel des détenteurs l'a écrit.
+    see: cyber-cryptographie/01-hachage
+
+  - id: nonce
+    term: nonce
+    definition: >-
+      Nombre utilisé une seule fois avec une clé donnée. Il n'est pas secret, mais le
+      réutiliser avec AES-GCM ou CTR dévoile les messages.
+    see: cyber-cryptographie/02-symetrique
+
+  - id: argon2id
+    term: Argon2id
+    definition: >-
+      Fonction faite pour stocker les mots de passe : lente et gourmande en mémoire, elle
+      rend chaque essai coûteux pour celui qui a volé la base.
+    see: cyber-cryptographie/03-mots-de-passe
+
+  - id: ml-kem
+    term: ML-KEM
+    aliases: [Kyber]
+    definition: >-
+      Standard post-quantique du NIST (FIPS 203) pour établir une clé partagée. Dans TLS, on
+      le combine avec X25519 : il faudrait casser les deux.
+    see: cyber-cryptographie/07-post-quantique

@@ -1,0 +1,31 @@
+# Cryptographie appliquée : un atelier Docker sans réseau, et un site en TLS sur 127.0.0.1:8445.
+- scenario: "01"
+  checks: [01-hachage]
+# Contre-test : le coffre réutilise toujours le même nonce
+- scenario: 02-nonce-fixe
+  checks: ["02-symetrique:01-coffre"]
+  expect: fail
+- scenario: "02"
+  checks: [02-symetrique]
+- scenario: "03"
+  checks: [03-mots-de-passe]
+- scenario: "04"
+  checks: [04-asymetrique]
+# Contre-test : le nom du site n'est pas dans subjectAltName
+- scenario: 05-sans-nom
+  checks: ["05-certificats:01-autorite"]
+  expect: fail
+- scenario: "05"
+  checks: [05-certificats]
+- scenario: "06"
+  checks: [06-erreurs]
+- scenario: "07"
+  checks: [07-post-quantique]
+# Contre-test : un ancien colis est accepté une seconde fois
+- scenario: 08-rejeu
+  checks: ["08-projet-final:02-echange"]
+  expect: fail
+- scenario: "08"
+  checks: [08-projet-final]
+- scenario: fin
+  checks: [01-hachage, 02-symetrique, 03-mots-de-passe, 04-asymetrique, 05-certificats, 06-erreurs, 07-post-quantique, 08-projet-final]

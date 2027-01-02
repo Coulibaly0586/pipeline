@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Le nonce d'AES-GCM doit être…"
+    choices:
+      - "secret"
+      - "le même pour tous les messages"
+      - "unique pour chaque message chiffré avec une même clé"
+    answer: [2]
+    explanation: "Il voyage en clair ; le réutiliser, en revanche, est catastrophique."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Un fichier chiffré en CTR se déchiffre sans erreur. Est-il authentique ?"
+    choices:
+      - "On ne peut pas le savoir : CTR ne détecte aucune modification"
+      - "Oui, sinon le déchiffrement échouerait"
+      - "Oui, si la clé est secrète"
+    answer: [0]
+    explanation: "Il faut un mode authentifié, comme GCM."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Pourquoi ECB est-il à proscrire ?"
+    choices:
+      - "Deux blocs identiques donnent deux blocs chiffrés identiques"
+      - "Il est trop lent"
+      - "Il demande une clé trop longue"
+    answer: [0]
+    explanation: "La structure du document reste visible."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Où ranger la clé d'une sauvegarde chiffrée ?"
+    choices:
+      - "Dans le même dossier, pour ne pas la perdre"
+      - "Dans le dépôt Git privé"
+      - "Séparément des données, dans un coffre dont l'accès est suivi, avec une copie de secours"
+    answer: [2]
+    explanation: "Une clé à côté des données ne protège pas du vol du disque ; perdue, elle emporte les données."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Ton programme détecte un sceau GCM faux. Que doit-il faire ?"
+    choices:
+      - "Afficher le contenu avec un avertissement"
+      - "Refuser, et ne rien rendre du contenu"
+      - "Réessayer avec un autre mode"
+    answer: [1]
+    explanation: "Un contenu non authentifié peut avoir été choisi par l'attaquant."
