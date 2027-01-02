@@ -27,8 +27,10 @@ Installe seulement les **définitions** de KServe (ses CRD), sans son contrôleu
 
 ```bash
 kubectl apply --server-side -f https://github.com/kserve/kserve/releases/download/v0.21.0/kserve-crds.yaml
-kubectl wait --for=condition=Established crd/inferenceservices.serving.kserve.io --timeout=1m
+until kubectl -n kori get inferenceservices; do sleep 2; done     # le temps que le cluster connaisse ce nouveau type
 ```
+
+Une ou deux erreurs au début sont normales : le cluster met quelques secondes à apprendre ce type. `No resources found` veut dire que c'est prêt.
 
 **À toi** : complète `paysage/inference.yaml`, pour décrire le service que tu as construit aux chapitres 2 à 4. Le nombre de pods, la part du canari, la demande de CPU et la limite de mémoire reprennent tes réglages.
 
