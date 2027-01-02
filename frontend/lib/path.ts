@@ -78,3 +78,35 @@ export const CAREERS: Career[] = [
     ids: ["linux-essentiels", "bash", "git", "docker-dca", "python-devops", "ml-fondamentaux", "postgresql", "cicd-github-actions", "observabilite", "mlops", "kubernetes-cka", "gitops", "ml-kubernetes"],
   },
 ];
+
+// Les sections de la page des cours : chaque cours est rangé dans une seule, celle où on le cherchera
+export type Domain = { id: string; title: string; text: string; ids: string[] };
+export const DOMAINS: Domain[] = [
+  {
+    id: "devops",
+    title: "DevOps",
+    text: "Serveurs, conteneurs, livraison continue, infrastructure en code et Kubernetes.",
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "nginx", "python-devops", "postgresql", "cicd-github-actions", "gitlab-ci", "jenkins", "terraform-iac", "ansible", "observabilite", "sre", "kubernetes-cka", "gitops"],
+  },
+  {
+    id: "data-ia",
+    title: "Data & IA",
+    text: "Le machine learning, de ses bases jusqu'aux modèles en production.",
+    ids: ["ml-fondamentaux", "mlops", "ml-kubernetes"],
+  },
+  {
+    id: "cybersecurite",
+    title: "Cybersécurité",
+    text: "Comprendre les attaques, protéger les données et les accès, sécuriser le code et le cluster.",
+    ids: ["cyber-fondamentaux", "cyber-cryptographie", "cyber-identites", "devsecops", "vault", "securite-k8s"],
+  },
+];
+
+/** Les cours rangés par section, sans section vide. Un cours oublié dans DOMAINS reste visible, dans « Autres cours ». */
+export function byDomain<T extends { id: string }>(items: T[]): (Omit<Domain, "ids"> & { items: T[] })[] {
+  const known = new Set(DOMAINS.flatMap((d) => d.ids));
+  return [
+    ...DOMAINS.map(({ ids, ...d }) => ({ ...d, items: items.filter((c) => ids.includes(c.id)) })),
+    { id: "autres", title: "Autres cours", text: "Les derniers arrivés.", items: items.filter((c) => !known.has(c.id)) },
+  ].filter((d) => d.items.length > 0);
+}

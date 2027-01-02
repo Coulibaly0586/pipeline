@@ -867,6 +867,15 @@ body {
   margin: 0 0 64px;
 }
 
+/* Une section par domaine : DevOps, Data & IA, Cybersécurité */
+.course-domain {
+  scroll-margin-top: 88px;
+}
+
+.course-domain .section-label h2 {
+  font-size: 1.5rem;
+}
+
 /* Profil : le lien vers le cours, sorti du <summary> */
 .profile-course-link {
   margin: 10px 0 4px;

@@ -105,3 +105,26 @@ test("les anciens liens « /?niveau=… » mènent à la page des cours filtrée
   await expect(page).toHaveURL(/\/cours\?niveau=/);
   await expect(page.locator(".level-chips .chip.is-active")).toContainText("Avancé");
 });
+
+test("les cours sont rangés par domaine, et chacun n'apparaît qu'une fois", async ({ page }) => {
+  await page.goto("/cours");
+  await expect(page.locator(".course-domain h2")).toHaveText(["DevOps", "Data & IA", "Cybersécurité"]);
+  const hrefs = await page.locator(".course-domain .course-card").evaluateAll((l) => l.map((a) => a.getAttribute("href")));
+  expect(new Set(hrefs).size).toBe(hrefs.length);
+  await expect(page.locator("#devops .course-card[href='/cours/docker-dca']")).toBeVisible();
+  await expect(page.locator("#data-ia .course-card[href='/cours/mlops']")).toBeVisible();
+  await expect(page.locator("#cybersecurite .course-card[href='/cours/cyber-fondamentaux']")).toBeVisible();
+
+  await page.getByRole("navigation", { name: "Cours par domaine" }).getByRole("link", { name: /Cybersécurité/ }).click();
+  await expect(page).toHaveURL(/#cybersecurite$/);
+  await expect(page.locator("#cybersecurite h2")).toBeInViewport();
+});
+
+test("le filtre par niveau garde les domaines, et masque ceux qui sont vides", async ({ page }) => {
+  await page.goto("/cours?niveau=d%C3%A9butant");
+  const tags = await page.locator(".course-domain .course-card .tag").allTextContents();
+  expect(tags.length).toBeGreaterThan(0);
+  expect(new Set(tags)).toEqual(new Set(["débutant"]));
+  for (const section of await page.locator(".course-domain").all())
+    expect(await section.locator(".course-card").count()).toBeGreaterThan(0);
+});
