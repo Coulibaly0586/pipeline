@@ -19,6 +19,9 @@ const LEVELS: { id: CourseSummary["level"]; title: string; text: string }[] = [
   { id: "avancé", title: "Avancé", text: "Kubernetes, sécurité et observabilité, niveau certification." },
 ];
 
+// Étapes du parcours affichées d'emblée : les suivantes sont repliées, pour voir les cours sans défiler
+const PATH_VISIBLE = 8;
+
 type Props = { searchParams: Promise<{ niveau?: string; metier?: string }> };
 
 export default async function CoursesPage({ searchParams }: Props) {
@@ -41,6 +44,27 @@ export default async function CoursesPage({ searchParams }: Props) {
     .map((p) => ({ ...p, course: courses.find((c) => c.id === p.id) }))
     .filter(
     (p): p is typeof p & { course: CourseSummary } => p.course?.status === "available",
+  );
+
+  const step = (p: (typeof path)[number], i: number) => (
+    <li key={p.id} className="path-step">
+      <Link href={`/cours/${p.id}`} className="path-link">
+        <span className={`path-icon tone-${p.course.icon}`} aria-hidden>
+          <CourseIcon name={p.course.icon} size={18} />
+        </span>
+        <span className="path-num">Étape {i + 1}</span>
+        <strong>{p.course.title.split(" - ")[0]}</strong>
+        <span className="path-why">{p.why}</span>
+        <span className="path-foot">
+          <span className="course-meta">
+            {p.course.chapter_count} chapitres · {formatDuration(p.course.duration_minutes)}
+          </span>
+          <span className="path-go">
+            Voir le parcours <Icon name="chevron" size={14} />
+          </span>
+        </span>
+      </Link>
+    </li>
   );
 
   return (
@@ -84,28 +108,17 @@ export default async function CoursesPage({ searchParams }: Props) {
                 </Link>
               ))}
             </nav>
-            <ol className="path">
-              {path.map((p, i) => (
-                <li key={p.id} className="path-step">
-                  <Link href={`/cours/${p.id}`} className="path-link">
-                    <span className={`path-icon tone-${p.course.icon}`} aria-hidden>
-                      <CourseIcon name={p.course.icon} size={26} />
-                    </span>
-                    <span className="path-num">Étape {i + 1}</span>
-                    <strong>{p.course.title.split(" - ")[0]}</strong>
-                    <span className="path-why">{p.why}</span>
-                    <span className="path-foot">
-                      <span className="course-meta">
-                        {p.course.chapter_count} chapitres · {formatDuration(p.course.duration_minutes)}
-                      </span>
-                      <span className="path-go">
-                        Voir le parcours <Icon name="chevron" size={14} />
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
+            <ol className="path">{path.slice(0, PATH_VISIBLE).map(step)}</ol>
+            {path.length > PATH_VISIBLE && (
+              <details className="path-more">
+                <summary>
+                  Voir les {path.length - PATH_VISIBLE} autres étapes <Icon name="chevron" size={14} />
+                </summary>
+                <ol className="path" start={PATH_VISIBLE + 1}>
+                  {path.slice(PATH_VISIBLE).map((p, i) => step(p, i + PATH_VISIBLE))}
+                </ol>
+              </details>
+            )}
           </section>
         )}
 
