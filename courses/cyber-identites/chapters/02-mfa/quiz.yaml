@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Un mot de passe et une question secrète : est-ce une double authentification ?"
+    choices:
+      - "Oui, il y a deux réponses à donner"
+      - "Oui, si la question est difficile"
+      - "Non, ce sont deux choses que l'on sait"
+    answer: [2]
+    explanation: "Il faut deux familles différentes. Celui qui piège la personne obtient les deux réponses."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Pourquoi refuser un code TOTP encore valable, mais déjà utilisé ?"
+    choices:
+      - "Quelqu'un a pu le voir et s'en servir aussitôt"
+      - "Le calcul serait faux la seconde fois"
+      - "Pour économiser du calcul"
+    answer: [0]
+    explanation: "Un code vit environ 30 secondes, plus la tolérance. C'est assez pour un voisin attentif."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Un employé reçoit trente demandes de connexion pendant la nuit. Que se passe-t-il ?"
+    choices:
+      - "Quelqu'un a son mot de passe, et espère un « oui » de lassitude"
+      - "L'application est en panne"
+      - "Son téléphone n'est plus à l'heure"
+    answer: [0]
+    explanation: "Les demandes n'arrivent qu'après un mot de passe correct. Il faut refuser, prévenir, et changer le mot de passe."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Pourquoi limiter les essais, avec un code à six chiffres ?"
+    choices:
+      - "Parce que le téléphone se bloque"
+      - "Parce que le code change de longueur"
+      - "Parce qu'un million de possibilités s'épuise vite pour un robot"
+    answer: [2]
+    explanation: "Sans limite, un programme essaie en continu et finit par tomber juste."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "La clinique n'a que le SMS comme deuxième preuve possible cette semaine. Que faire ?"
+    choices:
+      - "Attendre une meilleure méthode"
+      - "L'activer, et prévoir mieux pour les comptes sensibles"
+      - "Ne rien changer : le SMS est inutile"
+    answer: [1]
+    explanation: "Le SMS arrête déjà le bourrage d'identifiants. On remplace ensuite, en commençant par les administrateurs."

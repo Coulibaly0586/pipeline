@@ -1,0 +1,7 @@
+title: "Les clés d'accès"
+number: 3
+duration_minutes: 60
+objectives:
+  - "Comprendre ce que signe une clé d'accès, et pourquoi un faux site échoue"
+  - "Programmer l'inscription et la connexion côté serveur"
+  - "Choisir entre clé synchronisée et clé liée à un appareil, et prévoir le secours"

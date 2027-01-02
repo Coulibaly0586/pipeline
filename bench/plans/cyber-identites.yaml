@@ -1,0 +1,39 @@
+# Identités et accès : un atelier Docker, Keycloak sur 127.0.0.1:8046, et un proxy en TLS sur 127.0.0.1:8047.
+- scenario: "01"
+  checks: [01-identite]
+# Contre-test : un code à usage unique accepté deux fois
+- scenario: 02-rejeu
+  checks: ["02-mfa:01-totp"]
+  expect: fail
+- scenario: "02"
+  checks: [02-mfa]
+- scenario: "03"
+  checks: [03-passkeys]
+# Contre-test : le destinataire du jeton n'est pas vérifié
+- scenario: 04-sans-audience
+  checks: ["04-oidc:02-jeton"]
+  expect: fail
+- scenario: "04"
+  checks: [04-oidc]
+# Contre-test : le rôle suffit, n'importe quel dossier s'ouvre
+- scenario: 05-sans-objet
+  checks: ["05-roles:02-api"]
+  expect: fail
+- scenario: "05"
+  checks: [05-roles]
+- scenario: "06"
+  checks: [06-privileges]
+# Contre-test : le proxy laisse passer l'en-tête du client
+- scenario: 07-sans-certificat
+  checks: ["07-zero-trust:02-porte"]
+  expect: fail
+- scenario: "07"
+  checks: [07-zero-trust]
+# Contre-test : un départ qui laisse la session et les rôles
+- scenario: 08-session
+  checks: ["08-projet-final:02-outil"]
+  expect: fail
+- scenario: "08"
+  checks: [08-projet-final]
+- scenario: fin
+  checks: [01-identite, 02-mfa, 03-passkeys, 04-oidc, 05-roles, 06-privileges, 07-zero-trust, 08-projet-final]

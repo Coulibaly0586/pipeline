@@ -1,0 +1,42 @@
+title: "Identités et accès"
+description: >-
+  La plupart des intrusions passent par un compte, pas par une faille. Faire la
+  revue des comptes, programmer les codes à usage unique et voir pourquoi ils se
+  relaient, passer aux clés d'accès, connecter une application à Keycloak avec
+  OpenID Connect, écrire des droits qui refusent par défaut, donner des accès
+  d'administration qui expirent, et décider à chaque requête (Zero Trust).
+level: intermédiaire
+status: available
+icon: lock
+fil_rouge: "La Clinique Akwaba - la bonne personne, le bon dossier, le bon poste, et pour le temps nécessaire"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/identites-akwaba"
+
+modules:
+  - title: Qui es-tu ?
+    description: Les comptes et leur vie, la double authentification, les clés d'accès.
+    chapters:
+      - 01-identite
+      - 02-mfa
+      - 03-passkeys
+
+  - title: Une seule connexion
+    description: Déléguer la connexion à un annuaire, et vérifier ses jetons.
+    chapters:
+      - 04-oidc
+
+  - title: Qu'as-tu le droit de faire ?
+    description: Rôles, moindre privilège et comptes d'administration.
+    chapters:
+      - 05-roles
+      - 06-privileges
+
+  - title: À chaque requête
+    description: La personne, le poste et l'action, vérifiés à chaque fois.
+    chapters:
+      - 07-zero-trust
+
+  - title: Projet final
+    description: Arrivées, départs, droits temporaires et revue, sur un véritable annuaire.
+    chapters:
+      - 08-projet-final

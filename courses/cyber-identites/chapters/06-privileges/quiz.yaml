@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Quel est l'avantage d'un certificat SSH de 30 minutes sur une clé dans authorized_keys ?"
+    choices:
+      - "Il chiffre mieux la connexion"
+      - "Il s'éteint seul : rien à retirer au départ d'une personne"
+      - "Il évite d'avoir une clé privée"
+    answer: [1]
+    explanation: "Le chiffrement est le même. C'est la durée de vie et la trace qui changent."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "sudo autorise « /usr/bin/vim /etc/app.conf ». Quel est le risque ?"
+    choices:
+      - "Aucun, le fichier est précis"
+      - "Le fichier peut être trop gros"
+      - "vim peut ouvrir un shell, qui sera root"
+    answer: [2]
+    explanation: "Un éditeur lance des commandes. On préfère sudoedit, ou un outil qui ne fait qu'une chose."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Pourquoi un administrateur a-t-il deux comptes ?"
+    choices:
+      - "Pour qu'un courriel piégé n'atteigne pas ses droits d'administration"
+      - "Pour avoir plus d'espace disque"
+      - "Pour se connecter à deux endroits à la fois"
+    answer: [0]
+    explanation: "Le compte de tous les jours est exposé au web et au courriel. L'autre ne l'est jamais."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Le fournisseur d'identité est en panne, et plus personne ne peut administrer. Qu'a-t-on oublié ?"
+    choices:
+      - "Un compte de secours, scellé, surveillé et essayé régulièrement"
+      - "Une clé SSH permanente pour chacun"
+      - "De désactiver la double authentification"
+    answer: [0]
+    explanation: "Le compte de secours ne dépend pas du fournisseur. Chaque usage déclenche une alerte."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Pourquoi envoyer les journaux d'administration sur une autre machine ?"
+    choices:
+      - "Pour qu'ils soient plus lisibles"
+      - "Pour libérer de la place"
+      - "Parce qu'un attaquant devenu root peut effacer ceux de la sienne"
+    answer: [2]
+    explanation: "La trace doit être hors de portée de celui qu'elle décrit."

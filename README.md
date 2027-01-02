@@ -57,17 +57,18 @@ uvicorn app.main:app --reload
 | 12 | [CI/CD avec GitLab](courses/gitlab-ci) (7 chapitres, dont un projet final) | Mémo sur ta propre instance GitLab : runner, pipelines, merge requests, registre, environnements |
 | 13 | [Jenkins - l'intégration continue en entreprise](courses/jenkins) (6 chapitres, dont un projet final) | Le Jenkins de l'équipe en code : plugins figés, JCasC, agent SSH, Jenkinsfile, secrets masqués, reconstruction sans un clic |
 | 14 | [Cryptographie appliquée](courses/cyber-cryptographie) (8 chapitres, dont un projet final) | Akwaba et le laboratoire Lagune : HMAC, AES-GCM, Argon2id, X25519 et Ed25519, autorité et TLS, erreurs classiques exploitées puis réparées, ML-KEM, puis un échange de dossiers chiffré, signé et protégé du rejeu |
-| 15 | [DevSecOps](courses/devsecops) (9 chapitres, dont un projet final) | Vigie, une API volontairement vulnérable à sécuriser |
-| 16 | [Vault - gérer les secrets](courses/vault) (7 chapitres, dont un projet final) | Les secrets de Mémo : KV, politiques, AppRole, Vault Agent, PostgreSQL dynamique, Transit, audit |
-| 17 | [Terraform](courses/terraform-iac) (7 chapitres, dont un projet final) | L'infrastructure de Mémo en code, provider Docker |
-| 18 | [Ansible](courses/ansible) (8 chapitres, dont un projet final) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
-| 19 | [Observabilité](courses/observabilite) (9 chapitres, dont un projet final) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO, traces OpenTelemetry et Tempo |
-| 20 | [SRE et gestion des incidents](courses/sre) (7 chapitres, dont un projet final) | Mémo sous astreinte : routage Alertmanager, inhibition, runbooks, incident, post-mortem, chaos |
-| 21 | [MLOps - du notebook à la production](courses/mlops) (8 chapitres, dont un projet final) | Le modèle de risque de Kori Microfinance : entraînement reproductible, MLflow et registre, API FastAPI, tests et barrière de promotion, dérive (PSI), données versionnées (DVC) et validées (pandera), orchestration (Prefect), réentraînement et retour arrière |
-| 22 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
-| 23 | [GitOps - Helm et Argo CD](courses/gitops) (6 chapitres, dont un projet final) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
-| 24 | [Sécurité de Kubernetes](courses/securite-k8s) (6 chapitres, dont un projet final) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
-| 25 | [ML sur Kubernetes](courses/ml-kubernetes) (6 chapitres, dont un projet final) | Le modèle de Kori sur un cluster kind : entraînement en Job et CronJob, API et init container, HPA sous charge, canari Argo Rollouts jugé sur le taux de refus, GPU et KServe, livraison par Argo CD |
+| 15 | [Identités et accès](courses/cyber-identites) (8 chapitres, dont un projet final) | Les accès d'Akwaba : revue des comptes, TOTP et son relais, clés d'accès, Keycloak avec OpenID Connect et PKCE, droits qui refusent par défaut, certificats SSH courts, sudo, Zero Trust avec nginx, puis un outil d'arrivées, de départs et de droits temporaires |
+| 16 | [DevSecOps](courses/devsecops) (9 chapitres, dont un projet final) | Vigie, une API volontairement vulnérable à sécuriser |
+| 17 | [Vault - gérer les secrets](courses/vault) (7 chapitres, dont un projet final) | Les secrets de Mémo : KV, politiques, AppRole, Vault Agent, PostgreSQL dynamique, Transit, audit |
+| 18 | [Terraform](courses/terraform-iac) (7 chapitres, dont un projet final) | L'infrastructure de Mémo en code, provider Docker |
+| 19 | [Ansible](courses/ansible) (8 chapitres, dont un projet final) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
+| 20 | [Observabilité](courses/observabilite) (9 chapitres, dont un projet final) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO, traces OpenTelemetry et Tempo |
+| 21 | [SRE et gestion des incidents](courses/sre) (7 chapitres, dont un projet final) | Mémo sous astreinte : routage Alertmanager, inhibition, runbooks, incident, post-mortem, chaos |
+| 22 | [MLOps - du notebook à la production](courses/mlops) (8 chapitres, dont un projet final) | Le modèle de risque de Kori Microfinance : entraînement reproductible, MLflow et registre, API FastAPI, tests et barrière de promotion, dérive (PSI), données versionnées (DVC) et validées (pandera), orchestration (Prefect), réentraînement et retour arrière |
+| 23 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
+| 24 | [GitOps - Helm et Argo CD](courses/gitops) (6 chapitres, dont un projet final) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
+| 25 | [Sécurité de Kubernetes](courses/securite-k8s) (6 chapitres, dont un projet final) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
+| 26 | [ML sur Kubernetes](courses/ml-kubernetes) (6 chapitres, dont un projet final) | Le modèle de Kori sur un cluster kind : entraînement en Job et CronJob, API et init container, HPA sous charge, canari Argo Rollouts jugé sur le taux de refus, GPU et KServe, livraison par Argo CD |
 
 Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
 

@@ -1,0 +1,5 @@
+[
+  {"id": "D-101", "patient": "Patient fictif 101", "medecin": "awa", "motif": "paludisme", "prescripteur": "awa", "rendezvous": "2027-01-11 09:00"},
+  {"id": "D-102", "patient": "Patient fictif 102", "medecin": "awa", "motif": "fracture du poignet", "prescripteur": "serge", "rendezvous": "2027-01-12 10:30"},
+  {"id": "D-103", "patient": "Patient fictif 103", "medecin": "yves", "motif": "suivi de grossesse", "prescripteur": "yves", "rendezvous": "2027-01-13 14:00"}
+]

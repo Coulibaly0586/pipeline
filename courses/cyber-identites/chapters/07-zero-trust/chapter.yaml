@@ -1,0 +1,7 @@
+title: "Zero Trust : décider à chaque requête"
+number: 7
+duration_minutes: 75
+objectives:
+  - "Expliquer ce que le Zero Trust change, sans le jargon commercial"
+  - "Décider selon la personne, le poste et l'action"
+  - "Placer le contrôle devant une application avec nginx"

@@ -780,3 +780,55 @@ entries:
       Standard post-quantique du NIST (FIPS 203) pour établir une clé partagée. Dans TLS, on
       le combine avec X25519 : il faudrait casser les deux.
     see: cyber-cryptographie/07-post-quantique
+
+  - id: mfa
+    term: MFA
+    aliases: [double authentification, 2FA]
+    definition: >-
+      Demander des preuves de deux familles différentes : ce que l'on sait, ce que l'on
+      possède, ce que l'on est. Un mot de passe volé ne suffit alors plus.
+    see: cyber-identites/02-mfa
+
+  - id: totp
+    term: TOTP
+    definition: >-
+      Code à usage unique calculé à partir d'un secret et de l'heure, renouvelé toutes les 30
+      secondes. Un faux site peut le relayer en direct.
+    see: cyber-identites/02-mfa
+
+  - id: cle-acces
+    term: clé d'accès
+    aliases: [passkey]
+    definition: >-
+      Paire de clés qui remplace le mot de passe. Le site garde la clé publique, et l'adresse
+      du site est dans la signature : un faux site n'obtient rien.
+    see: cyber-identites/03-passkeys
+
+  - id: oidc
+    term: OpenID Connect
+    aliases: [OIDC]
+    definition: >-
+      Couche au-dessus d'OAuth 2.0 qui dit à une application qui vient de se connecter, avec
+      un jeton signé par le fournisseur d'identité.
+    see: cyber-identites/04-oidc
+
+  - id: pkce
+    term: PKCE
+    definition: >-
+      Protection du flux « code d'autorisation » : l'application prouve qu'elle est bien à
+      l'origine de la demande. Un code volé en route ne sert à rien.
+    see: cyber-identites/04-oidc
+
+  - id: idor
+    term: IDOR
+    definition: >-
+      Faille où changer un numéro dans une adresse donne accès à l'objet de quelqu'un d'autre
+      : l'application vérifie la connexion, pas le droit sur cet objet.
+    see: cyber-identites/05-roles
+
+  - id: zero-trust
+    term: Zero Trust
+    definition: >-
+      Façon de concevoir les accès où être sur le réseau interne ne donne aucun droit : chaque
+      requête prouve qui la fait, depuis quel appareil, et pour quoi faire.
+    see: cyber-identites/07-zero-trust

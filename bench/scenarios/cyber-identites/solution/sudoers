@@ -1,0 +1,3 @@
+# Droits du compte « exploitation » : des commandes entières, sans joker ni outil généraliste
+exploitation ALL=(root) NOPASSWD: /usr/local/bin/redemarrer-rendezvous ""
+exploitation ALL=(root) NOPASSWD: /bin/cat /var/log/akwaba/rendezvous.log

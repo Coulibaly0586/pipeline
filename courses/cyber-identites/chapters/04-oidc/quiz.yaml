@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "À quoi sert PKCE ?"
+    choices:
+      - "À rendre inutile un code d'autorisation volé"
+      - "À chiffrer le jeton"
+      - "À remplacer le mot de passe"
+    answer: [0]
+    explanation: "L'échange du code demande le vérificateur, que seule l'application d'origine possède."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Une API reçoit un jeton bien signé par Keycloak, mais dont le destinataire (aud) est une autre application. Que fait-elle ?"
+    choices:
+      - "Elle l'accepte : la signature est bonne"
+      - "Elle demande le mot de passe"
+      - "Elle le refuse"
+    answer: [2]
+    explanation: "Sinon, le jeton donné à n'importe quelle petite application ouvrirait les dossiers médicaux."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Pourquoi fixer l'algorithme dans le code, au lieu de lire celui du jeton ?"
+    choices:
+      - "Pour aller plus vite"
+      - "Parce que l'attaquant choisit ce qu'il écrit dans le jeton"
+      - "Parce que le champ est souvent absent"
+    answer: [1]
+    explanation: "Avec alg: none ou HS256, un jeton fabriqué passerait pour vrai."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Peut-on mettre un numéro de téléphone confidentiel dans un JWT ?"
+    choices:
+      - "Oui, il est chiffré"
+      - "Oui, s'il expire vite"
+      - "Non, n'importe qui peut lire son contenu"
+    answer: [2]
+    explanation: "Il est signé, pas chiffré : la signature empêche de le modifier, pas de le lire."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Quel est le revers de la connexion unique ?"
+    choices:
+      - "Le fournisseur d'identité devient la cible la plus précieuse"
+      - "Les utilisateurs ont plus de mots de passe"
+      - "La double authentification devient impossible"
+    answer: [0]
+    explanation: "Celui qui le contrôle peut devenir n'importe qui. On le protège en priorité."

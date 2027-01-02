@@ -1,0 +1,6 @@
+{
+  "awa": {"mot_de_passe": "awa-mot-de-passe-du-labo", "totp": "AKWABAMEDECINAWA"},
+  "koffi": {"mot_de_passe": "koffi-mot-de-passe-du-labo"},
+  "serge": {"mot_de_passe": "serge-mot-de-passe-du-labo"},
+  "mariam": {"mot_de_passe": "mariam-mot-de-passe-du-labo", "totp": "AKWABAADMINMARIA"}
+}

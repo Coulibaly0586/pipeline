@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Que change le Zero Trust pour un poste branché au réseau interne ?"
+    choices:
+      - "Il est considéré comme sûr"
+      - "Il n'a plus besoin de mot de passe"
+      - "Il n'a aucun droit de plus qu'un poste extérieur"
+    answer: [2]
+    explanation: "La position sur le réseau ne prouve rien. Chaque requête doit apporter ses preuves."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Un vendeur propose une boîte « 100 % Zero Trust ». Que penser ?"
+    choices:
+      - "C'est une façon de concevoir les accès, pas un produit"
+      - "Elle suffit, si elle est certifiée"
+      - "Elle remplace la double authentification"
+    answer: [0]
+    explanation: "Un outil peut aider, mais il faut connaître ses comptes, ses postes et ses applications."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "L'application reste joignable directement, à côté du proxy qui contrôle. Quel est l'effet ?"
+    choices:
+      - "Le contrôle se contourne"
+      - "Aucun, le proxy est plus rapide"
+      - "La charge est mieux répartie"
+    answer: [0]
+    explanation: "Le point d'application n'a de sens que s'il est le seul chemin."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Pourquoi le proxy doit-il réécrire l'en-tête X-Poste-Verifie ?"
+    choices:
+      - "Pour qu'il soit plus court"
+      - "Parce que nginx l'exige"
+      - "Parce que le client peut envoyer le même en-tête"
+    answer: [2]
+    explanation: "Un en-tête reçu du client est une affirmation. Seule la valeur calculée par le proxy est une preuve."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Le médecin de garde est bloqué à 3 h du matin par une règle trop stricte. Quel est le vrai risque ?"
+    choices:
+      - "Que nginx s'arrête"
+      - "Qu'il trouve un contournement, et que la règle ne serve plus"
+      - "Aucun : la sécurité passe avant tout"
+    answer: [1]
+    explanation: "Ici, des patients attendent. Une règle doit prévoir l'urgence, et dire quoi faire en cas de refus."

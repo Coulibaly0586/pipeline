@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "La base d'un site qui utilise des clés d'accès est volée. Que peut en faire l'attaquant ?"
+    choices:
+      - "Rien pour se connecter : elle ne contient que des clés publiques"
+      - "Se connecter partout"
+      - "Retrouver les empreintes digitales"
+    answer: [0]
+    explanation: "La clé privée et l'empreinte ne quittent jamais l'appareil."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Pourquoi un faux site échoue-t-il face à une clé d'accès ?"
+    choices:
+      - "L'adresse réelle du site est vérifiée par le navigateur, puis signée"
+      - "L'utilisateur reconnaît toujours le piège"
+      - "Le faux site n'a pas de certificat"
+    answer: [0]
+    explanation: "Le navigateur ne propose pas la clé d'un autre domaine, et l'adresse fait partie de la signature. Un faux site a très bien un certificat valide."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "À quoi sert le défi aléatoire ?"
+    choices:
+      - "À chiffrer la connexion"
+      - "À ralentir les robots"
+      - "À empêcher de rejouer une ancienne réponse"
+    answer: [2]
+    explanation: "Chaque connexion signe un défi neuf : une réponse copiée hier ne vaut plus rien."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Le support réinitialise la connexion de quiconque téléphone avec un nom et un matricule. Quel est l'effet ?"
+    choices:
+      - "Aucun, les clés d'accès protègent le compte"
+      - "L'attaquant passe par le support, et la clé ne sert plus à rien"
+      - "La clé privée est envoyée au support"
+    answer: [1]
+    explanation: "La sécurité d'un compte est celle de son chemin le plus faible, secours compris."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Quelle clé pour une administratrice ?"
+    choices:
+      - "Une clé synchronisée avec son compte personnel"
+      - "Un code par SMS, plus simple"
+      - "Deux clés liées à des appareils, dont une de secours"
+    answer: [2]
+    explanation: "Une clé liée ne dépend d'aucun compte en ligne. La seconde évite de tout bloquer en cas de perte."
