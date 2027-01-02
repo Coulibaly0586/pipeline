@@ -4,7 +4,7 @@ points: 25
 checks:
   - name: "acces/revue.txt contient l'écart que ton outil a trouvé"
     run: |-
-      tr -d '\\r' < acces/revue.txt | grep -cx 'mariam,admin-dossiers'
+      tr -d '\r' < acces/revue.txt | grep -cx 'mariam,admin-dossiers'
     expect:
       equals: "1"
   - name: "acces/journal.jsonl garde une élévation complète : approuvée, motivée, puis retirée"
