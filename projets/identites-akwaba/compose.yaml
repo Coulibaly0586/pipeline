@@ -1,0 +1,57 @@
+# Le laboratoire d'identités de la Clinique Akwaba. Tout est fictif, et rien n'écoute hors de 127.0.0.1.
+name: identites
+
+services:
+  # L'annuaire et le serveur de connexion
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    container_name: identites-keycloak
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: labo-admin-keycloak
+      KC_HTTP_PORT: "8046"
+      KC_HOSTNAME: http://127.0.0.1:8046
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      JAVA_OPTS_KC_HEAP: "-Xms128m -Xmx512m"
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8046 && printf 'GET /realms/akwaba HTTP/1.0\\r\\n\\r\\n' >&3 && read -r reponse <&3 && [[ $$reponse == *200* ]]"]
+      interval: 3s
+      retries: 60
+    ports: ["127.0.0.1:8046:8046"]
+    volumes: ["./keycloak:/opt/keycloak/data/import:ro"]
+
+  # L'API des dossiers : aucun port publié, elle n'est joignable que depuis le réseau du laboratoire
+  api:
+    image: identites-akwaba
+    container_name: identites-api
+    command: ["python", "api/serveur.py"]
+    environment: {CLES: "http://keycloak:8046/realms/akwaba/protocol/openid-connect/certs"}
+    volumes: [".:/travail:ro"]
+    init: true
+
+  # Le point de décision du chapitre 7
+  decision:
+    image: identites-akwaba
+    container_name: identites-decision
+    command: ["python", "api/decision.py"]
+    environment: {CLES: "http://keycloak:8046/realms/akwaba/protocol/openid-connect/certs"}
+    volumes: [".:/travail:ro"]
+    init: true
+
+  # La seule porte d'entrée du chapitre 7
+  proxy:
+    image: nginx:1.30-alpine
+    container_name: identites-proxy
+    depends_on: [api, decision]
+    ports: ["127.0.0.1:8047:8443"]
+    volumes: ["./proxy:/etc/nginx/conf.d:ro", "./tls:/tls:ro"]
+
+  # Le serveur d'administration du chapitre 6
+  bastion:
+    build: ./bastion
+    image: identites-bastion
+    container_name: identites-bastion
+    volumes: ["./bastion/etc:/akwaba:ro"]
+    init: true

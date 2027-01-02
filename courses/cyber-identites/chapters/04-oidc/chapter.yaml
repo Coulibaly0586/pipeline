@@ -1,0 +1,7 @@
+title: "OAuth 2.0, OpenID Connect et SAML"
+number: 4
+duration_minutes: 90
+objectives:
+  - "Expliquer le flux « code d'autorisation » avec PKCE"
+  - "Connecter une application à Keycloak"
+  - "Vérifier un jeton, et refuser les faux"

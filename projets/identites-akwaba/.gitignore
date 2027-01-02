@@ -1,0 +1,5 @@
+# Ce que le laboratoire fabrique, et qui ne se publie jamais : clés privées et jetons
+ssh/
+tls/
+.jetons/
+__pycache__/

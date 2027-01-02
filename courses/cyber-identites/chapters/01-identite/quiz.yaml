@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Une application vérifie que l'utilisateur est connecté, puis affiche n'importe quel dossier demandé. Que manque-t-il ?"
+    choices:
+      - "L'identification"
+      - "L'autorisation"
+      - "L'authentification"
+    answer: [1]
+    explanation: "Elle sait qui parle, mais ne vérifie pas que ce dossier le concerne."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Une infirmière passe de la chirurgie à l'accueil. Quelle étape oublie-t-on le plus souvent ?"
+    choices:
+      - "Lui donner ses nouveaux droits"
+      - "Changer son nom de compte"
+      - "Lui retirer les anciens"
+    answer: [2]
+    explanation: "Sans les nouveaux droits, elle réclame. Personne ne réclame pour les anciens, qui s'accumulent."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Pourquoi désactiver un compte avant de le supprimer ?"
+    choices:
+      - "Pour garder le lien entre les journaux et la personne"
+      - "Parce que la suppression est interdite par la loi"
+      - "Pour que la personne puisse encore se connecter"
+    answer: [0]
+    explanation: "Un compte désactivé ne sert plus à entrer, mais l'historique reste lisible."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Quel est le principal défaut d'un compte partagé ?"
+    choices:
+      - "On ne sait plus qui a agi"
+      - "Il coûte plus cher"
+      - "Il est plus lent"
+    answer: [0]
+    explanation: "Dans le journal, toutes les actions portent le même nom : la traçabilité est perdue."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Pendant une revue, un compte actif n'a aucun responsable connu. Que fait-on ?"
+    choices:
+      - "On le laisse, il sert peut-être"
+      - "On change son mot de passe et on oublie"
+      - "On cherche son usage, puis on le désactive s'il n'en a pas"
+    answer: [2]
+    explanation: "Un compte sans responsable est une porte que personne ne surveille. On cherche vite, puis on ferme."

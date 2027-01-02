@@ -401,6 +401,23 @@ jobs:
       - name: Rejouer le parcours
         run: python bench/run.py --course cyber-fondamentaux
 
+  parcours-cyber-identites:
+    needs: selection
+    if: contains(fromJSON(needs.selection.outputs.cours), 'cyber-identites')
+    name: Parcours élève (cours Identités et accès)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r backend/requirements.txt
+      - name: Rejouer le parcours
+        run: python bench/run.py --course cyber-identites
+
   parcours-ml-fondamentaux:
     needs: selection
     if: contains(fromJSON(needs.selection.outputs.cours), 'ml-fondamentaux')

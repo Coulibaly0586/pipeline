@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Un utilisateur change D-101 en D-103 dans l'adresse, et voit le dossier d'un autre. Quel contrôle manque ?"
+    choices:
+      - "Le chiffrement de la page"
+      - "Un mot de passe plus long"
+      - "Une vérification de l'accès à cet objet précis"
+    answer: [2]
+    explanation: "Être connecté et avoir le bon rôle ne suffit pas : il faut vérifier le lien avec ce dossier."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Une nouvelle route est ajoutée sans règle. Quel comportement veut-on ?"
+    choices:
+      - "Un accès pour les administrateurs"
+      - "Un refus"
+      - "Un accès pour tous, en attendant"
+    answer: [1]
+    explanation: "Un refus se remarque et se corrige en une heure. Une fuite se découvre des mois plus tard."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Pourquoi l'administrateur ne lit-il pas les dossiers médicaux ?"
+    choices:
+      - "Il n'a pas le temps"
+      - "Cela ralentirait l'API"
+      - "Gérer le système n'exige pas d'en voir le contenu"
+    answer: [2]
+    explanation: "C'est le moindre privilège : un compte d'administration volé ne livre pas aussi les données des patients."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Que signifie une réponse 403 ?"
+    choices:
+      - "Je sais qui tu es, et tu n'as pas le droit"
+      - "Le serveur est en panne"
+      - "Je ne sais pas qui tu es"
+    answer: [0]
+    explanation: "401 concerne l'identité, 403 concerne le droit."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Le bouton « Supprimer » est caché aux utilisateurs simples. Est-ce une protection ?"
+    choices:
+      - "Non, l'API doit refuser elle-même"
+      - "Oui, personne ne peut cliquer"
+      - "Oui, si la page est en HTTPS"
+    answer: [0]
+    explanation: "L'attaquant n'utilise pas la page : il envoie directement la requête."

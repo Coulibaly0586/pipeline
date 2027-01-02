@@ -1,0 +1,14 @@
+compte,type,matricule,roles,derniere_connexion,actif
+awa,nominatif,A001,medecin,2026-12-30,oui
+koffi,nominatif,A002,accueil,2026-12-31,oui
+serge,nominatif,A003,pharmacien;medecin,2026-12-29,oui
+mariam,nominatif,A004,admin-dossiers,2026-12-31,oui
+yves,nominatif,A005,medecin,2026-07-14,oui
+adjoua,nominatif,A006,accueil,2026-12-18,oui
+ibrahim,nominatif,A007,pharmacien,2026-11-14,non
+nadege,nominatif,A008,accueil;admin-dossiers,2026-12-30,oui
+paul,nominatif,A009,medecin,2026-12-27,oui
+accueil,partage,,accueil,2026-12-31,oui
+svc-sauvegarde,service,A004,sauvegarde,2026-12-31,oui
+svc-ancien-labo,service,,lecture-dossiers,2025-10-02,oui
+stagiaire2025,nominatif,A042,accueil,2025-08-29,oui

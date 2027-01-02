@@ -1,0 +1,8 @@
+title: "Projet final - les accès de la clinique, de l'arrivée au départ"
+number: 8
+duration_minutes: 180
+projet: true
+objectives:
+  - "Écrire la politique d'accès d'une organisation"
+  - "Automatiser arrivées, départs et droits temporaires dans un annuaire réel"
+  - "Faire la revue, et rendre compte"

@@ -135,6 +135,13 @@ PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
         "`envelopper.py`, du chapitre 4, est réutilisé tel quel : pas de seconde version du chiffrement à maintenir.",
         "La procédure des clés prévoit un recouvrement de sept jours, puis la destruction de l'ancienne clé.",
     ], [("echange.py", "echange.py"), ("conception.md", "echange/conception.md"), ("procedure.md", "echange/procedure.md"), ("cles.csv", "echange/cles.csv")]),
+    "cyber-identites": ("08-projet-final", [
+        "Au départ, le compte est désactivé avant de couper les sessions : dans l'autre ordre, la personne peut se reconnecter entre les deux.",
+        "À l'élévation, le journal est écrit avant de donner le droit : un arrêt au mauvais moment ne laisse jamais un administrateur inconnu.",
+        "Une fonction absente de la matrice est refusée avant toute création : pas de compte à moitié fait.",
+        "Le programme utilise un compte de service limité à la gestion des utilisateurs, jamais le compte `admin`.",
+        "La politique et le rapport disent qui décide et sous quel délai ; les limites sont écrites, dont les cinq minutes de vie d'un jeton.",
+    ], [("acces.py", "acces.py"), ("matrice.csv", "acces/matrice.csv"), ("personnel.csv", "acces/personnel.csv"), ("politique.md", "acces/politique.md"), ("rapport.md", "acces/rapport.md")]),
     "cyber-fondamentaux": ("07-projet-final", [
         "Les preuves sont prises avant toute correction : une faille fermée ne se démontre plus.",
         "Aucun secret dans l'audit : le mot de passe est masqué, et aucun patient n'y figure.",

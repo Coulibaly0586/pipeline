@@ -1,0 +1,7 @@
+title: "Les comptes à privilèges"
+number: 6
+duration_minutes: 75
+objectives:
+  - "Remplacer les clés SSH permanentes par des certificats courts"
+  - "Repérer et fermer les pièges de sudo"
+  - "Organiser l'accès d'administration : demande, durée, trace, secours"

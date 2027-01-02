@@ -1,0 +1,4 @@
+# Droits du compte « exploitation » sur le serveur. Écrits un soir d'urgence, jamais relus.
+exploitation ALL=(root) NOPASSWD: /usr/local/bin/redemarrer-rendezvous
+exploitation ALL=(root) NOPASSWD: /bin/cat /var/log/akwaba/*
+exploitation ALL=(root) NOPASSWD: /usr/bin/find

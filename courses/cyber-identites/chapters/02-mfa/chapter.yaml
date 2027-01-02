@@ -1,0 +1,7 @@
+title: "La double authentification"
+number: 2
+duration_minutes: 60
+objectives:
+  - "Classer les preuves : ce que l'on sait, possède, est"
+  - "Programmer les codes à usage unique (TOTP), et leur vérification"
+  - "Comprendre pourquoi un code se relaie, et choisir une méthode"

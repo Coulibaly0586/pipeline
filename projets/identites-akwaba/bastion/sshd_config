@@ -1,0 +1,11 @@
+Port 22
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+# Aucune clé posée à la main : seuls les certificats signés par l'autorité comptent
+AuthorizedKeysFile none
+TrustedUserCAKeys /etc/ssh/akwaba/autorite.pub
+AuthorizedPrincipalsFile /etc/ssh/akwaba/principals/%u
+AllowTcpForwarding no
+X11Forwarding no
+LogLevel VERBOSE
