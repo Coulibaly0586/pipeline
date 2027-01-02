@@ -1,0 +1,16 @@
+Return-Path: <compta@ivoire-medical.example>
+Authentication-Results: mx.clinique-akwaba.example; spf=fail; dkim=none; dmarc=fail
+From: Comptabilité Ivoire Médical <compta@ivoire-medical.example>
+To: accueil@clinique-akwaba.example
+Subject: Facture impayée FA-20931
+Date: Mon, 14 Sep 2026 12:12:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Bonjour,
+
+Veuillez trouver ci-joint la facture FA-20931 en retard.
+
+[pièce jointe : FA-20931.pdf.exe, 1,2 Mo]
+
+La comptabilité

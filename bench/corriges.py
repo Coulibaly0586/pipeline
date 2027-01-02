@@ -128,6 +128,13 @@ PROJECTS: dict[str, tuple[str, list[str], list[tuple[str, str]]]] = {
         "La fiche du modèle dit aussi ce qui n'est pas mesuré : l'équité entre femmes et hommes, faute de donnée.",
     ], [("reentrainer.sh", "reentrainer.sh"), ("retour_arriere.sh", "retour_arriere.sh"), ("RUNBOOK.md", "RUNBOOK.md"),
         ("FICHE_MODELE.md", "FICHE_MODELE.md")]),
+    "cyber-fondamentaux": ("07-projet-final", [
+        "Les preuves sont prises avant toute correction : une faille fermée ne se démontre plus.",
+        "Aucun secret dans l'audit : le mot de passe est masqué, et aucun patient n'y figure.",
+        "Dans `config.json`, `mot_de_passe_hash` (sorti de `outils/hacher.py`) remplace `mot_de_passe`, `debug` et `export_public` passent à `false`, `essais_max` à 5, `entetes_securite` à `true`.",
+        "Le résumé se lit sans connaissance technique ; les preuves rejouables sont dans les constats.",
+        "« Ce qui reste à faire » dit aussi ce qui n'a pas été testé.",
+    ], [("constats.csv", "audit/constats.csv"), ("rapport.md", "audit/rapport.md")]),
     "ml-kubernetes": ("06-projet-final", [
         "L'Application ne suit que `k8s/` : les entraînements et les tests de charge sont des actions, pas un état à maintenir.",
         "Aucun nombre de pods dans Git pour l'API : le HPA et Argo Rollouts en décident, et Argo CD ne les contredit pas.",

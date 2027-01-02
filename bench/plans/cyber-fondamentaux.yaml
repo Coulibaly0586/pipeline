@@ -1,0 +1,29 @@
+# Fondamentaux de la cybersécurité : un site volontairement vulnérable, sur 127.0.0.1:8040.
+- scenario: "01"
+  checks: [01-histoire]
+# Contre-test : les empreintes recalculées sur le fichier falsifié
+- scenario: 02-triche
+  checks: ["02-proteger:02-integrite"]
+  expect: fail
+- scenario: "02"
+  checks: [02-proteger]
+# Contre-test : se fier aux seuls SPF, DKIM et DMARC
+- scenario: 03-pass
+  checks: ["03-menaces:01-hameconnage"]
+  expect: fail
+- scenario: "03"
+  checks: [03-menaces]
+- scenario: "04"
+  checks: [04-risque]
+- scenario: "05"
+  checks: [05-metiers]
+- scenario: "06"
+  checks: [06-loi]
+# Contre-test : une seule faille corrigée sur quatre
+- scenario: 07-partiel
+  checks: ["07-projet-final:02-corriger"]
+  expect: fail
+- scenario: "07"
+  checks: [07-projet-final]
+- scenario: fin
+  checks: [01-histoire, 02-proteger, 03-menaces, 04-risque, 05-metiers, 06-loi, 07-projet-final]

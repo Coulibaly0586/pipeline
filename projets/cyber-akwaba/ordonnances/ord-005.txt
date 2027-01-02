@@ -1,0 +1,5 @@
+Clinique Akwaba - ordonnance 005
+Patient : P1094
+Médicament : Paracétamol
+Dose : 1 g
+Rythme : toutes les 6 heures

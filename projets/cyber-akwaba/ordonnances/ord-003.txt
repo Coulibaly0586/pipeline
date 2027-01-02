@@ -1,0 +1,5 @@
+Clinique Akwaba - ordonnance 003
+Patient : P0569
+Médicament : Amlodipine
+Dose : 5 mg
+Rythme : 1 fois par jour

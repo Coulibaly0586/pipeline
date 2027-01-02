@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Un courriel a SPF, DKIM et DMARC à « pass ». Que sais-tu ?"
+    choices:
+      - "Il est sans danger"
+      - "Il vient bien du domaine indiqué, qui peut appartenir à un escroc"
+      - "Il a été écrit par un collègue"
+    answer: [1]
+    explanation: "Ces contrôles authentifient le domaine, pas les intentions."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Ton directeur demande par courriel un virement urgent et secret. Que fais-tu ?"
+    choices:
+      - "Tu réponds au courriel pour demander confirmation"
+      - "Tu paies, c'est le directeur"
+      - "Tu l'appelles au numéro que tu connais déjà"
+    answer: [2]
+    explanation: "On vérifie par un autre canal ; répondre, c'est écrire à l'escroc."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Dans ATT&CK, quelle est la différence entre tactique et technique ?"
+    choices:
+      - "La tactique est le but, la technique le moyen"
+      - "Aucune"
+      - "La tactique est défensive, la technique offensive"
+    answer: [0]
+    explanation: "Credential Access est un but ; Brute Force est un moyen de l'atteindre."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Une petite clinique peut-elle intéresser un attaquant ?"
+    choices:
+      - "Oui : beaucoup d'attaques sont automatiques et visent tout ce qui est ouvert"
+      - "Non, elle est trop petite"
+      - "Seulement si elle est célèbre"
+    answer: [0]
+    explanation: "Les robots ne choisissent pas ; et des données de santé valent cher."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Un collègue avoue avoir cliqué sur un lien piégé. La meilleure réaction ?"
+    choices:
+      - "Le sanctionner pour l'exemple"
+      - "Attendre de voir s'il se passe quelque chose"
+      - "Le remercier de l'avoir dit, et agir tout de suite"
+    answer: [2]
+    explanation: "Le signalement rapide est ce qui limite le plus les dégâts."

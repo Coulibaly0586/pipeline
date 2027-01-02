@@ -1,0 +1,5 @@
+Clinique Akwaba - ordonnance 012
+Patient : P1184
+Médicament : Amlodipine
+Dose : 5 mg
+Rythme : 1 fois par jour

@@ -1,0 +1,6 @@
+id,vraisemblance,impact,criticite,traitement,mesure
+R1,4,4,16,reduire,"fermer l'export, changer le mot de passe, limiter les essais"
+R2,3,4,12,reduire,"une copie hors ligne chaque nuit, et un essai de restauration par mois"
+R3,3,3,9,reduire,"rappeler au numéro connu avant tout virement, et former l'accueil"
+R4,1,3,3,transferer,"vérifier que l'assurance couvre le matériel et la reprise"
+R5,2,1,2,accepter,"une simple gêne, décision de la directrice, revue dans un an"

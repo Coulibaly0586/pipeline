@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Un rançongiciel vole puis chiffre les fichiers. Que touche-t-il ?"
+    choices:
+      - "La disponibilité seulement"
+      - "L'authenticité seulement"
+      - "La confidentialité et la disponibilité"
+    answer: [2]
+    explanation: "Les fichiers sont illisibles, et l'attaquant menace de les publier."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Tu trouves un fichier dont l'empreinte a changé. Que faire du fichier d'empreintes ?"
+    choices:
+      - "Le recalculer pour que tout soit vert"
+      - "Le garder intact : c'est la référence d'avant l'incident"
+      - "Le supprimer"
+    answer: [1]
+    explanation: "Le recalculer validerait la falsification."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Une empreinte SHA-256 protège-t-elle la confidentialité d'un fichier ?"
+    choices:
+      - "Oui, elle le chiffre"
+      - "Oui, si elle est assez longue"
+      - "Non : elle détecte une modification, le fichier reste lisible"
+    answer: [2]
+    explanation: "Hacher n'est pas chiffrer."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "La clinique sauvegarde chaque nuit à 2 h. Une panne arrive à 18 h. Que perd-elle au pire ?"
+    choices:
+      - "Les données saisies depuis 2 h du matin"
+      - "Rien"
+      - "Une semaine de données"
+    answer: [0]
+    explanation: "C'est le RPO : ici jusqu'à 24 heures."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Pourquoi une copie synchronisée en direct ne remplace-t-elle pas une sauvegarde ?"
+    choices:
+      - "Elle recopie aussitôt les suppressions et les fichiers chiffrés"
+      - "Elle est trop lente"
+      - "Elle coûte toujours plus cher"
+    answer: [0]
+    explanation: "La redondance protège d'une panne matérielle, pas d'une erreur ni d'une attaque."

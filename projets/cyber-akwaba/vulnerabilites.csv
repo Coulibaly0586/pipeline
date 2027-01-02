@@ -1,0 +1,9 @@
+id,machine,probleme,cvss,exploitation_connue,expose_internet
+V1,serveur-test,exécution de code dans un outil de développement,9.8,non,non
+V2,vpn,contournement de l'authentification,7.5,oui,oui
+V3,imprimante-accueil,interface d'administration sans mot de passe,6.5,non,non
+V4,site-rendezvous,injection dans le formulaire de contact,8.6,oui,oui
+V5,serveur-fichiers,exécution de code par le partage de fichiers,8.8,oui,non
+V6,site-rendezvous,version du serveur affichée,3.7,non,oui
+V7,messagerie,lecture de fichiers par un compte connecté,7.1,non,oui
+V8,poste-radiologie,élévation de privilèges locale,7.8,non,non

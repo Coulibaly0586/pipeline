@@ -1,0 +1,8 @@
+title: "Les attaquants et leurs méthodes"
+number: 3
+duration_minutes: 80
+objectives:
+  - "Distinguer les attaquants par leurs buts et leurs moyens"
+  - "Reconnaître un hameçonnage, même quand les contrôles techniques sont au vert"
+  - "Décrire une attaque avec les tactiques de MITRE ATT&CK"
+  - "Écrire une première règle de détection"

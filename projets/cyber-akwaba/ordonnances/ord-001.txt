@@ -1,0 +1,5 @@
+Clinique Akwaba - ordonnance 001
+Patient : P0533
+Médicament : Amoxicilline
+Dose : 500 mg
+Rythme : 3 fois par jour

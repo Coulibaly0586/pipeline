@@ -1,0 +1,8 @@
+{
+  "compte": "admin",
+  "mot_de_passe": "akwaba2024",
+  "export_public": true,
+  "debug": true,
+  "essais_max": 0,
+  "entetes_securite": false
+}

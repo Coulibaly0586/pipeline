@@ -1,0 +1,4 @@
+adresse: 203.0.113.77
+mots_de_passe_refuses: 212
+heure_entree: 02:34:42
+fichier_emporte: /export/patients.csv

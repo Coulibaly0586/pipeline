@@ -1,0 +1,37 @@
+title: "Les fondamentaux de la cybersécurité"
+description: >-
+  Le premier cours du parcours cybersécurité, sans prérequis en sécurité.
+  Dans un labo isolé, tu enquêtes sur une intrusion dans une clinique fictive :
+  lire les journaux, protéger des données, reconnaître un hameçonnage, décrire
+  une attaque avec MITRE ATT&CK, évaluer un risque, connaître les métiers et le
+  cadre légal. Pour finir, un petit audit complet : trouver, corriger, rapporter.
+level: débutant
+status: available
+icon: shield
+fil_rouge: "La Clinique Akwaba - d'une intrusion dans les journaux à un site audité et corrigé"
+# Dossier de travail de l'élève : les vérifications y sont exécutées.
+workdir: "~/cyber-akwaba"
+
+modules:
+  - title: Comprendre
+    description: D'où vient la cybersécurité, et ce qu'elle protège.
+    chapters:
+      - 01-histoire
+      - 02-proteger
+
+  - title: L'adversaire et le risque
+    description: Qui attaque, comment, et par quoi commencer pour se défendre.
+    chapters:
+      - 03-menaces
+      - 04-risque
+
+  - title: Le métier et ses règles
+    description: Les métiers de la sécurité, la loi et l'éthique.
+    chapters:
+      - 05-metiers
+      - 06-loi
+
+  - title: Projet final
+    description: "Auditer le site de la clinique : trouver, corriger, rapporter."
+    chapters:
+      - 07-projet-final

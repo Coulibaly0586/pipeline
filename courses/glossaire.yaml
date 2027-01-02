@@ -720,3 +720,34 @@ entries:
       Ressource de KServe qui décrit un modèle à servir : son format, son emplacement, le
       nombre de pods. Le contrôleur fabrique le reste.
     see: ml-kubernetes/05-paysage
+
+  - id: triade-cia
+    term: triade CIA
+    aliases: [CIA]
+    definition: >-
+      Confidentialité, intégrité, disponibilité : les trois propriétés que la sécurité
+      protège. Devant un incident, on se demande laquelle a été touchée.
+    see: cyber-fondamentaux/02-proteger
+
+  - id: hameconnage
+    term: hameçonnage
+    aliases: [phishing]
+    definition: >-
+      Message qui se fait passer pour un expéditeur de confiance, pour obtenir un mot de
+      passe, un paiement ou l'ouverture d'un fichier piégé.
+    see: cyber-fondamentaux/03-menaces
+
+  - id: mitre-attack
+    term: MITRE ATT&CK
+    aliases: [ATT&CK]
+    definition: >-
+      Base publique des méthodes observées chez de vrais attaquants, classées par buts
+      (tactiques) et par moyens (techniques). Un vocabulaire commun pour la défense.
+    see: cyber-fondamentaux/03-menaces
+
+  - id: cvss
+    term: CVSS
+    definition: >-
+      Note de gravité d'une faille, de 0 à 10. Elle décrit la faille, pas ton risque :
+      l'exposition de la machine et l'exploitation réelle comptent aussi.
+    see: cyber-fondamentaux/04-risque

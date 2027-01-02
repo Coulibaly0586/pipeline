@@ -1,0 +1,7 @@
+title: "Une histoire d'attaques"
+number: 1
+duration_minutes: 60
+objectives:
+  - "Dire ce qu'est la cybersécurité, et ce qu'elle n'est pas"
+  - "Tirer la leçon des grandes attaques, du ver Morris à XZ"
+  - "Monter un labo isolé, et lire une intrusion dans un journal"

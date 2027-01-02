@@ -1,0 +1,15 @@
+Return-Path: <informatique@clinique-akwaba.example>
+Authentication-Results: mx.clinique-akwaba.example; spf=pass; dkim=pass; dmarc=pass
+From: Service informatique <informatique@clinique-akwaba.example>
+To: accueil@clinique-akwaba.example
+Subject: Coupure prévue jeudi de 20 h à 21 h
+Date: Mon, 14 Sep 2026 11:12:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Bonjour à tous,
+
+Le site de rendez-vous sera coupé jeudi de 20 h à 21 h pour une mise à jour.
+Vous n'avez rien à faire. En cas de question : poste 214.
+
+Le service informatique

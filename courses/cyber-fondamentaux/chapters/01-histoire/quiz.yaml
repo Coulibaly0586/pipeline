@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Qu'est-ce qui distingue une attaque d'une panne ?"
+    choices:
+      - "Derrière une attaque, un adversaire s'adapte à tes défenses"
+      - "Une attaque fait toujours plus de dégâts"
+      - "Une panne ne se voit pas dans les journaux"
+    answer: [0]
+    explanation: "La sécurité se pense face à quelqu'un qui cherche l'endroit oublié."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Quelle leçon tire-t-on de WannaCry ?"
+    choices:
+      - "Il faut payer la rançon rapidement"
+      - "Les hôpitaux ne doivent pas utiliser d'ordinateurs"
+      - "Un correctif disponible ne protège que s'il est installé"
+    answer: [2]
+    explanation: "Le correctif existait depuis deux mois quand l'attaque a commencé."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Une adresse reçoit deux réponses 401 puis une 200, à 7 h du matin. Que penses-tu ?"
+    choices:
+      - "C'est une intrusion, il faut tout couper"
+      - "Probablement une faute de frappe : à recouper avec l'adresse et l'heure habituelles"
+      - "Le journal est faux"
+    answer: [1]
+    explanation: "Le contexte compte autant que le chiffre : deux échecs ne sont pas deux cents."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Pourquoi le labo écoute-t-il sur 127.0.0.1 ?"
+    choices:
+      - "Pour aller plus vite"
+      - "Parce que Docker l'impose"
+      - "Pour que personne d'autre que toi ne puisse atteindre un site vulnérable"
+    answer: [2]
+    explanation: "Sur 0.0.0.0, toute personne du même réseau pourrait l'attaquer."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "L'adresse de l'attaquant est localisée dans un pays précis. Que peut-on en conclure ?"
+    choices:
+      - "Presque rien : l'adresse peut être un relais ou une machine piratée"
+      - "L'attaquant vit dans ce pays"
+      - "C'est une attaque d'État"
+    answer: [0]
+    explanation: "Attribuer une attaque est difficile ; on s'en tient aux faits."

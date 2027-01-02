@@ -48,24 +48,25 @@ uvicorn app.main:app --reload
 | 3 | [Git - versionner et collaborer](courses/git) (9 chapitres, dont un projet final) | L'historique de Mémo : branches, conflits, rebase, dépôt distant, versions |
 | 4 | [Docker - préparation DCA](courses/docker-dca) (38 chapitres, dont un projet final) | Nourri : Next.js, Strapi, PostgreSQL, MinIO, Traefik |
 | 5 | [Réseau pour le DevOps](courses/reseau) (7 chapitres, dont un projet final) | Mémo en réseau : deux réseaux, DNS CoreDNS, TCP capturé, proxy nginx, TLS avec sa propre AC, nftables |
-| 6 | [Nginx - servir, répartir, protéger](courses/nginx) (6 chapitres, dont un projet final) | Mémo derrière nginx 1.30 : statique et gzip, trois instances réparties, limites et en-têtes, cache, journaux JSON, bascule bleu/vert |
-| 7 | [Python pour le DevOps](courses/python-devops) (7 chapitres, dont un projet final) | memoctl : venv, requests, argparse, logging et essais, YAML, subprocess sans injection, exporteur Prometheus, pytest et ruff |
-| 8 | [Les fondamentaux du machine learning](courses/ml-fondamentaux) (7 chapitres, dont un projet final) | Le premier modèle de Kori Microfinance : histoire de l'IA, exploration pandas, nettoyage et fuite de données, évaluation (AUC, seuil d'après le coût), validation croisée, équité |
-| 9 | [PostgreSQL pour le DevOps](courses/postgresql) (7 chapitres, dont un projet final) | La base de Mémo : rôles, pg_dump testé, restauration à un instant (PITR), réplication, requêtes lentes, montée de 17 à 18 |
-| 10 | [CI/CD avec GitHub Actions](courses/cicd-github-actions) (7 chapitres, dont un projet final) | Mémo testé, construit et publié sur GHCR |
-| 11 | [CI/CD avec GitLab](courses/gitlab-ci) (7 chapitres, dont un projet final) | Mémo sur ta propre instance GitLab : runner, pipelines, merge requests, registre, environnements |
-| 12 | [Jenkins - l'intégration continue en entreprise](courses/jenkins) (6 chapitres, dont un projet final) | Le Jenkins de l'équipe en code : plugins figés, JCasC, agent SSH, Jenkinsfile, secrets masqués, reconstruction sans un clic |
-| 13 | [DevSecOps](courses/devsecops) (9 chapitres, dont un projet final) | Vigie, une API volontairement vulnérable à sécuriser |
-| 14 | [Vault - gérer les secrets](courses/vault) (7 chapitres, dont un projet final) | Les secrets de Mémo : KV, politiques, AppRole, Vault Agent, PostgreSQL dynamique, Transit, audit |
-| 15 | [Terraform](courses/terraform-iac) (7 chapitres, dont un projet final) | L'infrastructure de Mémo en code, provider Docker |
-| 16 | [Ansible](courses/ansible) (8 chapitres, dont un projet final) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
-| 17 | [Observabilité](courses/observabilite) (9 chapitres, dont un projet final) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO, traces OpenTelemetry et Tempo |
-| 18 | [SRE et gestion des incidents](courses/sre) (7 chapitres, dont un projet final) | Mémo sous astreinte : routage Alertmanager, inhibition, runbooks, incident, post-mortem, chaos |
-| 19 | [MLOps - du notebook à la production](courses/mlops) (8 chapitres, dont un projet final) | Le modèle de risque de Kori Microfinance : entraînement reproductible, MLflow et registre, API FastAPI, tests et barrière de promotion, dérive (PSI), données versionnées (DVC) et validées (pandera), orchestration (Prefect), réentraînement et retour arrière |
-| 20 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
-| 21 | [GitOps - Helm et Argo CD](courses/gitops) (6 chapitres, dont un projet final) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
-| 22 | [Sécurité de Kubernetes](courses/securite-k8s) (6 chapitres, dont un projet final) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
-| 23 | [ML sur Kubernetes](courses/ml-kubernetes) (6 chapitres, dont un projet final) | Le modèle de Kori sur un cluster kind : entraînement en Job et CronJob, API et init container, HPA sous charge, canari Argo Rollouts jugé sur le taux de refus, GPU et KServe, livraison par Argo CD |
+| 6 | [Les fondamentaux de la cybersécurité](courses/cyber-fondamentaux) (7 chapitres, dont un projet final) | La Clinique Akwaba, dans un labo isolé : enquête dans les journaux, triade CIA, hameçonnage, MITRE ATT&CK, risques et priorités, cadre légal, puis un audit corrigé et son rapport |
+| 7 | [Nginx - servir, répartir, protéger](courses/nginx) (6 chapitres, dont un projet final) | Mémo derrière nginx 1.30 : statique et gzip, trois instances réparties, limites et en-têtes, cache, journaux JSON, bascule bleu/vert |
+| 8 | [Python pour le DevOps](courses/python-devops) (7 chapitres, dont un projet final) | memoctl : venv, requests, argparse, logging et essais, YAML, subprocess sans injection, exporteur Prometheus, pytest et ruff |
+| 9 | [Les fondamentaux du machine learning](courses/ml-fondamentaux) (7 chapitres, dont un projet final) | Le premier modèle de Kori Microfinance : histoire de l'IA, exploration pandas, nettoyage et fuite de données, évaluation (AUC, seuil d'après le coût), validation croisée, équité |
+| 10 | [PostgreSQL pour le DevOps](courses/postgresql) (7 chapitres, dont un projet final) | La base de Mémo : rôles, pg_dump testé, restauration à un instant (PITR), réplication, requêtes lentes, montée de 17 à 18 |
+| 11 | [CI/CD avec GitHub Actions](courses/cicd-github-actions) (7 chapitres, dont un projet final) | Mémo testé, construit et publié sur GHCR |
+| 12 | [CI/CD avec GitLab](courses/gitlab-ci) (7 chapitres, dont un projet final) | Mémo sur ta propre instance GitLab : runner, pipelines, merge requests, registre, environnements |
+| 13 | [Jenkins - l'intégration continue en entreprise](courses/jenkins) (6 chapitres, dont un projet final) | Le Jenkins de l'équipe en code : plugins figés, JCasC, agent SSH, Jenkinsfile, secrets masqués, reconstruction sans un clic |
+| 14 | [DevSecOps](courses/devsecops) (9 chapitres, dont un projet final) | Vigie, une API volontairement vulnérable à sécuriser |
+| 15 | [Vault - gérer les secrets](courses/vault) (7 chapitres, dont un projet final) | Les secrets de Mémo : KV, politiques, AppRole, Vault Agent, PostgreSQL dynamique, Transit, audit |
+| 16 | [Terraform](courses/terraform-iac) (7 chapitres, dont un projet final) | L'infrastructure de Mémo en code, provider Docker |
+| 17 | [Ansible](courses/ansible) (8 chapitres, dont un projet final) | Mémo sur deux serveurs systemd : nginx, rôles, Vault, déploiement progressif |
+| 18 | [Observabilité](courses/observabilite) (9 chapitres, dont un projet final) | Mémo observable : Prometheus, Grafana, Loki, alertes, SLO, traces OpenTelemetry et Tempo |
+| 19 | [SRE et gestion des incidents](courses/sre) (7 chapitres, dont un projet final) | Mémo sous astreinte : routage Alertmanager, inhibition, runbooks, incident, post-mortem, chaos |
+| 20 | [MLOps - du notebook à la production](courses/mlops) (8 chapitres, dont un projet final) | Le modèle de risque de Kori Microfinance : entraînement reproductible, MLflow et registre, API FastAPI, tests et barrière de promotion, dérive (PSI), données versionnées (DVC) et validées (pandera), orchestration (Prefect), réentraînement et retour arrière |
+| 21 | [Kubernetes - préparation CKA](courses/kubernetes-cka) (12 chapitres, dont un projet final) | Mémo sur un cluster kind, Gateway API ; ordonnancement, etcd, dépannage du cluster |
+| 22 | [GitOps - Helm et Argo CD](courses/gitops) (6 chapitres, dont un projet final) | Mémo en GitOps : chart Helm, Argo CD, promotion et retour arrière |
+| 23 | [Sécurité de Kubernetes](courses/securite-k8s) (6 chapitres, dont un projet final) | Mémo durci : Pod Security, comptes de service, Kyverno, Trivy, kube-bench |
+| 24 | [ML sur Kubernetes](courses/ml-kubernetes) (6 chapitres, dont un projet final) | Le modèle de Kori sur un cluster kind : entraînement en Job et CronJob, API et init container, HPA sous charge, canari Argo Rollouts jugé sur le taux de refus, GPU et KServe, livraison par Argo CD |
 
 Chaque cours est rejoué de bout en bout par le banc d'essai sur une machine GitHub Actions neuve.
 

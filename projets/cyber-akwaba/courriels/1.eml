@@ -1,0 +1,15 @@
+Return-Path: <resultats@labo-lagune.example>
+Authentication-Results: mx.clinique-akwaba.example; spf=pass; dkim=pass; dmarc=pass
+From: Laboratoire Lagune <resultats@labo-lagune.example>
+To: accueil@clinique-akwaba.example
+Subject: Résultats disponibles, dossier P0412
+Date: Mon, 14 Sep 2026 08:12:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Bonjour,
+
+Les résultats du dossier P0412 sont disponibles dans votre espace habituel.
+Connectez-vous comme d'habitude, depuis votre favori.
+
+Le laboratoire Lagune

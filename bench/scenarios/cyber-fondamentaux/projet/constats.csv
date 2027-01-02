@@ -1,0 +1,5 @@
+probleme,preuve,gravite,correction
+"Mot de passe administrateur faible, écrit en clair","config/config.json : mot_de_passe vaut akw**** ; curl -d 'compte=admin&mot_de_passe=akw****' http://127.0.0.1:8040/connexion répond 200",critique,"le remplacer par une phrase longue, et n'en garder que l'empreinte scrypt"
+"Essais de connexion illimités","for i in $(seq 20); do curl -s -d 'compte=test&mot_de_passe=x' http://127.0.0.1:8040/connexion; done : aucun blocage",elevee,"bloquer le compte une minute après cinq échecs (essais_max)"
+"Page de debug accessible à tous, avec toute la configuration","curl http://127.0.0.1:8040/debug affiche le compte et le mot de passe",critique,"désactiver le réglage debug en production"
+"En-têtes de sécurité absents","curl -i http://127.0.0.1:8040/ : ni X-Content-Type-Options, ni X-Frame-Options, ni Content-Security-Policy",faible,"activer le réglage entetes_securite"

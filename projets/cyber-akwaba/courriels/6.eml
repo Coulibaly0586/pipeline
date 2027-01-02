@@ -1,0 +1,15 @@
+Return-Path: <compta@ivoire-medical.example>
+Authentication-Results: mx.clinique-akwaba.example; spf=pass; dkim=pass; dmarc=pass
+From: Ivoire Médical <compta@ivoire-medical.example>
+To: accueil@clinique-akwaba.example
+Subject: Rappel : facture FA-20887 à échéance vendredi
+Date: Mon, 14 Sep 2026 13:12:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Bonjour,
+
+La facture FA-20887 arrive à échéance vendredi. Elle est dans votre espace client,
+et nos coordonnées bancaires n'ont pas changé.
+
+Une question ? Appelez votre contact habituel.
