@@ -11,6 +11,7 @@ Kori Microfinance (entreprise fictive, données synthétiques) prête de petites
 | `donnees/evaluation.csv` | 600 prêts mis de côté, pour comparer les modèles sur les mêmes données |
 | `donnees/lot_normal.csv` | 400 demandes d'un mois ordinaire (sans issue : elles viennent d'arriver) |
 | `donnees/lot_saison_seche.csv` | 400 demandes pendant la saison sèche |
+| `donnees/issues_lot_normal.csv`, `donnees/issues_lot_saison_seche.csv` | l'issue des prêts de ces deux lots (`id_pret`, `defaut`), connue à leur échéance |
 | `donnees/saison_seche_etiquetee.csv` | 1 500 prêts de la saison sèche, avec leur issue connue trois mois plus tard |
 | `donnees/evaluation_recente.csv` | 600 prêts récents, pour évaluer après la saison sèche |
 | `envoyer_lot.py` | envoie un lot de demandes à l'API, comme les agences (sans dépendance) |

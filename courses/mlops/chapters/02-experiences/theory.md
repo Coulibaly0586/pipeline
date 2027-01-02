@@ -1,3 +1,5 @@
+> **Sur la carte** : le suivi et le registre. Chaque entraînement laisse une trace, et le modèle de production se désigne par un alias.
+
 ## Le cahier de laboratoire
 
 Une data scientist essaie des dizaines de modèles : d'autres algorithmes, d'autres paramètres, d'autres données. Trois semaines plus tard, la question tombe : « le modèle en production, c'était lequel, et pourquoi lui ? ». Sans trace, personne ne sait répondre.
@@ -29,6 +31,15 @@ Le serveur ne demande aucun mot de passe : il reste sur `127.0.0.1`. Pour l'inte
 ```bash
 ssh -L 5010:127.0.0.1:5010 ubuntu@<ta-vm>     # puis http://127.0.0.1:5010 dans ton navigateur
 ```
+
+## Sécuriser le registre en équipe
+
+Sur ta VM, `127.0.0.1` suffit. Dans une équipe, le registre devient un point sensible : qui peut déplacer l'alias `champion` décide de ce qui tourne en production. Quatre mesures :
+
+- **l'authentification** : MLflow a un mode avec comptes et permissions (`mlflow server --app-name basic-auth`), ou on le place derrière un proxy (nginx, un SSO) qui exige une connexion ;
+- **le chiffrement** : HTTPS entre les clients et le serveur, comme pour toute API ;
+- **le moindre privilège** : la CI a un compte qui peut enregistrer des modèles et déplacer les alias ; l'API, un compte en lecture seule ; les data scientists, un accès à leurs expériences. Les identifiants vont dans les secrets de la CI, jamais dans le code ;
+- **la base et les artefacts** : PostgreSQL et un stockage objet (S3, MinIO) sauvegardés, car le registre est la mémoire de tous les modèles passés.
 
 ## Enregistrer un entraînement
 

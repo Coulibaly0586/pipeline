@@ -3,10 +3,11 @@ description: >-
   Un modèle de machine learning qui marche dans un notebook n'est pas encore
   un service. Tu prends le modèle de risque de crédit d'une microfinance et tu
   l'industrialises : un entraînement reproductible, le suivi des expériences
-  et un registre de modèles avec MLflow, une API de scoring en Docker, des
-  tests et une barrière qui refuse un modèle moins bon, la surveillance de la
-  dérive des données, puis la boucle complète du réentraînement au retour
-  arrière.
+  et un registre de modèles avec MLflow, une API de scoring en Docker et des
+  prédictions par lots, des tests et une barrière qui refuse un modèle moins
+  bon, un candidat observé en shadow, la surveillance de la dérive et de la
+  vraie performance (AUC et calibration), puis la boucle complète du
+  réentraînement au retour arrière.
 level: intermédiaire
 status: available
 icon: flow

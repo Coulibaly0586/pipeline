@@ -53,3 +53,25 @@ questions:
       - "C'est la même chose"
     answer: [0]
     explanation: "Diviser par le total des décisions retire l'effet du volume : seule une vraie variation du comportement déclenche l'alerte."
+
+  - id: shadow
+    type: single
+    points: 4
+    question: "Un candidat tourne en shadow. Qu'est-ce que cela veut dire ?"
+    choices:
+      - "Il décide pour 5 % des demandes"
+      - "Il note chaque vraie demande en parallèle du champion ; sa réponse est journalisée mais ne sort jamais de l'API"
+      - "Il est entraîné la nuit, quand personne ne l'utilise"
+    answer: [1]
+    explanation: "Aucun client n'est touché. Confier une petite part des décisions au candidat, c'est l'étape suivante : le canary."
+
+  - id: calibration
+    type: single
+    points: 4
+    question: "En saison sèche, l'AUC réelle du modèle reste à 0,80, mais il annonçait 24 % de défauts quand il y en a eu 37 %. Que faut-il en conclure ?"
+    choices:
+      - "Tout va bien : l'AUC n'a pas baissé"
+      - "Le modèle classe toujours bien les clients, mais sous-estime le risque de tous : mal calibré, il accorde trop de prêts avec un seuil fixe"
+      - "Les issues des prêts sont fausses"
+    answer: [1]
+    explanation: "L'AUC juge le classement, pas le niveau de risque. La calibration se surveille à part : c'est elle qui décide, face au seuil."

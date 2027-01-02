@@ -23,6 +23,17 @@ docker compose run --rm -T --no-deps entrainement \
 
 Une variable au-dessus de 0,2 : les clients ont changé. Le modèle n'est pas « cassé », il juge des clients qu'il n'a jamais vus. On ne réentraîne pas tout de suite : il faut d'abord **l'issue** des nouveaux prêts (remboursés ou non), connue des semaines plus tard.
 
+## Performance réelle
+
+Quand les issues d'un lot de prêts arrivent (un fichier `id_pret,defaut`), rapprocher les décisions du journal de ce qui s'est passé :
+
+```bash
+docker compose run --rm -T entrainement \
+  python entrainement/performance_reelle.py journal/predictions.jsonl donnees/issues_lot_saison_seche.csv
+```
+
+Regarder deux chiffres : l'AUC réelle (le classement) et l'écart entre défaut annoncé et défaut réel (la calibration). Code 1 et `ALERTE` : le modèle sous-estime (ou surestime) le risque de plus de 5 points. Avec un seuil fixe, il accorde trop (ou pas assez) de prêts : c'est le signal pour réentraîner, avec ces issues.
+
 ## Réentraîner
 
 Quand les nouveaux prêts ont leur issue (`donnees/saison_seche_etiquetee.csv`) :

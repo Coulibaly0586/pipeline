@@ -1,7 +1,9 @@
-title: "Surveiller le modèle en production"
+title: "Surveiller et valider en production"
 number: 5
-duration_minutes: 60
+duration_minutes: 100
 objectives:
   - "Exposer les décisions du modèle à Prometheus, et alerter sur un taux de refus anormal"
   - "Distinguer la dérive des données de la dérive du concept"
   - "Mesurer la dérive avec le PSI, variable par variable"
+  - "Observer un candidat en shadow sur de vraies demandes, sans risque pour les clients"
+  - "Mesurer la vraie performance quand les issues arrivent : AUC réelle et calibration"

@@ -30,6 +30,8 @@ def main() -> int:
     with open(args.lot, encoding="utf-8") as f:
         for ligne in csv.DictReader(f):
             demande = {k: int(ligne[k]) for k in ENTIERS} | {k: ligne[k] for k in TEXTES}
+            if ligne.get("id_pret"):        # le numéro du prêt : pour rapprocher la décision de son issue
+                demande["id_pret"] = ligne["id_pret"]
             requete = urllib.request.Request(
                 f"{args.url}/predire", data=json.dumps(demande).encode(),
                 headers={"Content-Type": "application/json"}, method="POST")
