@@ -1,3 +1,5 @@
+> **Sur la carte** : la surveillance. On voit ce que le modèle décide, ce que les clients deviennent, et, quand les issues arrivent, s'il se trompe.
+
 ## Un modèle qui se dégrade sans rien casser
 
 Une API classique tombe en panne franchement : des erreurs 500, un temps de réponse qui explose. Un modèle, lui, peut se dégrader **en silence** : l'API répond en 100 ms, code 200, avec des probabilités de plus en plus fausses. Aucune alerte classique ne le voit.
@@ -63,3 +65,30 @@ montant_pret_fcfa       0.107  ok
 Le PSI dit **quelle** variable a bougé. C'est un point de départ d'enquête, pas une décision automatique : une dérive n'implique pas forcément un modèle faux, et un modèle peut se dégrader sans dérive visible des entrées (la dérive du concept).
 
 > Des bibliothèques comme Evidently font ces calculs et des rapports complets. Ici, 60 lignes de pandas suffisent, et on voit ce qu'il y a dedans.
+
+## Observer un candidat : shadow et canary
+
+Un candidat qui a passé la barrière n'a été jugé que sur un jeu mis de côté. Deux façons de le juger sur de **vraies demandes**, du plus prudent au plus engageant :
+
+| Stratégie | Le candidat… | Le risque pour les clients |
+|---|---|---|
+| **shadow** (en ombre) | note chaque demande en parallèle ; sa réponse est journalisée, jamais renvoyée | aucun |
+| **canary** | décide vraiment, pour une petite part des demandes (5 %, puis 25 %…) | limité à cette part |
+| **bascule complète** | remplace le champion, l'ancien reste prêt pour le retour arrière | tous, mais réversible en une commande |
+
+On compare ensuite, sur les mêmes demandes : les décisions divergent-elles ? le candidat refuse-t-il beaucoup plus ? Une divergence n'est pas forcément une erreur, mais elle doit s'expliquer avant la promotion.
+
+## La vraie performance : rapprocher les décisions des issues
+
+Quand les issues des prêts arrivent, on rapproche chaque décision du journal (par `id_pret`) de ce qui s'est vraiment passé. Deux mesures, qui ne disent pas la même chose :
+
+- **l'AUC réelle** : le modèle classe-t-il encore bien les clients entre eux ?
+- **la calibration** : quand le modèle annonce 20 % de défauts, y en a-t-il vraiment 20 % ? On compare la probabilité moyenne annoncée au taux de défaut réel.
+
+Un modèle peut garder une bonne AUC et perdre sa calibration : il classe bien, mais sous-estime le risque de **tout le monde**. Avec un seuil fixe, il accorde alors trop de prêts. C'est exactement ce que fait la saison sèche chez Kori, et ce que l'AUC seule ne montre pas.
+
+Ces mesures arrivent en retard (des semaines, ici des mois) : c'est pour cela qu'on surveille aussi les signaux précoces. Les deux se complètent.
+
+## Tout réunir dans un tableau de bord
+
+En production, ces chiffres vont au même endroit : un tableau de bord Grafana, branché sur Prometheus, avec le taux de refus, la latence, la version servie, le PSI de chaque variable (calculé par une tâche planifiée et exporté comme métrique), l'AUC réelle et l'écart de calibration. Une alerte par signal, chacune avec son runbook. Le cours *Observabilité* montre comment monter ce tableau de bord ; ici, le plus important est de savoir **quoi** y mettre.

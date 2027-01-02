@@ -83,6 +83,14 @@ def ecrire(nom: str, lignes: list[dict], avec_cible: bool) -> None:
             w.writerow({k: ligne[k] for k in colonnes})
 
 
+def ecrire_issues(nom: str, lignes: list[dict]) -> None:
+    """L'issue des prêts d'un lot, connue des mois après la demande : id_pret et defaut."""
+    with open(DOSSIER / nom, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["id_pret", "defaut"])
+        w.writerows([ligne["id_pret"], ligne["defaut"]] for ligne in lignes)
+
+
 def lot(graine: int, n: int, prefixe: str, saison_seche: bool) -> list[dict]:
     r = random.Random(graine)
     lignes = []
@@ -97,8 +105,11 @@ def main() -> None:
     DOSSIER.mkdir(exist_ok=True)
     ecrire("prets.csv", lot(2025, 4000, "PR", False), True)              # l'historique d'entraînement
     ecrire("evaluation.csv", lot(2026, 600, "EV", False), True)          # le jeu d'évaluation commun
-    ecrire("lot_normal.csv", lot(3001, 400, "LN", False), False)         # des demandes d'un mois ordinaire
-    ecrire("lot_saison_seche.csv", lot(3002, 400, "LS", True), False)    # des demandes de saison sèche
+    normal, seche = lot(3001, 400, "LN", False), lot(3002, 400, "LS", True)
+    ecrire("lot_normal.csv", normal, False)                              # des demandes d'un mois ordinaire
+    ecrire("lot_saison_seche.csv", seche, False)                         # des demandes de saison sèche
+    ecrire_issues("issues_lot_normal.csv", normal)                       # leur issue, connue à l'échéance
+    ecrire_issues("issues_lot_saison_seche.csv", seche)
     ecrire("saison_seche_etiquetee.csv", lot(3003, 1500, "SS", True), True)  # leurs issues, trois mois plus tard
     ecrire("evaluation_recente.csv", lot(3004, 600, "ER", True), True)   # l'évaluation d'après la saison sèche
 

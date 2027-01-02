@@ -1,3 +1,5 @@
+> **Sur la carte** : la boucle se referme. La surveillance a vu le problème, le réentraînement le corrige, le retour arrière protège.
+
 ## La situation
 
 Trois mois ont passé depuis la saison sèche. Les agences avaient signalé beaucoup de refus, et ton calcul de dérive avait montré pourquoi : les revenus des agriculteurs avaient chuté, et ils empruntaient davantage.
@@ -27,6 +29,7 @@ La direction des risques te confie la suite :
 
 - vérifier l'état du service et la version servie ;
 - mesurer la dérive (avec `derive.py`) et l'interpréter ;
+- quand les issues des prêts arrivent, mesurer la vraie performance (avec `performance_reelle.py`) ;
 - réentraîner (avec `reentrainer.sh`), et comprendre un refus de promotion ;
 - revenir en arrière (avec `retour_arriere.sh`).
 

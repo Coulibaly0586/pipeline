@@ -104,6 +104,8 @@ class Demande(BaseModel):
     duree_mois: int = Field(ge=1, le=60)
     prets_anterieurs: int = Field(ge=0, le=50)
     groupe_solidaire: Literal["Oui", "Non"]
+    # Le numéro du prêt : il ne sert pas au modèle, il rapproche la décision de son issue (chapitre 5)
+    id_pret: str | None = Field(default=None, max_length=20)
 
 
 etat: dict = {}
@@ -149,14 +151,14 @@ def sante() -> dict:
 
 @app.post("/predire")
 def predire(demande: Demande) -> dict:
-    entree = demande.model_dump()
+    entree = demande.model_dump(exclude={"id_pret"})
     probabilite = float(etat["modele"].predict_proba(pd.DataFrame([entree]))[0, 1])
     decision = "refus" if probabilite >= SEUIL_REFUS else "accord"
     reponse = {"probabilite_defaut": round(probabilite, 4), "decision": decision, "version": etat["version"]}
     # Le journal des prédictions : ce que le modèle a vu en production, pour surveiller la dérive
     with JOURNAL.open("a", encoding="utf-8") as f:
         f.write(json.dumps({"horodatage": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                            "entree": entree, **reponse}, ensure_ascii=False) + "\n")
+                            "id_pret": demande.id_pret, "entree": entree, **reponse}, ensure_ascii=False) + "\n")
     return reponse
 
 

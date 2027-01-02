@@ -54,3 +54,25 @@ questions:
       - "Le serveur MLflow"
     answer: [1]
     explanation: "L'image est l'environnement. Le code vit dans Git, les données sont identifiées par leur empreinte."
+
+  - id: maturite
+    type: single
+    points: 4
+    question: "Une équipe réentraîne son modèle dans un notebook quand quelqu'un y pense, puis copie le fichier sur le serveur. À quel niveau de maturité MLOps est-elle ?"
+    choices:
+      - "Niveau 0 : tout est manuel"
+      - "Niveau 1 : le pipeline est automatisé"
+      - "Niveau 2 : le pipeline lui-même passe par la CI/CD"
+    answer: [0]
+    explanation: "Le niveau 1 demande un entraînement reproductible, des modèles suivis et promus automatiquement, et une production surveillée."
+
+  - id: dette
+    type: single
+    points: 4
+    question: "Que montre l'article « Hidden Technical Debt in Machine Learning Systems » (Google, 2015) ?"
+    choices:
+      - "Que les modèles profonds sont toujours meilleurs"
+      - "Que le code du modèle n'est qu'une petite partie d'un système de ML réel : données, configuration, service et surveillance coûtent le plus"
+      - "Que le machine learning ne sert à rien en production"
+    answer: [1]
+    explanation: "C'est l'article fondateur du MLOps : l'essentiel de l'effort est autour du modèle, pas dedans."

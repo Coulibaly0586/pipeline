@@ -1,3 +1,5 @@
+> **Sur la carte** : la barrière de promotion. Plus aucun modèle n'arrive en production sans tests ni comparaison avec le champion.
+
 ## Ce qu'on teste en machine learning
 
 Un test logiciel vérifie qu'une fonction donne **la** bonne réponse. Un modèle, lui, se trompe parfois par nature : on ne peut pas tester chaque prédiction. On teste autre chose, à trois niveaux :
@@ -59,4 +61,4 @@ Une promotion refusée n'est pas une panne : c'est la barrière qui fait son tra
 
 ## Aller plus loin
 
-Une barrière complète regarde aussi la **latence** et la **taille** du modèle, et la **calibration** (une probabilité de 0,3 doit correspondre à 30 % de défauts réels). Et avant de tout basculer, on peut servir le candidat à une petite part des demandes (*canary*), ou le faire tourner en parallèle sans qu'il décide (*shadow*), pour le juger sur de vraies demandes.
+Une barrière complète regarde aussi la **latence** et la **taille** du modèle, et la **calibration** (une probabilité de 0,3 doit correspondre à 30 % de défauts réels). Et avant de tout basculer, on peut faire tourner le candidat en parallèle sans qu'il décide (*shadow*), puis lui confier une petite part des demandes (*canary*), pour le juger sur de vraies demandes. Le chapitre 5 met en place le shadow.

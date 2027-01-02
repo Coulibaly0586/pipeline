@@ -31,7 +31,7 @@ wc -l journal/predictions.jsonl
 tail -n 2 journal/predictions.jsonl
 ```
 
-400 demandes, 400 lignes : l'entrée, la probabilité, la décision, et la version du modèle qui l'a prise.
+400 demandes, 400 lignes : le numéro du prêt, l'entrée, la probabilité, la décision, et la version du modèle qui l'a prise.
 
 Change maintenant de champion **sans toucher à l'API**. Pose l'alias sur l'autre version (remplace `N` par le numéro du modèle qui n'est **pas** champion), demande à l'API de recharger, puis remets le champion d'origine :
 

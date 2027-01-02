@@ -54,3 +54,14 @@ questions:
       - "Oui, si les deux utilisent le même algorithme"
     answer: [1]
     explanation: "Une AUC dépend des données sur lesquelles on la mesure. Pour comparer, on évalue les deux modèles sur les mêmes données."
+
+  - id: securite
+    type: single
+    points: 4
+    question: "Dans une équipe, pourquoi protéger l'accès au registre de modèles ?"
+    choices:
+      - "Parce que les fichiers de modèles sont volumineux"
+      - "Parce que déplacer l'alias champion, c'est décider de ce qui tourne en production : seule la CI doit pouvoir le faire, l'API ne fait que lire"
+      - "Parce que MLflow l'exige"
+    answer: [1]
+    explanation: "Authentification, HTTPS et moindre privilège : le registre est aussi sensible qu'un accès de déploiement."

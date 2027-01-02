@@ -25,3 +25,18 @@ grep -q 'raise NotImplementedError' entrainement/derive.py && { echo "derive.py 
 if outil python entrainement/derive.py donnees/prets.csv journal/predictions.jsonl --dernieres 400; then
   echo "aucune dérive détectée sur la saison sèche" >&2; exit 1
 fi
+# Le mode shadow : la logistique observée sur le lot ordinaire, puis l'alias retiré
+for i in 0 1 2; do contient api/service.py $E/03-shadow.md python $i; done
+cp "$S/comparer_shadow.py" entrainement/comparer_shadow.py
+contient entrainement/comparer_shadow.py $E/03-shadow.md python 3
+poser_alias candidat "$(version_de logistique donnees/prets.csv)" && recharger
+curl -sf http://127.0.0.1:8010/sante | grep -q '"candidat":[0-9]'
+python3 envoyer_lot.py donnees/lot_normal.csv
+outil python entrainement/comparer_shadow.py journal/predictions.jsonl
+curl -sf -X DELETE -H 'Content-Type: application/json' -d '{"name": "risque-credit", "alias": "candidat"}' "$M/registered-models/alias" > /dev/null
+recharger
+# La vraie performance, avec l'exercice (l'alerte de calibration) fait
+cp "$S/performance_reelle.py" entrainement/performance_reelle.py
+contient entrainement/performance_reelle.py $E/04-performance.md python 0
+outil python entrainement/performance_reelle.py journal/predictions.jsonl donnees/issues_lot_normal.csv
+

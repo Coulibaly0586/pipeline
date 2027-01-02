@@ -17,3 +17,7 @@ docker compose up -d --build --wait
 python3 envoyer_lot.py donnees/lot_normal.csv
 poser_alias champion "$(version_de logistique donnees/prets.csv)" && recharger
 poser_alias champion "$meilleur" && recharger
+# Le mode par lots, avec l'exercice (--seuil) fait
+cp "$S/noter_lot.py" entrainement/noter_lot.py
+contient entrainement/noter_lot.py $E/04-lots.md python 0
+docker compose run --rm -T entrainement python entrainement/noter_lot.py donnees/lot_normal.csv

@@ -65,3 +65,14 @@ questions:
       - "Elle sert le modèle au hasard en attendant"
     answer: [1]
     explanation: "Une panne du registre ne doit pas devenir une panne de la production. /recharger, lui, répond 503 et garde le modèle en cours."
+
+  - id: lots
+    type: single
+    points: 4
+    question: "Chaque nuit, un script note tous les prêts en cours. Quel modèle doit-il utiliser ?"
+    choices:
+      - "Le dernier modèle entraîné, même s'il n'a pas été promu"
+      - "Le même que l'API : la version que pointe l'alias champion, avec la même préparation"
+      - "Un modèle plus simple, parce que le lot est gros"
+    answer: [1]
+    explanation: "Sinon, le même client reçoit deux risques différents selon l'heure. Un écart de préparation entre entraînement et production (training-serving skew) fausse les probabilités sans rien faire planter."
