@@ -1,0 +1,7 @@
+title: "Le cadrage"
+number: 1
+duration_minutes: 50
+objectives:
+  - "Récupérer les données, en noter les empreintes, et les versionner avant toute chose"
+  - "Mesurer ce qu'on a : combien de transactions, combien de fraudes, lesquelles"
+  - "Écrire le cadrage : le problème, les données, la métrique, le coût des erreurs, les risques"

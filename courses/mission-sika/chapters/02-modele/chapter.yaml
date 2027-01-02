@@ -1,0 +1,7 @@
+title: "Le modèle et son seuil"
+number: 2
+duration_minutes: 90
+objectives:
+  - "Un environnement d'entraînement figé, et MLflow pour tracer chaque essai"
+  - "Plusieurs modèles comparés sur la PR-AUC, un champion désigné dans le registre"
+  - "Un seuil de blocage choisi sur le coût des erreurs, sous la limite du service client"

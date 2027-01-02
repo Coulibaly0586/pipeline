@@ -1,0 +1,33 @@
+# .github/workflows/modele.yml : à chaque modification des données, du code ou des tests
+name: Modèle de fraude
+
+on:
+  push:
+    paths: ["donnees/**", "entrainement/**", "tests/**"]
+  pull_request:
+    paths: ["donnees/**", "entrainement/**", "tests/**"]
+
+jobs:
+  tester:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build -t sika-outils entrainement
+      - run: docker run --rm -v "$PWD:/travail" sika-outils pytest -q
+
+  promouvoir:
+    # Seulement sur main, et seulement si les tests passent
+    needs: tester
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build -t sika-outils entrainement
+      - name: Entraîner, promouvoir si c'est au moins aussi bien, puis recalculer le seuil
+        run: |
+          outil() { docker run --rm -e MLFLOW_TRACKING_URI -v "$PWD:/travail" sika-outils "$@"; }
+          version=$(outil python entrainement/entrainer.py | sed -n 's/^modèle detection-fraude version \([0-9][0-9]*\)$/\1/p')
+          outil python entrainement/promouvoir.py "$version" --evaluation donnees/evaluation.csv
+          outil python entrainement/choisir_seuil.py --evaluation donnees/evaluation.csv

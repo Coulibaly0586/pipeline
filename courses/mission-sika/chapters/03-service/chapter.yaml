@@ -1,0 +1,7 @@
+title: "Le service de scoring"
+number: 3
+duration_minutes: 75
+objectives:
+  - "Une API qui note chaque transaction avec le champion et décide avec le seuil de decision.yaml"
+  - "Des entrées validées, un journal de chaque décision, un conteneur qui ne tourne pas en root"
+  - "Des métriques Prometheus et une alerte sur le taux de blocage"

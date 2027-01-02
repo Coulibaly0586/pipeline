@@ -1,0 +1,5 @@
+# Propre à chaque machine, ou produit à l'exécution : rien à faire dans Git
+.env
+journal/
+__pycache__/
+donnees/.casse*

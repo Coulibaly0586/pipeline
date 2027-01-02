@@ -1,0 +1,26 @@
+# Mise en situation Sika : un projet MLOps de zéro (MLflow, API, Prometheus, barrière, campagne de fraude).
+- scenario: "01"
+  checks: [01-cadrage]
+- scenario: "02"
+  checks: [02-modele]
+- scenario: "03"
+  checks: [03-service]
+- scenario: "04"
+  checks: [04-ci]
+# Contre-test : une barrière qui laisse tout passer
+- scenario: 04-passoire
+  checks: ["04-ci:02-barriere"]
+  expect: fail
+- scenario: 05-campagne
+  checks: ["05-production:01-campagne"]
+# Contre-test : un nouveau champion en service avec le seuil de l'ancien
+- scenario: 05-sans-seuil
+  checks: ["05-production:02-reentrainer"]
+  expect: fail
+- scenario: "05"
+  checks: [05-production]
+- scenario: "06"
+  checks: [06-passation]
+# Tous les jalons, revérifiés à la fin : aucun ne doit casser avec la suite de la mission
+- scenario: fin
+  checks: [01-cadrage, 02-modele, 03-service, 04-ci, 05-production, 06-passation]

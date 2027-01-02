@@ -1,0 +1,63 @@
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.19.0
+    command: >-
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artefacts
+      --allowed-hosts mlflow:5000,localhost:5020,127.0.0.1:5020
+    volumes:
+      - mlflow:/mlflow
+    ports:
+      - "127.0.0.1:5020:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"]
+      interval: 5s
+      retries: 20
+
+  # L'outillage du modèle : lancé à la demande (docker compose run), jamais par « up »
+  outils:
+    build: ./entrainement
+    image: sika-outils
+    profiles: [outils]
+    user: "${UID:?UID manquant dans .env}:${GID:?GID manquant dans .env}"
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      USER: sika     # l'UID de l'hôte n'a pas de nom dans l'image : sans USER, MLflow s'en plaint
+    volumes:
+      - .:/travail
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+  api:
+    build: ./api
+    image: sika-api
+    user: "${UID:?UID manquant dans .env}:${GID:?GID manquant dans .env}"
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    volumes:
+      - ./decision.yaml:/config/decision.yaml:ro
+      - ./journal:/journal
+    ports:
+      - "127.0.0.1:8020:8000"
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/sante')"]
+      interval: 5s
+      start_period: 30s
+      retries: 12
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./observabilite:/etc/prometheus:ro
+    ports:
+      - "127.0.0.1:9097:9090"
+    depends_on:
+      - api
+
+volumes:
+  mlflow:
