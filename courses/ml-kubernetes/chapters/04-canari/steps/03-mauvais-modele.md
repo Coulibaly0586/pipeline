@@ -34,6 +34,7 @@ checks:
     expect:
       equals: "stable cohérent"
 hints:
+  - "« manifeste v2, API v3 » : le pod du canari refusé n'a pas encore disparu. Attends une trentaine de secondes, et valide de nouveau."
   - "La version 3 a réussi son canari ? Vérifie successCondition (result[0] <= 0.30), et que le trafic tourne : kubectl -n kori logs deployment/trafic."
   - "« Degraded » à la fin : normal tant que k8s/api.yaml demande la version 3. Remets la version 2 et applique."
   - "Une version 4 au lieu de 3 : tu as lancé un entraînement de plus. Repars d'un registre vide, ou adapte tes livraisons ; les vérifications attendent la version 3 équilibrée."
@@ -57,7 +58,7 @@ kubectl apply -f k8s/api.yaml
 kubectl -n kori get rollout kori-api -w
 ```
 
-En moins de deux minutes, le Rollout passe à `Degraded`, et **le trafic est déjà revenu à la version 2**. Cherche pourquoi :
+En moins de deux minutes, le Rollout passe à `Degraded`, et **tout le trafic revient à la version 2**, en une trentaine de secondes. Cherche pourquoi :
 
 ```bash
 kubectl -n kori get rollout kori-api -o jsonpath='{.status.message}'; echo
@@ -74,5 +75,7 @@ sed -i 's/KORI_MODELE_VERSION, value: "3"/KORI_MODELE_VERSION, value: "2"/' k8s/
 kubectl apply -f k8s/api.yaml
 kubectl -n kori get rollout kori-api
 ```
+
+Le pod du canari refusé vit encore une trentaine de secondes, et peut répondre à quelques demandes : attends qu'il disparaisse de `kubectl -n kori get pods -l app=kori-api` avant de valider.
 
 > Le modèle équilibré n'est pas « mauvais » : il lui faudrait un autre **seuil**. Modèle et seuil forment un tout, et se livrent ensemble. Et 19 %, c'est plus que les 16 % annoncés hors ligne : sur une minute et un seul pod, une mesure fluctue. D'où un seuil d'alerte à 30 %, plusieurs relevés, et un échec toléré.

@@ -30,6 +30,7 @@ checks:
     expect:
       equals: "complet"
 hints:
+  - "L'API répond encore avec la version 3 : le pod du canari refusé vit une trentaine de secondes de plus. Attends, et valide de nouveau."
   - "git revert HEAD crée un commit qui annule le dernier ; son message commence par « Revert », garde-le."
   - "Attends que le canari ait échoué (Rollout Degraded) avant le git revert : sinon, l'analyse est interrompue et ne compte pas comme un refus."
   - "L'Application reste Degraded après le push : force la relecture avec l'annotation refresh."

@@ -22,7 +22,7 @@ Git décide de ce qui tourne. On ne lance jamais `kubectl apply` sur le dossier 
 
 ## Un canari est refusé
 
-Signes : le Rollout et l'Application sont `Degraded`. Les clients sont déjà revenus à l'ancien modèle : pas d'urgence.
+Signes : le Rollout et l'Application sont `Degraded`. Les clients reviennent à l'ancien modèle en une trentaine de secondes : pas d'urgence.
 
 ```bash
 kubectl -n kori get rollout kori-api -o jsonpath='{.status.message}'

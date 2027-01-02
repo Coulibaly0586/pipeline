@@ -51,6 +51,20 @@ print(s.get('phase'), rs[0]['spec']['template']['spec']['containers'][0]['env'][
     (( SECONDS < fin )) || { echo "Rollout : « $vue » au lieu de « $1 $2 »" >&2; return 1; }
     sleep 4
   done
+  [ "$1" = Degraded ] || seule "$2"
+}
+
+# Un canari refusé garde son pod une trentaine de secondes, et répond encore à quelques clients :
+# attendre qu'il ne reste que des pods de la version voulue
+seule() {
+  local fin=$(( SECONDS + 180 )) autres
+  until autres=$("${K[@]}" get pods -l app=kori-api -o json | python3 -c "
+import json, sys
+v = [next(e['value'] for e in p['spec']['containers'][0]['env'] if e['name'] == 'KORI_MODELE_VERSION') for p in json.load(sys.stdin)['items'] if 'deletionTimestamp' not in p['metadata']]
+print(len([x for x in v if x != sys.argv[1]]) if v else 'aucun pod')" "$1"); [ "$autres" = 0 ]; do
+    (( SECONDS < fin )) || { echo "des pods d'une autre version que la $1 restent : $autres" >&2; return 1; }
+    sleep 3
+  done
 }
 
 # Après un git push : Argo CD relit le dépôt et applique le dernier commit
