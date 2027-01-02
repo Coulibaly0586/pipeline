@@ -6,6 +6,7 @@ export const LEARNING_PATH: { id: string; why: string }[] = [
   { id: "git", why: "Versionner, brancher, fusionner et collaborer : la base de tout le reste." },
   { id: "docker-dca", why: "Conteneuriser, composer et exploiter une application complète." },
   { id: "reseau", why: "Adresses, DNS, TCP, HTTP, TLS et pare-feu : comprendre et dépanner ce qui circule." },
+  { id: "cyber-fondamentaux", why: "La cybersécurité sans prérequis : enquêter sur une intrusion, hameçonnage, risque, métiers, cadre légal, puis un premier audit." },
   { id: "nginx", why: "Le point d'entrée en production : répartition de charge, limites, cache, journaux et bascule bleu/vert sans coupure." },
   { id: "python-devops", why: "Des outils d'exploitation en Python : API, CLI, erreurs, YAML, subprocess, exporteur Prometheus et tests." },
   { id: "ml-fondamentaux", why: "Le machine learning sans prérequis : son histoire, un premier modèle de bout en bout, l'évaluation honnête, la fuite de données et l'équité." },
@@ -55,6 +56,12 @@ export const CAREERS: Career[] = [
     title: "Ingénieur DevSecOps",
     role: "Mettre la sécurité dans chaque étape : coffre-fort de secrets, dépendances, code, images, pipeline et cluster.",
     ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "nginx", "cicd-github-actions", "devsecops", "vault", "kubernetes-cka", "securite-k8s"],
+  },
+  {
+    id: "cybersecurite",
+    title: "Ingénieur cybersécurité",
+    role: "Comprendre les attaques, protéger et auditer : les bases des systèmes et du réseau, puis la sécurité du code, des secrets et du cluster.",
+    ids: ["linux-essentiels", "bash", "git", "docker-dca", "reseau", "cyber-fondamentaux", "nginx", "python-devops", "devsecops", "vault", "kubernetes-cka", "securite-k8s"],
   },
   {
     id: "sre",

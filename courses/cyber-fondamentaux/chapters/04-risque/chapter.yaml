@@ -1,0 +1,7 @@
+title: "Vulnérabilité, menace, risque"
+number: 4
+duration_minutes: 70
+objectives:
+  - "Ne plus confondre vulnérabilité, menace et risque"
+  - "Évaluer un risque, et choisir comment le traiter"
+  - "Prioriser des corrections autrement que par le seul score CVSS"

@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Tu trouves une page d'administration ouverte sur le site d'une entreprise. Que fais-tu ?"
+    choices:
+      - "Tu t'arrêtes, et tu préviens l'entreprise ou un CERT"
+      - "Tu explores pour mesurer la gravité"
+      - "Tu la publies sur les réseaux sociaux"
+    answer: [0]
+    explanation: "Explorer sans autorisation est un accès frauduleux, même avec de bonnes intentions."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Un client t'autorise oralement à tester son site. Peux-tu commencer ?"
+    choices:
+      - "Oui, sa parole suffit"
+      - "Oui, si tu ne casses rien"
+      - "Non : il faut un écrit, avec un périmètre et des dates"
+    answer: [2]
+    explanation: "L'écrit protège le client et le testeur."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Pendant un test, tu découvres un serveur voisin, absent du périmètre, très vulnérable. Que fais-tu ?"
+    choices:
+      - "Tu le testes, c'est dans l'intérêt du client"
+      - "Tu le signales au client sans y toucher, et tu demandes"
+      - "Tu n'en parles pas"
+    answer: [1]
+    explanation: "Absent du périmètre veut dire interdit ; le signaler reste utile."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Selon le RGPD, quand part le délai de 72 heures ?"
+    choices:
+      - "Du début de l'attaque"
+      - "De la fin de l'enquête"
+      - "Du moment où l'organisation a connaissance de la violation"
+    answer: [2]
+    explanation: "On notifie avec ce que l'on sait, et on complète ensuite."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Pourquoi le motif de consultation change-t-il la gravité de la fuite ?"
+    choices:
+      - "C'est une donnée de santé, sensible, qui peut nuire gravement à la personne"
+      - "Il rend le fichier plus lourd"
+      - "Il n'y change rien"
+    answer: [0]
+    explanation: "Un risque élevé pour les personnes oblige aussi à les prévenir."

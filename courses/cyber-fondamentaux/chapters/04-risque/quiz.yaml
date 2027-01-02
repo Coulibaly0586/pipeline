@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Un mot de passe faible sur le site, c'est…"
+    choices:
+      - "une menace"
+      - "un risque résiduel"
+      - "une vulnérabilité"
+    answer: [2]
+    explanation: "La menace est le robot qui essaie ; le risque, le vol qui peut en résulter."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "Une faille notée 9,8 sur une machine isolée et vide est-elle la première à corriger ?"
+    choices:
+      - "Pas forcément : l'exposition, l'exploitation et le contenu comptent aussi"
+      - "Oui, toujours"
+      - "Non, on ne corrige jamais une machine isolée"
+    answer: [0]
+    explanation: "Le CVSS de base note la faille, pas ton risque."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Que signifie la présence d'une faille dans le catalogue KEV ?"
+    choices:
+      - "Son exploitation par des attaquants est avérée"
+      - "Elle est théorique"
+      - "Elle est corrigée partout"
+    answer: [0]
+    explanation: "KEV veut dire Known Exploited Vulnerabilities."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "La direction décide de garder un risque faible. Que faut-il ?"
+    choices:
+      - "Rien"
+      - "Le cacher à l'audit"
+      - "L'écrire, avec la raison et le nom de celui qui décide"
+    answer: [2]
+    explanation: "Un risque accepté est une décision tracée, pas un oubli."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Souscrire une assurance contre les cyberattaques, c'est…"
+    choices:
+      - "éviter le risque"
+      - "transférer une partie des conséquences"
+      - "supprimer le risque"
+    answer: [1]
+    explanation: "L'attaque reste possible, et la confiance des patients ne se rembourse pas."

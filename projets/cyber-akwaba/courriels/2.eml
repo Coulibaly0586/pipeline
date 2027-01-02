@@ -1,0 +1,15 @@
+Return-Path: <support@akwaba-clinique.example>
+Authentication-Results: mx.clinique-akwaba.example; spf=pass; dkim=pass; dmarc=pass
+From: Support informatique <support@akwaba-clinique.example>
+To: accueil@clinique-akwaba.example
+Subject: URGENT : votre messagerie sera fermée dans 2 heures
+Date: Mon, 14 Sep 2026 09:12:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Votre mot de passe expire aujourd'hui.
+Pour garder votre messagerie, confirmez votre mot de passe actuel ici :
+https://akwaba-clinique.example/confirmer?id=8841
+
+Sans réponse sous 2 heures, votre compte sera supprimé.
+Le support

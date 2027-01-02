@@ -1,0 +1,55 @@
+questions:
+  - id: q1
+    type: single
+    points: 4
+    question: "Quelle est la partie du travail d'un pentester qui a le plus de valeur pour le client ?"
+    choices:
+      - "Le rapport, qui permet de corriger"
+      - "L'intrusion elle-même"
+      - "Le nombre d'outils utilisés"
+    answer: [0]
+    explanation: "Sans rapport clair, rien n'est corrigé."
+
+  - id: q2
+    type: single
+    points: 4
+    question: "L'analyste SOC confirme qu'une alerte est un vrai incident. Qui prend la suite ?"
+    choices:
+      - "Le répondant à incident"
+      - "Le DPO seul"
+      - "Le pentester"
+    answer: [0]
+    explanation: "Il contient, préserve les preuves et remet en service."
+
+  - id: q3
+    type: single
+    points: 4
+    question: "Pourquoi éviter que l'administrateur audite son propre système ?"
+    choices:
+      - "Il n'en a pas le temps"
+      - "C'est toujours interdit par la loi"
+      - "On ne voit pas ses propres angles morts, et l'intérêt est en conflit"
+    answer: [2]
+    explanation: "L'indépendance fait la valeur d'un audit."
+
+  - id: q4
+    type: single
+    points: 4
+    question: "Que fait une Purple Team ?"
+    choices:
+      - "Elle choisit les couleurs du site"
+      - "Elle fait travailler attaque et défense ensemble pour améliorer la détection"
+      - "Elle remplace le RSSI"
+    answer: [1]
+    explanation: "Chaque technique jouée est l'occasion de vérifier qu'on la voit."
+
+  - id: q5
+    type: single
+    points: 4
+    question: "Une certification suffit-elle pour être embauché ?"
+    choices:
+      - "Oui, toujours"
+      - "Non, elles sont inutiles"
+      - "Elle aide, mais des bases et des preuves de pratique comptent autant"
+    answer: [2]
+    explanation: "Elle ouvre la porte de l'entretien ; la pratique fait le reste."

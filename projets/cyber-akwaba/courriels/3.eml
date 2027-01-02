@@ -1,0 +1,17 @@
+Return-Path: <dr.kouassi.direction@courrier-gratuit.example>
+Authentication-Results: mx.clinique-akwaba.example; spf=pass; dkim=pass; dmarc=pass
+From: Dr Kouassi, directeur <dr.kouassi.direction@courrier-gratuit.example>
+To: accueil@clinique-akwaba.example
+Reply-To: reglement.express@autre-courrier.example
+Subject: Confidentiel
+Date: Mon, 14 Sep 2026 10:12:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Bonjour,
+
+Je suis en réunion et injoignable par téléphone. J'ai besoin que vous régliez
+un fournisseur ce matin : 4 850 000 FCFA. N'en parlez à personne, c'est confidentiel.
+Répondez-moi ici et je vous envoie le compte.
+
+Dr Kouassi

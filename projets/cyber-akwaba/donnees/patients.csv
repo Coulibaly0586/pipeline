@@ -1,0 +1,1201 @@
+id,prenom,initiale,telephone,motif
+P0001,Yao,K,07 00 00 64 65,hypertension
+P0002,Adjoua,S,07 00 00 79 71,fracture
+P0003,Nadia,S,07 00 00 56 30,diabète
+P0004,Mariam,B,07 00 00 36 12,VIH
+P0005,Awa,T,07 00 00 62 86,contrôle annuel
+P0006,Issouf,M,07 00 00 32 44,contrôle annuel
+P0007,Didier,Y,07 00 00 65 81,hypertension
+P0008,Jean,B,07 00 00 71 68,asthme
+P0009,Aminata,N,07 00 00 18 82,asthme
+P0010,Awa,Y,07 00 00 47 46,VIH
+P0011,Salimata,B,07 00 00 51 74,VIH
+P0012,Yao,M,07 00 00 64 96,VIH
+P0013,Didier,O,07 00 00 33 53,VIH
+P0014,Awa,S,07 00 00 28 98,grossesse
+P0015,Koffi,Y,07 00 00 66 85,hypertension
+P0016,Salimata,N,07 00 00 18 61,paludisme
+P0017,Yao,T,07 00 00 89 58,VIH
+P0018,Serge,O,07 00 00 51 85,asthme
+P0019,Nadia,M,07 00 00 55 25,asthme
+P0020,Serge,A,07 00 00 04 19,VIH
+P0021,Nadia,K,07 00 00 25 33,VIH
+P0022,Marc,O,07 00 00 98 63,fracture
+P0023,Koffi,G,07 00 00 40 58,hypertension
+P0024,Marc,Y,07 00 00 91 65,asthme
+P0025,Marc,C,07 00 00 54 93,VIH
+P0026,Mariam,T,07 00 00 34 63,contrôle annuel
+P0027,Yao,D,07 00 00 95 52,grossesse
+P0028,Marc,A,07 00 00 11 00,VIH
+P0029,Mariam,S,07 00 00 25 31,hypertension
+P0030,Koffi,O,07 00 00 34 85,contrôle annuel
+P0031,Fatou,A,07 00 00 40 85,VIH
+P0032,Fatou,O,07 00 00 28 60,grossesse
+P0033,Aminata,B,07 00 00 53 85,grossesse
+P0034,Fatou,S,07 00 00 39 64,fracture
+P0035,Didier,C,07 00 00 66 25,fracture
+P0036,Awa,B,07 00 00 49 09,diabète
+P0037,Rokia,T,07 00 00 45 98,diabète
+P0038,Awa,O,07 00 00 60 41,asthme
+P0039,Marc,K,07 00 00 15 63,VIH
+P0040,Ange,C,07 00 00 75 66,paludisme
+P0041,Salimata,S,07 00 00 43 58,paludisme
+P0042,Mariam,O,07 00 00 51 04,paludisme
+P0043,Ange,A,07 00 00 82 69,diabète
+P0044,Marc,T,07 00 00 24 61,diabète
+P0045,Fatou,T,07 00 00 67 27,grossesse
+P0046,Ange,T,07 00 00 23 49,asthme
+P0047,Salimata,O,07 00 00 53 10,fracture
+P0048,Aminata,C,07 00 00 44 22,asthme
+P0049,Marc,N,07 00 00 99 53,asthme
+P0050,Marc,C,07 00 00 41 66,VIH
+P0051,Marc,B,07 00 00 67 67,asthme
+P0052,Yao,D,07 00 00 29 00,hypertension
+P0053,Marc,T,07 00 00 42 52,grossesse
+P0054,Awa,K,07 00 00 20 45,paludisme
+P0055,Yao,S,07 00 00 91 35,paludisme
+P0056,Aminata,S,07 00 00 34 85,grossesse
+P0057,Yao,G,07 00 00 12 55,grossesse
+P0058,Yao,T,07 00 00 07 97,contrôle annuel
+P0059,Ange,T,07 00 00 80 13,contrôle annuel
+P0060,Serge,S,07 00 00 08 37,contrôle annuel
+P0061,Ange,G,07 00 00 32 08,diabète
+P0062,Salimata,G,07 00 00 53 01,diabète
+P0063,Yao,D,07 00 00 02 39,hypertension
+P0064,Yao,T,07 00 00 71 73,contrôle annuel
+P0065,Jean,N,07 00 00 77 80,diabète
+P0066,Didier,K,07 00 00 77 27,VIH
+P0067,Salimata,T,07 00 00 15 87,contrôle annuel
+P0068,Serge,M,07 00 00 37 45,diabète
+P0069,Salimata,A,07 00 00 36 88,contrôle annuel
+P0070,Aminata,Y,07 00 00 98 15,asthme
+P0071,Salimata,K,07 00 00 74 02,contrôle annuel
+P0072,Issouf,O,07 00 00 07 92,hypertension
+P0073,Ange,S,07 00 00 15 15,diabète
+P0074,Fatou,O,07 00 00 45 76,asthme
+P0075,Awa,M,07 00 00 74 16,contrôle annuel
+P0076,Salimata,M,07 00 00 48 30,fracture
+P0077,Adjoua,C,07 00 00 23 69,diabète
+P0078,Didier,G,07 00 00 18 29,diabète
+P0079,Awa,G,07 00 00 69 61,fracture
+P0080,Serge,K,07 00 00 17 80,hypertension
+P0081,Ange,O,07 00 00 04 83,asthme
+P0082,Jean,T,07 00 00 66 96,contrôle annuel
+P0083,Koffi,T,07 00 00 01 80,paludisme
+P0084,Nadia,A,07 00 00 28 86,grossesse
+P0085,Didier,Y,07 00 00 46 29,asthme
+P0086,Jean,D,07 00 00 47 45,VIH
+P0087,Marc,O,07 00 00 60 86,asthme
+P0088,Issouf,C,07 00 00 80 52,grossesse
+P0089,Nadia,A,07 00 00 45 66,fracture
+P0090,Koffi,T,07 00 00 22 10,asthme
+P0091,Rokia,O,07 00 00 93 33,grossesse
+P0092,Yao,A,07 00 00 68 27,asthme
+P0093,Koffi,M,07 00 00 48 68,grossesse
+P0094,Yao,B,07 00 00 18 93,fracture
+P0095,Jean,O,07 00 00 33 39,diabète
+P0096,Issouf,C,07 00 00 37 37,asthme
+P0097,Rokia,C,07 00 00 49 24,diabète
+P0098,Nadia,M,07 00 00 45 98,grossesse
+P0099,Awa,C,07 00 00 40 69,grossesse
+P0100,Ange,A,07 00 00 14 65,diabète
+P0101,Rokia,B,07 00 00 47 38,paludisme
+P0102,Fatou,S,07 00 00 78 31,grossesse
+P0103,Yao,K,07 00 00 62 13,hypertension
+P0104,Didier,G,07 00 00 78 38,hypertension
+P0105,Rokia,N,07 00 00 63 15,paludisme
+P0106,Rokia,T,07 00 00 58 74,contrôle annuel
+P0107,Mariam,B,07 00 00 99 11,VIH
+P0108,Aminata,G,07 00 00 96 84,paludisme
+P0109,Ange,K,07 00 00 55 64,contrôle annuel
+P0110,Jean,Y,07 00 00 84 63,fracture
+P0111,Jean,C,07 00 00 25 59,paludisme
+P0112,Rokia,K,07 00 00 52 75,fracture
+P0113,Issouf,C,07 00 00 56 95,grossesse
+P0114,Salimata,G,07 00 00 42 15,contrôle annuel
+P0115,Serge,N,07 00 00 33 18,asthme
+P0116,Adjoua,K,07 00 00 18 71,hypertension
+P0117,Serge,G,07 00 00 73 58,fracture
+P0118,Didier,A,07 00 00 70 91,contrôle annuel
+P0119,Salimata,K,07 00 00 12 86,VIH
+P0120,Issouf,M,07 00 00 45 82,contrôle annuel
+P0121,Koffi,M,07 00 00 92 22,diabète
+P0122,Serge,O,07 00 00 89 32,grossesse
+P0123,Jean,S,07 00 00 82 78,fracture
+P0124,Nadia,N,07 00 00 43 01,diabète
+P0125,Adjoua,T,07 00 00 15 84,asthme
+P0126,Jean,A,07 00 00 99 26,VIH
+P0127,Serge,S,07 00 00 80 47,hypertension
+P0128,Issouf,O,07 00 00 98 01,hypertension
+P0129,Fatou,K,07 00 00 28 59,paludisme
+P0130,Ange,Y,07 00 00 39 10,fracture
+P0131,Fatou,B,07 00 00 03 34,fracture
+P0132,Koffi,C,07 00 00 70 93,paludisme
+P0133,Nadia,T,07 00 00 84 43,contrôle annuel
+P0134,Rokia,K,07 00 00 77 61,asthme
+P0135,Nadia,K,07 00 00 32 04,VIH
+P0136,Fatou,A,07 00 00 61 46,asthme
+P0137,Marc,D,07 00 00 47 35,fracture
+P0138,Aminata,D,07 00 00 74 06,fracture
+P0139,Mariam,Y,07 00 00 92 82,asthme
+P0140,Nadia,S,07 00 00 11 65,contrôle annuel
+P0141,Nadia,K,07 00 00 84 43,contrôle annuel
+P0142,Ange,B,07 00 00 71 22,asthme
+P0143,Didier,T,07 00 00 13 77,paludisme
+P0144,Awa,N,07 00 00 30 26,fracture
+P0145,Fatou,O,07 00 00 27 34,VIH
+P0146,Fatou,O,07 00 00 86 41,contrôle annuel
+P0147,Didier,O,07 00 00 78 92,paludisme
+P0148,Fatou,S,07 00 00 70 90,grossesse
+P0149,Fatou,C,07 00 00 84 73,diabète
+P0150,Koffi,G,07 00 00 38 22,grossesse
+P0151,Serge,O,07 00 00 88 45,grossesse
+P0152,Marc,C,07 00 00 23 88,diabète
+P0153,Ange,T,07 00 00 19 52,VIH
+P0154,Awa,G,07 00 00 28 65,contrôle annuel
+P0155,Mariam,N,07 00 00 87 95,fracture
+P0156,Fatou,K,07 00 00 18 91,diabète
+P0157,Nadia,A,07 00 00 07 12,contrôle annuel
+P0158,Serge,K,07 00 00 96 03,grossesse
+P0159,Issouf,B,07 00 00 54 84,fracture
+P0160,Issouf,C,07 00 00 30 28,VIH
+P0161,Issouf,K,07 00 00 20 68,fracture
+P0162,Salimata,N,07 00 00 46 90,paludisme
+P0163,Aminata,T,07 00 00 94 56,VIH
+P0164,Mariam,D,07 00 00 94 25,hypertension
+P0165,Mariam,K,07 00 00 91 86,grossesse
+P0166,Yao,C,07 00 00 26 82,fracture
+P0167,Issouf,M,07 00 00 03 70,grossesse
+P0168,Serge,G,07 00 00 94 46,fracture
+P0169,Awa,N,07 00 00 66 58,asthme
+P0170,Rokia,N,07 00 00 17 13,grossesse
+P0171,Adjoua,K,07 00 00 58 48,diabète
+P0172,Jean,G,07 00 00 87 10,VIH
+P0173,Marc,K,07 00 00 69 67,hypertension
+P0174,Serge,G,07 00 00 04 10,diabète
+P0175,Mariam,O,07 00 00 57 72,hypertension
+P0176,Didier,T,07 00 00 73 58,VIH
+P0177,Awa,C,07 00 00 40 17,diabète
+P0178,Yao,M,07 00 00 11 21,asthme
+P0179,Awa,A,07 00 00 95 09,hypertension
+P0180,Jean,Y,07 00 00 19 39,VIH
+P0181,Adjoua,K,07 00 00 91 59,paludisme
+P0182,Didier,D,07 00 00 65 40,fracture
+P0183,Koffi,N,07 00 00 31 76,grossesse
+P0184,Marc,D,07 00 00 98 14,VIH
+P0185,Didier,N,07 00 00 67 02,VIH
+P0186,Issouf,M,07 00 00 93 04,VIH
+P0187,Fatou,G,07 00 00 30 66,contrôle annuel
+P0188,Serge,M,07 00 00 94 74,diabète
+P0189,Rokia,S,07 00 00 66 21,hypertension
+P0190,Rokia,D,07 00 00 75 09,grossesse
+P0191,Marc,M,07 00 00 14 13,fracture
+P0192,Didier,A,07 00 00 31 25,diabète
+P0193,Serge,C,07 00 00 67 34,contrôle annuel
+P0194,Mariam,G,07 00 00 21 04,paludisme
+P0195,Yao,N,07 00 00 70 85,diabète
+P0196,Rokia,Y,07 00 00 59 65,diabète
+P0197,Issouf,T,07 00 00 83 61,diabète
+P0198,Aminata,B,07 00 00 21 83,hypertension
+P0199,Serge,D,07 00 00 00 36,diabète
+P0200,Nadia,G,07 00 00 09 89,grossesse
+P0201,Adjoua,N,07 00 00 06 69,contrôle annuel
+P0202,Adjoua,O,07 00 00 50 59,hypertension
+P0203,Adjoua,A,07 00 00 01 52,fracture
+P0204,Mariam,N,07 00 00 86 79,grossesse
+P0205,Ange,D,07 00 00 21 71,paludisme
+P0206,Jean,M,07 00 00 35 82,grossesse
+P0207,Marc,B,07 00 00 02 44,hypertension
+P0208,Fatou,S,07 00 00 66 99,paludisme
+P0209,Nadia,Y,07 00 00 19 87,contrôle annuel
+P0210,Ange,N,07 00 00 70 14,grossesse
+P0211,Awa,M,07 00 00 11 89,VIH
+P0212,Salimata,T,07 00 00 72 43,contrôle annuel
+P0213,Mariam,Y,07 00 00 87 75,diabète
+P0214,Serge,D,07 00 00 14 48,paludisme
+P0215,Aminata,S,07 00 00 86 73,grossesse
+P0216,Aminata,Y,07 00 00 68 01,diabète
+P0217,Jean,Y,07 00 00 22 91,VIH
+P0218,Yao,D,07 00 00 85 60,grossesse
+P0219,Nadia,B,07 00 00 08 16,diabète
+P0220,Aminata,C,07 00 00 52 32,diabète
+P0221,Marc,S,07 00 00 37 19,fracture
+P0222,Awa,N,07 00 00 75 15,hypertension
+P0223,Adjoua,K,07 00 00 56 08,fracture
+P0224,Serge,N,07 00 00 98 56,asthme
+P0225,Serge,N,07 00 00 94 79,fracture
+P0226,Nadia,G,07 00 00 40 21,hypertension
+P0227,Awa,D,07 00 00 27 89,asthme
+P0228,Didier,D,07 00 00 88 85,contrôle annuel
+P0229,Ange,B,07 00 00 29 49,grossesse
+P0230,Jean,T,07 00 00 68 50,paludisme
+P0231,Aminata,O,07 00 00 68 48,asthme
+P0232,Rokia,N,07 00 00 31 22,asthme
+P0233,Koffi,Y,07 00 00 79 25,asthme
+P0234,Ange,M,07 00 00 85 74,grossesse
+P0235,Marc,M,07 00 00 81 63,diabète
+P0236,Aminata,Y,07 00 00 04 76,contrôle annuel
+P0237,Aminata,M,07 00 00 28 88,asthme
+P0238,Rokia,K,07 00 00 96 49,paludisme
+P0239,Awa,M,07 00 00 67 54,fracture
+P0240,Rokia,D,07 00 00 71 74,fracture
+P0241,Rokia,Y,07 00 00 03 13,paludisme
+P0242,Issouf,C,07 00 00 62 79,fracture
+P0243,Nadia,C,07 00 00 55 65,paludisme
+P0244,Rokia,A,07 00 00 69 10,hypertension
+P0245,Yao,D,07 00 00 50 15,VIH
+P0246,Rokia,T,07 00 00 66 80,hypertension
+P0247,Salimata,D,07 00 00 41 39,diabète
+P0248,Yao,B,07 00 00 97 43,grossesse
+P0249,Marc,T,07 00 00 52 12,hypertension
+P0250,Issouf,O,07 00 00 62 43,grossesse
+P0251,Yao,B,07 00 00 44 30,grossesse
+P0252,Marc,N,07 00 00 12 70,fracture
+P0253,Fatou,B,07 00 00 02 87,VIH
+P0254,Salimata,B,07 00 00 56 63,diabète
+P0255,Marc,N,07 00 00 44 95,hypertension
+P0256,Koffi,M,07 00 00 23 54,hypertension
+P0257,Serge,Y,07 00 00 69 67,paludisme
+P0258,Salimata,B,07 00 00 44 21,diabète
+P0259,Fatou,S,07 00 00 77 39,asthme
+P0260,Salimata,B,07 00 00 88 28,contrôle annuel
+P0261,Mariam,M,07 00 00 81 10,asthme
+P0262,Jean,M,07 00 00 78 74,asthme
+P0263,Adjoua,Y,07 00 00 77 67,grossesse
+P0264,Salimata,G,07 00 00 04 71,asthme
+P0265,Marc,G,07 00 00 52 94,asthme
+P0266,Issouf,Y,07 00 00 98 93,VIH
+P0267,Ange,K,07 00 00 66 39,asthme
+P0268,Aminata,B,07 00 00 77 31,diabète
+P0269,Issouf,S,07 00 00 76 43,contrôle annuel
+P0270,Yao,T,07 00 00 43 51,fracture
+P0271,Marc,S,07 00 00 48 86,hypertension
+P0272,Rokia,M,07 00 00 96 87,VIH
+P0273,Jean,S,07 00 00 48 45,diabète
+P0274,Rokia,M,07 00 00 94 44,asthme
+P0275,Nadia,A,07 00 00 46 52,VIH
+P0276,Koffi,S,07 00 00 02 90,asthme
+P0277,Koffi,B,07 00 00 98 42,fracture
+P0278,Serge,M,07 00 00 38 90,asthme
+P0279,Awa,D,07 00 00 27 07,hypertension
+P0280,Adjoua,C,07 00 00 06 90,contrôle annuel
+P0281,Marc,B,07 00 00 86 78,diabète
+P0282,Aminata,C,07 00 00 13 53,paludisme
+P0283,Yao,Y,07 00 00 08 13,hypertension
+P0284,Didier,A,07 00 00 17 56,diabète
+P0285,Aminata,M,07 00 00 47 71,VIH
+P0286,Issouf,A,07 00 00 53 39,grossesse
+P0287,Serge,T,07 00 00 68 21,fracture
+P0288,Koffi,B,07 00 00 58 73,fracture
+P0289,Nadia,N,07 00 00 81 81,grossesse
+P0290,Awa,G,07 00 00 99 99,hypertension
+P0291,Fatou,M,07 00 00 24 34,VIH
+P0292,Fatou,D,07 00 00 41 20,asthme
+P0293,Awa,B,07 00 00 24 59,fracture
+P0294,Mariam,K,07 00 00 50 09,diabète
+P0295,Rokia,S,07 00 00 85 11,asthme
+P0296,Adjoua,D,07 00 00 43 32,hypertension
+P0297,Aminata,O,07 00 00 71 14,hypertension
+P0298,Adjoua,N,07 00 00 71 44,grossesse
+P0299,Ange,C,07 00 00 24 70,asthme
+P0300,Yao,M,07 00 00 32 75,VIH
+P0301,Rokia,D,07 00 00 24 97,grossesse
+P0302,Rokia,N,07 00 00 08 81,grossesse
+P0303,Aminata,O,07 00 00 06 71,contrôle annuel
+P0304,Adjoua,Y,07 00 00 35 60,diabète
+P0305,Aminata,C,07 00 00 34 58,fracture
+P0306,Yao,D,07 00 00 39 15,asthme
+P0307,Salimata,B,07 00 00 61 40,asthme
+P0308,Aminata,C,07 00 00 89 06,hypertension
+P0309,Aminata,M,07 00 00 11 25,paludisme
+P0310,Awa,A,07 00 00 40 25,diabète
+P0311,Jean,B,07 00 00 32 63,fracture
+P0312,Jean,O,07 00 00 95 78,paludisme
+P0313,Koffi,K,07 00 00 86 73,VIH
+P0314,Nadia,Y,07 00 00 54 07,contrôle annuel
+P0315,Rokia,D,07 00 00 69 32,contrôle annuel
+P0316,Didier,O,07 00 00 97 10,diabète
+P0317,Salimata,N,07 00 00 87 06,diabète
+P0318,Nadia,C,07 00 00 84 60,fracture
+P0319,Yao,Y,07 00 00 82 45,hypertension
+P0320,Serge,B,07 00 00 31 54,paludisme
+P0321,Issouf,G,07 00 00 27 58,diabète
+P0322,Yao,A,07 00 00 94 67,VIH
+P0323,Rokia,C,07 00 00 50 82,grossesse
+P0324,Issouf,Y,07 00 00 77 38,grossesse
+P0325,Aminata,M,07 00 00 36 54,fracture
+P0326,Salimata,D,07 00 00 11 50,fracture
+P0327,Rokia,D,07 00 00 77 69,VIH
+P0328,Serge,K,07 00 00 91 30,contrôle annuel
+P0329,Mariam,D,07 00 00 94 34,grossesse
+P0330,Mariam,N,07 00 00 22 28,paludisme
+P0331,Aminata,S,07 00 00 52 59,VIH
+P0332,Koffi,G,07 00 00 92 37,hypertension
+P0333,Koffi,G,07 00 00 99 59,contrôle annuel
+P0334,Mariam,M,07 00 00 67 65,fracture
+P0335,Jean,M,07 00 00 11 15,asthme
+P0336,Yao,Y,07 00 00 07 66,grossesse
+P0337,Adjoua,K,07 00 00 73 40,paludisme
+P0338,Serge,S,07 00 00 86 34,diabète
+P0339,Aminata,C,07 00 00 72 35,VIH
+P0340,Serge,N,07 00 00 66 96,hypertension
+P0341,Fatou,G,07 00 00 34 50,diabète
+P0342,Ange,M,07 00 00 11 79,contrôle annuel
+P0343,Didier,O,07 00 00 88 00,diabète
+P0344,Mariam,A,07 00 00 02 91,diabète
+P0345,Jean,T,07 00 00 16 02,diabète
+P0346,Nadia,A,07 00 00 98 02,hypertension
+P0347,Marc,A,07 00 00 25 96,grossesse
+P0348,Nadia,D,07 00 00 28 04,contrôle annuel
+P0349,Marc,A,07 00 00 25 04,asthme
+P0350,Nadia,N,07 00 00 88 67,hypertension
+P0351,Salimata,Y,07 00 00 51 09,hypertension
+P0352,Aminata,M,07 00 00 30 45,hypertension
+P0353,Mariam,A,07 00 00 23 03,paludisme
+P0354,Adjoua,A,07 00 00 06 39,diabète
+P0355,Issouf,A,07 00 00 00 39,grossesse
+P0356,Didier,D,07 00 00 96 56,hypertension
+P0357,Salimata,N,07 00 00 12 43,contrôle annuel
+P0358,Ange,S,07 00 00 31 05,hypertension
+P0359,Fatou,M,07 00 00 56 05,hypertension
+P0360,Fatou,S,07 00 00 57 60,diabète
+P0361,Jean,N,07 00 00 77 92,grossesse
+P0362,Ange,D,07 00 00 76 65,hypertension
+P0363,Issouf,D,07 00 00 62 07,grossesse
+P0364,Nadia,T,07 00 00 12 65,fracture
+P0365,Yao,K,07 00 00 71 15,grossesse
+P0366,Yao,G,07 00 00 62 02,fracture
+P0367,Nadia,K,07 00 00 40 33,contrôle annuel
+P0368,Koffi,M,07 00 00 50 29,contrôle annuel
+P0369,Yao,M,07 00 00 63 53,grossesse
+P0370,Jean,S,07 00 00 59 25,asthme
+P0371,Mariam,C,07 00 00 34 15,VIH
+P0372,Ange,M,07 00 00 33 28,fracture
+P0373,Didier,C,07 00 00 66 21,diabète
+P0374,Ange,A,07 00 00 67 93,grossesse
+P0375,Aminata,C,07 00 00 80 19,diabète
+P0376,Aminata,C,07 00 00 51 20,paludisme
+P0377,Marc,Y,07 00 00 03 87,contrôle annuel
+P0378,Koffi,M,07 00 00 07 82,hypertension
+P0379,Marc,A,07 00 00 38 15,contrôle annuel
+P0380,Yao,N,07 00 00 68 06,hypertension
+P0381,Adjoua,D,07 00 00 95 80,grossesse
+P0382,Jean,C,07 00 00 49 75,contrôle annuel
+P0383,Salimata,Y,07 00 00 24 82,VIH
+P0384,Fatou,N,07 00 00 50 88,diabète
+P0385,Fatou,B,07 00 00 88 75,fracture
+P0386,Yao,C,07 00 00 12 24,contrôle annuel
+P0387,Didier,A,07 00 00 58 05,diabète
+P0388,Ange,C,07 00 00 27 69,fracture
+P0389,Didier,S,07 00 00 42 26,asthme
+P0390,Adjoua,C,07 00 00 62 37,fracture
+P0391,Jean,K,07 00 00 04 08,paludisme
+P0392,Rokia,B,07 00 00 06 93,diabète
+P0393,Salimata,D,07 00 00 92 62,hypertension
+P0394,Nadia,B,07 00 00 82 15,grossesse
+P0395,Serge,D,07 00 00 30 80,contrôle annuel
+P0396,Mariam,M,07 00 00 43 70,contrôle annuel
+P0397,Koffi,S,07 00 00 71 83,fracture
+P0398,Awa,B,07 00 00 41 32,paludisme
+P0399,Yao,M,07 00 00 09 05,paludisme
+P0400,Awa,C,07 00 00 22 44,diabète
+P0401,Ange,B,07 00 00 45 20,diabète
+P0402,Rokia,Y,07 00 00 15 10,asthme
+P0403,Fatou,S,07 00 00 83 32,hypertension
+P0404,Issouf,G,07 00 00 14 72,diabète
+P0405,Fatou,D,07 00 00 65 51,hypertension
+P0406,Adjoua,K,07 00 00 16 93,hypertension
+P0407,Fatou,C,07 00 00 22 27,fracture
+P0408,Issouf,N,07 00 00 68 59,VIH
+P0409,Didier,A,07 00 00 37 91,diabète
+P0410,Rokia,G,07 00 00 21 36,fracture
+P0411,Jean,G,07 00 00 86 19,asthme
+P0412,Fatou,N,07 00 00 55 34,hypertension
+P0413,Ange,S,07 00 00 80 62,asthme
+P0414,Serge,Y,07 00 00 80 56,fracture
+P0415,Didier,A,07 00 00 35 95,VIH
+P0416,Mariam,D,07 00 00 78 29,fracture
+P0417,Koffi,T,07 00 00 46 43,diabète
+P0418,Aminata,S,07 00 00 50 46,VIH
+P0419,Awa,S,07 00 00 52 06,contrôle annuel
+P0420,Salimata,G,07 00 00 89 28,paludisme
+P0421,Issouf,O,07 00 00 59 86,grossesse
+P0422,Didier,O,07 00 00 61 59,hypertension
+P0423,Awa,S,07 00 00 96 76,fracture
+P0424,Aminata,G,07 00 00 36 51,asthme
+P0425,Koffi,D,07 00 00 58 22,diabète
+P0426,Jean,M,07 00 00 69 31,grossesse
+P0427,Salimata,M,07 00 00 86 00,VIH
+P0428,Jean,M,07 00 00 64 75,fracture
+P0429,Rokia,B,07 00 00 52 93,asthme
+P0430,Koffi,N,07 00 00 71 67,grossesse
+P0431,Koffi,T,07 00 00 31 73,fracture
+P0432,Ange,C,07 00 00 04 74,VIH
+P0433,Salimata,S,07 00 00 42 31,VIH
+P0434,Mariam,B,07 00 00 00 03,VIH
+P0435,Salimata,T,07 00 00 02 03,grossesse
+P0436,Fatou,C,07 00 00 01 63,diabète
+P0437,Mariam,T,07 00 00 54 78,grossesse
+P0438,Serge,G,07 00 00 23 63,grossesse
+P0439,Koffi,Y,07 00 00 48 93,grossesse
+P0440,Serge,G,07 00 00 27 08,VIH
+P0441,Marc,G,07 00 00 54 49,asthme
+P0442,Issouf,C,07 00 00 80 26,hypertension
+P0443,Salimata,Y,07 00 00 60 56,VIH
+P0444,Ange,B,07 00 00 36 11,contrôle annuel
+P0445,Issouf,G,07 00 00 38 56,fracture
+P0446,Marc,C,07 00 00 82 44,grossesse
+P0447,Mariam,O,07 00 00 75 73,diabète
+P0448,Issouf,D,07 00 00 21 09,grossesse
+P0449,Salimata,Y,07 00 00 50 65,fracture
+P0450,Ange,C,07 00 00 59 11,paludisme
+P0451,Issouf,B,07 00 00 22 72,asthme
+P0452,Nadia,B,07 00 00 47 85,diabète
+P0453,Fatou,T,07 00 00 95 98,contrôle annuel
+P0454,Fatou,S,07 00 00 23 07,VIH
+P0455,Aminata,C,07 00 00 43 49,contrôle annuel
+P0456,Nadia,S,07 00 00 64 24,VIH
+P0457,Yao,N,07 00 00 89 51,paludisme
+P0458,Aminata,K,07 00 00 19 55,diabète
+P0459,Salimata,Y,07 00 00 33 40,diabète
+P0460,Mariam,B,07 00 00 37 47,asthme
+P0461,Salimata,A,07 00 00 73 55,contrôle annuel
+P0462,Aminata,K,07 00 00 94 97,diabète
+P0463,Awa,N,07 00 00 80 34,contrôle annuel
+P0464,Yao,G,07 00 00 69 14,diabète
+P0465,Yao,D,07 00 00 30 08,contrôle annuel
+P0466,Salimata,A,07 00 00 33 97,diabète
+P0467,Issouf,N,07 00 00 65 93,hypertension
+P0468,Jean,T,07 00 00 99 89,fracture
+P0469,Mariam,A,07 00 00 09 07,hypertension
+P0470,Jean,Y,07 00 00 36 33,asthme
+P0471,Didier,B,07 00 00 46 13,contrôle annuel
+P0472,Nadia,K,07 00 00 95 85,paludisme
+P0473,Fatou,B,07 00 00 06 85,grossesse
+P0474,Rokia,G,07 00 00 73 95,diabète
+P0475,Ange,T,07 00 00 08 70,diabète
+P0476,Aminata,S,07 00 00 77 42,paludisme
+P0477,Mariam,G,07 00 00 22 28,VIH
+P0478,Adjoua,D,07 00 00 82 48,VIH
+P0479,Jean,B,07 00 00 53 67,contrôle annuel
+P0480,Aminata,C,07 00 00 34 59,asthme
+P0481,Serge,Y,07 00 00 65 01,contrôle annuel
+P0482,Serge,S,07 00 00 64 05,fracture
+P0483,Rokia,K,07 00 00 66 45,fracture
+P0484,Fatou,K,07 00 00 23 68,asthme
+P0485,Jean,M,07 00 00 09 66,fracture
+P0486,Issouf,G,07 00 00 03 82,contrôle annuel
+P0487,Didier,B,07 00 00 27 47,VIH
+P0488,Rokia,A,07 00 00 52 74,asthme
+P0489,Ange,M,07 00 00 83 49,hypertension
+P0490,Aminata,T,07 00 00 26 31,hypertension
+P0491,Marc,S,07 00 00 10 34,paludisme
+P0492,Awa,N,07 00 00 35 58,VIH
+P0493,Marc,M,07 00 00 24 86,fracture
+P0494,Mariam,O,07 00 00 01 39,asthme
+P0495,Mariam,O,07 00 00 55 08,paludisme
+P0496,Serge,A,07 00 00 54 78,contrôle annuel
+P0497,Salimata,D,07 00 00 13 34,paludisme
+P0498,Rokia,G,07 00 00 93 51,hypertension
+P0499,Koffi,Y,07 00 00 57 97,contrôle annuel
+P0500,Didier,N,07 00 00 68 14,VIH
+P0501,Fatou,Y,07 00 00 35 89,fracture
+P0502,Didier,G,07 00 00 09 21,grossesse
+P0503,Awa,C,07 00 00 64 34,contrôle annuel
+P0504,Fatou,T,07 00 00 42 70,diabète
+P0505,Ange,T,07 00 00 47 80,VIH
+P0506,Marc,O,07 00 00 08 62,fracture
+P0507,Nadia,O,07 00 00 32 73,fracture
+P0508,Yao,N,07 00 00 76 58,contrôle annuel
+P0509,Jean,N,07 00 00 43 52,fracture
+P0510,Awa,Y,07 00 00 47 46,asthme
+P0511,Issouf,Y,07 00 00 85 89,fracture
+P0512,Nadia,A,07 00 00 69 69,VIH
+P0513,Jean,D,07 00 00 08 50,grossesse
+P0514,Serge,G,07 00 00 66 58,hypertension
+P0515,Nadia,N,07 00 00 33 66,paludisme
+P0516,Salimata,T,07 00 00 35 05,paludisme
+P0517,Fatou,A,07 00 00 09 72,hypertension
+P0518,Marc,C,07 00 00 17 78,diabète
+P0519,Issouf,K,07 00 00 58 43,diabète
+P0520,Jean,O,07 00 00 05 60,VIH
+P0521,Marc,O,07 00 00 43 88,asthme
+P0522,Rokia,N,07 00 00 75 11,diabète
+P0523,Yao,M,07 00 00 74 73,grossesse
+P0524,Issouf,Y,07 00 00 94 67,paludisme
+P0525,Fatou,N,07 00 00 11 61,asthme
+P0526,Jean,B,07 00 00 93 35,paludisme
+P0527,Jean,B,07 00 00 15 41,paludisme
+P0528,Nadia,T,07 00 00 65 57,paludisme
+P0529,Didier,M,07 00 00 61 98,asthme
+P0530,Nadia,B,07 00 00 39 59,paludisme
+P0531,Fatou,D,07 00 00 11 21,asthme
+P0532,Rokia,C,07 00 00 98 70,VIH
+P0533,Nadia,B,07 00 00 28 22,VIH
+P0534,Serge,G,07 00 00 01 37,paludisme
+P0535,Koffi,S,07 00 00 99 53,asthme
+P0536,Ange,O,07 00 00 20 39,paludisme
+P0537,Yao,G,07 00 00 27 25,contrôle annuel
+P0538,Mariam,O,07 00 00 97 26,hypertension
+P0539,Aminata,Y,07 00 00 78 42,VIH
+P0540,Aminata,G,07 00 00 09 41,fracture
+P0541,Didier,C,07 00 00 83 60,hypertension
+P0542,Fatou,K,07 00 00 88 19,diabète
+P0543,Aminata,T,07 00 00 18 50,contrôle annuel
+P0544,Mariam,B,07 00 00 86 87,fracture
+P0545,Ange,M,07 00 00 79 43,paludisme
+P0546,Rokia,Y,07 00 00 78 07,grossesse
+P0547,Nadia,B,07 00 00 06 91,contrôle annuel
+P0548,Fatou,O,07 00 00 99 50,contrôle annuel
+P0549,Aminata,M,07 00 00 02 41,contrôle annuel
+P0550,Mariam,T,07 00 00 65 28,diabète
+P0551,Awa,T,07 00 00 04 57,hypertension
+P0552,Aminata,M,07 00 00 41 46,contrôle annuel
+P0553,Marc,C,07 00 00 89 21,paludisme
+P0554,Serge,O,07 00 00 68 66,paludisme
+P0555,Koffi,C,07 00 00 19 51,contrôle annuel
+P0556,Serge,S,07 00 00 04 66,grossesse
+P0557,Adjoua,D,07 00 00 64 34,paludisme
+P0558,Awa,K,07 00 00 75 91,diabète
+P0559,Salimata,B,07 00 00 78 16,grossesse
+P0560,Marc,K,07 00 00 41 29,contrôle annuel
+P0561,Aminata,O,07 00 00 30 33,asthme
+P0562,Nadia,G,07 00 00 39 84,contrôle annuel
+P0563,Mariam,S,07 00 00 72 40,contrôle annuel
+P0564,Issouf,Y,07 00 00 77 21,hypertension
+P0565,Marc,A,07 00 00 97 94,paludisme
+P0566,Salimata,B,07 00 00 80 24,VIH
+P0567,Issouf,A,07 00 00 83 31,VIH
+P0568,Rokia,C,07 00 00 52 65,diabète
+P0569,Jean,N,07 00 00 66 97,fracture
+P0570,Koffi,K,07 00 00 93 96,hypertension
+P0571,Issouf,Y,07 00 00 84 60,fracture
+P0572,Yao,C,07 00 00 43 30,grossesse
+P0573,Jean,N,07 00 00 41 88,paludisme
+P0574,Marc,A,07 00 00 93 94,VIH
+P0575,Issouf,A,07 00 00 64 01,diabète
+P0576,Didier,C,07 00 00 57 59,paludisme
+P0577,Fatou,M,07 00 00 35 35,contrôle annuel
+P0578,Ange,N,07 00 00 37 28,fracture
+P0579,Awa,G,07 00 00 26 15,diabète
+P0580,Aminata,Y,07 00 00 88 13,VIH
+P0581,Ange,M,07 00 00 11 35,grossesse
+P0582,Ange,K,07 00 00 13 41,grossesse
+P0583,Mariam,M,07 00 00 82 43,VIH
+P0584,Didier,N,07 00 00 94 45,grossesse
+P0585,Salimata,A,07 00 00 46 71,hypertension
+P0586,Rokia,O,07 00 00 99 73,paludisme
+P0587,Adjoua,C,07 00 00 75 76,diabète
+P0588,Marc,N,07 00 00 04 77,hypertension
+P0589,Adjoua,B,07 00 00 57 43,VIH
+P0590,Awa,M,07 00 00 06 15,fracture
+P0591,Didier,N,07 00 00 49 38,asthme
+P0592,Marc,S,07 00 00 57 65,paludisme
+P0593,Nadia,M,07 00 00 64 74,hypertension
+P0594,Marc,Y,07 00 00 58 90,fracture
+P0595,Koffi,D,07 00 00 37 16,paludisme
+P0596,Didier,K,07 00 00 90 73,fracture
+P0597,Didier,A,07 00 00 23 55,paludisme
+P0598,Marc,K,07 00 00 34 95,VIH
+P0599,Serge,B,07 00 00 42 36,VIH
+P0600,Nadia,T,07 00 00 24 27,paludisme
+P0601,Marc,G,07 00 00 97 85,paludisme
+P0602,Salimata,T,07 00 00 49 87,paludisme
+P0603,Awa,G,07 00 00 32 50,hypertension
+P0604,Mariam,B,07 00 00 64 30,paludisme
+P0605,Yao,N,07 00 00 68 23,diabète
+P0606,Jean,G,07 00 00 00 85,asthme
+P0607,Yao,K,07 00 00 27 23,hypertension
+P0608,Salimata,T,07 00 00 64 61,diabète
+P0609,Marc,O,07 00 00 90 96,asthme
+P0610,Serge,Y,07 00 00 84 25,hypertension
+P0611,Marc,D,07 00 00 53 96,VIH
+P0612,Rokia,B,07 00 00 23 97,VIH
+P0613,Ange,K,07 00 00 44 80,contrôle annuel
+P0614,Salimata,K,07 00 00 14 56,asthme
+P0615,Nadia,C,07 00 00 93 53,diabète
+P0616,Koffi,B,07 00 00 17 07,grossesse
+P0617,Didier,M,07 00 00 23 56,VIH
+P0618,Issouf,M,07 00 00 57 84,fracture
+P0619,Didier,M,07 00 00 78 61,hypertension
+P0620,Didier,S,07 00 00 84 61,paludisme
+P0621,Mariam,M,07 00 00 34 69,hypertension
+P0622,Serge,A,07 00 00 79 76,paludisme
+P0623,Nadia,S,07 00 00 88 59,asthme
+P0624,Didier,C,07 00 00 17 38,contrôle annuel
+P0625,Awa,A,07 00 00 32 57,hypertension
+P0626,Aminata,T,07 00 00 94 70,diabète
+P0627,Nadia,O,07 00 00 20 52,contrôle annuel
+P0628,Rokia,A,07 00 00 38 27,VIH
+P0629,Serge,G,07 00 00 01 19,contrôle annuel
+P0630,Ange,B,07 00 00 72 54,diabète
+P0631,Nadia,M,07 00 00 31 68,fracture
+P0632,Jean,D,07 00 00 44 14,diabète
+P0633,Aminata,N,07 00 00 06 67,VIH
+P0634,Salimata,B,07 00 00 92 30,VIH
+P0635,Jean,A,07 00 00 32 97,VIH
+P0636,Yao,M,07 00 00 21 84,grossesse
+P0637,Didier,Y,07 00 00 23 36,grossesse
+P0638,Yao,T,07 00 00 57 82,diabète
+P0639,Marc,O,07 00 00 64 93,VIH
+P0640,Aminata,K,07 00 00 94 33,grossesse
+P0641,Serge,Y,07 00 00 41 16,grossesse
+P0642,Ange,T,07 00 00 43 03,asthme
+P0643,Adjoua,K,07 00 00 10 73,VIH
+P0644,Salimata,A,07 00 00 34 25,asthme
+P0645,Issouf,O,07 00 00 11 56,grossesse
+P0646,Mariam,M,07 00 00 69 24,contrôle annuel
+P0647,Didier,O,07 00 00 12 96,fracture
+P0648,Ange,B,07 00 00 02 33,hypertension
+P0649,Koffi,D,07 00 00 41 23,asthme
+P0650,Nadia,O,07 00 00 57 46,paludisme
+P0651,Koffi,A,07 00 00 45 05,grossesse
+P0652,Nadia,T,07 00 00 93 58,contrôle annuel
+P0653,Marc,G,07 00 00 64 68,VIH
+P0654,Mariam,A,07 00 00 88 09,diabète
+P0655,Yao,A,07 00 00 17 25,grossesse
+P0656,Koffi,S,07 00 00 92 26,diabète
+P0657,Salimata,K,07 00 00 34 63,VIH
+P0658,Mariam,C,07 00 00 30 63,fracture
+P0659,Ange,O,07 00 00 90 62,grossesse
+P0660,Koffi,Y,07 00 00 34 44,paludisme
+P0661,Issouf,B,07 00 00 51 14,hypertension
+P0662,Serge,G,07 00 00 25 24,VIH
+P0663,Didier,A,07 00 00 04 11,grossesse
+P0664,Mariam,C,07 00 00 80 06,fracture
+P0665,Didier,M,07 00 00 14 18,diabète
+P0666,Jean,K,07 00 00 72 81,paludisme
+P0667,Fatou,O,07 00 00 16 42,diabète
+P0668,Nadia,T,07 00 00 95 06,hypertension
+P0669,Serge,M,07 00 00 46 57,fracture
+P0670,Mariam,C,07 00 00 54 45,grossesse
+P0671,Serge,S,07 00 00 11 25,hypertension
+P0672,Yao,G,07 00 00 91 90,fracture
+P0673,Ange,A,07 00 00 26 21,contrôle annuel
+P0674,Adjoua,T,07 00 00 17 60,hypertension
+P0675,Didier,Y,07 00 00 24 26,grossesse
+P0676,Jean,B,07 00 00 04 06,grossesse
+P0677,Aminata,Y,07 00 00 78 23,asthme
+P0678,Aminata,C,07 00 00 15 35,paludisme
+P0679,Yao,D,07 00 00 40 60,VIH
+P0680,Fatou,B,07 00 00 01 70,paludisme
+P0681,Jean,N,07 00 00 94 96,fracture
+P0682,Yao,S,07 00 00 89 41,paludisme
+P0683,Koffi,S,07 00 00 43 46,grossesse
+P0684,Yao,T,07 00 00 13 98,hypertension
+P0685,Yao,M,07 00 00 65 62,grossesse
+P0686,Jean,G,07 00 00 04 13,contrôle annuel
+P0687,Salimata,N,07 00 00 23 13,fracture
+P0688,Yao,B,07 00 00 23 86,hypertension
+P0689,Yao,M,07 00 00 70 33,asthme
+P0690,Rokia,K,07 00 00 70 80,asthme
+P0691,Mariam,S,07 00 00 42 62,diabète
+P0692,Issouf,G,07 00 00 03 79,paludisme
+P0693,Aminata,D,07 00 00 81 75,asthme
+P0694,Mariam,T,07 00 00 13 75,diabète
+P0695,Nadia,A,07 00 00 08 33,VIH
+P0696,Serge,S,07 00 00 74 83,grossesse
+P0697,Koffi,G,07 00 00 03 98,asthme
+P0698,Mariam,O,07 00 00 02 44,paludisme
+P0699,Jean,Y,07 00 00 04 08,hypertension
+P0700,Didier,K,07 00 00 18 07,diabète
+P0701,Adjoua,T,07 00 00 37 51,asthme
+P0702,Fatou,A,07 00 00 25 39,diabète
+P0703,Marc,M,07 00 00 36 12,contrôle annuel
+P0704,Fatou,G,07 00 00 74 60,VIH
+P0705,Awa,K,07 00 00 29 29,fracture
+P0706,Jean,M,07 00 00 18 87,diabète
+P0707,Koffi,B,07 00 00 12 02,VIH
+P0708,Jean,D,07 00 00 05 63,diabète
+P0709,Awa,Y,07 00 00 82 14,contrôle annuel
+P0710,Issouf,N,07 00 00 77 12,diabète
+P0711,Yao,N,07 00 00 17 61,hypertension
+P0712,Marc,C,07 00 00 16 38,contrôle annuel
+P0713,Aminata,S,07 00 00 97 07,asthme
+P0714,Rokia,C,07 00 00 72 91,paludisme
+P0715,Mariam,D,07 00 00 11 25,diabète
+P0716,Awa,Y,07 00 00 82 92,grossesse
+P0717,Salimata,G,07 00 00 93 34,diabète
+P0718,Yao,O,07 00 00 54 77,contrôle annuel
+P0719,Issouf,M,07 00 00 04 48,fracture
+P0720,Yao,D,07 00 00 22 34,fracture
+P0721,Rokia,Y,07 00 00 53 85,VIH
+P0722,Rokia,T,07 00 00 12 58,asthme
+P0723,Salimata,G,07 00 00 31 16,hypertension
+P0724,Koffi,N,07 00 00 59 16,contrôle annuel
+P0725,Nadia,K,07 00 00 46 87,diabète
+P0726,Koffi,A,07 00 00 96 70,paludisme
+P0727,Koffi,D,07 00 00 37 47,asthme
+P0728,Adjoua,K,07 00 00 19 79,VIH
+P0729,Jean,A,07 00 00 62 59,VIH
+P0730,Issouf,S,07 00 00 34 35,diabète
+P0731,Rokia,B,07 00 00 38 94,paludisme
+P0732,Yao,K,07 00 00 73 51,asthme
+P0733,Mariam,A,07 00 00 24 93,asthme
+P0734,Koffi,N,07 00 00 42 12,grossesse
+P0735,Fatou,O,07 00 00 82 03,contrôle annuel
+P0736,Salimata,T,07 00 00 94 79,diabète
+P0737,Adjoua,M,07 00 00 30 36,contrôle annuel
+P0738,Aminata,M,07 00 00 19 85,fracture
+P0739,Jean,Y,07 00 00 84 91,VIH
+P0740,Fatou,B,07 00 00 26 06,contrôle annuel
+P0741,Yao,M,07 00 00 82 97,hypertension
+P0742,Salimata,N,07 00 00 48 43,diabète
+P0743,Jean,Y,07 00 00 18 52,contrôle annuel
+P0744,Mariam,Y,07 00 00 56 06,paludisme
+P0745,Adjoua,T,07 00 00 81 54,fracture
+P0746,Rokia,D,07 00 00 66 50,asthme
+P0747,Fatou,D,07 00 00 60 54,contrôle annuel
+P0748,Issouf,G,07 00 00 17 63,contrôle annuel
+P0749,Rokia,M,07 00 00 05 98,paludisme
+P0750,Serge,S,07 00 00 53 89,diabète
+P0751,Ange,D,07 00 00 62 19,fracture
+P0752,Mariam,D,07 00 00 13 61,contrôle annuel
+P0753,Nadia,B,07 00 00 05 33,grossesse
+P0754,Serge,S,07 00 00 15 69,asthme
+P0755,Nadia,O,07 00 00 47 43,grossesse
+P0756,Fatou,O,07 00 00 42 24,contrôle annuel
+P0757,Issouf,Y,07 00 00 23 17,fracture
+P0758,Issouf,B,07 00 00 06 78,contrôle annuel
+P0759,Yao,T,07 00 00 08 56,diabète
+P0760,Fatou,N,07 00 00 62 44,grossesse
+P0761,Mariam,M,07 00 00 20 11,asthme
+P0762,Serge,Y,07 00 00 53 12,paludisme
+P0763,Serge,D,07 00 00 89 89,contrôle annuel
+P0764,Didier,K,07 00 00 32 98,fracture
+P0765,Fatou,A,07 00 00 46 41,asthme
+P0766,Jean,O,07 00 00 53 34,grossesse
+P0767,Fatou,D,07 00 00 81 93,fracture
+P0768,Yao,M,07 00 00 86 23,contrôle annuel
+P0769,Didier,Y,07 00 00 48 38,contrôle annuel
+P0770,Awa,N,07 00 00 98 09,paludisme
+P0771,Rokia,D,07 00 00 93 39,paludisme
+P0772,Didier,O,07 00 00 51 29,fracture
+P0773,Marc,Y,07 00 00 69 06,diabète
+P0774,Salimata,G,07 00 00 15 59,paludisme
+P0775,Rokia,S,07 00 00 55 39,contrôle annuel
+P0776,Fatou,M,07 00 00 90 67,hypertension
+P0777,Mariam,C,07 00 00 03 54,asthme
+P0778,Mariam,S,07 00 00 61 11,hypertension
+P0779,Awa,A,07 00 00 41 88,grossesse
+P0780,Serge,S,07 00 00 03 05,VIH
+P0781,Jean,B,07 00 00 33 93,grossesse
+P0782,Adjoua,A,07 00 00 83 72,grossesse
+P0783,Aminata,B,07 00 00 01 71,diabète
+P0784,Aminata,A,07 00 00 41 62,asthme
+P0785,Aminata,G,07 00 00 85 67,fracture
+P0786,Awa,N,07 00 00 10 74,fracture
+P0787,Serge,M,07 00 00 58 98,paludisme
+P0788,Yao,O,07 00 00 35 46,paludisme
+P0789,Yao,G,07 00 00 41 29,diabète
+P0790,Fatou,K,07 00 00 38 38,hypertension
+P0791,Ange,B,07 00 00 12 60,asthme
+P0792,Awa,K,07 00 00 40 35,contrôle annuel
+P0793,Fatou,A,07 00 00 36 21,diabète
+P0794,Serge,M,07 00 00 68 62,diabète
+P0795,Mariam,Y,07 00 00 15 17,contrôle annuel
+P0796,Yao,T,07 00 00 43 61,VIH
+P0797,Serge,O,07 00 00 48 96,asthme
+P0798,Koffi,C,07 00 00 51 60,hypertension
+P0799,Salimata,O,07 00 00 33 11,fracture
+P0800,Rokia,S,07 00 00 54 74,diabète
+P0801,Adjoua,A,07 00 00 59 35,hypertension
+P0802,Nadia,S,07 00 00 43 11,diabète
+P0803,Awa,Y,07 00 00 45 35,fracture
+P0804,Jean,S,07 00 00 70 51,contrôle annuel
+P0805,Aminata,T,07 00 00 88 50,hypertension
+P0806,Rokia,N,07 00 00 25 32,hypertension
+P0807,Issouf,C,07 00 00 59 66,contrôle annuel
+P0808,Issouf,O,07 00 00 14 21,fracture
+P0809,Adjoua,G,07 00 00 58 51,fracture
+P0810,Awa,G,07 00 00 07 91,hypertension
+P0811,Serge,O,07 00 00 52 95,hypertension
+P0812,Ange,G,07 00 00 97 96,hypertension
+P0813,Rokia,N,07 00 00 34 31,diabète
+P0814,Issouf,C,07 00 00 63 07,fracture
+P0815,Adjoua,G,07 00 00 14 78,diabète
+P0816,Adjoua,Y,07 00 00 22 63,hypertension
+P0817,Fatou,N,07 00 00 20 33,paludisme
+P0818,Ange,S,07 00 00 66 88,fracture
+P0819,Salimata,N,07 00 00 04 30,fracture
+P0820,Serge,C,07 00 00 92 61,diabète
+P0821,Rokia,N,07 00 00 40 41,asthme
+P0822,Awa,O,07 00 00 11 78,contrôle annuel
+P0823,Awa,N,07 00 00 29 79,grossesse
+P0824,Fatou,D,07 00 00 73 15,hypertension
+P0825,Issouf,B,07 00 00 63 05,diabète
+P0826,Rokia,N,07 00 00 33 82,VIH
+P0827,Yao,S,07 00 00 53 84,fracture
+P0828,Issouf,B,07 00 00 34 75,contrôle annuel
+P0829,Awa,S,07 00 00 26 32,grossesse
+P0830,Issouf,A,07 00 00 36 02,contrôle annuel
+P0831,Aminata,B,07 00 00 67 57,paludisme
+P0832,Rokia,S,07 00 00 21 68,asthme
+P0833,Salimata,D,07 00 00 10 21,hypertension
+P0834,Fatou,N,07 00 00 86 98,VIH
+P0835,Ange,M,07 00 00 22 61,diabète
+P0836,Mariam,B,07 00 00 62 60,asthme
+P0837,Serge,M,07 00 00 99 47,hypertension
+P0838,Ange,Y,07 00 00 23 78,grossesse
+P0839,Rokia,Y,07 00 00 62 79,diabète
+P0840,Mariam,N,07 00 00 28 49,grossesse
+P0841,Mariam,O,07 00 00 33 12,contrôle annuel
+P0842,Jean,G,07 00 00 65 88,fracture
+P0843,Awa,Y,07 00 00 68 03,grossesse
+P0844,Ange,Y,07 00 00 82 20,paludisme
+P0845,Ange,Y,07 00 00 34 40,fracture
+P0846,Jean,A,07 00 00 40 33,paludisme
+P0847,Serge,G,07 00 00 19 41,paludisme
+P0848,Yao,C,07 00 00 00 14,asthme
+P0849,Yao,C,07 00 00 74 34,paludisme
+P0850,Ange,Y,07 00 00 11 98,asthme
+P0851,Serge,K,07 00 00 50 43,paludisme
+P0852,Issouf,Y,07 00 00 67 18,paludisme
+P0853,Ange,O,07 00 00 28 62,VIH
+P0854,Aminata,O,07 00 00 47 06,hypertension
+P0855,Ange,C,07 00 00 64 18,grossesse
+P0856,Ange,O,07 00 00 36 75,diabète
+P0857,Marc,T,07 00 00 27 02,asthme
+P0858,Salimata,T,07 00 00 41 20,paludisme
+P0859,Koffi,D,07 00 00 43 73,diabète
+P0860,Jean,K,07 00 00 87 34,VIH
+P0861,Koffi,O,07 00 00 39 45,asthme
+P0862,Adjoua,D,07 00 00 68 80,paludisme
+P0863,Awa,O,07 00 00 39 12,fracture
+P0864,Aminata,G,07 00 00 09 91,paludisme
+P0865,Ange,A,07 00 00 56 54,contrôle annuel
+P0866,Adjoua,M,07 00 00 32 50,diabète
+P0867,Aminata,O,07 00 00 66 72,fracture
+P0868,Mariam,N,07 00 00 70 33,diabète
+P0869,Serge,B,07 00 00 78 36,fracture
+P0870,Koffi,M,07 00 00 47 35,grossesse
+P0871,Salimata,O,07 00 00 10 90,VIH
+P0872,Issouf,K,07 00 00 30 13,fracture
+P0873,Yao,N,07 00 00 41 73,hypertension
+P0874,Yao,K,07 00 00 06 82,fracture
+P0875,Awa,C,07 00 00 10 28,paludisme
+P0876,Yao,B,07 00 00 13 33,contrôle annuel
+P0877,Serge,S,07 00 00 38 96,contrôle annuel
+P0878,Nadia,B,07 00 00 68 08,fracture
+P0879,Aminata,N,07 00 00 26 28,diabète
+P0880,Didier,S,07 00 00 32 26,grossesse
+P0881,Aminata,G,07 00 00 32 48,contrôle annuel
+P0882,Adjoua,N,07 00 00 00 42,diabète
+P0883,Awa,M,07 00 00 19 00,hypertension
+P0884,Issouf,S,07 00 00 95 13,asthme
+P0885,Yao,C,07 00 00 30 19,contrôle annuel
+P0886,Koffi,B,07 00 00 94 60,paludisme
+P0887,Fatou,M,07 00 00 82 93,paludisme
+P0888,Issouf,Y,07 00 00 92 51,VIH
+P0889,Didier,Y,07 00 00 39 69,diabète
+P0890,Nadia,M,07 00 00 93 92,hypertension
+P0891,Adjoua,G,07 00 00 20 02,VIH
+P0892,Marc,T,07 00 00 73 33,hypertension
+P0893,Didier,K,07 00 00 41 63,grossesse
+P0894,Rokia,G,07 00 00 61 50,fracture
+P0895,Nadia,N,07 00 00 48 98,paludisme
+P0896,Serge,G,07 00 00 64 71,hypertension
+P0897,Awa,C,07 00 00 95 26,paludisme
+P0898,Rokia,T,07 00 00 92 09,fracture
+P0899,Adjoua,K,07 00 00 38 36,fracture
+P0900,Serge,G,07 00 00 25 25,grossesse
+P0901,Aminata,Y,07 00 00 28 93,diabète
+P0902,Adjoua,A,07 00 00 33 75,asthme
+P0903,Yao,N,07 00 00 31 45,VIH
+P0904,Ange,A,07 00 00 60 15,diabète
+P0905,Mariam,T,07 00 00 27 49,grossesse
+P0906,Nadia,A,07 00 00 25 99,diabète
+P0907,Aminata,M,07 00 00 97 09,fracture
+P0908,Salimata,S,07 00 00 39 10,contrôle annuel
+P0909,Rokia,D,07 00 00 95 82,fracture
+P0910,Issouf,K,07 00 00 39 75,grossesse
+P0911,Salimata,G,07 00 00 04 66,fracture
+P0912,Ange,B,07 00 00 84 40,asthme
+P0913,Nadia,N,07 00 00 93 12,grossesse
+P0914,Nadia,T,07 00 00 94 38,fracture
+P0915,Fatou,C,07 00 00 14 04,grossesse
+P0916,Fatou,S,07 00 00 99 65,contrôle annuel
+P0917,Rokia,B,07 00 00 03 66,grossesse
+P0918,Adjoua,C,07 00 00 40 73,asthme
+P0919,Adjoua,T,07 00 00 98 40,asthme
+P0920,Yao,G,07 00 00 52 85,contrôle annuel
+P0921,Fatou,K,07 00 00 64 25,grossesse
+P0922,Serge,D,07 00 00 55 28,hypertension
+P0923,Aminata,Y,07 00 00 60 48,asthme
+P0924,Ange,G,07 00 00 75 08,contrôle annuel
+P0925,Mariam,Y,07 00 00 71 08,diabète
+P0926,Didier,D,07 00 00 86 62,VIH
+P0927,Yao,B,07 00 00 59 17,asthme
+P0928,Fatou,K,07 00 00 49 32,paludisme
+P0929,Issouf,K,07 00 00 33 44,contrôle annuel
+P0930,Salimata,C,07 00 00 00 97,VIH
+P0931,Issouf,D,07 00 00 56 32,contrôle annuel
+P0932,Fatou,M,07 00 00 07 17,paludisme
+P0933,Ange,K,07 00 00 70 25,contrôle annuel
+P0934,Yao,K,07 00 00 27 32,grossesse
+P0935,Salimata,G,07 00 00 87 48,asthme
+P0936,Ange,Y,07 00 00 70 72,asthme
+P0937,Ange,S,07 00 00 68 87,VIH
+P0938,Adjoua,D,07 00 00 71 24,fracture
+P0939,Salimata,C,07 00 00 83 01,grossesse
+P0940,Fatou,S,07 00 00 21 93,diabète
+P0941,Koffi,T,07 00 00 19 77,VIH
+P0942,Mariam,K,07 00 00 38 61,contrôle annuel
+P0943,Koffi,Y,07 00 00 37 21,hypertension
+P0944,Awa,D,07 00 00 59 59,contrôle annuel
+P0945,Nadia,D,07 00 00 75 88,grossesse
+P0946,Marc,B,07 00 00 03 05,hypertension
+P0947,Marc,B,07 00 00 42 69,asthme
+P0948,Salimata,O,07 00 00 91 24,contrôle annuel
+P0949,Koffi,G,07 00 00 01 86,fracture
+P0950,Mariam,O,07 00 00 58 18,contrôle annuel
+P0951,Fatou,G,07 00 00 03 53,fracture
+P0952,Adjoua,Y,07 00 00 01 29,VIH
+P0953,Aminata,Y,07 00 00 69 33,contrôle annuel
+P0954,Issouf,O,07 00 00 10 01,contrôle annuel
+P0955,Mariam,D,07 00 00 36 09,VIH
+P0956,Koffi,D,07 00 00 08 27,fracture
+P0957,Fatou,G,07 00 00 77 29,grossesse
+P0958,Nadia,S,07 00 00 49 98,diabète
+P0959,Issouf,A,07 00 00 71 87,contrôle annuel
+P0960,Marc,M,07 00 00 28 24,VIH
+P0961,Rokia,K,07 00 00 63 69,VIH
+P0962,Awa,C,07 00 00 69 40,grossesse
+P0963,Serge,Y,07 00 00 11 26,grossesse
+P0964,Serge,O,07 00 00 27 38,diabète
+P0965,Marc,O,07 00 00 24 37,grossesse
+P0966,Aminata,B,07 00 00 44 99,asthme
+P0967,Salimata,O,07 00 00 23 56,grossesse
+P0968,Rokia,K,07 00 00 36 04,contrôle annuel
+P0969,Adjoua,N,07 00 00 26 61,asthme
+P0970,Awa,T,07 00 00 00 17,asthme
+P0971,Koffi,S,07 00 00 98 98,asthme
+P0972,Aminata,A,07 00 00 90 81,VIH
+P0973,Serge,B,07 00 00 11 25,VIH
+P0974,Aminata,B,07 00 00 40 99,diabète
+P0975,Jean,A,07 00 00 15 63,hypertension
+P0976,Aminata,B,07 00 00 92 58,fracture
+P0977,Jean,Y,07 00 00 85 72,diabète
+P0978,Mariam,G,07 00 00 33 73,asthme
+P0979,Ange,K,07 00 00 45 18,fracture
+P0980,Serge,B,07 00 00 53 69,paludisme
+P0981,Marc,A,07 00 00 98 95,paludisme
+P0982,Salimata,G,07 00 00 70 80,grossesse
+P0983,Jean,Y,07 00 00 80 56,grossesse
+P0984,Rokia,O,07 00 00 37 63,diabète
+P0985,Ange,M,07 00 00 42 38,paludisme
+P0986,Fatou,G,07 00 00 42 83,hypertension
+P0987,Rokia,K,07 00 00 62 49,diabète
+P0988,Serge,Y,07 00 00 77 48,asthme
+P0989,Ange,T,07 00 00 62 57,contrôle annuel
+P0990,Yao,K,07 00 00 09 73,VIH
+P0991,Serge,N,07 00 00 22 60,VIH
+P0992,Rokia,T,07 00 00 72 28,grossesse
+P0993,Fatou,Y,07 00 00 53 76,contrôle annuel
+P0994,Yao,T,07 00 00 89 69,paludisme
+P0995,Rokia,A,07 00 00 67 39,VIH
+P0996,Ange,D,07 00 00 64 58,paludisme
+P0997,Issouf,Y,07 00 00 47 44,paludisme
+P0998,Aminata,D,07 00 00 15 16,contrôle annuel
+P0999,Jean,T,07 00 00 79 05,grossesse
+P1000,Fatou,C,07 00 00 73 63,VIH
+P1001,Marc,S,07 00 00 57 48,contrôle annuel
+P1002,Didier,K,07 00 00 91 47,asthme
+P1003,Marc,Y,07 00 00 21 20,contrôle annuel
+P1004,Salimata,Y,07 00 00 58 17,hypertension
+P1005,Marc,O,07 00 00 82 63,diabète
+P1006,Mariam,C,07 00 00 47 07,grossesse
+P1007,Issouf,Y,07 00 00 92 25,contrôle annuel
+P1008,Yao,N,07 00 00 61 48,VIH
+P1009,Aminata,K,07 00 00 89 49,contrôle annuel
+P1010,Awa,A,07 00 00 10 67,contrôle annuel
+P1011,Issouf,S,07 00 00 61 48,hypertension
+P1012,Yao,S,07 00 00 10 80,hypertension
+P1013,Ange,N,07 00 00 76 75,paludisme
+P1014,Mariam,T,07 00 00 43 30,hypertension
+P1015,Yao,D,07 00 00 05 47,VIH
+P1016,Yao,N,07 00 00 68 53,contrôle annuel
+P1017,Didier,B,07 00 00 06 06,fracture
+P1018,Salimata,C,07 00 00 93 25,paludisme
+P1019,Aminata,K,07 00 00 43 10,grossesse
+P1020,Marc,C,07 00 00 05 24,diabète
+P1021,Fatou,D,07 00 00 17 42,VIH
+P1022,Koffi,O,07 00 00 57 36,diabète
+P1023,Nadia,G,07 00 00 02 56,VIH
+P1024,Ange,O,07 00 00 16 71,contrôle annuel
+P1025,Marc,C,07 00 00 26 75,VIH
+P1026,Issouf,D,07 00 00 10 19,hypertension
+P1027,Didier,A,07 00 00 09 24,asthme
+P1028,Awa,G,07 00 00 45 62,fracture
+P1029,Rokia,M,07 00 00 66 65,contrôle annuel
+P1030,Serge,Y,07 00 00 63 07,fracture
+P1031,Nadia,N,07 00 00 65 03,contrôle annuel
+P1032,Marc,M,07 00 00 93 32,hypertension
+P1033,Koffi,A,07 00 00 25 39,VIH
+P1034,Salimata,T,07 00 00 16 92,contrôle annuel
+P1035,Salimata,T,07 00 00 76 14,contrôle annuel
+P1036,Yao,N,07 00 00 40 03,VIH
+P1037,Jean,N,07 00 00 22 15,fracture
+P1038,Fatou,G,07 00 00 25 95,fracture
+P1039,Didier,N,07 00 00 32 42,paludisme
+P1040,Nadia,A,07 00 00 85 70,fracture
+P1041,Nadia,C,07 00 00 70 16,diabète
+P1042,Aminata,N,07 00 00 21 66,hypertension
+P1043,Marc,N,07 00 00 52 89,diabète
+P1044,Issouf,S,07 00 00 97 76,VIH
+P1045,Fatou,G,07 00 00 81 48,paludisme
+P1046,Marc,M,07 00 00 60 30,VIH
+P1047,Jean,D,07 00 00 02 33,grossesse
+P1048,Nadia,N,07 00 00 18 05,grossesse
+P1049,Fatou,M,07 00 00 93 34,hypertension
+P1050,Awa,D,07 00 00 86 42,hypertension
+P1051,Nadia,T,07 00 00 06 39,paludisme
+P1052,Rokia,K,07 00 00 49 64,paludisme
+P1053,Fatou,A,07 00 00 69 01,hypertension
+P1054,Mariam,Y,07 00 00 84 18,contrôle annuel
+P1055,Koffi,A,07 00 00 55 95,contrôle annuel
+P1056,Adjoua,T,07 00 00 03 71,grossesse
+P1057,Awa,O,07 00 00 64 49,asthme
+P1058,Fatou,B,07 00 00 12 46,grossesse
+P1059,Didier,D,07 00 00 89 92,contrôle annuel
+P1060,Ange,Y,07 00 00 30 13,diabète
+P1061,Didier,S,07 00 00 69 34,diabète
+P1062,Nadia,D,07 00 00 63 35,grossesse
+P1063,Koffi,M,07 00 00 12 56,fracture
+P1064,Salimata,N,07 00 00 86 47,grossesse
+P1065,Rokia,S,07 00 00 04 54,hypertension
+P1066,Nadia,T,07 00 00 51 34,hypertension
+P1067,Mariam,K,07 00 00 60 62,fracture
+P1068,Adjoua,Y,07 00 00 92 12,hypertension
+P1069,Rokia,K,07 00 00 85 12,grossesse
+P1070,Didier,C,07 00 00 92 77,asthme
+P1071,Salimata,K,07 00 00 97 29,paludisme
+P1072,Nadia,S,07 00 00 44 16,grossesse
+P1073,Awa,N,07 00 00 56 61,VIH
+P1074,Fatou,O,07 00 00 65 32,grossesse
+P1075,Koffi,M,07 00 00 21 04,contrôle annuel
+P1076,Adjoua,G,07 00 00 43 34,VIH
+P1077,Yao,T,07 00 00 09 15,hypertension
+P1078,Ange,K,07 00 00 93 56,paludisme
+P1079,Didier,A,07 00 00 56 88,paludisme
+P1080,Rokia,G,07 00 00 23 11,grossesse
+P1081,Awa,O,07 00 00 05 90,paludisme
+P1082,Issouf,D,07 00 00 16 29,hypertension
+P1083,Didier,N,07 00 00 04 60,asthme
+P1084,Serge,A,07 00 00 12 69,VIH
+P1085,Jean,S,07 00 00 63 02,grossesse
+P1086,Serge,A,07 00 00 02 83,asthme
+P1087,Ange,Y,07 00 00 29 93,VIH
+P1088,Salimata,N,07 00 00 55 29,asthme
+P1089,Koffi,M,07 00 00 03 96,hypertension
+P1090,Didier,G,07 00 00 70 59,grossesse
+P1091,Nadia,S,07 00 00 02 06,contrôle annuel
+P1092,Fatou,K,07 00 00 55 43,VIH
+P1093,Awa,O,07 00 00 47 19,contrôle annuel
+P1094,Aminata,Y,07 00 00 15 90,contrôle annuel
+P1095,Issouf,T,07 00 00 58 33,hypertension
+P1096,Adjoua,N,07 00 00 10 04,grossesse
+P1097,Adjoua,Y,07 00 00 78 30,grossesse
+P1098,Awa,N,07 00 00 15 13,fracture
+P1099,Didier,G,07 00 00 81 33,VIH
+P1100,Ange,M,07 00 00 55 03,paludisme
+P1101,Aminata,Y,07 00 00 03 48,diabète
+P1102,Awa,G,07 00 00 81 82,hypertension
+P1103,Adjoua,C,07 00 00 40 94,grossesse
+P1104,Nadia,K,07 00 00 96 66,hypertension
+P1105,Serge,N,07 00 00 93 66,paludisme
+P1106,Aminata,C,07 00 00 99 44,fracture
+P1107,Marc,N,07 00 00 48 73,contrôle annuel
+P1108,Issouf,T,07 00 00 43 05,paludisme
+P1109,Rokia,Y,07 00 00 08 51,hypertension
+P1110,Awa,Y,07 00 00 80 65,contrôle annuel
+P1111,Nadia,O,07 00 00 14 13,contrôle annuel
+P1112,Rokia,Y,07 00 00 52 05,contrôle annuel
+P1113,Ange,C,07 00 00 46 17,VIH
+P1114,Koffi,G,07 00 00 96 04,grossesse
+P1115,Salimata,T,07 00 00 90 84,asthme
+P1116,Serge,S,07 00 00 42 38,hypertension
+P1117,Aminata,Y,07 00 00 74 45,diabète
+P1118,Jean,G,07 00 00 75 27,diabète
+P1119,Adjoua,D,07 00 00 03 92,paludisme
+P1120,Ange,O,07 00 00 26 22,fracture
+P1121,Didier,Y,07 00 00 78 57,contrôle annuel
+P1122,Marc,S,07 00 00 63 80,paludisme
+P1123,Marc,S,07 00 00 89 14,hypertension
+P1124,Fatou,D,07 00 00 93 45,grossesse
+P1125,Yao,N,07 00 00 04 55,contrôle annuel
+P1126,Didier,T,07 00 00 32 39,asthme
+P1127,Yao,K,07 00 00 82 65,fracture
+P1128,Mariam,K,07 00 00 71 79,paludisme
+P1129,Nadia,K,07 00 00 55 58,grossesse
+P1130,Fatou,G,07 00 00 88 61,asthme
+P1131,Awa,N,07 00 00 13 65,diabète
+P1132,Mariam,B,07 00 00 23 07,paludisme
+P1133,Yao,B,07 00 00 36 86,diabète
+P1134,Aminata,T,07 00 00 17 31,fracture
+P1135,Yao,T,07 00 00 50 89,asthme
+P1136,Aminata,N,07 00 00 87 93,hypertension
+P1137,Jean,D,07 00 00 23 30,grossesse
+P1138,Marc,S,07 00 00 36 61,asthme
+P1139,Aminata,K,07 00 00 62 64,fracture
+P1140,Koffi,T,07 00 00 74 32,fracture
+P1141,Ange,S,07 00 00 92 59,grossesse
+P1142,Yao,O,07 00 00 85 37,paludisme
+P1143,Salimata,B,07 00 00 47 05,fracture
+P1144,Yao,N,07 00 00 17 15,asthme
+P1145,Salimata,Y,07 00 00 46 36,diabète
+P1146,Marc,T,07 00 00 91 74,grossesse
+P1147,Yao,T,07 00 00 14 23,contrôle annuel
+P1148,Mariam,T,07 00 00 29 70,diabète
+P1149,Koffi,B,07 00 00 20 43,paludisme
+P1150,Aminata,O,07 00 00 66 41,hypertension
+P1151,Awa,O,07 00 00 43 50,grossesse
+P1152,Rokia,T,07 00 00 63 90,diabète
+P1153,Ange,B,07 00 00 08 73,VIH
+P1154,Serge,S,07 00 00 92 54,paludisme
+P1155,Jean,K,07 00 00 47 49,contrôle annuel
+P1156,Aminata,M,07 00 00 39 83,diabète
+P1157,Ange,K,07 00 00 40 35,fracture
+P1158,Fatou,Y,07 00 00 46 18,asthme
+P1159,Rokia,N,07 00 00 29 21,hypertension
+P1160,Serge,N,07 00 00 43 93,contrôle annuel
+P1161,Adjoua,B,07 00 00 28 04,fracture
+P1162,Mariam,C,07 00 00 11 10,paludisme
+P1163,Yao,M,07 00 00 15 46,fracture
+P1164,Yao,D,07 00 00 68 52,asthme
+P1165,Yao,D,07 00 00 36 04,hypertension
+P1166,Salimata,T,07 00 00 37 01,contrôle annuel
+P1167,Koffi,B,07 00 00 08 53,contrôle annuel
+P1168,Adjoua,K,07 00 00 35 00,contrôle annuel
+P1169,Awa,C,07 00 00 41 73,grossesse
+P1170,Jean,M,07 00 00 83 40,asthme
+P1171,Koffi,T,07 00 00 41 40,asthme
+P1172,Marc,Y,07 00 00 53 98,paludisme
+P1173,Adjoua,K,07 00 00 45 68,paludisme
+P1174,Jean,B,07 00 00 82 04,contrôle annuel
+P1175,Jean,K,07 00 00 60 32,grossesse
+P1176,Adjoua,Y,07 00 00 27 16,contrôle annuel
+P1177,Didier,N,07 00 00 12 07,asthme
+P1178,Fatou,B,07 00 00 76 03,contrôle annuel
+P1179,Ange,N,07 00 00 14 59,asthme
+P1180,Issouf,O,07 00 00 33 67,VIH
+P1181,Yao,Y,07 00 00 83 34,contrôle annuel
+P1182,Nadia,N,07 00 00 48 05,VIH
+P1183,Adjoua,T,07 00 00 91 04,grossesse
+P1184,Yao,M,07 00 00 44 16,fracture
+P1185,Didier,A,07 00 00 44 17,diabète
+P1186,Koffi,C,07 00 00 37 86,paludisme
+P1187,Nadia,B,07 00 00 38 84,asthme
+P1188,Mariam,T,07 00 00 27 33,contrôle annuel
+P1189,Serge,A,07 00 00 59 93,asthme
+P1190,Issouf,C,07 00 00 72 27,asthme
+P1191,Fatou,N,07 00 00 69 79,contrôle annuel
+P1192,Mariam,C,07 00 00 92 16,grossesse
+P1193,Yao,A,07 00 00 33 82,VIH
+P1194,Awa,K,07 00 00 57 31,fracture
+P1195,Rokia,N,07 00 00 03 00,paludisme
+P1196,Serge,Y,07 00 00 93 61,hypertension
+P1197,Koffi,N,07 00 00 16 47,diabète
+P1198,Yao,T,07 00 00 11 09,diabète
+P1199,Salimata,D,07 00 00 11 79,VIH
+P1200,Adjoua,C,07 00 00 13 26,asthme

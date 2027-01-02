@@ -1,0 +1,7 @@
+courriel,verdict,indice
+1,legitime,"domaine connu, aucun lien, on se connecte depuis son favori"
+2,hameconnage,"domaine akwaba-clinique au lieu de clinique-akwaba, urgence et mot de passe demandé"
+3,hameconnage,"le directeur écrit d'une messagerie gratuite, demande un virement secret, et la réponse part ailleurs"
+4,legitime,"domaine de la clinique, rien à faire ni à donner, numéro de poste interne"
+5,hameconnage,"SPF et DMARC en échec, et la pièce jointe est un programme .exe"
+6,legitime,"domaine du fournisseur vérifié, coordonnées bancaires inchangées, aucun lien"

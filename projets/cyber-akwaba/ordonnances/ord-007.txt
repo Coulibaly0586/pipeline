@@ -1,0 +1,5 @@
+Clinique Akwaba - ordonnance 007
+Patient : P0731
+Médicament : Metformine
+Dose : 8500 mg
+Rythme : 2 fois par jour
