@@ -130,7 +130,7 @@ spec:
 cd ~/kori-k8s
 kubectl apply -f k8s/mlflow.yaml
 kubectl -n kori rollout status deployment/mlflow --timeout=5m
-curl http://127.0.0.1:5030/health
+curl --retry 10 --retry-delay 2 --retry-all-errors http://127.0.0.1:5030/health     # le réseau suit de peu le démarrage du pod
 ```
 
 Deux détails qui évitent des heures de recherche :

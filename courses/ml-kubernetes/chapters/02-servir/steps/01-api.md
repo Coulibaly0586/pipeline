@@ -100,7 +100,7 @@ cd ~/kori-k8s
 kubectl apply -f k8s/api.yaml
 kubectl -n kori rollout status deployment/kori-api --timeout=5m
 kubectl -n kori logs deployment/kori-api -c modele | tail -n 1
-curl http://127.0.0.1:8030/pret
+curl --retry 10 --retry-delay 2 --retry-all-errors http://127.0.0.1:8030/pret
 ```
 
 Lis la limite de mémoire avec ce que tu sais du chapitre 1 : l'API utilise environ 200 Mio au repos, la limite est à 600. Il n'y a **pas de limite de CPU**, et c'est voulu : elle ralentirait les pods même quand le nœud est libre. La *demande* (`requests`) suffit à partager équitablement.

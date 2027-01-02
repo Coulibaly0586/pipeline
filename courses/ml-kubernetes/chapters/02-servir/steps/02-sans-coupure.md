@@ -46,7 +46,7 @@ Pendant que le trafic passe, remplace **tous** les pods :
 ```bash
 cd ~/kori-k8s
 kubectl apply -f charge/sans-coupure.yaml
-kubectl -n kori wait --for=condition=ready pod -l app=sans-coupure --timeout=60s
+kubectl -n kori wait --for=jsonpath='{.status.ready}'=1 job/sans-coupure --timeout=60s
 kubectl -n kori rollout restart deployment/kori-api
 kubectl -n kori rollout status deployment/kori-api --timeout=5m
 kubectl -n kori wait --for=condition=complete job/sans-coupure --timeout=3m
