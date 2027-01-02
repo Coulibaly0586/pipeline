@@ -1,6 +1,7 @@
 ---
 title: La vraie performance, et l'alerte
 points: 70
+imprevu: true
 checks:
   - name: "Le lot de la campagne est passé par l'API : au moins 3 000 décisions au journal"
     run: |-
